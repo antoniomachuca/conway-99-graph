@@ -1,0 +1,22 @@
+[
+  {
+    "hypothesis": "hP11 : Z11CnfUnsat (Conway/GrandClassification.lean)",
+    "cnf": "z11_orbit9_sorted.cnf, written by `lake exe z11cnf <dir>` (Z11Cnf.lean, Conway/Z11CNF.lean `Z11OrbitMatrix.Cnf.cnfZ11`)",
+    "cnf_sha256": "4d9908e2572f92cefd46cd20b8a826709aedbaf2f348ab2a442e97b79ad187dd",
+    "cnf_header": "p cnf 264510 1011014",
+    "exporter_commit": "4f256fb",
+    "lean_bridge": "Matrix99.no_order11_fpf_of_cnf, axioms [propext, Quot.sound]",
+    "solver": "CaDiCaL 1.9.5 (omarchy ~/conway_kit/tools/cadical/build/cadical)",
+    "solver_status": "s UNSATISFIABLE",
+    "solver_exit_code": 20,
+    "drat_bytes": 133273496,
+    "drat_sha256": "6e52b81c238c6003af7ef690816f0153f2aad315e63e68d53b2461a07cf16d1c",
+    "drat_location": "omarchy ~/conway_kit/z11_lean_20261016/z11_orbit9_sorted.drat (not committed; *.drat is gitignored)",
+    "checker": "drat-trim (omarchy ~/conway_kit/tools/drat-trim/drat-trim)",
+    "checker_status": "s VERIFIED",
+    "core_clauses": 412034,
+    "checked_at": "2026-10-17T00:04:45+02:00",
+    "independent_solver": "Kissat 4.0.4 also reported s UNSATISFIABLE on the same CNF (2026-10-16T23:37:58)",
+    "operational_state": "PROVED at CNF scope (DRAT proof not replayed in the Lean kernel)"
+  }
+]

@@ -35,7 +35,7 @@ CONWAY_DIR = REPO_ROOT / "Conway"
 
 ALL_EXPECTED_DECLS = [
     "no_order11_fpf_of_cnf",
-    "literatureBounds_of_narrow",
+    "conway_literature_bounds",
     "no_fixed3_orbit_matrix_of_cnf_unsat",
     "no_z3_fpf_t6_of_cnf_unsat",
     "conway_z3_fpf_trace_dichotomy_holds",

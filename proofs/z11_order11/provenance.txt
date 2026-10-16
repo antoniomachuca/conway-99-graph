@@ -1,0 +1,5 @@
+2026-10-16 Lean-exported order-11 orbit-matrix CNF (Claude session).
+Exporter: lake exe z11cnf (Z11Cnf.lean), repo commit 4f256fb.
+Lean bridge: Matrix99.no_order11_fpf_of_cnf, axioms [propext, Quot.sound]:
+  not Satisfiable cnfZ11.2 -> no fixed-point-free automorphism of order 11.
+z11_orbit9_sorted.cnf 4d9908e2572f92cefd46cd20b8a826709aedbaf2f348ab2a442e97b79ad187dd (p cnf 264510 1011014)
