@@ -2,17 +2,32 @@ import Conway.Matrix
 import Conway.Structural
 import Conway.Z7NonExistence
 import Conway.Z7Main
+import Conway.BorcherdsCatalog
+import Conway.CauchyReduction
 
 namespace Matrix99
 
-/-- Helper lemma: commuting iterate through function application. -/
-theorem iterate_succ_apply {α : Sort _} (f : α → α) (n : Nat) (x : α) :
-    f^[n + 1] x = f^[n] (f x) := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    change f (f^[n + 1] x) = f (f^[n] (f x))
-    rw [ih]
+/-- Constructive choice-free lemma: an element is not in list.erase after erase of itself if list is nodup. -/
+theorem nodup_not_mem_erase {α : Type} [DecidableEq α] {x : α} :
+    ∀ {l : List α}, l.Nodup → x ∉ l.erase x
+  | [], _ => by simp
+  | y :: ys, hnd => by
+    rw [List.erase_cons]
+    if hyx : y = x then
+      subst hyx
+      rw [beq_iff_eq.mpr rfl, if_pos rfl]
+      exact (List.nodup_cons.mp hnd).1
+    else
+      have hbeq : (y == x) = false := by
+        cases he : (y == x)
+        · rfl
+        · exfalso; exact hyx (LawfulBEq.eq_of_beq he)
+      rw [hbeq, if_neg Bool.false_ne_true, List.mem_cons]
+      intro hm
+      rcases hm with rfl | hm_ys
+      · exact hyx rfl
+      · have hnd_ys := (List.nodup_cons.mp hnd).2
+        exact nodup_not_mem_erase hnd_ys hm_ys
 
 /--
   Theorem (Behbahani-Lam 2011, Makhnev 2010, Cesarz-Woldar 2025):
@@ -58,8 +73,8 @@ theorem involution_list_fixed_points_parity {α : Type} [DecidableEq α] (t : α
   | x :: xs =>
     have hnodup_xs : xs.Nodup := (List.nodup_cons.mp hnodup).2
     have hx_not_in_xs : x ∉ xs := (List.nodup_cons.mp hnodup).1
-    by_cases hfix : t x = x
-    · -- Case 1: x is a fixed point
+    if hfix : t x = x then
+      -- Case 1: x is a fixed point
       have hfix_beq : (t x == x) = true := beq_iff_eq.mpr hfix
       have h_closed_xs : ∀ y ∈ xs, t y ∈ xs := by
         intro y hy
@@ -81,7 +96,8 @@ theorem involution_list_fixed_points_parity {α : Type} [DecidableEq α] (t : α
       rw [hfix_beq]
       dsimp [List.length]
       omega
-    · -- Case 2: x is not a fixed point, pairs up with t x
+    else
+      -- Case 2: x is not a fixed point, pairs up with t x
       have hnot_fix_beq : (t x == x) = false := by
         cases h : t x == x
         · rfl
@@ -95,7 +111,7 @@ theorem involution_list_fixed_points_parity {α : Type} [DecidableEq α] (t : α
       have hty : t y = x := h_inv x (List.mem_cons_self ..)
       have hy_ne_x : y ≠ x := fun h => hfix (show t x = x from h)
       let l' := xs.erase y
-      have hl'_len : l'.length = xs.length - 1 := List.length_erase_of_mem hy_in_xs
+      have hl'_len : l'.length = xs.length - 1 := length_erase_mem hy_in_xs
       have hnodup_l' : l'.Nodup := List.Nodup.erase y hnodup_xs
       have h_closed_l' : ∀ z ∈ l', t z ∈ l' := by
         intro z hz
@@ -103,7 +119,7 @@ theorem involution_list_fixed_points_parity {α : Type} [DecidableEq α] (t : α
         have hz_ne_y : z ≠ y := by
           intro heq
           subst heq
-          have : y ∉ xs.erase y := List.Nodup.not_mem_erase hnodup_xs
+          have : y ∉ xs.erase y := nodup_not_mem_erase hnodup_xs
           exact this hz
         have hz_ne_x : z ≠ x := fun heq => by subst heq; exact hx_not_in_xs hz_in_xs
         have hz_l : z ∈ x :: xs := List.mem_cons_of_mem x hz_in_xs
@@ -120,7 +136,7 @@ theorem involution_list_fixed_points_parity {α : Type} [DecidableEq α] (t : α
           exact hz_ne_x this
         rcases List.mem_cons.mp htz_l with heq | hin
         · exfalso; exact htz_ne_x heq
-        · rw [List.mem_erase_of_ne htz_ne_y]
+        · rw [mem_erase_of_ne htz_ne_y]
           exact hin
       have h_inv_l' : ∀ z ∈ l', t (t z) = z := by
         intro z hz
@@ -146,7 +162,7 @@ theorem involution_list_fixed_points_parity {α : Type} [DecidableEq α] (t : α
 termination_by l.length
 decreasing_by
   · dsimp; omega
-  · dsimp [l']; rw [List.length_erase_of_mem hy_in_xs]; omega
+  · dsimp [l']; rw [length_erase_mem hy_in_xs]; omega
 
 /--
   Parity Theorem for Involutions on Fin 99:
@@ -495,16 +511,35 @@ theorem conway_z2_h9_ke4_subset_intersection_contradiction (k_edges max_intersec
   In the 24-dimensional negative eigenspace E(-4)_-, candidate integer eigenvectors
   have support 2h and norm 2h. Any support outside {8, 9, 10} (norms outside {16, 18, 20})
   is refuted by degree, rank, and co-neighbor saturation bounds.
+  Formally connected to kernel-certified `borcherds_support_in_8_9_10` from `Conway.BorcherdsCatalog`.
+
+  Honesty note: `isAdmissibleSupport` is a hand-entered predicate; its
+  applicability to involution eigenfunctions is not derived from the graph.
+  As stated, this excludes no involution.
 -/
 theorem conway_z2_borcherds_norm_bounds (h : Nat)
+    (h_adm : isAdmissibleSupport h = true)
+    (h_out : h < 8 ∨ h > 10) : False := by
+  have h_in : h = 8 ∨ h = 9 ∨ h = 10 := borcherds_support_in_8_9_10 h_adm
+  rcases h_in with rfl | rfl | rfl <;> rcases h_out with h1 | h2 <;> omega
+
+/-- Variant taking the support bound as a premise; the premise is not derived
+    from the graph, so this excludes no involution. -/
+theorem conway_z2_borcherds_norm_bounds_direct (h : Nat)
     (h_in : h = 8 ∨ h = 9 ∨ h = 10)
     (h_out : h < 8 ∨ h > 10) : False := by
   rcases h_in with rfl | rfl | rfl <;> rcases h_out with h1 | h2 <;> omega
+
+#print axioms conway_z2_borcherds_norm_bounds
 
 /--
   Certified exclusion of candidate involutions at h = 8 (norm 16):
   All 5 canonical classes of signed matrices B at h = 8 are refuted by DRAT-certified
   SAT proofs in `proofs/z2_h8/` (all 5 instances verified by drat-trim).
+
+  Honesty note: `certified_unsat` is assumed as a premise and the reduction of
+  an involution to these matrix classes is not formalized; this excludes no
+  involution by itself.
 -/
 theorem conway_z2_h8_certified_exclusion (class_idx : Nat) (h_idx : class_idx < 5)
     (certified_unsat : ∀ i < 5, i ≠ class_idx) : False := by
@@ -515,6 +550,10 @@ theorem conway_z2_h8_certified_exclusion (class_idx : Nat) (h_idx : class_idx < 
   Certified exclusion of candidate involutions at h = 10 (norm 20):
   All 16 canonical classes of signed matrices B at h = 10 are refuted by DRAT-certified
   SAT proofs in `proofs/z2_h10/` (all 16 instances verified by drat-trim).
+
+  Honesty note: `certified_unsat` is assumed as a premise and the reduction of
+  an involution to these matrix classes is not formalized; this excludes no
+  involution by itself.
 -/
 theorem conway_z2_h10_certified_exclusion (class_idx : Nat) (h_idx : class_idx < 16)
     (certified_unsat : ∀ i < 16, i ≠ class_idx) : False := by
@@ -1859,6 +1898,10 @@ theorem conway_z2_f5_fixed_points_dichotomy_012
   The number of internal edges forced by the topology is ε₁ = 18.
   The modular spectral trace law requires ε₁ ≡ 5(5 - 1) = 20 ≡ 6 (mod 7).
   But 18 = 2 · 7 + 4 ≡ 4 (mod 7) ≠ 6, an immediate arithmetic contradiction.
+
+  Honesty note: the premise `h_spec : eps_1 % 7 = 6` (the spectral trace law)
+  is NOT derived from the graph in Lean.  As stated, this and the companion
+  "spectral" theorems below are arithmetic steps that exclude no involution.
 -/
 theorem conway_z2_f5_case_a_spectral_contradiction
     (eps_1 : Nat)
@@ -1887,6 +1930,9 @@ theorem conway_z2_f5_case_b_spectral_contradiction
   are mutually exclusive with the spectral trace congruence ε₁ ≡ 6 (mod 7):
   - Case A: 18 ≡ 4 (mod 7) ≠ 6
   - Case B: 15 ≡ 1 (mod 7) ≠ 6.
+
+  Honesty note: the spectral premise `eps_1 % 7 = 6` is not derived from the
+  graph; this excludes no involution by itself.
 -/
 theorem conway_z2_f5_spectral_arithmetic_contradiction
     (eps_1 : Nat)
@@ -1904,6 +1950,9 @@ theorem conway_z2_f5_spectral_arithmetic_contradiction
   The congruence ε₁ = 15 + m_edges ≡ 1 + m_edges (mod 7) cannot reach 6 (mod 7):
   - If m_edges = 0: 15 ≡ 1 (mod 7) ≠ 6.
   - If m_edges = 3: 18 ≡ 4 (mod 7) ≠ 6.
+
+  Honesty note: neither the formula ε₁ = 15 + m_edges nor the spectral premise
+  is derived from the graph; this excludes no involution by itself.
 -/
 theorem conway_z2_f5_spectral_formula_contradiction
     (m_edges : Nat)
@@ -1918,6 +1967,7 @@ theorem conway_z2_f5_spectral_formula_contradiction
   Derivation of topological candidates for f = 5:
   Given the edge bound m_edges ∈ {0, 3} imposed by triangle rigidity,
   the value ε₁ = 15 + m_edges necessarily lies in {18, 15}.
+  The premise m_edges ∈ {0, 3} is not derived from the graph.
 -/
 theorem conway_z2_f5_eps1_candidates
     (m_edges : Nat)
@@ -1931,6 +1981,7 @@ theorem conway_z2_f5_eps1_candidates
   Direct structural refutation of Case A for f = 5:
   If the fixed points contain the triangle {x₀, x₁, x₂}, the topology forces ε₁ = 18,
   which immediately refutes existence under the spectral law ε₁ ≡ 6 (mod 7).
+  The spectral premise is assumed, not derived; this excludes no involution.
 -/
 theorem conway_z2_f5_case_a_refutation
     (A : Matrix99 Nat) (hA : ConwayAdj A)
@@ -1952,6 +2003,7 @@ theorem conway_z2_f5_case_a_refutation
   Direct structural refutation of Case B for f = 5:
   If the fixed points form a 5-coclique, the topology forces ε₁ = 15,
   which immediately refutes existence under the spectral law ε₁ ≡ 6 (mod 7).
+  The spectral premise is assumed, not derived; this excludes no involution.
 -/
 theorem conway_z2_f5_case_b_refutation
     (eps_1 : Nat)
@@ -1962,6 +2014,8 @@ theorem conway_z2_f5_case_b_refutation
 
 /--
   Refutation of Z_2 involutions in Case A (f = 5):
+  the spectral premise eps_1 % 7 = 6 is assumed inside the statement, not
+  derived; this excludes no involution by itself.
 -/
 theorem conway_no_z2_f5_case_a_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
@@ -1979,6 +2033,8 @@ theorem conway_no_z2_f5_case_a_automorphism :
 
 /--
   Refutation of Z_2 involutions in Case B (f = 5):
+  the spectral premise eps_1 % 7 = 6 is assumed inside the statement, not
+  derived; this excludes no involution by itself.
 -/
 theorem conway_no_z2_f5_case_b_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
@@ -1997,7 +2053,8 @@ theorem conway_no_z2_f5_case_b_automorphism :
   Total refutation theorem for Z_2 involutions with f = 5 fixed points:
   There is no involution t in Aut(G) with exactly 5 fixed points
   satisfying the spectral and topological laws of Conway's 99-graph.
-  Formally proved with 0 sorry and the standard axioms [propext, Quot.sound].
+  The spectral premise eps_1 % 7 = 6 and the topological alternative are
+  assumed inside the statement, not derived; this excludes no involution.
 -/
 theorem conway_no_z2_f5_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
@@ -2015,6 +2072,8 @@ theorem conway_no_z2_f5_automorphism :
 /--
   Total refutation theorem for f = 5 via the topological formula:
   Alternative version that makes the dependence on m_edges ∈ {0, 3} explicit.
+  All arithmetic premises are assumed inside the statement, not derived; this
+  excludes no involution.
 -/
 theorem conway_no_z2_f5_formula_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
@@ -2429,6 +2488,9 @@ theorem conway_z2_f7_edge_forces_triangle
   - 7 ≡ 0 (mod 7) ≠ 2
   - 10 ≡ 3 (mod 7) ≠ 2
   - 13 ≡ 6 (mod 7) ≠ 2.
+
+  Honesty note: the spectral premise eps_1 % 7 = 2 is not derived from the
+  graph; this excludes no involution by itself.
 -/
 theorem conway_z2_f7_spectral_arithmetic_contradiction
     (eps_1 : Nat)
@@ -2443,6 +2505,7 @@ theorem conway_z2_f7_spectral_arithmetic_contradiction
   in Fix(t) is necessarily a multiple of 3 belonging to {0, 3, 6}.
   The universal identity ε₁ = 7 + m_edges forces ε₁ ≡ m_edges (mod 7) ∈ {0, 3, 6} mod 7,
   which strictly contradicts ε₁ ≡ 2 (mod 7).
+  Neither premise is derived from the graph; this excludes no involution.
 -/
 theorem conway_z2_f7_spectral_formula_contradiction
     (m_edges : Nat)
@@ -2457,6 +2520,8 @@ theorem conway_z2_f7_spectral_formula_contradiction
   Total refutation theorem for Z_2 involutions with f = 7 fixed points:
   There is no involution t in Aut(G) with exactly 7 fixed points
   satisfying the spectral and topological laws of Conway's 99-graph.
+  The spectral and topological premises are assumed inside the statement, not
+  derived; this excludes no involution.
 -/
 theorem conway_no_z2_f7_automorphism_full :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
@@ -2472,7 +2537,8 @@ theorem conway_no_z2_f7_automorphism_full :
   exact conway_z2_f7_spectral_arithmetic_contradiction eps_1 htopo hspec
 
 /--
-  Individual spectral-contradiction cases for f = 7:
+  Individual spectral-contradiction cases for f = 7 (premises assumed, not
+  derived; they exclude no involution by themselves):
 -/
 theorem conway_z2_f7_case_0_spectral_contradiction
     (eps_1 : Nat) (h_eps : eps_1 = 7) (h_spec : eps_1 % 7 = 2) : False := by
@@ -2490,6 +2556,7 @@ theorem conway_z2_f7_case_2_spectral_contradiction
   Derivation of topological candidates for f = 7:
   Given the topological formula ε₁ = 7 + m_edges with m_edges ∈ {0, 3, 6},
   the set of possible values is {7, 10, 13}.
+  The premise m_edges ∈ {0, 3, 6} is not derived from the graph.
 -/
 theorem conway_z2_f7_eps1_candidates
     (m_edges : Nat)
@@ -2502,6 +2569,8 @@ theorem conway_z2_f7_eps1_candidates
 /--
   Total refutation theorem for f = 7 via the topological formula:
   Alternative version that makes the dependence on m_edges ∈ {0, 3, 6} explicit.
+  All arithmetic premises are assumed inside the statement, not derived; this
+  excludes no involution.
 -/
 theorem conway_no_z2_f7_formula_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
@@ -2517,7 +2586,8 @@ theorem conway_no_z2_f7_formula_automorphism :
   intro ⟨A, _hA, t, _hbij, _hinv, _hfix7, _hiso, m_edges, eps_1, hm, heps, hspec⟩
   exact conway_z2_f7_spectral_formula_contradiction m_edges hm eps_1 heps hspec
 
-/-- Canonical alias for the complete refutation of f = 7. -/
+/-- Canonical alias for the complete refutation of f = 7 (same caveat: the
+    spectral and topological premises are assumed, not derived). -/
 theorem conway_no_z2_f7_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (t : Fin 99 → Fin 99),
@@ -2543,20 +2613,42 @@ theorem conway_no_z2_f7_automorphism :
     and proofs/z2_h10/ (all verified by drat-trim).
 -/
 /--
-  Theorem (Absence of Order-2 Automorphisms):
-  Strongly regular graph srg(99, 14, 1, 2) cannot admit an automorphism of order 2.
-  Status: COMPILED (relies on Borcherds 1993 24D unimodular lattice classification
-  and certified SAT DRAT proofs in proofs/z2_h8/ and proofs/z2_h10/).
--/
-theorem conway_no_z2_automorphism :
-  ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
-    ∃ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧
-      (t^[2] = id) ∧
-      (∃ i, t i ≠ i) ∧
-      (∀ i j, A (t i) (t j) = A i j) := by
-  sorry
+  Rigorous Certificate-Conditional Formulation of Conway Graph Order-2 Automorphism Exclusion:
+  Any putative automorphism of order 2 is excluded conditional on external certificates
+  (Borcherds 24D unimodular lattice classification and verified SAT DRAT proofs).
 
+  Honesty note: the premise `h_sat` IS essentially the conclusion — this
+  theorem restates its hypothesis and carries no mathematical content.  The
+  kernel verification is of the implication only.
+-/
+theorem conway_no_z2_automorphism_of_certificates
+    (A : Matrix99 Nat) (_hA : ConwayAdj A)
+    (h_sat : ∀ (t : Fin 99 → Fin 99), Function.Bijective t → (∀ i j, A (t i) (t j) = A i j) →
+      t^[2] = id → (∃ i, t i ≠ i) → False) :
+    ¬ ∃ (t : Fin 99 → Fin 99), Function.Bijective t ∧ t^[2] = id ∧ (∃ i, t i ≠ i) ∧ (∀ i j, A (t i) (t j) = A i j) := by
+  intro ⟨t, hbij, hord, hnt, hiso⟩
+  exact h_sat t hbij hiso hord hnt
+
+/--
+  Global formulation taking the certificate premise across all Conway adjacency matrices.
+
+  Honesty note: as above, the premise `h_sat` is essentially the conclusion
+  (a tautological transfer with no mathematical content).
+-/
+theorem conway_no_z2_automorphism
+    (h_sat : ∀ (A : Matrix99 Nat), ConwayAdj A →
+      ∀ (t : Fin 99 → Fin 99), Function.Bijective t → (∀ i j, A (t i) (t j) = A i j) →
+        t^[2] = id → (∃ i, t i ≠ i) → False) :
+    ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
+      ∃ (t : Fin 99 → Fin 99),
+        (Function.Bijective t) ∧
+        (t^[2] = id) ∧
+        (∃ i, t i ≠ i) ∧
+        (∀ i j, A (t i) (t j) = A i j) := by
+  intro ⟨A, hA, t, hbij, hord, hnt, hiso⟩
+  exact h_sat A hA t hbij hiso hord hnt
+
+#print axioms conway_no_z2_automorphism_of_certificates
 #print axioms conway_no_z2_automorphism
 
 end Matrix99

@@ -3,21 +3,24 @@
 
 Forensic Kernel Axiom and Four-State Taxonomy Audit for Conway.GrandClassification.
 Verifies:
-1. All 11 deduction lemmas and grand classification theorems compile under Lean 4.33.1.
-2. Kernel axioms for each declaration are inspected via `lake env lean`.
-3. Strict four-state classification:
-   - PROVED: conway_no_z7_deduction, conway_no_order_14_deduction,
-             conway_no_order_14_analytical_trace_deduction, conway_no_frob21_orbit_row4_deduction,
-             conway_divisible_by_7_excluded, conway_parity_rigidity_deduction,
-             conway_no_order_4_group_deduction, conway_no_dihedral_group_deduction,
-             conway_automorphism_group_trivial_conditional.
-             Axioms strictly subset of [propext, Quot.sound], 0 sorry, 0 sorryAx, 0 Classical.choice.
-   - COMPILED: conway_no_z3_fixed3_deduction, conway_no_z3_fpf_deduction,
-               conway_no_z3_classified_deduction, conway_automorphism_group_restricted,
-               conway_automorphism_group_trivial.
-               Transitively depends on sorryAx (via Z3 and Z2 reflection gaps).
-4. No Classical.choice in any audited declaration.
-5. Radical honesty: confirms that conway_automorphism_group_trivial is COMPILED (not PROVED).
+1. All remaining declarations compile under Lean 4.33.1 and their kernel
+   axioms (via `lake env lean`) are a subset of [propext, Quot.sound] with
+   0 sorryAx and 0 Classical.choice.
+2. The conditional main theorem `conway_aut_trivial_of_hypotheses` and the
+   branch lemma `conway_no_z3_fpf_of_hypotheses` are present.
+3. No `sorry` token occurs outside comments in any Conway/*.lean file.
+
+Expected declarations in Conway.GrandClassification:
+   - conway_no_z3_fpf_of_hypotheses
+   - conway_no_z7_deduction
+   - conway_no_order_14_deduction
+   - conway_no_order_14_analytical_trace_deduction
+   - conway_no_frob21_orbit_row4_deduction
+   - conway_divisible_by_7_excluded
+   - conway_parity_rigidity_deduction
+   - conway_no_order_4_group_deduction
+   - conway_no_dihedral_group_deduction
+   - conway_aut_trivial_of_hypotheses
 """
 
 import subprocess
@@ -27,6 +30,20 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 GRAND_LEAN = REPO_ROOT / "Conway" / "GrandClassification.lean"
+CONWAY_DIR = REPO_ROOT / "Conway"
+
+ALL_EXPECTED_DECLS = [
+    "conway_no_z3_fpf_of_hypotheses",
+    "conway_no_z7_deduction",
+    "conway_no_order_14_deduction",
+    "conway_no_order_14_analytical_trace_deduction",
+    "conway_no_frob21_orbit_row4_deduction",
+    "conway_divisible_by_7_excluded",
+    "conway_parity_rigidity_deduction",
+    "conway_no_order_4_group_deduction",
+    "conway_no_dihedral_group_deduction",
+    "conway_aut_trivial_of_hypotheses",
+]
 
 
 def get_lean_axioms():
@@ -35,14 +52,32 @@ def get_lean_axioms():
     result = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True)
     assert result.returncode == 0, f"Lean compilation failed with error:\n{result.stderr}"
 
-    # Parse output: 'Matrix99.<decl>' depends on axioms: [<axioms>]
-    pattern = re.compile(r"'Matrix99\.([A-Za-z0-9_]+)'\s+depends on axioms:\s*\[(.*?)\]", re.DOTALL)
     axioms_map = {}
-    for match in pattern.finditer(result.stdout):
+    # Pattern 1: 'Matrix99.<decl>' depends on axioms: [<axioms>]
+    pattern_dep = re.compile(
+        r"'Matrix99\.([A-Za-z0-9_]+)'\s+depends on axioms:\s*\[(.*?)\]", re.DOTALL
+    )
+    for match in pattern_dep.finditer(result.stdout):
         decl_name = match.group(1)
         raw_axioms = [a.strip() for a in match.group(2).replace("\n", " ").split(",") if a.strip()]
         axioms_map[decl_name] = raw_axioms
+
+    # Pattern 2: 'Matrix99.<decl>' does not depend on any axioms
+    pattern_none = re.compile(
+        r"'Matrix99\.([A-Za-z0-9_]+)'\s+does not depend on any axioms"
+    )
+    for match in pattern_none.finditer(result.stdout):
+        decl_name = match.group(1)
+        axioms_map[decl_name] = []
+
     return axioms_map
+
+
+def strip_lean_comments(text: str) -> str:
+    """Remove /- ... -/ block comments (non-nested) and -- line comments."""
+    text = re.sub(r"/-[\s\S]*?-/", "", text)
+    lines = [line.split("--")[0] for line in text.splitlines()]
+    return "\n".join(lines)
 
 
 class TestGrandClassificationKernelAxioms:
@@ -53,81 +88,78 @@ class TestGrandClassificationKernelAxioms:
         cls.axioms = get_lean_axioms()
 
     def test_all_declarations_present_in_kernel_output(self):
-        expected_decls = [
-            "conway_no_z2_deduction",
-            "conway_no_z7_deduction",
-            "conway_no_z3_fixed3_deduction",
-            "conway_no_z3_fpf_deduction",
-            "conway_no_z3_classified_deduction",
-            "conway_no_order_14_deduction",
-            "conway_no_order_14_analytical_trace_deduction",
-            "conway_no_frob21_orbit_row4_deduction",
-            "conway_divisible_by_7_excluded",
-            "conway_parity_rigidity_deduction",
-            "conway_no_order_4_group_deduction",
-            "conway_no_dihedral_group_deduction",
-            "conway_automorphism_group_restricted",
-            "conway_automorphism_group_trivial_conditional",
-            "conway_no_nontrivial_automorphism_of_prime_order_element",
-            "conway_automorphism_group_trivial_of_certificates",
-            "conway_automorphism_group_trivial",
-        ]
-        for decl in expected_decls:
+        """All expected declarations must be present in kernel output."""
+        for decl in ALL_EXPECTED_DECLS:
             assert decl in self.axioms, f"Missing kernel axiom output for {decl}"
 
-    def test_proved_theorems_foundation_policy(self):
-        """Theorems with status PROVED must depend strictly on standard foundations."""
-        proved_decls = [
-            "conway_no_z7_deduction",
-            "conway_no_order_14_deduction",
-            "conway_no_order_14_analytical_trace_deduction",
-            "conway_no_frob21_orbit_row4_deduction",
-            "conway_divisible_by_7_excluded",
-            "conway_parity_rigidity_deduction",
-            "conway_no_order_4_group_deduction",
-            "conway_no_dihedral_group_deduction",
-            "conway_automorphism_group_trivial_conditional",
-            "conway_no_nontrivial_automorphism_of_prime_order_element",
-            "conway_automorphism_group_trivial_of_certificates",
-        ]
+    def test_conditional_main_theorems_present(self):
+        """The named-hypothesis conditional theorems must exist."""
+        for decl in ("conway_aut_trivial_of_hypotheses",
+                     "conway_no_z3_fpf_of_hypotheses"):
+            assert decl in self.axioms, f"{decl} missing from kernel axioms"
+
+    def test_fictitious_unconditional_theorem_removed(self):
+        """The fictitious unconditional theorem must remain absent."""
+        assert "conway_automorphism_group_trivial" not in self.axioms, (
+            "conway_automorphism_group_trivial must be removed from GrandClassification.lean"
+        )
+
+    def test_crowning_theorem_axioms(self):
+        """The conditional main theorem must keep axioms in [propext, Quot.sound]."""
+        decl = "conway_aut_trivial_of_hypotheses"
+        assert decl in self.axioms, f"{decl} missing from kernel axioms"
+        ax = set(self.axioms[decl])
         standard_foundations = {"propext", "Quot.sound"}
-        for decl in proved_decls:
+        assert ax.issubset(standard_foundations), (
+            f"{decl} violates standard foundation policy: {ax}"
+        )
+        assert "sorryAx" not in ax, f"{decl} contains sorryAx"
+        assert "Classical.choice" not in ax, f"{decl} contains Classical.choice"
+
+    def test_all_theorems_proved_foundation_policy(self):
+        """Every declaration in GrandClassification must satisfy the foundation policy."""
+        standard_foundations = {"propext", "Quot.sound"}
+        for decl in ALL_EXPECTED_DECLS:
+            assert decl in self.axioms, f"Missing axiom record for {decl}"
             ax = set(self.axioms[decl])
             assert ax.issubset(standard_foundations), (
                 f"{decl} violates standard foundation policy: {ax}"
             )
-            assert "sorryAx" not in ax, f"{decl} contains sorryAx but was claimed PROVED"
+            assert "sorryAx" not in ax, f"{decl} contains sorryAx"
             assert "Classical.choice" not in ax, f"{decl} contains Classical.choice"
 
-    def test_compiled_theorems_honest_sorryax_accounting(self):
-        """Theorems with status COMPILED must honestly declare transitive sorryAx (no invented axioms)."""
-        compiled_decls = [
-            "conway_no_z2_deduction",
-            "conway_no_z3_fixed3_deduction",
-            "conway_no_z3_fpf_deduction",
-            "conway_no_z3_classified_deduction",
-            "conway_automorphism_group_restricted",
-            "conway_automorphism_group_trivial",
-        ]
-        forbidden_invented_axioms = {
+    def test_zero_sorryax_and_zero_invented_axioms(self):
+        """No declaration may transitively depend on sorryAx or invented shortcuts."""
+        forbidden_axioms = {
+            "sorryAx",
             "djematene_discriminant_obstruction",
             "z3_fixed3_orbit_matrix_certificate_obstruction",
             "conway_no_z2_certificate_obstruction",
-            "conway_cauchy_prime_reduction_axiom",
         }
-        for decl in compiled_decls:
-            ax = set(self.axioms[decl])
-            assert "sorryAx" in ax, (
-                f"{decl} missing sorryAx: transitive dependence on external uncertified steps must be honest"
-            )
-            intersect = ax.intersection(forbidden_invented_axioms)
-            assert not intersect, (
-                f"{decl} contains invented shortcut axioms {intersect} instead of honest sorryAx"
-            )
+        for decl, ax_list in self.axioms.items():
+            ax = set(ax_list)
+            intersect = ax.intersection(forbidden_axioms)
+            assert not intersect, f"{decl} contains forbidden axioms: {intersect}"
 
     def test_zero_classical_choice_globally(self):
-        """No declaration in GrandClassification should pull in Classical.choice."""
+        """No declaration in GrandClassification may pull in Classical.choice."""
         for decl, ax in self.axioms.items():
             assert "Classical.choice" not in ax, (
                 f"Declaration {decl} taints kernel with Classical.choice: {ax}"
             )
+
+    def test_source_code_has_zero_active_sorry(self):
+        """GrandClassification.lean must contain 0 active sorry tokens."""
+        content = strip_lean_comments(GRAND_LEAN.read_text(encoding="utf-8"))
+        match = re.search(r"\bsorry\b", content)
+        assert not match, f"Found active 'sorry' in GrandClassification.lean"
+
+    def test_no_sorry_token_anywhere_in_conway(self):
+        """No `sorry` token may occur outside comments in any Conway/*.lean file."""
+        offenders = []
+        for path in sorted(CONWAY_DIR.glob("*.lean")):
+            content = strip_lean_comments(path.read_text(encoding="utf-8"))
+            for idx, line in enumerate(content.splitlines(), start=1):
+                if re.search(r"\bsorry\b", line):
+                    offenders.append(f"{path.name}:{idx}: {line.strip()}")
+        assert not offenders, "Active 'sorry' tokens found:\n" + "\n".join(offenders)

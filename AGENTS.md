@@ -46,7 +46,7 @@ Every reported result must be explicitly categorized into one of these four oper
 - Targeted checks for the root coverage and root-26 bridge are `lake build Conway.Z7RootCoverage Conway.Z7Root26Bridge`, followed by `lake env lean -M1536 -j1 Conway/Z7RootCoverage.lean` and the analogous command for `Conway/Z7Root26Bridge.lean`. Coverage does not certify all root refutations, and a root-specific bridge does not certify the entire Python encoder.
 - For Z7 row-norm work, verify `lake build Conway.Z7Root22Arithmetic Conway.TestZ7RootNorm`. Keep closed finite arithmetic certificate checks kernel-based (`decide +kernel`). If `omega` treats `Fin` projections and their Nat values as unrelated atoms, expose a Nat-typed lemma before changing resource limits or mathematical constraints.
 - Parity checks: `lake build Conway.Z7ComplementParity Conway.TestZ7RootParity Conway.TestZ7ComplementParity`. Write bang lookups as `xs[i]! = ...` with a space; `xs[i]!=...` parses as Boolean inequality, not a bang lookup followed by equality.
-- Z7 closure: `Conway/Z7FinalClosure.lean` proves `conway_no_z7_automorphism_kernel` from the 33 root exclusions. The older `conway_no_z7_automorphism` in `Z7NonExistence.lean` still uses `sorry`, and `Z2Classification`/`GrandClassification` still call it. Audit with `lake build Conway.Z7FinalClosure` and `#print axioms Matrix99.conway_no_z7_automorphism_kernel`.
+- Z7 closure: `Conway/Z7FinalClosure.lean` proves `conway_no_z7_automorphism_kernel` from the 33 root exclusions. `Z7Main.conway_no_z7_automorphism` is now the kernel theorem derived from it. Audit with `lake build Conway.Z7FinalClosure` and `#print axioms Matrix99.conway_no_z7_automorphism_kernel`.
 - Kernel memory: measure physical footprint (`proc_pid_rusage` `ri_phys_footprint`, as in `scratch/lead_bounded_long_20261011.py`), not `ps` RSS; RSS hid 20 GB of compressed and swapped memory. Kernel caches are per declaration, so split large `decide +kernel` checks into many theorems: `z7UnaryRows_cached_i` (depth-4 generator split), the chunked per-root Search template (`scripts/z7_search_template.py`), and the five `cauchyCheck_ok_a` lemmas. Avoid `DecidableEq`/`BEq` instances on large `List (List Nat)`; use explicit Bool comparators with soundness lemmas. Long `rw` chains over goals containing large literals grow quadratically; assemble in groups of at most 16.
 - Build heavy modules one target per `lake build`; multi-target builds run several Lean processes in parallel and exceed the memory cap.
 - `scripts/run_lean_root_closer.py` exits immediately while `scratch/closer.pause` exists. Another agent on this machine has restarted the closer before.
@@ -89,3 +89,46 @@ structural generators `genM`/`genB`/`genK` in one pass instead.
 `lake env lean Conway/Z84Relabel.lean`. In Lean 4.33.1 the core lemmas
 `List.perm_ext_iff_of_nodup`, `List.mem_erase_of_ne` and `List.length_erase_of_mem` depend
 on `Classical.choice`; the module uses its own choice-free replacements.
+
+---
+
+## 7. Conditional automorphism classification (GrandClassification)
+
+`Conway/GrandClassification.lean` proves
+`Matrix99.conway_aut_trivial_of_hypotheses` — every automorphism of a Conway
+adjacency matrix is the identity — conditional on six explicitly named
+hypotheses (status: COMPILED, conditional reduction):
+
+1. `hLit : ∀ A, ConwayAdj A → ConwayLiteratureBounds A` — literature bounds
+   (Behbahani–Lam 2011 prime spectrum {2,3,7}, Makhnev–Minakova involution
+   fixed point, order-3 "0 or 3 fixed points").  PENDING/unformalized.
+2. `hZ2 : NoInvolutionOneFixed` — no involution with exactly one fixed point.
+   PENDING.
+3. `hF3 : ¬ HasZ3Fixed3OrbitMatrix` — external SAT refutations of a Python
+   encoding (proofs/z3_fixed3/); trace cuts not derived in Lean.  EXPLORED.
+4. `hDich : Z3FpfTraceDichotomy` — fpf automorphism-edge count ∈ {18, 81}.
+   PENDING/unformalized.
+5. `hT6 : NoZ3FpfT6` — the t = 6 branch (18 automorphism edges).  PENDING.
+   An earlier campaign reported 3017/3716 profiles closed in a summary log,
+   but the per-profile logs and proofs are no longer on disk; no verifiable
+   certificate exists for this branch.
+6. `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
+   cnfS10) unsatisfiable; certified externally by CaDiCaL + drat-trim under
+   proofs/z3_fpf_t27/ (`s UNSATISFIABLE` + `s VERIFIED`).  PROVED at CNF
+   scope only.
+
+Audit commands used:
+
+```bash
+lake build Conway.GrandClassification   # one heavy target per lake build
+python3 -I -B scratch/lead_bounded_20261007.py scratch/grand_review_20261016/<stem> \
+  /bin/sh -c 'cd "$1" && shift && exec "$@"' sh "<repo>" \
+  lake env lean Conway/GrandClassification.lean
+python3 -m pytest tests/test_grand_classification_axioms.py -q
+lake exe z3t27cnf <fresh dir>   # compare sha256 of the six CNFs vs instances/z3_fpf_t27/
+```
+
+No `sorry` token occurs outside comments in `Conway/*.lean`; the sorry stubs
+(`z3_fpf_orbit_matrix_nonexistence`, `z3_fixed3_orbit_matrix_nonexistence`,
+`conway_no_z3_fpf_t27_certified` and the unconditional wrappers) were deleted
+in favor of the named hypotheses above.

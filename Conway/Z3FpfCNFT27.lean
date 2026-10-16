@@ -921,20 +921,7 @@ theorem conway_no_z3_fpf_t27_of_cnf
     (fun ⟨G, hG⟩ => h11 (cnfB_sound 11 G hG))
     (fun ⟨G, hG⟩ => h10 (cnfS10_sound G hG))
 
-/--
-  Certified non-existence of order-3 fixed-point-free automorphisms in branch t = 27.
-  Refutation of all six CNFs (B6, B7, B8, B9, B11, S10) is certified externally
-  via CaDiCaL 1.9.5 and drat-trim (all 6 returning s VERIFIED).
-  Status: COMPILED (relies on external SAT proofs).
--/
-theorem conway_no_z3_fpf_t27_certified :
-    ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ g : Fin 99 → Fin 99,
-      IsZ3FpfAutomorphism A g ∧
-      sumFin (fun x : Fin 99 => if A x (g x) = 1 then (1 : Nat) else 0) = 81 := by
-  sorry
-
 #print axioms conway_no_z3_fpf_t27_of_cnf
-#print axioms conway_no_z3_fpf_t27_certified
 
 end CnfT27
 end Z3FpfGroupRing

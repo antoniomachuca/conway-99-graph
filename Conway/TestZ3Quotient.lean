@@ -15,14 +15,12 @@ theorem fixed3_reduction_valid : Matrix99.HasZ3Fixed3Symmetry → Matrix99.HasZ3
 #print axioms Matrix99.hasZ3FpfSymmetry_iff
 #print axioms Matrix99.conway_z3_fpf_induces_orbit_matrix
 #print axioms Matrix99.conway_no_z3_fpf_from_orbit_matrix_reduction
-#print axioms Matrix99.z3_fpf_orbit_matrix_nonexistence
-#print axioms Matrix99.conway_no_z3_fpf_automorphism
+#print axioms Matrix99.conway_no_z3_fpf_automorphism_of_orbit_matrix_nonexistence
 
 #print axioms Matrix99.hasZ3Fixed3Symmetry_iff
 #print axioms Matrix99.conway_z3_fixed3_induces_orbit_matrix
 #print axioms Matrix99.conway_no_z3_fixed3_from_orbit_matrix_reduction
-#print axioms Matrix99.z3_fixed3_orbit_matrix_nonexistence
-#print axioms Matrix99.conway_no_z3_fixed3_automorphism
+#print axioms Matrix99.conway_no_z3_fixed3_automorphism_of_orbit_matrix_nonexistence
 
 #print axioms ConwayOrbit.active3Labels_length_fpf
 #print axioms ConwayOrbit.enumerateZ3FpfOrbits

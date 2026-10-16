@@ -12,9 +12,10 @@
   - `conway_z3_fpf_induces_orbit_matrix`: PROVED (0 sorry, [propext, Quot.sound]).
   - `conway_no_z3_fpf_from_orbit_matrix_reduction`: PROVED (0 sorry, [propext, Quot.sound]).
   - `conway_no_z3_fpf_automorphism_of_orbit_matrix_nonexistence`: PROVED (0 sorry, [propext, Quot.sound]).
-  - `djematene_discriminant_obstruction`: COMPILED (external algebraic proof via lattice discriminant obstruction).
-  - `z3_fpf_orbit_matrix_nonexistence`: COMPILED (0 sorry, [Matrix99.djematene_discriminant_obstruction]).
-  - `conway_no_z3_fpf_automorphism`: COMPILED (0 sorry, [Matrix99.djematene_discriminant_obstruction, propext, Quot.sound]).
+
+  The unconditional non-existence of the 33x33 orbit matrix is NOT proved here:
+  branch t = 27 is certified externally by 6 SAT/DRAT proofs (proofs/z3_fpf_t27/),
+  branch t = 6 remains open.  Only the conditional transfer theorems remain.
 -/
 
 import Conway.Matrix
@@ -123,17 +124,6 @@ theorem conway_no_z3_fpf_from_orbit_matrix_reduction
   exact h_no_mat (h_red h_sym)
 
 /--
-  Computational / Algebraic non-existence of 33x33 FPF orbit matrix.
-  Branch t = 27 is certified externally by 10 SAT/DRAT proofs (proofs/z3_fpf_t27/).
-  Branch t = 6 is an unreviewed preprint claim (Djematene 2026, Zenodo 10.5281/zenodo.23305123)
-  not formally verified in the Lean kernel.
-  Status: COMPILED (relies on external SAT proofs and unreviewed literature).
--/
-theorem z3_fpf_orbit_matrix_nonexistence :
-    ¬ HasZ3FpfOrbitMatrix := by
-  sorry
-
-/--
   Conditional exclusion of fixed-point-free order-3 automorphisms
   from non-existence of 33x33 orbit matrix.
   Status: PROVED (0 sorry, [propext, Quot.sound]).
@@ -154,27 +144,9 @@ theorem conway_no_z3_fpf_automorphism_of_orbit_matrix_nonexistence
   rw [← hasZ3FpfSymmetry_iff] at h_ex
   exact h_not h_ex
 
-/--
-  Theorem (Behbahani-Lam 2011; Djematene 2026):
-  Strongly regular graph srg(99, 14, 1, 2) cannot admit
-  a fixed-point-free automorphism of order 3.
-  Status: COMPILED (relies on z3_fpf_orbit_matrix_nonexistence).
--/
-theorem conway_no_z3_fpf_automorphism :
-  ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
-    ∃ (g : Fin 99 → Fin 99),
-      (Function.Bijective g) ∧
-      (g^[3] = id) ∧
-      (∀ i, g i ≠ i) ∧
-      (∀ i j, A (g i) (g j) = A i j) :=
-  conway_no_z3_fpf_automorphism_of_orbit_matrix_nonexistence
-    z3_fpf_orbit_matrix_nonexistence
-
 #print axioms hasZ3FpfSymmetry_iff
 #print axioms conway_z3_fpf_induces_orbit_matrix
 #print axioms conway_no_z3_fpf_from_orbit_matrix_reduction
 #print axioms conway_no_z3_fpf_automorphism_of_orbit_matrix_nonexistence
-#print axioms z3_fpf_orbit_matrix_nonexistence
-#print axioms conway_no_z3_fpf_automorphism
 
 end Matrix99

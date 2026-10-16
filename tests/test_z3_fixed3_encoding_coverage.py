@@ -3,7 +3,7 @@
 The checks call ConwayZ3Fixed3CanonicalCompiler and compare the recorded
 degree and common-neighbor cardinalities with the orbit profile in that
 compiler. They do not solve the Conway instance and do not discharge
-conway_no_z3_fixed3_automorphism.
+conway_no_z3_fixed3_automorphism_of_orbit_matrix_nonexistence.
 """
 
 from collections import Counter
