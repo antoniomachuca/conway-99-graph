@@ -464,6 +464,262 @@ theorem reg_eq (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : 
 
 end degrees
 
+/-! ## Per-vertex identity: 2α₀ = 2 + D² + R, R + D ≤ 14 -/
+
+/-- Fixed non-neighbours of `a` other than `a`. -/
+abbrev PSet (A : Matrix99 Nat) (t : Fin 99 → Fin 99) (a c : Fin 99) : Prop :=
+  t c = c ∧ c ≠ a ∧ A a c = 0
+
+/-- Number of fixed common neighbours of a and c. -/
+def qv (A : Matrix99 Nat) (t : Fin 99 → Fin 99) (a c : Fin 99) : Nat :=
+  sumFin (fun w => if t w = w then A a w * A w c else 0)
+
+/-- Number of non-fixed common neighbours of a and c. -/
+def rv (A : Matrix99 Nat) (t : Fin 99 → Fin 99) (a c : Fin 99) : Nat :=
+  sumFin (fun w => if t w = w then 0 else A a w * A w c)
+
+def Pcnt (A : Matrix99 Nat) (t : Fin 99 → Fin 99) (a : Fin 99) : Nat :=
+  sumFin (fun c => if PSet A t a c then (1 : Nat) else 0)
+
+def Qa (A : Matrix99 Nat) (t : Fin 99 → Fin 99) (a : Fin 99) : Nat :=
+  sumFin (fun c => if PSet A t a c then qv A t a c else 0)
+
+def Ra (A : Matrix99 Nat) (t : Fin 99 → Fin 99) (a : Fin 99) : Nat :=
+  sumFin (fun c => if PSet A t a c then rv A t a c else 0)
+
+/-- `Σ_c Σ_w [P c] (if fixed w then X else Y)` as `Σ_w (fixed-weight) * Σ_c [P c] A w c`. -/
+theorem ite_sum_pull {n : Nat} (P : Fin n → Prop) [DecidablePred P] (g : Fin n → Fin n → Nat)
+    (c : Fin n) : (if P c then sumFin (fun w => g c w) else 0) =
+      sumFin (fun w => if P c then g c w else 0) := by
+  if hp : P c then
+    rw [if_pos hp]
+    apply sumFin_congr
+    intro w
+    rw [if_pos hp]
+  else
+    rw [if_neg hp]
+    exact (zero_fun_sumFin (fun w => if_neg hp)).symm
+
+section pervertex
+variable {A : Matrix99 Nat} {t : Fin 99 → Fin 99}
+
+/-- α₀ = 1 + D a + #P-set, for a fixed vertex a. -/
+theorem alpha0_split (hA : ConwayAdj A) {a : Fin 99} (ha : t a = a) :
+    alpha0 t = 1 + fixedNbrs A t a + Pcnt A t a := by
+  have hpt : ∀ c, (if t c = c then (1 : Nat) else 0) =
+      (if c = a then 1 else 0) + (if t c = c then A a c else 0) +
+        (if PSet A t a c then 1 else 0) := by
+    intro c
+    if hca : c = a then
+      rw [hca]
+      have hn : ¬ PSet A t a a := fun h => h.2.1 rfl
+      rw [if_pos ha, if_pos rfl, if_pos ha, if_neg hn, hA.1 a]
+    else
+      rw [if_neg hca]
+      if hfc : t c = c then
+        rw [if_pos hfc, if_pos hfc]
+        rcases bin hA a c with h0 | h1
+        · have hp : PSet A t a c := ⟨hfc, hca, h0⟩
+          rw [if_pos hp, h0]
+        · have hn : ¬ PSet A t a c := by
+            intro h
+            have h' := h.2.2
+            rw [h1] at h'
+            exact absurd h' (by decide)
+          rw [if_neg hn, h1]
+      else
+        have hn : ¬ PSet A t a c := fun h => hfc h.1
+        rw [if_neg hfc, if_neg hfc, if_neg hn]
+  unfold alpha0 Pcnt fixedNbrs
+  rw [sumFin_congr hpt, sumFin_add, sumFin_add, sumFin_eq_single a (fun _ => 1)]
+
+/-- Q a + R a = 2 · #P-set. -/
+theorem QR_sum (hA : ConwayAdj A) (a : Fin 99) : Qa A t a + Ra A t a = 2 * Pcnt A t a := by
+  unfold Qa Ra Pcnt
+  rw [← sumFin_add, ← sumFin_mul_left]
+  apply sumFin_congr
+  intro c
+  if hp : PSet A t a c then
+    rw [if_pos hp, if_pos hp, if_pos hp]
+    have hs := common_sum_nonadj hA (a := a) (b := c) (fun e => hp.2.1 e.symm) hp.2.2
+    unfold qv rv
+    rw [← sumFin_add]
+    have hpt : ∀ w, (if t w = w then A a w * A w c else 0) + (if t w = w then 0 else A a w * A w c) =
+        A a w * A w c := by
+      intro w
+      if hw : t w = w then
+        rw [if_pos hw, if_pos hw, Nat.add_zero]
+      else
+        rw [if_neg hw, if_neg hw, Nat.zero_add]
+    rw [sumFin_congr hpt, hs]
+  else
+    rw [if_neg hp, if_neg hp, if_neg hp]
+
+/-- For fixed adjacent a, w: Σ_c [P(a,c)] A w c + 2 = D w. -/
+theorem inner_fixed (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j)
+    {a w : Fin 99} (ha : t a = a) (hw : t w = w) (haw : A a w = 1) :
+    sumFin (fun c => if PSet A t a c then A w c else 0) + 2 = fixedNbrs A t w := by
+  obtain ⟨ham, hmw⟩ := cn_spec hA haw
+  have hm : t (cn A a w) = cn A a w := cn_fixed hA hiso ha hw haw ham hmw
+  have hma : cn A a w ≠ a := fun e => Order3Fixed.ne_of_adj hA ham e.symm
+  have hpt : ∀ c, (if t c = c then A w c else 0) =
+      (if PSet A t a c then A w c else 0) + (if c = a then 1 else 0) +
+        (if c = cn A a w then 1 else 0) := by
+    intro c
+    if hca : c = a then
+      rw [hca]
+      have hn : ¬ PSet A t a a := fun h => h.2.1 rfl
+      rw [if_pos ha, if_neg hn, if_pos rfl, if_neg (fun e => hma e.symm), symm_adj hA haw]
+    else if hcm : c = cn A a w then
+      rw [hcm]
+      have hn : ¬ PSet A t a (cn A a w) := by
+        intro h
+        have h' := h.2.2
+        rw [ham] at h'
+        exact absurd h' (by decide)
+      rw [if_pos hm, if_neg hn, if_neg hma, if_pos rfl, symm_adj hA hmw]
+    else
+      rw [if_neg hca, if_neg hcm]
+      if hfc : t c = c then
+        rw [if_pos hfc]
+        rcases bin hA a c with h0 | h1
+        · have hp : PSet A t a c := ⟨hfc, hca, h0⟩
+          simp only [if_pos hp, Nat.add_zero]
+        · have hn : ¬ PSet A t a c := by
+            intro h
+            have h' := h.2.2
+            rw [h1] at h'
+            exact absurd h' (by decide)
+          rw [if_neg hn]
+          rcases bin hA w c with h3 | h3
+          · rw [h3]
+          · exact absurd (common_unique hA haw h1 (symm_adj hA h3) ham hmw) hcm
+      else
+        have hn : ¬ PSet A t a c := fun h => hfc h.1
+        rw [if_neg hfc, if_neg hn]
+  unfold fixedNbrs
+  rw [sumFin_congr hpt, sumFin_add, sumFin_add, sumFin_eq_single a (fun _ => 1),
+    sumFin_eq_single (cn A a w) (fun _ => 1)]
+
+/-- Q a + 2 D a = D a · D a (uses local regularity). -/
+theorem Q_eq (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^[2] = id)
+    {a : Fin 99} (ha : t a = a) :
+    Qa A t a + 2 * fixedNbrs A t a = fixedNbrs A t a * fixedNbrs A t a := by
+  have e1 : Qa A t a = sumFin (fun w => (if t w = w then A a w else 0) *
+      sumFin (fun c => if PSet A t a c then A w c else 0)) := by
+    unfold Qa qv
+    rw [sumFin_congr (fun c => ite_sum_pull (fun c => PSet A t a c)
+      (fun c w => if t w = w then A a w * A w c else 0) c), sumFin_swap]
+    apply sumFin_congr
+    intro w
+    rw [← sumFin_mul_left]
+    apply sumFin_congr
+    intro c
+    if hw : t w = w then
+      if hp : PSet A t a c then
+        simp only [if_pos hp, if_pos hw]
+      else
+        simp only [if_neg hp, if_pos hw, Nat.mul_zero]
+    else
+      if hp : PSet A t a c then
+        simp only [if_pos hp, if_neg hw, Nat.zero_mul]
+      else
+        simp only [if_neg hp, if_neg hw, Nat.zero_mul]
+  have hpt : ∀ w, (if t w = w then A a w else 0) *
+      sumFin (fun c => if PSet A t a c then A w c else 0) + 2 * (if t w = w then A a w else 0) =
+      (if t w = w then A a w else 0) * fixedNbrs A t a := by
+    intro w
+    if hw : t w = w then
+      rw [if_pos hw]
+      rcases bin hA a w with h0 | h1
+      · rw [h0, Nat.zero_mul, Nat.zero_mul]
+      · rw [h1, Nat.one_mul, Nat.one_mul, ← reg_eq hA hiso h2 ha hw h1,
+          ← inner_fixed hA hiso ha hw h1]
+    else
+      rw [if_neg hw, Nat.zero_mul, Nat.zero_mul]
+  have hs := sumFin_congr hpt
+  rw [sumFin_add, sumFin_mul_left, sumFin_mul_right] at hs
+  rw [e1]
+  unfold fixedNbrs at hs ⊢
+  exact hs
+
+/-- R a + D a ≤ 14. -/
+theorem R_le (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j)
+    {a : Fin 99} (ha : t a = a) : Ra A t a + fixedNbrs A t a ≤ 14 := by
+  have e1 : Ra A t a = sumFin (fun w => (if t w = w then 0 else A a w) *
+      sumFin (fun c => if PSet A t a c then A w c else 0)) := by
+    unfold Ra rv
+    rw [sumFin_congr (fun c => ite_sum_pull (fun c => PSet A t a c)
+      (fun c w => if t w = w then 0 else A a w * A w c) c), sumFin_swap]
+    apply sumFin_congr
+    intro w
+    rw [← sumFin_mul_left]
+    apply sumFin_congr
+    intro c
+    if hw : t w = w then
+      if hp : PSet A t a c then
+        simp only [if_pos hp, if_pos hw, Nat.zero_mul]
+      else
+        simp only [if_neg hp, if_pos hw, Nat.zero_mul]
+    else
+      if hp : PSet A t a c then
+        simp only [if_pos hp, if_neg hw]
+      else
+        simp only [if_neg hp, if_neg hw, Nat.mul_zero]
+  have hpt : ∀ w, (if t w = w then 0 else A a w) *
+      sumFin (fun c => if PSet A t a c then A w c else 0) ≤ (if t w = w then 0 else A a w) := by
+    intro w
+    if hw : t w = w then
+      rw [if_pos hw, Nat.zero_mul]
+      exact Nat.le_refl 0
+    else
+      rw [if_neg hw]
+      rcases bin hA a w with h0 | h1
+      · rw [h0, Nat.zero_mul]
+        exact Nat.le_refl 0
+      · rw [h1, Nat.one_mul]
+        have hin : ∀ c, (if PSet A t a c then A w c else 0) + (if c = a then 1 else 0) ≤
+            (if t c = c then A w c else 0) := by
+          intro c
+          if hca : c = a then
+            rw [hca]
+            have hn : ¬ PSet A t a a := fun h => h.2.1 rfl
+            rw [if_neg hn, if_pos rfl, if_pos ha, symm_adj hA h1]
+            decide
+          else
+            rw [if_neg hca, Nat.add_zero]
+            if hp : PSet A t a c then
+              rw [if_pos hp, if_pos hp.1]
+              exact Nat.le_refl _
+            else
+              rw [if_neg hp]
+              exact Nat.zero_le _
+        have hs := sumFin_le hin
+        rw [sumFin_add, sumFin_eq_single a (fun _ => 1)] at hs
+        have hphi := phi_le_two hA hiso hw
+        unfold fixedNbrs at hphi
+        omega
+  have hs := sumFin_le hpt
+  have hr := Order3Fixed.row_split (g := t) hA a
+  rw [← e1] at hs
+  unfold Order3Fixed.nfNbrs at hr
+  omega
+
+/-- Per-vertex identity: 2α₀ = 2 + D a · D a + R a, and R a + D a ≤ 14. -/
+theorem per_vertex (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^[2] = id)
+    {a : Fin 99} (ha : t a = a) :
+    2 * alpha0 t = 2 + fixedNbrs A t a * fixedNbrs A t a + Ra A t a ∧
+      Ra A t a + fixedNbrs A t a ≤ 14 := by
+  have h1 := alpha0_split (t := t) hA ha
+  have h3 := QR_sum (t := t) hA a
+  have h4 := Q_eq hA hiso h2 ha
+  have h5 := R_le hA hiso ha
+  constructor
+  · omega
+  · exact h5
+
+end pervertex
+
 #print axioms sum_ge_two
 #print axioms cn_fixed
 #print axioms swap_common
@@ -473,6 +729,7 @@ end degrees
 #print axioms id_of_14
 #print axioms deg_cases
 #print axioms reg_eq
+#print axioms per_vertex
 
 end InvolutionFixed
 end Matrix99
