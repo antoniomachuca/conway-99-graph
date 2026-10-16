@@ -11,6 +11,7 @@ Verifies:
 3. No `sorry` token occurs outside comments in any Conway/*.lean file.
 
 Expected declarations in Conway.GrandClassification:
+   - conway_z3_fpf_trace_dichotomy_holds
    - conway_no_z3_fpf_of_hypotheses
    - conway_no_z7_deduction
    - conway_no_order_14_deduction
@@ -33,6 +34,7 @@ GRAND_LEAN = REPO_ROOT / "Conway" / "GrandClassification.lean"
 CONWAY_DIR = REPO_ROOT / "Conway"
 
 ALL_EXPECTED_DECLS = [
+    "conway_z3_fpf_trace_dichotomy_holds",
     "conway_no_z3_fpf_of_hypotheses",
     "conway_no_z7_deduction",
     "conway_no_order_14_deduction",

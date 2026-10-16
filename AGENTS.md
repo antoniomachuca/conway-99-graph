@@ -14,7 +14,9 @@ This file defines the permanent behavioral and communication directives for all 
 ## 2. Strict Four-State Taxonomy
 Every reported result must be explicitly categorized into one of these four operational states:
 1. **PROVED:**
-   - In Lean 4: Requires 0 `sorry`, 0 `sorryAx`, and `#print axioms` showing exclusively standard foundations (`[propext, Quot.sound]`).
+   - In Lean 4: Requires 0 `sorry`, 0 `sorryAx`, no project-specific `axiom` declarations, and `#print axioms` showing a subset of the standard Lean/Mathlib foundation `[propext, Classical.choice, Quot.sound]`.
+   - Every reported Lean result must state its exact axiom set, so choice-free results stay distinguishable: write **PROVED (choice-free)** for a subset of `[propext, Quot.sound]` and **PROVED (classical)** when `Classical.choice` appears. Record the set in the docstring or status table next to the theorem, and keep the `#print axioms` line in the file.
+   - Policy amended 2026-10-16 at the user's request. Before that date, PROVED meant choice-free only; every result recorded as PROVED before the amendment is choice-free.
    - In SAT: Requires that the solver log explicitly terminates in `s UNSATISFIABLE` or `s SATISFIABLE`, and the DRAT proof is verified with `drat-trim` returning `s VERIFIED`.
 2. **COMPILED:**
    - Code that compiles cleanly with `lake build` or standard compiler, but whose theorems contain `sorry`, transitively depend on `sorryAx`, or assume premises not formally certified in the kernel.
@@ -41,8 +43,8 @@ Every reported result must be explicitly categorized into one of these four oper
 - Searches under symmetry groups ($\mathbb{Z}_2, \mathbb{Z}_3, \mathbb{Z}_7$) only cover specific branches with automorphisms; if the graph lacks symmetries, these searches will never find it.
 
 ## 5. Verification Notes for Lean 4.33.1
-- The `by_cases` macro opens `Classical`. For the restricted foundation policy above, use explicit computable `Decidable` instances and constructive case splits when needed, then inspect the final theorem's transitive axioms.
-- Library simplification lemmas can introduce `Classical.choice` even when the source contains no explicit classical command. This was observed for `Int.natCast_eq_zero`; use the axiom output, not a source-text scan, as the final gate.
+- The `by_cases` macro opens `Classical`. `Classical.choice` is accepted (see Section 2), but a proof that depends on it must be labelled PROVED (classical). Prefer constructive case splits where they cost nothing, and always inspect the final theorem's transitive axioms.
+- Library simplification lemmas can introduce `Classical.choice` even when the source contains no explicit classical command. This was observed for `Int.natCast_eq_zero`; use the axiom output, not a source-text scan, to record the axiom set. `grind` also introduces `Classical.choice` (observed 2026-10-16).
 - Targeted checks for the root coverage and root-26 bridge are `lake build Conway.Z7RootCoverage Conway.Z7Root26Bridge`, followed by `lake env lean -M1536 -j1 Conway/Z7RootCoverage.lean` and the analogous command for `Conway/Z7Root26Bridge.lean`. Coverage does not certify all root refutations, and a root-specific bridge does not certify the entire Python encoder.
 - For Z7 row-norm work, verify `lake build Conway.Z7Root22Arithmetic Conway.TestZ7RootNorm`. Keep closed finite arithmetic certificate checks kernel-based (`decide +kernel`). If `omega` treats `Fin` projections and their Nat values as unrelated atoms, expose a Nat-typed lemma before changing resource limits or mathematical constraints.
 - Parity checks: `lake build Conway.Z7ComplementParity Conway.TestZ7RootParity Conway.TestZ7ComplementParity`. Write bang lookups as `xs[i]! = ...` with a space; `xs[i]!=...` parses as Boolean inequality, not a bang lookup followed by equality.
@@ -96,8 +98,8 @@ on `Classical.choice`; the module uses its own choice-free replacements.
 
 `Conway/GrandClassification.lean` proves
 `Matrix99.conway_aut_trivial_of_hypotheses` — every automorphism of a Conway
-adjacency matrix is the identity — conditional on six explicitly named
-hypotheses (status: COMPILED, conditional reduction):
+adjacency matrix is the identity — conditional on five explicitly named
+hypotheses (status: COMPILED, conditional reduction; axioms [propext, Quot.sound]):
 
 1. `hLit : ∀ A, ConwayAdj A → ConwayLiteratureBounds A` — literature bounds
    (Behbahani–Lam 2011 prime spectrum {2,3,7}, Makhnev–Minakova involution
@@ -106,8 +108,15 @@ hypotheses (status: COMPILED, conditional reduction):
    PENDING.
 3. `hF3 : ¬ HasZ3Fixed3OrbitMatrix` — external SAT refutations of a Python
    encoding (proofs/z3_fixed3/); trace cuts not derived in Lean.  EXPLORED.
-4. `hDich : Z3FpfTraceDichotomy` — fpf automorphism-edge count ∈ {18, 81}.
-   PENDING/unformalized.
+4. (removed 2026-10-16) `Z3FpfTraceDichotomy` — fpf automorphism-edge count
+   ∈ {18, 81} — is now the theorem `conway_z3_fpf_trace_dichotomy_holds`,
+   PROVED (choice-free) in `Conway/Z3FpfTraceDichotomy.lean` from
+   `Conway/SquareZeroTrace.lean` (T ≡ 6 mod 7) and a triangle-tuple orbit
+   count (T ≡ 0 mod 3).  Check: `lake build Conway.Z3FpfTraceDichotomy`.
+   In that module, `omega` on a negated conjunction and the `split` tactic
+   introduced `Classical.choice`; nested `if` on atomic tests avoids it.
+   `rw [...] at h` on a `tsum` over 323433 tuples tried to unfold it
+   (> 10 min); use typed `have` + `generalize` before `omega`.
 5. `hT6 : NoZ3FpfT6` — the t = 6 branch (18 automorphism edges).  PENDING.
    An earlier campaign reported 3017/3716 profiles closed in a summary log,
    but the per-profile logs and proofs are no longer on disk; no verifiable

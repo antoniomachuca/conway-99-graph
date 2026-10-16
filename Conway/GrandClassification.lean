@@ -6,7 +6,12 @@
 
   Status table (Strict Four-State Taxonomy, AGENTS.md):
   - `conway_aut_trivial_of_hypotheses`: COMPILED (conditional reduction; its
-    conclusion follows inside the kernel from the six hypotheses below).
+    conclusion follows inside the kernel from the five hypotheses below).
+    Axioms: [propext, Quot.sound].
+  - `conway_z3_fpf_trace_dichotomy_holds` (formerly hypothesis hDich):
+    PROVED (choice-free, [propext, Quot.sound]) in Conway/Z3FpfTraceDichotomy.lean
+    via T ≡ 6 (mod 7) (square-zero trace over F_7, Conway/SquareZeroTrace.lean)
+    and T ≡ 0 (mod 3) (triangle-tuple orbit count).
   - `conway_no_z7_deduction`, `conway_no_order_14_deduction`: PROVED
     (unconditional kernel results via Z7FinalClosure / Z2Classification).
   - Lemmas `conway_no_order_14_analytical_trace_deduction`,
@@ -26,9 +31,6 @@
   - hF3   (`¬ HasZ3Fixed3OrbitMatrix`): external CaDiCaL + drat-trim
           refutations of a Python encoding under proofs/z3_fixed3/; the
           spectral trace cuts are not derived in Lean.  EXPLORED bridge.
-  - hDich (`Z3FpfTraceDichotomy`): automorphism-edge count t ∈ {18, 81}
-          (231 triangles ⇒ t ≡ 0 mod 3; quotient spectrum ⇒ t ≡ 6 mod 7).
-          Not formalized.  PENDING.
   - hT6   (`NoZ3FpfT6`): the t = 6 branch (6 triangle orbits, 18 automorphism
           edges).  PENDING.  An earlier campaign (Python encoder
           scratch/avenue2_20261011/z3fpf_groupring_sat.py, profile split not
@@ -50,6 +52,7 @@ import Conway.CauchyReduction
 import Conway.Z3FpfNonExistence
 import Conway.Z3Fixed3NonExistence
 import Conway.Z3FpfCNFT27
+import Conway.Z3FpfTraceDichotomy
 
 namespace Matrix99
 
@@ -67,11 +70,16 @@ def NoInvolutionOneFixed : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
     (∀ i j, A (t i) (t j) = A i j)
 
-/-- H_dich: t ∈ {6,27} (231 triangles ⇒ t ≡ 0 mod 3; quotient spectrum ⇒ t ≡ 6 mod 7).
-    Not formalized. -/
+/-- Trace dichotomy statement: T ∈ {6,27} triangle orbits, i.e. 18 or 81
+    automorphism edges.  Proved below (`conway_z3_fpf_trace_dichotomy_holds`). -/
 def Z3FpfTraceDichotomy : Prop := ∀ (A : Matrix99 Nat) (g : Fin 99 → Fin 99),
   ConwayAdj A → IsZ3FpfAutomorphism A g →
   autEdgeCount A g = 18 ∨ autEdgeCount A g = 81
+
+/-- The trace dichotomy holds for every Conway adjacency matrix.
+    Status: PROVED (choice-free, [propext, Quot.sound]). -/
+theorem conway_z3_fpf_trace_dichotomy_holds : Z3FpfTraceDichotomy :=
+  fun A g hA hg => conway_z3_fpf_trace_dichotomy A g hA hg
 
 /-- H_t6: the t = 6 branch (6 triangle orbits, 18 automorphism edges).  Open. -/
 def NoZ3FpfT6 : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
@@ -89,18 +97,18 @@ def Z3FpfT27CnfUnsat : Prop :=
 
 /--
   Conditional exclusion of fixed-point-free order-3 automorphisms:
-  the trace dichotomy forces autEdgeCount ∈ {18, 81}; the t = 6 branch is
+  the PROVED trace dichotomy forces autEdgeCount ∈ {18, 81}; the t = 6 branch is
   excluded by hT6; the t = 27 branch reduces, through the PROVED Lean→CNF
   bridge `conway_no_z3_fpf_t27_of_cnf`, to the unsatisfiability of the six
   exported CNFs asserted by hT27.
-  Status: COMPILED (conditional on hDich, hT6, hT27).
+  Status: COMPILED (conditional on hT6, hT27).  Axioms: [propext, Quot.sound].
 -/
 theorem conway_no_z3_fpf_of_hypotheses
-    (hDich : Z3FpfTraceDichotomy) (hT6 : NoZ3FpfT6) (hT27 : Z3FpfT27CnfUnsat) :
+    (hT6 : NoZ3FpfT6) (hT27 : Z3FpfT27CnfUnsat) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
       ∃ g : Fin 99 → Fin 99, IsZ3FpfAutomorphism A g := by
   rintro ⟨A, hA, g, hg⟩
-  rcases hDich A g hA hg with h18 | h81
+  rcases conway_z3_fpf_trace_dichotomy_holds A g hA hg with h18 | h81
   · exact hT6 ⟨A, hA, g, hg, h18⟩
   · obtain ⟨h6, h7, h8, h9, h11, h10⟩ := hT27
     have h81' :
@@ -215,23 +223,23 @@ theorem conway_no_dihedral_group_deduction (order_G : Nat)
 /--
   Conditional Automorphism Classification (COMPILED — conditional reduction):
   every automorphism of a matrix A satisfying `ConwayAdj A` is the identity,
-  conditional on the six named hypotheses documented in the module header:
+  conditional on the five named hypotheses documented in the module header:
   literature spectrum/fixed-point bounds (hLit), no 1-fixed-point involution
-  (hZ2), no 35x35 fixed-3 orbit matrix (hF3), the fpf trace dichotomy (hDich),
-  the open t = 6 branch (hT6), and the six externally refuted t = 27 CNFs
-  (hT27).  Order 7 is refuted unconditionally in the kernel
+  (hZ2), no 35x35 fixed-3 orbit matrix (hF3), the open t = 6 branch (hT6),
+  and the six externally refuted t = 27 CNFs (hT27).  The fpf trace
+  dichotomy is proved (`conway_z3_fpf_trace_dichotomy_holds`).  Order 7 is refuted unconditionally in the kernel
   (`conway_no_z7_automorphism_kernel`).
 -/
 theorem conway_aut_trivial_of_hypotheses
     (hLit : ∀ (A : Matrix99 Nat), ConwayAdj A → ConwayLiteratureBounds A)
     (hZ2 : NoInvolutionOneFixed)
     (hF3 : ¬ HasZ3Fixed3OrbitMatrix)
-    (hDich : Z3FpfTraceDichotomy) (hT6 : NoZ3FpfT6) (hT27 : Z3FpfT27CnfUnsat)
+    (hT6 : NoZ3FpfT6) (hT27 : Z3FpfT27CnfUnsat)
     (A : Matrix99 Nat) (hA : ConwayAdj A) (g : Fin 99 → Fin 99)
     (hbij : Function.Bijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
     g = id := by
   have h_cauchy := conway_cauchy_prime_reduction A hA (hLit A hA)
-  have h_fpf := conway_no_z3_fpf_of_hypotheses hDich hT6 hT27
+  have h_fpf := conway_no_z3_fpf_of_hypotheses hT6 hT27
   have h_f3 := conway_no_z3_fixed3_automorphism_of_orbit_matrix_nonexistence hF3
   have h_eq : ∀ i, g i = i := fun i =>
     if hne : g i = i then hne
@@ -245,6 +253,7 @@ theorem conway_aut_trivial_of_hypotheses
         · exact h_f3 ⟨A, hA, h, hb, h3, hfix3, hi'⟩)
   exact funext h_eq
 
+#print axioms conway_z3_fpf_trace_dichotomy_holds
 #print axioms conway_no_z3_fpf_of_hypotheses
 #print axioms conway_no_z7_deduction
 #print axioms conway_no_order_14_deduction
