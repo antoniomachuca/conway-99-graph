@@ -101,9 +101,14 @@ on `Classical.choice`; the module uses its own choice-free replacements.
 adjacency matrix is the identity — conditional on five explicitly named
 hypotheses (status: COMPILED, conditional reduction; axioms [propext, Quot.sound]):
 
-1. `hLit : ∀ A, ConwayAdj A → ConwayLiteratureBounds A` — literature bounds
-   (Behbahani–Lam 2011 prime spectrum {2,3,7}, Makhnev–Minakova involution
-   fixed point, order-3 "0 or 3 fixed points").  PENDING/unformalized.
+1. `hLit : ∀ A, ConwayAdj A → ConwayLiteratureBoundsNarrow A` — PENDING.
+   Clauses: `no_order5`, `no_order11_fpf` (fixed-point-free order 11 only),
+   `involution_fixed`, `order3_fixed`.  The old prime_order clause is derived
+   in Lean by `literatureBounds_of_narrow` from `PrimeOrbits.prime_order_cases`
+   (p ∈ {2,3,5,7,11}) and `PrimeOrbits.order11_fpf`, both PROVED (choice-free).
+   `CharInt.char_integrality` (α₁ + 4α₀ ≡ 4 mod 7, Makhnev–Minakova's χ₂ ∈ ℤ)
+   is PROVED (choice-free).  Sources: docs/hLit_source_audit.md (p = 11 is
+   excluded in the literature only by the Behbahani–Lam computer search).
 2. `hZ2 : NoInvolutionOneFixed` — no involution with exactly one fixed point.
    PENDING.
 3. `hF3 : Z3Fixed3CnfUnsat` — the Lean-exported CNFs `cnfFixed3 4` and

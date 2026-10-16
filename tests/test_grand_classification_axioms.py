@@ -34,6 +34,9 @@ GRAND_LEAN = REPO_ROOT / "Conway" / "GrandClassification.lean"
 CONWAY_DIR = REPO_ROOT / "Conway"
 
 ALL_EXPECTED_DECLS = [
+    "literatureBounds_of_narrow",
+    "no_fixed3_orbit_matrix_of_cnf_unsat",
+    "no_z3_fpf_t6_of_cnf_unsat",
     "conway_z3_fpf_trace_dichotomy_holds",
     "conway_no_z3_fpf_of_hypotheses",
     "conway_no_z7_deduction",
