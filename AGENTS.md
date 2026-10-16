@@ -102,8 +102,9 @@ adjacency matrix is the identity — conditional on five explicitly named
 hypotheses (status: COMPILED, conditional reduction; axioms [propext, Quot.sound]):
 
 1. `hLit : ∀ A, ConwayAdj A → ConwayLiteratureBoundsNarrow A` — PENDING.
-   Clauses: `no_order11_fpf` (fixed-point-free order 11 only),
-   `involution_fixed`, `order3_fixed`.  The old prime_order clause is derived
+   Clauses: `no_order11_fpf` (fixed-point-free order 11 only) and
+   `involution_fixed`.  `order3_fixed` is PROVED (choice-free) by
+   `Order3Fixed.conway_order3_fixed`.  The old prime_order clause is derived
    in Lean by `literatureBounds_of_narrow` from `PrimeOrbits.prime_order_cases`
    (p ∈ {2,3,5,7,11}), `NoOrder5.conway_no_order5` and
    `PrimeOrbits.order11_fpf`, all PROVED (choice-free).

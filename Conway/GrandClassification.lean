@@ -28,7 +28,8 @@
           choice-free), `NoOrder5.conway_no_order5` (PROVED, choice-free) and
           `PrimeOrbits.order11_fpf` to one clause, no_order11_fpf
           (Behbahani–Lam 2011, computer search only).
-          involution_fixed and order3_fixed: Makhnev–Minakova 2004 Thm 1.
+          involution_fixed: Makhnev–Minakova 2004 Thm 1 (PENDING).
+          order3_fixed: PROVED (choice-free) by `Order3Fixed.conway_order3_fixed`.
           Source audit: docs/hLit_source_audit.md.
   - hZ2   (`NoInvolutionOneFixed`): open in the reviewed literature.  PENDING.
   - hF3   (`Z3Fixed3CnfUnsat`): the two Lean-exported fixed-3 orbit-matrix
@@ -62,6 +63,7 @@ import Conway.Z3FpfCNFT6
 import Conway.Z3Fixed3CNF
 import Conway.PrimeOrbits
 import Conway.NoOrder5
+import Conway.Order3Fixed
 
 namespace Matrix99
 
@@ -97,15 +99,14 @@ def NoZ3FpfT6 : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
 /-- Narrowed literature input (hLit).  Orders other than 2, 3, 5, 7, 11 are
     excluded in Lean (`PrimeOrbits.prime_order_cases`), order 5 by
     `NoOrder5.conway_no_order5`, order 7 by `conway_no_z7_automorphism_kernel`,
-    and order 11 is fixed-point-free (`PrimeOrbits.order11_fpf`); what remains
-    is stated here. -/
+    and order 11 is fixed-point-free (`PrimeOrbits.order11_fpf`); order-3
+    automorphisms have 0 or 3 fixed points (`Order3Fixed.conway_order3_fixed`).
+    What remains is stated here. -/
 structure ConwayLiteratureBoundsNarrow (A : Matrix99 Nat) : Prop where
   no_order11_fpf : ∀ (h : Fin 99 → Fin 99), Function.Bijective h →
     (∀ i j, A (h i) (h j) = A i j) → h^[11] = id → (∀ i, h i ≠ i) → False
   involution_fixed : ∀ (h : Fin 99 → Fin 99), Function.Bijective h → (∀ i j, A (h i) (h j) = A i j) →
     h^[2] = id → (∃ i, h i ≠ i) → HasExactlyOneFixedPoint h
-  order3_fixed : ∀ (h : Fin 99 → Fin 99), Function.Bijective h → (∀ i j, A (h i) (h j) = A i j) →
-    h^[3] = id → (∃ i, h i ≠ i) → (∀ i, h i ≠ i) ∨ HasExactlyThreeFixedPoints h
 
 /-- The narrowed input implies the original `ConwayLiteratureBounds`.
     Status: PROVED (choice-free) as an implication. -/
@@ -121,7 +122,7 @@ theorem literatureBounds_of_narrow {A : Matrix99 Nat} (hA : ConwayAdj A)
     · subst h11
       exact (hN.no_order11_fpf g hbij hiso hord (PrimeOrbits.order11_fpf hA hiso hord hnt)).elim
   involution_fixed := hN.involution_fixed
-  order3_fixed := hN.order3_fixed
+  order3_fixed := fun h hb hi h3 hnt => Order3Fixed.conway_order3_fixed hA h hb hi h3 hnt
 
 /-- H_f3: the two Lean-exported fixed-3 orbit-matrix CNFs (`lake exe
     z3fixed3cnf`) are unsatisfiable.  External; PENDING until certified. -/
