@@ -720,6 +720,416 @@ theorem per_vertex (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j) (h
 
 end pervertex
 
+/-! ## Global identities -/
+
+section global
+variable {A : Matrix99 Nat} {t : Fin 99 → Fin 99}
+
+/-- Σ_{a ∈ Ω} R a = 2 n₂. -/
+theorem R_total (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j) :
+    sumFin (fun a => if t a = a then Ra A t a else 0) = 2 * nI A t 2 := by
+  have e1 : sumFin (fun a => if t a = a then Ra A t a else 0) =
+      sumFin (fun a => sumFin (fun c => sumFin (fun w =>
+        if t a = a ∧ PSet A t a c ∧ ¬ t w = w then A a w * A w c else 0))) := by
+    apply sumFin_congr
+    intro a
+    if ha : t a = a then
+      rw [if_pos ha]
+      unfold Ra
+      apply sumFin_congr
+      intro c
+      if hp : PSet A t a c then
+        rw [if_pos hp]
+        unfold rv
+        apply sumFin_congr
+        intro w
+        if hw : t w = w then
+          have hn : ¬ (t a = a ∧ PSet A t a c ∧ ¬ t w = w) := fun h => h.2.2 hw
+          rw [if_pos hw, if_neg hn]
+        else
+          have hq : t a = a ∧ PSet A t a c ∧ ¬ t w = w := ⟨ha, hp, hw⟩
+          rw [if_neg hw, if_pos hq]
+      else
+        rw [if_neg hp]
+        exact (zero_fun_sumFin (fun w => if_neg (fun h => hp h.2.1))).symm
+    else
+      rw [if_neg ha]
+      exact (zero_fun_sumFin (fun c => zero_fun_sumFin (fun w => if_neg (fun h => ha h.1)))).symm
+  have e2 : sumFin (fun a => sumFin (fun c => sumFin (fun w =>
+        if t a = a ∧ PSet A t a c ∧ ¬ t w = w then A a w * A w c else 0))) =
+      sumFin (fun w => sumFin (fun a => sumFin (fun c =>
+        if t a = a ∧ PSet A t a c ∧ ¬ t w = w then A a w * A w c else 0))) := by
+    rw [sumFin_congr (fun a => sumFin_swap (fun c w =>
+      if t a = a ∧ PSet A t a c ∧ ¬ t w = w then A a w * A w c else 0))]
+    exact sumFin_swap (fun a w => sumFin (fun c =>
+      if t a = a ∧ PSet A t a c ∧ ¬ t w = w then A a w * A w c else 0))
+  have e3 : ∀ w, sumFin (fun a => sumFin (fun c =>
+        if t a = a ∧ PSet A t a c ∧ ¬ t w = w then A a w * A w c else 0)) =
+      2 * (if t w = w then 0 else if fixedNbrs A t w = 2 then (1 : Nat) else 0) := by
+    intro w
+    if hw : t w = w then
+      rw [if_pos hw, Nat.mul_zero]
+      exact zero_fun_sumFin (fun a => zero_fun_sumFin (fun c => if_neg (fun h => h.2.2 hw)))
+    else
+      rw [if_neg hw]
+      have hpt : ∀ a c, (if t a = a ∧ PSet A t a c ∧ ¬ t w = w then A a w * A w c else 0) +
+          (if t a = a ∧ c = a then A a w else 0) =
+          (if t a = a then A a w else 0) * (if t c = c then A w c else 0) := by
+        intro a c
+        if ha : t a = a then
+          if hc : t c = c then
+            if hca : c = a then
+              have hn : ¬ (t a = a ∧ PSet A t a c ∧ ¬ t w = w) := fun h => h.2.1.2.1 hca
+              rw [if_neg hn, if_pos ⟨ha, hca⟩, if_pos ha, if_pos hc, hca, hA.2.1 w a,
+                sq_bin hA a w, Nat.zero_add]
+            else
+              have hn2 : ¬ (t a = a ∧ c = a) := fun h => hca h.2
+              rw [if_neg hn2, if_pos ha, if_pos hc, Nat.add_zero]
+              rcases bin hA a w with h0 | h1
+              · rw [h0, Nat.zero_mul, ite_self]
+              · rcases bin hA w c with h3 | h3
+                · rw [h3, Nat.mul_zero, ite_self]
+                · have hac0 : A a c = 0 := by
+                    rcases bin hA a c with h | h
+                    · exact h
+                    · exact absurd (cn_fixed hA hiso ha hc h h1 h3) hw
+                  have hq : t a = a ∧ PSet A t a c ∧ ¬ t w = w := ⟨ha, ⟨hc, hca, hac0⟩, hw⟩
+                  rw [if_pos hq]
+          else
+            have hn : ¬ (t a = a ∧ PSet A t a c ∧ ¬ t w = w) := fun h => hc h.2.1.1
+            have hn2 : ¬ (t a = a ∧ c = a) := fun h => hc (h.2 ▸ ha)
+            rw [if_neg hn, if_neg hn2, if_pos ha, if_neg hc, Nat.mul_zero]
+        else
+          have hn : ¬ (t a = a ∧ PSet A t a c ∧ ¬ t w = w) := fun h => ha h.1
+          have hn2 : ¬ (t a = a ∧ c = a) := fun h => ha h.1
+          rw [if_neg hn, if_neg hn2, if_neg ha, Nat.zero_mul]
+      have hrow : ∀ a, sumFin (fun c =>
+            if t a = a ∧ PSet A t a c ∧ ¬ t w = w then A a w * A w c else 0) +
+          (if t a = a then A a w else 0) = (if t a = a then A a w else 0) * fixedNbrs A t w := by
+        intro a
+        have hsingle : sumFin (fun c => if t a = a ∧ c = a then A a w else 0) =
+            (if t a = a then A a w else 0) := by
+          have hp2 : ∀ c, (if t a = a ∧ c = a then A a w else 0) =
+              (if c = a then (if t a = a then A a w else 0) else 0) := by
+            intro c
+            if hca : c = a then
+              rw [if_pos hca]
+              if ha : t a = a then
+                rw [if_pos ⟨ha, hca⟩, if_pos ha]
+              else
+                rw [if_neg (fun h => ha h.1), if_neg ha]
+            else
+              rw [if_neg hca, if_neg (fun h => hca h.2)]
+          rw [sumFin_congr hp2]
+          exact sumFin_eq_single a (fun _ => if t a = a then A a w else 0)
+        have h3 : sumFin (fun c =>
+              if t a = a ∧ PSet A t a c ∧ ¬ t w = w then A a w * A w c else 0) +
+            sumFin (fun c => if t a = a ∧ c = a then A a w else 0) =
+            (if t a = a then A a w else 0) * sumFin (fun c => if t c = c then A w c else 0) := by
+          rw [← sumFin_add, sumFin_congr (hpt a), sumFin_mul_left]
+        rw [hsingle] at h3
+        exact h3
+      have hsum := sumFin_congr hrow
+      rw [sumFin_add, sumFin_mul_right] at hsum
+      have hphi_sym : sumFin (fun a => if t a = a then A a w else 0) = fixedNbrs A t w := by
+        unfold fixedNbrs
+        apply sumFin_congr
+        intro a
+        if ha : t a = a then rw [if_pos ha, if_pos ha, hA.2.1 a w] else rw [if_neg ha, if_neg ha]
+      rw [hphi_sym] at hsum
+      have hle := phi_le_two hA hiso hw
+      have hc : fixedNbrs A t w = 0 ∨ fixedNbrs A t w = 1 ∨ fixedNbrs A t w = 2 := by omega
+      rcases hc with h | h | h
+      · rw [h] at hsum
+        rw [h, if_neg (by decide : ¬ (0 : Nat) = 2)]
+        omega
+      · rw [h] at hsum
+        rw [h, if_neg (by decide : ¬ (1 : Nat) = 2)]
+        omega
+      · rw [h] at hsum
+        rw [h, if_pos rfl]
+        omega
+  rw [e1, e2, sumFin_congr e3, sumFin_mul_left]
+  rfl
+
+/-- n₁ + n₂ + α₀ ≤ 99. -/
+theorem count_le (A : Matrix99 Nat) (t : Fin 99 → Fin 99) :
+    nI A t 1 + nI A t 2 + alpha0 t ≤ 99 := by
+  have hpt : ∀ x, (if t x = x then 0 else if fixedNbrs A t x = 1 then (1 : Nat) else 0) +
+      (if t x = x then 0 else if fixedNbrs A t x = 2 then (1 : Nat) else 0) +
+      (if t x = x then (1 : Nat) else 0) ≤ 1 := by
+    intro x
+    if hx : t x = x then
+      rw [if_pos hx, if_pos hx, if_pos hx]
+      exact Nat.le_refl _
+    else
+      rw [if_neg hx, if_neg hx, if_neg hx]
+      if h1 : fixedNbrs A t x = 1 then
+        rw [if_pos h1, if_neg (by rw [h1]; decide)]
+        exact Nat.le_refl _
+      else
+        rw [if_neg h1]
+        if h2 : fixedNbrs A t x = 2 then
+          rw [if_pos h2]
+          exact Nat.le_refl _
+        else
+          rw [if_neg h2]
+          exact Nat.zero_le _
+  have hs := sumFin_le hpt
+  have h99 : sumFin (fun _ : Fin 99 => (1 : Nat)) = 99 := by decide
+  rw [sumFin_add, sumFin_add, h99] at hs
+  unfold nI alpha0
+  exact hs
+
+/-- Summed per-vertex identity: 2α₀·α₀ = 2α₀ + S₂ + 2 n₂. -/
+theorem pv_sum (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^[2] = id) :
+    2 * alpha0 t * alpha0 t = 2 * alpha0 t +
+      sumFin (fun a => if t a = a then fixedNbrs A t a * fixedNbrs A t a else 0) +
+      2 * nI A t 2 := by
+  have hpt : ∀ a, (if t a = a then 2 * alpha0 t else 0) =
+      2 * (if t a = a then (1 : Nat) else 0) +
+        (if t a = a then fixedNbrs A t a * fixedNbrs A t a else 0) +
+        (if t a = a then Ra A t a else 0) := by
+    intro a
+    if ha : t a = a then
+      rw [if_pos ha, if_pos ha, if_pos ha, if_pos ha]
+      have hp := (per_vertex hA hiso h2 ha).1
+      omega
+    else
+      rw [if_neg ha, if_neg ha, if_neg ha, if_neg ha]
+  have hs := sumFin_congr hpt
+  have hl : sumFin (fun a => if t a = a then 2 * alpha0 t else 0) = 2 * alpha0 t * alpha0 t := by
+    have hp2 : ∀ a, (if t a = a then 2 * alpha0 t else 0) =
+        2 * alpha0 t * (if t a = a then (1 : Nat) else 0) := by
+      intro a
+      if ha : t a = a then rw [if_pos ha, if_pos ha, Nat.mul_one] else rw [if_neg ha, if_neg ha, Nat.mul_zero]
+    rw [sumFin_congr hp2, sumFin_mul_left]
+    rfl
+  rw [hl, sumFin_add, sumFin_add, sumFin_mul_left, R_total hA hiso] at hs
+  unfold alpha0 at hs ⊢
+  omega
+
+end global
+
+/-! ## Multiplicity and the α₀ = 5 triangle case -/
+
+section special
+variable {A : Matrix99 Nat} {t : Fin 99 → Fin 99}
+
+/-- A fixed vertex a and its fixed neighbours all have degree D a. -/
+theorem mult (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^[2] = id)
+    {a : Fin 99} (ha : t a = a) :
+    fixedNbrs A t a + 1 ≤
+      sumFin (fun b => if t b = b ∧ fixedNbrs A t b = fixedNbrs A t a then (1 : Nat) else 0) := by
+  have hpt : ∀ b, (if t b = b then A a b else 0) + (if b = a then 1 else 0) ≤
+      (if t b = b ∧ fixedNbrs A t b = fixedNbrs A t a then (1 : Nat) else 0) := by
+    intro b
+    if hba : b = a then
+      rw [hba, if_pos ha, hA.1 a, if_pos rfl, if_pos ⟨ha, rfl⟩]
+      exact Nat.le_refl _
+    else
+      rw [if_neg hba, Nat.add_zero]
+      if hb : t b = b then
+        rw [if_pos hb]
+        rcases bin hA a b with h0 | h1
+        · rw [h0]
+          exact Nat.zero_le _
+        · rw [h1, if_pos ⟨hb, reg_eq hA hiso h2 ha hb h1⟩]
+          exact Nat.le_refl _
+      else
+        rw [if_neg hb]
+        exact Nat.zero_le _
+  have hs := sumFin_le hpt
+  rw [sumFin_add, sumFin_eq_single a (fun _ => 1)] at hs
+  have hD : fixedNbrs A t a = sumFin (fun b => if t b = b then A a b else 0) := rfl
+  omega
+
+/-- Fixed neighbours of a fixed vertex v with D v = 2 are exactly its two known ones. -/
+theorem two_nbrs (hA : ConwayAdj A) {v p q : Fin 99} (hD : fixedNbrs A t v = 2) (hpq : p ≠ q)
+    (hp : t p = p) (hq : t q = q) (hvp : A v p = 1) (hvq : A v q = 1) :
+    ∀ d, t d = d → A v d = 1 → d = p ∨ d = q := by
+  intro d hd hvd
+  if hdp : d = p then
+    exact Or.inl hdp
+  else if hdq : d = q then
+    exact Or.inr hdq
+  else
+    exfalso
+    have h3 := Order3Fixed.sum_ge_three (fun x => if t x = x then A v x else 0) (x := p) (y := q)
+      (z := d) hpq (fun e => hdp e.symm) (fun e => hdq e.symm)
+      (by show 1 ≤ (if t p = p then A v p else 0); rw [if_pos hp, hvp]; exact Nat.le_refl 1)
+      (by show 1 ≤ (if t q = q then A v q else 0); rw [if_pos hq, hvq]; exact Nat.le_refl 1)
+      (by show 1 ≤ (if t d = d then A v d else 0); rw [if_pos hd, hvd]; exact Nat.le_refl 1)
+    have hD' : sumFin (fun x => if t x = x then A v x else 0) = 2 := hD
+    omega
+
+/-- α₀ = 5 with every fixed vertex of degree 2 is impossible. -/
+theorem five_all_two_false (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j)
+    (h5 : alpha0 t = 5) (hall : ∀ b, t b = b → fixedNbrs A t b = 2) : False := by
+  have h5' : sumFin (fun x => if t x = x then (1 : Nat) else 0) = 5 := h5
+  obtain ⟨a, ha1⟩ := NoOrder5.exists_pos (f := fun x => if t x = x then (1 : Nat) else 0)
+    (by omega)
+  have ha : t a = a := by
+    if e : t a = a then exact e else
+      rw [if_neg e] at ha1
+      exact absurd ha1 (by decide)
+  have hDa : sumFin (fun x => if t x = x then A a x else 0) = 2 := hall a ha
+  obtain ⟨b, hb1⟩ := NoOrder5.exists_pos (f := fun x => if t x = x then A a x else 0) (by omega)
+  obtain ⟨hb, hab⟩ := Order3Fixed.ite_pos_fixed hA hb1
+  obtain ⟨ham, hmb⟩ := cn_spec hA hab
+  have hm : t (cn A a b) = cn A a b := cn_fixed hA hiso ha hb hab ham hmb
+  have hne_ab : a ≠ b := Order3Fixed.ne_of_adj hA hab
+  have hne_am : a ≠ cn A a b := Order3Fixed.ne_of_adj hA ham
+  have hne_bm : b ≠ cn A a b := fun e => Order3Fixed.ne_of_adj hA hmb e.symm
+  have nA := two_nbrs (t := t) hA (hall a ha) hne_bm hb hm hab ham
+  have nB := two_nbrs (t := t) hA (hall b hb) hne_am ha hm (symm_adj hA hab) (symm_adj hA hmb)
+  have nM := two_nbrs (t := t) hA (hall (cn A a b) hm) hne_ab ha hb (symm_adj hA ham) hmb
+  -- a fourth fixed vertex x
+  have hpt : ∀ x, (if t x = x then (1 : Nat) else 0) =
+      (if x = a then 1 else 0) + (if x = b then 1 else 0) + (if x = cn A a b then 1 else 0) +
+        (if t x = x ∧ x ≠ a ∧ x ≠ b ∧ x ≠ cn A a b then 1 else 0) := by
+    intro x
+    if hxa : x = a then
+      rw [hxa, if_pos ha, if_pos rfl, if_neg hne_ab, if_neg hne_am,
+        if_neg (fun h => h.2.1 rfl)]
+    else if hxb : x = b then
+      rw [hxb, if_pos hb, if_neg (fun e => hne_ab e.symm), if_pos rfl, if_neg hne_bm,
+        if_neg (fun h => h.2.2.1 rfl)]
+    else if hxm : x = cn A a b then
+      rw [hxm, if_pos hm, if_neg (fun e => hne_am e.symm), if_neg (fun e => hne_bm e.symm),
+        if_pos rfl, if_neg (fun h => h.2.2.2 rfl)]
+    else
+      rw [if_neg hxa, if_neg hxb, if_neg hxm]
+      if hx : t x = x then
+        rw [if_pos hx, if_pos ⟨hx, hxa, hxb, hxm⟩]
+      else
+        rw [if_neg hx, if_neg (fun h => hx h.1)]
+  have hs := sumFin_congr hpt
+  rw [sumFin_add, sumFin_add, sumFin_add, sumFin_eq_single a (fun _ => 1),
+    sumFin_eq_single b (fun _ => 1), sumFin_eq_single (cn A a b) (fun _ => 1)] at hs
+  obtain ⟨x, hx1⟩ := NoOrder5.exists_pos
+    (f := fun x => if t x = x ∧ x ≠ a ∧ x ≠ b ∧ x ≠ cn A a b then (1 : Nat) else 0) (by omega)
+  have hx : t x = x ∧ x ≠ a ∧ x ≠ b ∧ x ≠ cn A a b := by
+    if c : t x = x ∧ x ≠ a ∧ x ≠ b ∧ x ≠ cn A a b then exact c else
+      rw [if_neg c] at hx1
+      exact absurd hx1 (by decide)
+  obtain ⟨hfx, hxa, hxb, hxm⟩ := hx
+  have hxa0 : A x a = 0 := by
+    rcases bin hA x a with h | h
+    · exact h
+    · rcases nA x hfx (symm_adj hA h) with e | e
+      · exact absurd e hxb
+      · exact absurd e hxm
+  have hxb0 : A x b = 0 := by
+    rcases bin hA x b with h | h
+    · exact h
+    · rcases nB x hfx (symm_adj hA h) with e | e
+      · exact absurd e hxa
+      · exact absurd e hxm
+  have hxm0 : A x (cn A a b) = 0 := by
+    rcases bin hA x (cn A a b) with h | h
+    · exact h
+    · rcases nM x hfx (symm_adj hA h) with e | e
+      · exact absurd e hxa
+      · exact absurd e hxb
+  have hq : ∀ w, (if t w = w then A x w else 0) + (if w = a then 1 else 0) +
+      (if w = b then 1 else 0) + (if w = cn A a b then 1 else 0) + (if w = x then 1 else 0) ≤
+      (if t w = w then (1 : Nat) else 0) := by
+    intro w
+    if hwa : w = a then
+      rw [hwa, if_pos ha, hxa0, if_pos rfl, if_neg hne_ab, if_neg hne_am,
+        if_neg (fun e => hxa e.symm), if_pos ha]
+      all_goals exact Nat.le_refl _
+    else if hwb : w = b then
+      rw [hwb, if_pos hb, hxb0, if_neg (fun e => hne_ab e.symm), if_pos rfl, if_neg hne_bm,
+        if_neg (fun e => hxb e.symm), if_pos hb]
+      all_goals exact Nat.le_refl _
+    else if hwm : w = cn A a b then
+      rw [hwm, if_pos hm, hxm0, if_neg (fun e => hne_am e.symm),
+        if_neg (fun e => hne_bm e.symm), if_pos rfl, if_neg (fun e => hxm e.symm), if_pos hm]
+      all_goals exact Nat.le_refl _
+    else if hwx : w = x then
+      rw [hwx, if_pos hfx, hA.1 x, if_neg hxa, if_neg hxb, if_neg hxm, if_pos rfl, if_pos hfx]
+      all_goals exact Nat.le_refl _
+    else
+      rw [if_neg hwa, if_neg hwb, if_neg hwm, if_neg hwx]
+      if hw : t w = w then
+        rw [if_pos hw, if_pos hw]
+        rcases bin hA x w with h | h <;> rw [h] <;> decide
+      else
+        rw [if_neg hw, if_neg hw]
+        exact Nat.le_refl _
+  have hs2 := sumFin_le hq
+  rw [sumFin_add, sumFin_add, sumFin_add, sumFin_add, sumFin_eq_single a (fun _ => 1),
+    sumFin_eq_single b (fun _ => 1), sumFin_eq_single (cn A a b) (fun _ => 1),
+    sumFin_eq_single x (fun _ => 1)] at hs2
+  have hDx : sumFin (fun w => if t w = w then A x w else 0) = 2 := hall x hfx
+  omega
+
+end special
+
+/-! ## Arithmetic -/
+
+theorem arith_small (a0 n1 n2 S1 c2 : Nat) (hodd : a0 % 2 = 1) (hle : a0 ≤ 8)
+    (hS1 : S1 = 2 * c2) (hc2 : c2 ≤ a0) (hC : c2 = 0 ∨ 3 ≤ c2)
+    (hE1 : S1 + n1 + 2 * n2 = 14 * a0) (hPV : 2 * a0 * a0 = 2 * a0 + 2 * S1 + 2 * n2)
+    (hchar : (n1 + 4 * a0) % 7 = 4) : a0 = 1 ∨ (a0 = 5 ∧ c2 = 5) := by
+  have h : a0 = 1 ∨ a0 = 3 ∨ a0 = 5 ∨ a0 = 7 := by omega
+  rcases h with rfl | rfl | rfl | rfl
+  · exact Or.inl rfl
+  · exfalso
+    omega
+  · right
+    refine ⟨rfl, ?_⟩
+    omega
+  · exfalso
+    omega
+
+theorem arith_nine (n1 n2 S1 S2 c2 c4 : Nat) (hsum : c2 + c4 = 9)
+    (hS1 : S1 = 2 * c2 + 4 * c4) (hS2 : S2 = 4 * c2 + 16 * c4)
+    (hC2 : c2 = 0 ∨ 3 ≤ c2) (hC4 : c4 = 0 ∨ 5 ≤ c4)
+    (hE1 : S1 + n1 + 2 * n2 = 14 * 9) (hPV : 2 * 9 * 9 = 2 * 9 + S2 + 2 * n2)
+    (hchar : (n1 + 4 * 9) % 7 = 4) : False := by
+  omega
+
+theorem arith_big (a0 v n1 n2 S1 S2 : Nat) (hodd : a0 % 2 = 1) (h10 : 10 ≤ a0)
+    (hv : v = 0 ∨ v = 2 ∨ v = 4 ∨ v = 6 ∨ v = 8 ∨ v = 10 ∨ v = 12)
+    (hw1 : v * v + 2 ≤ 2 * a0) (hw2 : 2 * a0 + v ≤ v * v + 16)
+    (hS1 : S1 = v * a0) (hS2 : S2 = v * v * a0)
+    (hE1 : S1 + n1 + 2 * n2 = 14 * a0) (hPV : 2 * a0 * a0 = 2 * a0 + S2 + 2 * n2)
+    (hE3 : n1 + n2 + a0 ≤ 99) (hchar : (n1 + 4 * a0) % 7 = 4) : False := by
+  rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · omega
+  · omega
+  · have h : a0 = 11 ∨ a0 = 13 := by omega
+    rcases h with rfl | rfl <;> omega
+  · have h : a0 = 19 ∨ a0 = 21 ∨ a0 = 23 := by omega
+    rcases h with rfl | rfl | rfl <;> omega
+  · have h : a0 = 33 ∨ a0 = 35 := by omega
+    rcases h with rfl | rfl <;> omega
+  · have h : a0 = 51 ∨ a0 = 53 := by omega
+    rcases h with rfl | rfl <;> omega
+  · have h : a0 = 73 := by omega
+    subst h
+    omega
+
+theorem window_unique (u v a0 : Nat)
+    (hu : u = 0 ∨ u = 2 ∨ u = 4 ∨ u = 6 ∨ u = 8 ∨ u = 10 ∨ u = 12)
+    (hv : v = 0 ∨ v = 2 ∨ v = 4 ∨ v = 6 ∨ v = 8 ∨ v = 10 ∨ v = 12)
+    (hu1 : u * u + 2 ≤ 2 * a0) (hu2 : 2 * a0 + u ≤ u * u + 16)
+    (hv1 : v * v + 2 ≤ 2 * a0) (hv2 : 2 * a0 + v ≤ v * v + 16) (h10 : 10 ≤ a0) : u = v := by
+  rcases hu with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega
+
+#print axioms R_total
+#print axioms pv_sum
+#print axioms mult
+#print axioms five_all_two_false
+#print axioms arith_small
+#print axioms arith_nine
+#print axioms arith_big
+#print axioms window_unique
+
 #print axioms sum_ge_two
 #print axioms cn_fixed
 #print axioms swap_common
