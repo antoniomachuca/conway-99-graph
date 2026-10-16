@@ -182,13 +182,16 @@ def build_fixed3_orbit_matrix_cnf(target_trace: int) -> CNF:
         tri_lit = enc.entries[(w, w)][1]
         for i in N0 + N1 + N2:
             enc.cnf.append([-tri_lit, -enc.entries[(i, w)][1]])
-        enc.cnf.extend(
-            CardEnc.atmost(
-                lits=[enc.entries[(i, w)][1] for i in N0 + N1 + N2],
-                bound=2,
-                top_id=enc.top_id,
-            ).clauses
+        # The counter's auxiliary variables must be fresh for each w: advance
+        # enc.top_id past them (before 2026-10-16 it was not advanced, so all 20
+        # counters shared auxiliary variables and the CNF was spuriously UNSAT).
+        atmost = CardEnc.atmost(
+            lits=[enc.entries[(i, w)][1] for i in N0 + N1 + N2],
+            bound=2,
+            top_id=enc.top_id,
         )
+        enc.top_id = max(enc.top_id, atmost.nv)
+        enc.cnf.extend(atmost.clauses)
 
     return enc.compile()
 

@@ -15,7 +15,8 @@
     "chk_exit_code": 0,
     "chk_verified": true,
     "chk_time_s": 2.813,
-    "operational_state": "PROVED"
+    "operational_state": "INVALID",
+    "invalidated_2026_10_16": "generator bug: the 20 CardEnc.atmost counters shared auxiliary variables (top_id not advanced); the DRAT core (43 clauses) uses only that sharing"
   },
   {
     "cnf_file": "conway_z3_fixed3_tr18.cnf",
@@ -33,7 +34,8 @@
     "chk_exit_code": 0,
     "chk_verified": true,
     "chk_time_s": 2.81,
-    "operational_state": "PROVED"
+    "operational_state": "INVALID",
+    "invalidated_2026_10_16": "generator bug: the 20 CardEnc.atmost counters shared auxiliary variables (top_id not advanced); the DRAT core (43 clauses) uses only that sharing"
   },
   {
     "cnf_file": "conway_z3_fixed3_tr32.cnf",
@@ -51,7 +53,8 @@
     "chk_exit_code": 0,
     "chk_verified": true,
     "chk_time_s": 2.755,
-    "operational_state": "PROVED"
+    "operational_state": "INVALID",
+    "invalidated_2026_10_16": "generator bug: the 20 CardEnc.atmost counters shared auxiliary variables (top_id not advanced); the DRAT core (43 clauses) uses only that sharing"
   },
   {
     "cnf_file": "conway_z3_fixed3_tr46.cnf",
@@ -69,7 +72,8 @@
     "chk_exit_code": 0,
     "chk_verified": true,
     "chk_time_s": 4.396,
-    "operational_state": "PROVED"
+    "operational_state": "INVALID",
+    "invalidated_2026_10_16": "CNF contains a planted contradiction ([v] and [-v]) added by the generator when t > 20; it certifies nothing about the graph"
   },
   {
     "cnf_file": "conway_z3_fixed3_tr60.cnf",
@@ -87,6 +91,7 @@
     "chk_exit_code": 0,
     "chk_verified": true,
     "chk_time_s": 4.435,
-    "operational_state": "PROVED"
+    "operational_state": "INVALID",
+    "invalidated_2026_10_16": "CNF contains a planted contradiction ([v] and [-v]) added by the generator when t > 20; it certifies nothing about the graph"
   }
 ]

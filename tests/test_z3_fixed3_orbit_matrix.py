@@ -69,6 +69,8 @@ class TestZ3Fixed3OrbitMatrixTheory(unittest.TestCase):
         Forensic audit check: verify that proofs/z3_fixed3/audit_manifest.json exists,
         is non-empty, contains all 5 spectral traces with status UNSATISFIABLE (code 20),
         drat-trim VERIFIED (code 0), and all SHA-256 hashes match files on disk.
+        Since 2026-10-16 every entry must be marked INVALID with a reason: the CNFs
+        do not encode the orbit-matrix problem (see audit_report.md, Section 4).
         """
         manifest_path = ROOT / "proofs" / "z3_fixed3" / "audit_manifest.json"
         self.assertTrue(manifest_path.exists(), "audit_manifest.json must exist")
@@ -89,7 +91,8 @@ class TestZ3Fixed3OrbitMatrixTheory(unittest.TestCase):
             self.assertEqual(entry["solver_status"], "UNSATISFIABLE")
             self.assertEqual(entry["chk_exit_code"], 0)
             self.assertTrue(entry["chk_verified"])
-            self.assertEqual(entry["operational_state"], "PROVED")
+            self.assertEqual(entry["operational_state"], "INVALID")
+            self.assertTrue(entry.get("invalidated_2026_10_16"))
 
             # Verify cryptographic SHA-256 against actual files on disk
             cnf_path = Path(entry["cnf_path"])

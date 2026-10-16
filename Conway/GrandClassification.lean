@@ -28,9 +28,9 @@
           involution_fixed: Makhnev–Minakova 2004.  order3_fixed: Behbahani–Lam
           Thm 4.14 weakened to "0 or 3 fixed points".  PENDING.
   - hZ2   (`NoInvolutionOneFixed`): open in the reviewed literature.  PENDING.
-  - hF3   (`¬ HasZ3Fixed3OrbitMatrix`): external CaDiCaL + drat-trim
-          refutations of a Python encoding under proofs/z3_fixed3/; the
-          spectral trace cuts are not derived in Lean.  EXPLORED bridge.
+  - hF3   (`¬ HasZ3Fixed3OrbitMatrix`): EXPLORED.  The DRAT certificates
+          under proofs/z3_fixed3/ are INVALID (encoding bug and planted
+          contradiction; see the correction in audit_report.md there).
   - hT6   (`NoZ3FpfT6`): the t = 6 branch (6 triangle orbits, 18 automorphism
           edges).  PENDING.  An earlier campaign (Python encoder
           scratch/avenue2_20261011/z3fpf_groupring_sat.py, profile split not

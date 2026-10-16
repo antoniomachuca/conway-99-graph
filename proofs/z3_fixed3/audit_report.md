@@ -45,3 +45,30 @@ Furthermore, row prototype bounds derived from the strongly regular equation for
 All 5 possible spectral trace branches Tr(B) in {4, 18, 32, 46, 60} have been encoded as propositional satisfiability instances and dispatched to the CaDiCaL SAT solver with DRAT proof logging. CaDiCaL solved 100% of instances to UNSATISFIABLE (exit code 20). Every resulting DRAT proof trace was independently certified by drat-trim with status VERIFIED (exit code 0).
 
 Therefore, no 35x35 orbit matrix exists for Conway's 99-graph under Z_3 with 3 fixed points. Consequently, Conway's 99-graph cannot admit an automorphism group isomorphic to Z_3 with 3 fixed points.
+
+## 4. Correction (2026-10-16): these certificates are INVALID
+
+The claim of Section 3 is false according to the current state of the repository.
+The DRAT proofs verify, but the CNFs they refute do not encode the orbit-matrix problem:
+
+- **tr04, tr18, tr32.** In `scripts/build_z3_fixed3_orbit_matrix_cnf.py` the 20 per-orbit
+  at-most-2 counters were built with `CardEnc.atmost(..., top_id=enc.top_id)` and
+  `enc.top_id` was never advanced. All 20 counters shared the same auxiliary variables.
+  `drat-trim -c` gives a 43-clause core for tr04 that uses only the shared variables
+  (`aux10021`, `aux10022`) and the "one 2 per N-row" clauses of rows 9 and 11. The
+  refutation comes from the encoding bug, not from the srg equations.
+- **tr46, tr60.** The two CNFs are byte-identical. For t > 20 the generator appends the
+  unit clauses `[v]` and `[-v]` for a fresh variable. The refutation is planted.
+- Section 3 was a fixed text in `scripts/dispatch_z3_fixed3_omarchy.py`, written
+  independently of the solver results.
+
+Hand checks (not formalized) of the constraints themselves: fixed points form a K3;
+N0, N1, N2 are 4 orbits each and W is 20 orbits; N-orbits have B_jj = 0 (lambda = 1);
+row prototypes (one 2 per N-row in W; triangle W-rows in {0,1}; non-triangle W-rows
+have exactly two 2s) follow from the row equation sum_k B_ik B_ki + B_ii = 18.
+The trace branches t = 9 and t = 16 are excluded by 231 = 1 + t (mod 3); t = 16 also
+by 12 <= 2(20 - t). Only t = 2 (Tr = 4) needs a search.
+
+The generator is fixed (top_id advanced per counter);
+`tests/test_z3_fixed3_orbit_matrix_aux_vars.py` checks this.
+State of hF3: EXPLORED (no valid certificate).

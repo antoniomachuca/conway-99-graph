@@ -106,8 +106,12 @@ hypotheses (status: COMPILED, conditional reduction; axioms [propext, Quot.sound
    fixed point, order-3 "0 or 3 fixed points").  PENDING/unformalized.
 2. `hZ2 : NoInvolutionOneFixed` — no involution with exactly one fixed point.
    PENDING.
-3. `hF3 : ¬ HasZ3Fixed3OrbitMatrix` — external SAT refutations of a Python
-   encoding (proofs/z3_fixed3/); trace cuts not derived in Lean.  EXPLORED.
+3. `hF3 : ¬ HasZ3Fixed3OrbitMatrix` — EXPLORED, no valid certificate.  The five
+   DRAT refutations under proofs/z3_fixed3/ are INVALID (2026-10-16): tr04/18/32
+   refute an encoding whose 20 at-most-2 counters shared auxiliary variables;
+   tr46/60 contain a planted contradiction.  See the correction in
+   proofs/z3_fixed3/audit_report.md.  Lesson: a DRAT `s VERIFIED` only certifies
+   the CNF; inspect the core (`drat-trim -c`) when a hard instance dies in few conflicts.
 4. (removed 2026-10-16) `Z3FpfTraceDichotomy` — fpf automorphism-edge count
    ∈ {18, 81} — is now the theorem `conway_z3_fpf_trace_dichotomy_holds`,
    PROVED (choice-free) in `Conway/Z3FpfTraceDichotomy.lean` from
