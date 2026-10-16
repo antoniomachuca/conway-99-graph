@@ -28,9 +28,12 @@
           involution_fixed: Makhnev–Minakova 2004.  order3_fixed: Behbahani–Lam
           Thm 4.14 weakened to "0 or 3 fixed points".  PENDING.
   - hZ2   (`NoInvolutionOneFixed`): open in the reviewed literature.  PENDING.
-  - hF3   (`¬ HasZ3Fixed3OrbitMatrix`): EXPLORED.  The DRAT certificates
-          under proofs/z3_fixed3/ are INVALID (encoding bug and planted
-          contradiction; see the correction in audit_report.md there).
+  - hF3   (`Z3Fixed3CnfUnsat`): the two Lean-exported fixed-3 orbit-matrix
+          CNFs `cnfFixed3 4`, `cnfFixed3 18` are unsatisfiable.  Lean side
+          PROVED (choice-free): Conway/Z3Fixed3Trace.lean (tr B ∈ {4, 18}) and
+          Conway/Z3Fixed3CNF.lean (soundness).  Refutations PENDING (runs
+          started 2026-10-16 on omarchy).  The older Python-encoder DRAT
+          certificates under proofs/z3_fixed3/ are INVALID.
   - hT6   (`Z3FpfT6CnfUnsat`): the six Lean-exported t = 6 CNFs are
           unsatisfiable.  The Lean side (normal form, exhaustive split n ≤ 5,
           CNF soundness) is PROVED (choice-free); the refutations are
@@ -53,6 +56,7 @@ import Conway.Z3Fixed3NonExistence
 import Conway.Z3FpfCNFT27
 import Conway.Z3FpfTraceDichotomy
 import Conway.Z3FpfCNFT6
+import Conway.Z3Fixed3CNF
 
 namespace Matrix99
 
@@ -84,6 +88,18 @@ theorem conway_z3_fpf_trace_dichotomy_holds : Z3FpfTraceDichotomy :=
 /-- Statement of the t = 6 branch (6 triangle orbits, 18 automorphism edges). -/
 def NoZ3FpfT6 : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
   ∃ g : Fin 99 → Fin 99, IsZ3FpfAutomorphism A g ∧ autEdgeCount A g = 18
+
+/-- H_f3: the two Lean-exported fixed-3 orbit-matrix CNFs (`lake exe
+    z3fixed3cnf`) are unsatisfiable.  External; PENDING until certified. -/
+def Z3Fixed3CnfUnsat : Prop :=
+  ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.Cnf.cnfFixed3 4).2 ∧
+  ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.Cnf.cnfFixed3 18).2
+
+/-- No fixed-3 orbit matrix, given the two CNF refutations.
+    Status: PROVED (choice-free) as an implication. -/
+theorem no_fixed3_orbit_matrix_of_cnf_unsat (h : Z3Fixed3CnfUnsat) :
+    ¬ HasZ3Fixed3OrbitMatrix :=
+  Z3Fixed3OrbitMatrix.Cnf.no_fixed3_orbit_matrix_of_cnf h.1 h.2
 
 /-- H_t6: exactly the six Lean-exported t = 6 CNFs (`lake exe z3t6cnf`) are
     unsatisfiable.  External; PENDING until certified (runs started
@@ -243,7 +259,7 @@ theorem conway_no_dihedral_group_deduction (order_G : Nat)
   every automorphism of a matrix A satisfying `ConwayAdj A` is the identity,
   conditional on the five named hypotheses documented in the module header:
   literature spectrum/fixed-point bounds (hLit), no 1-fixed-point involution
-  (hZ2), no 35x35 fixed-3 orbit matrix (hF3), the open t = 6 branch (hT6),
+  (hZ2), the two fixed-3 orbit-matrix CNF refutations (hF3), the open t = 6 branch (hT6),
   and the six externally refuted t = 27 CNFs (hT27).  The fpf trace
   dichotomy is proved (`conway_z3_fpf_trace_dichotomy_holds`).  Order 7 is refuted unconditionally in the kernel
   (`conway_no_z7_automorphism_kernel`).
@@ -251,14 +267,15 @@ theorem conway_no_dihedral_group_deduction (order_G : Nat)
 theorem conway_aut_trivial_of_hypotheses
     (hLit : ∀ (A : Matrix99 Nat), ConwayAdj A → ConwayLiteratureBounds A)
     (hZ2 : NoInvolutionOneFixed)
-    (hF3 : ¬ HasZ3Fixed3OrbitMatrix)
+    (hF3 : Z3Fixed3CnfUnsat)
     (hT6 : Z3FpfT6CnfUnsat) (hT27 : Z3FpfT27CnfUnsat)
     (A : Matrix99 Nat) (hA : ConwayAdj A) (g : Fin 99 → Fin 99)
     (hbij : Function.Bijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
     g = id := by
   have h_cauchy := conway_cauchy_prime_reduction A hA (hLit A hA)
   have h_fpf := conway_no_z3_fpf_of_hypotheses hT6 hT27
-  have h_f3 := conway_no_z3_fixed3_automorphism_of_orbit_matrix_nonexistence hF3
+  have h_f3 := conway_no_z3_fixed3_automorphism_of_orbit_matrix_nonexistence
+    (no_fixed3_orbit_matrix_of_cnf_unsat hF3)
   have h_eq : ∀ i, g i = i := fun i =>
     if hne : g i = i then hne
     else False.elim (by
@@ -272,6 +289,7 @@ theorem conway_aut_trivial_of_hypotheses
   exact funext h_eq
 
 #print axioms conway_z3_fpf_trace_dichotomy_holds
+#print axioms no_fixed3_orbit_matrix_of_cnf_unsat
 #print axioms no_z3_fpf_t6_of_cnf_unsat
 #print axioms conway_no_z3_fpf_of_hypotheses
 #print axioms conway_no_z7_deduction

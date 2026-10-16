@@ -106,12 +106,15 @@ hypotheses (status: COMPILED, conditional reduction; axioms [propext, Quot.sound
    fixed point, order-3 "0 or 3 fixed points").  PENDING/unformalized.
 2. `hZ2 : NoInvolutionOneFixed` — no involution with exactly one fixed point.
    PENDING.
-3. `hF3 : ¬ HasZ3Fixed3OrbitMatrix` — EXPLORED, no valid certificate.  The five
-   DRAT refutations under proofs/z3_fixed3/ are INVALID (2026-10-16): tr04/18/32
-   refute an encoding whose 20 at-most-2 counters shared auxiliary variables;
-   tr46/60 contain a planted contradiction.  See the correction in
-   proofs/z3_fixed3/audit_report.md.  Lesson: a DRAT `s VERIFIED` only certifies
-   the CNF; inspect the core (`drat-trim -c`) when a hard instance dies in few conflicts.
+3. `hF3 : Z3Fixed3CnfUnsat` — the Lean-exported CNFs `cnfFixed3 4` and
+   `cnfFixed3 18` (`lake exe z3fixed3cnf`) are unsatisfiable.  Lean side PROVED
+   (choice-free): `Z3Fixed3Trace.trace_cases'` (tr B ∈ {4, 18}),
+   `Cnf.cnfFixed3_sound`, `Cnf.no_fixed3_orbit_matrix_of_cnf`.  Refutations
+   PENDING: runs on omarchy under ~/conway_kit/fixed3_lean_20261016.  The older
+   DRAT certificates under proofs/z3_fixed3/ are INVALID (shared auxiliary
+   variables; planted contradiction) — see audit_report.md there.  Lesson: a
+   DRAT `s VERIFIED` only certifies the CNF; inspect the core
+   (`drat-trim -c`) when a hard instance dies in few conflicts.
 4. (removed 2026-10-16) `Z3FpfTraceDichotomy` — fpf automorphism-edge count
    ∈ {18, 81} — is now the theorem `conway_z3_fpf_trace_dichotomy_holds`,
    PROVED (choice-free) in `Conway/Z3FpfTraceDichotomy.lean` from
