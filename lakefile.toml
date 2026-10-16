@@ -12,3 +12,7 @@ root = "Main"
 [[lean_exe]]
 name = "z3t27cnf"
 root = "Z3T27Cnf"
+
+[[lean_exe]]
+name = "z3t6cnf"
+root = "Z3T6Cnf"
