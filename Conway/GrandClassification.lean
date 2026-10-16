@@ -23,14 +23,18 @@
 
   Hypotheses of the main theorem:
   - hLit  (`ConwayLiteratureBoundsNarrow A`): literature input, PENDING.
-          The former prime_order clause (p ∈ {2,3,7}) is reduced in Lean by
-          `PrimeOrbits.prime_order_cases` (p ∈ {2,3,5,7,11}, PROVED
-          choice-free), `NoOrder5.conway_no_order5` (PROVED, choice-free) and
-          `PrimeOrbits.order11_fpf` to one clause, no_order11_fpf
-          (Behbahani–Lam 2011, computer search only).
-          involution_fixed: Makhnev–Minakova 2004 Thm 1 (PENDING).
-          order3_fixed: PROVED (choice-free) by `Order3Fixed.conway_order3_fixed`.
-          Source audit: docs/hLit_source_audit.md.
+          Only involution_fixed remains (Makhnev–Minakova 2004 Thm 1).
+          The former prime_order clause (p ∈ {2,3,7}) is derived in Lean from
+          `PrimeOrbits.prime_order_cases` (p ∈ {2,3,5,7,11}),
+          `NoOrder5.conway_no_order5`, `PrimeOrbits.order11_fpf` and hP11;
+          order3_fixed by `Order3Fixed.conway_order3_fixed`.  All PROVED
+          (choice-free).  Source audit: docs/hLit_source_audit.md.
+  - hP11  (`Z11CnfUnsat`): the Lean-exported order-11 orbit-matrix CNF
+          `cnfZ11` (lake exe z11cnf) is unsatisfiable.  Lean side PROVED
+          (choice-free): Conway/Z11OrbitMatrix.lean, Conway/Z11Relabel.lean,
+          Conway/Z11CNF.lean (`no_order11_fpf_of_cnf`).  Refutation PENDING
+          (runs started 2026-10-16 on omarchy, ~/conway_kit/z11_lean_20261016).
+          Replaces the Behbahani–Lam 2011 computer-search input for p = 11.
   - hZ2   (`NoInvolutionOneFixed`): open in the reviewed literature.  PENDING.
   - hF3   (`Z3Fixed3CnfUnsat`): the two Lean-exported fixed-3 orbit-matrix
           CNFs `cnfFixed3 4`, `cnfFixed3 18` are unsatisfiable.  Lean side
@@ -64,6 +68,7 @@ import Conway.Z3Fixed3CNF
 import Conway.PrimeOrbits
 import Conway.NoOrder5
 import Conway.Order3Fixed
+import Conway.Z11CNF
 
 namespace Matrix99
 
@@ -99,19 +104,21 @@ def NoZ3FpfT6 : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
 /-- Narrowed literature input (hLit).  Orders other than 2, 3, 5, 7, 11 are
     excluded in Lean (`PrimeOrbits.prime_order_cases`), order 5 by
     `NoOrder5.conway_no_order5`, order 7 by `conway_no_z7_automorphism_kernel`,
-    and order 11 is fixed-point-free (`PrimeOrbits.order11_fpf`); order-3
-    automorphisms have 0 or 3 fixed points (`Order3Fixed.conway_order3_fixed`).
-    What remains is stated here. -/
+    order 11 by `PrimeOrbits.order11_fpf` + `no_order11_fpf_of_cnf` (given
+    hP11); order-3 automorphisms have 0 or 3 fixed points
+    (`Order3Fixed.conway_order3_fixed`).  Only involution_fixed remains. -/
 structure ConwayLiteratureBoundsNarrow (A : Matrix99 Nat) : Prop where
-  no_order11_fpf : ∀ (h : Fin 99 → Fin 99), Function.Bijective h →
-    (∀ i j, A (h i) (h j) = A i j) → h^[11] = id → (∀ i, h i ≠ i) → False
   involution_fixed : ∀ (h : Fin 99 → Fin 99), Function.Bijective h → (∀ i j, A (h i) (h j) = A i j) →
     h^[2] = id → (∃ i, h i ≠ i) → HasExactlyOneFixedPoint h
 
-/-- The narrowed input implies the original `ConwayLiteratureBounds`.
+/-- H_p11: the Lean-exported order-11 orbit-matrix CNF is unsatisfiable.
+    External; PENDING until certified. -/
+def Z11CnfUnsat : Prop := ¬ ConwayCNF.Satisfiable Z11OrbitMatrix.Cnf.cnfZ11.2
+
+/-- The narrowed input (plus hP11) implies the original `ConwayLiteratureBounds`.
     Status: PROVED (choice-free) as an implication. -/
 theorem literatureBounds_of_narrow {A : Matrix99 Nat} (hA : ConwayAdj A)
-    (hN : ConwayLiteratureBoundsNarrow A) : ConwayLiteratureBounds A where
+    (hP11 : Z11CnfUnsat) (hN : ConwayLiteratureBoundsNarrow A) : ConwayLiteratureBounds A where
   prime_order := fun g p hp hbij hiso hord hnt => by
     rcases PrimeOrbits.prime_order_cases hA hbij hiso hp hord hnt with h2 | h3 | h5 | h7 | h11
     · exact Or.inl h2
@@ -120,7 +127,7 @@ theorem literatureBounds_of_narrow {A : Matrix99 Nat} (hA : ConwayAdj A)
       exact (NoOrder5.conway_no_order5 hA g hbij hiso hord hnt).elim
     · exact Or.inr (Or.inr h7)
     · subst h11
-      exact (hN.no_order11_fpf g hbij hiso hord (PrimeOrbits.order11_fpf hA hiso hord hnt)).elim
+      exact (no_order11_fpf_of_cnf hP11 hA g hbij hiso hord (PrimeOrbits.order11_fpf hA hiso hord hnt)).elim
   involution_fixed := hN.involution_fixed
   order3_fixed := fun h hb hi h3 hnt => Order3Fixed.conway_order3_fixed hA h hb hi h3 hnt
 
@@ -302,12 +309,13 @@ theorem conway_no_dihedral_group_deduction (order_G : Nat)
 theorem conway_aut_trivial_of_hypotheses
     (hLit : ∀ (A : Matrix99 Nat), ConwayAdj A → ConwayLiteratureBoundsNarrow A)
     (hZ2 : NoInvolutionOneFixed)
+    (hP11 : Z11CnfUnsat)
     (hF3 : Z3Fixed3CnfUnsat)
     (hT6 : Z3FpfT6CnfUnsat) (hT27 : Z3FpfT27CnfUnsat)
     (A : Matrix99 Nat) (hA : ConwayAdj A) (g : Fin 99 → Fin 99)
     (hbij : Function.Bijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
     g = id := by
-  have h_cauchy := conway_cauchy_prime_reduction A hA (literatureBounds_of_narrow hA (hLit A hA))
+  have h_cauchy := conway_cauchy_prime_reduction A hA (literatureBounds_of_narrow hA hP11 (hLit A hA))
   have h_fpf := conway_no_z3_fpf_of_hypotheses hT6 hT27
   have h_f3 := conway_no_z3_fixed3_automorphism_of_orbit_matrix_nonexistence
     (no_fixed3_orbit_matrix_of_cnf_unsat hF3)
@@ -325,6 +333,7 @@ theorem conway_aut_trivial_of_hypotheses
 
 #print axioms conway_z3_fpf_trace_dichotomy_holds
 #print axioms literatureBounds_of_narrow
+#print axioms no_order11_fpf_of_cnf
 #print axioms no_fixed3_orbit_matrix_of_cnf_unsat
 #print axioms no_z3_fpf_t6_of_cnf_unsat
 #print axioms conway_no_z3_fpf_of_hypotheses
