@@ -25,9 +25,9 @@
   - hLit  (`ConwayLiteratureBoundsNarrow A`): literature input, PENDING.
           The former prime_order clause (p ∈ {2,3,7}) is reduced in Lean by
           `PrimeOrbits.prime_order_cases` (p ∈ {2,3,5,7,11}, PROVED
-          choice-free) and `PrimeOrbits.order11_fpf` to two clauses:
-          no_order5 (Makhnev–Minakova 2004 Prop. 1 + Lemma 8) and no_order11
-          for fixed-point-free g (Behbahani–Lam 2011, computer search only).
+          choice-free), `NoOrder5.conway_no_order5` (PROVED, choice-free) and
+          `PrimeOrbits.order11_fpf` to one clause, no_order11_fpf
+          (Behbahani–Lam 2011, computer search only).
           involution_fixed and order3_fixed: Makhnev–Minakova 2004 Thm 1.
           Source audit: docs/hLit_source_audit.md.
   - hZ2   (`NoInvolutionOneFixed`): open in the reviewed literature.  PENDING.
@@ -61,6 +61,7 @@ import Conway.Z3FpfTraceDichotomy
 import Conway.Z3FpfCNFT6
 import Conway.Z3Fixed3CNF
 import Conway.PrimeOrbits
+import Conway.NoOrder5
 
 namespace Matrix99
 
@@ -94,12 +95,11 @@ def NoZ3FpfT6 : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
   ∃ g : Fin 99 → Fin 99, IsZ3FpfAutomorphism A g ∧ autEdgeCount A g = 18
 
 /-- Narrowed literature input (hLit).  Orders other than 2, 3, 5, 7, 11 are
-    excluded in Lean (`PrimeOrbits.prime_order_cases`), order 7 by
-    `conway_no_z7_automorphism_kernel`, and order 11 is fixed-point-free
-    (`PrimeOrbits.order11_fpf`); what remains is stated here. -/
+    excluded in Lean (`PrimeOrbits.prime_order_cases`), order 5 by
+    `NoOrder5.conway_no_order5`, order 7 by `conway_no_z7_automorphism_kernel`,
+    and order 11 is fixed-point-free (`PrimeOrbits.order11_fpf`); what remains
+    is stated here. -/
 structure ConwayLiteratureBoundsNarrow (A : Matrix99 Nat) : Prop where
-  no_order5 : ∀ (h : Fin 99 → Fin 99), Function.Bijective h → (∀ i j, A (h i) (h j) = A i j) →
-    h^[5] = id → (∃ i, h i ≠ i) → False
   no_order11_fpf : ∀ (h : Fin 99 → Fin 99), Function.Bijective h →
     (∀ i j, A (h i) (h j) = A i j) → h^[11] = id → (∀ i, h i ≠ i) → False
   involution_fixed : ∀ (h : Fin 99 → Fin 99), Function.Bijective h → (∀ i j, A (h i) (h j) = A i j) →
@@ -116,7 +116,7 @@ theorem literatureBounds_of_narrow {A : Matrix99 Nat} (hA : ConwayAdj A)
     · exact Or.inl h2
     · exact Or.inr (Or.inl h3)
     · subst h5
-      exact (hN.no_order5 g hbij hiso hord hnt).elim
+      exact (NoOrder5.conway_no_order5 hA g hbij hiso hord hnt).elim
     · exact Or.inr (Or.inr h7)
     · subst h11
       exact (hN.no_order11_fpf g hbij hiso hord (PrimeOrbits.order11_fpf hA hiso hord hnt)).elim
