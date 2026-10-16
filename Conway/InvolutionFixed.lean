@@ -129,7 +129,7 @@ section phi
 variable {A : Matrix99 Nat} {t : Fin 99 → Fin 99}
 
 theorem aut_edge_phi_one (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j)
-    (h2 : t^[2] = id) {x : Fin 99} (hx : t x ≠ x) (he : A x (t x) = 1) :
+    (h2 : t^[2] = id) {x : Fin 99} (_hx : t x ≠ x) (he : A x (t x) = 1) :
     fixedNbrs A t x = 1 := by
   have hle := fixed_nbr_le_common hA hiso x
   have hc := common_sum_adj hA he
@@ -945,7 +945,7 @@ theorem mult (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^
   omega
 
 /-- Fixed neighbours of a fixed vertex v with D v = 2 are exactly its two known ones. -/
-theorem two_nbrs (hA : ConwayAdj A) {v p q : Fin 99} (hD : fixedNbrs A t v = 2) (hpq : p ≠ q)
+theorem two_nbrs {v p q : Fin 99} (hD : fixedNbrs A t v = 2) (hpq : p ≠ q)
     (hp : t p = p) (hq : t q = q) (hvp : A v p = 1) (hvq : A v q = 1) :
     ∀ d, t d = d → A v d = 1 → d = p ∨ d = q := by
   intro d hd hvd
@@ -981,9 +981,9 @@ theorem five_all_two_false (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A
   have hne_ab : a ≠ b := Order3Fixed.ne_of_adj hA hab
   have hne_am : a ≠ cn A a b := Order3Fixed.ne_of_adj hA ham
   have hne_bm : b ≠ cn A a b := fun e => Order3Fixed.ne_of_adj hA hmb e.symm
-  have nA := two_nbrs (t := t) hA (hall a ha) hne_bm hb hm hab ham
-  have nB := two_nbrs (t := t) hA (hall b hb) hne_am ha hm (symm_adj hA hab) (symm_adj hA hmb)
-  have nM := two_nbrs (t := t) hA (hall (cn A a b) hm) hne_ab ha hb (symm_adj hA ham) hmb
+  have nA := two_nbrs (t := t) (A := A) (hall a ha) hne_bm hb hm hab ham
+  have nB := two_nbrs (t := t) (A := A) (hall b hb) hne_am ha hm (symm_adj hA hab) (symm_adj hA hmb)
+  have nM := two_nbrs (t := t) (A := A) (hall (cn A a b) hm) hne_ab ha hb (symm_adj hA ham) hmb
   -- a fourth fixed vertex x
   have hpt : ∀ x, (if t x = x then (1 : Nat) else 0) =
       (if x = a then 1 else 0) + (if x = b then 1 else 0) + (if x = cn A a b then 1 else 0) +
@@ -1121,6 +1121,205 @@ theorem window_unique (u v a0 : Nat)
   rcases hu with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega
 
+theorem win_nine {v : Nat} (hv : v = 0 ∨ v = 2 ∨ v = 4 ∨ v = 6 ∨ v = 8 ∨ v = 10 ∨ v = 12)
+    (hw1 : v * v + 2 ≤ 2 * 9) (hw2 : 2 * 9 + v ≤ v * v + 16) : v = 2 ∨ v = 4 := by
+  rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact absurd hw2 (by decide)
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+  · exact absurd hw1 (by decide)
+  · exact absurd hw1 (by decide)
+  · exact absurd hw1 (by decide)
+  · exact absurd hw1 (by decide)
+
+theorem win_small {v a0 : Nat} (hv : v = 0 ∨ v = 2 ∨ v = 4 ∨ v = 6 ∨ v = 8 ∨ v = 10 ∨ v = 12)
+    (hw1 : v * v + 2 ≤ 2 * a0) (hle : a0 ≤ 8) : v = 0 ∨ v = 2 := by
+  rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+  all_goals
+    exfalso
+    omega
+
+/-! ## Assembly -/
+
+section assemble
+variable {A : Matrix99 Nat} {t : Fin 99 → Fin 99}
+
+/-- Number of fixed vertices b with D b = v. -/
+def cnt (A : Matrix99 Nat) (t : Fin 99 → Fin 99) (v : Nat) : Nat :=
+  sumFin (fun b => if t b = b ∧ fixedNbrs A t b = v then (1 : Nat) else 0)
+
+/-- A value taken by D on Ω is taken at least D + 1 times. -/
+theorem cnt_gap (hA : ConwayAdj A) (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^[2] = id)
+    (v : Nat) : cnt A t v = 0 ∨ v + 1 ≤ cnt A t v := by
+  if h0 : cnt A t v = 0 then
+    exact Or.inl h0
+  else
+    right
+    obtain ⟨b, hb1⟩ := NoOrder5.exists_pos
+      (f := fun b => if t b = b ∧ fixedNbrs A t b = v then (1 : Nat) else 0)
+      (Nat.pos_of_ne_zero h0)
+    have hb : t b = b ∧ fixedNbrs A t b = v := by
+      if c : t b = b ∧ fixedNbrs A t b = v then
+        exact c
+      else
+        rw [if_neg c] at hb1
+        exact absurd hb1 (by decide)
+    have hm := mult hA hiso h2 hb.1
+    rw [hb.2] at hm
+    exact hm
+
+theorem sum_const (f : Nat → Nat) {v : Nat} (h : ∀ b, t b = b → fixedNbrs A t b = v) :
+    sumFin (fun b => if t b = b then f (fixedNbrs A t b) else 0) = f v * alpha0 t := by
+  have hpt : ∀ b, (if t b = b then f (fixedNbrs A t b) else 0) =
+      f v * (if t b = b then (1 : Nat) else 0) := by
+    intro b
+    if hb : t b = b then
+      rw [if_pos hb, if_pos hb, h b hb, Nat.mul_one]
+    else
+      rw [if_neg hb, if_neg hb, Nat.mul_zero]
+  rw [sumFin_congr hpt, sumFin_mul_left]
+  rfl
+
+theorem split_two (f : Nat → Nat) {u v : Nat} (huv : u ≠ v)
+    (h : ∀ b, t b = b → fixedNbrs A t b = u ∨ fixedNbrs A t b = v) :
+    sumFin (fun b => if t b = b then f (fixedNbrs A t b) else 0) =
+      f u * cnt A t u + f v * cnt A t v := by
+  have hpt : ∀ b, (if t b = b then f (fixedNbrs A t b) else 0) =
+      f u * (if t b = b ∧ fixedNbrs A t b = u then (1 : Nat) else 0) +
+      f v * (if t b = b ∧ fixedNbrs A t b = v then (1 : Nat) else 0) := by
+    intro b
+    if hb : t b = b then
+      rw [if_pos hb]
+      rcases h b hb with e | e
+      · have hn : ¬ (t b = b ∧ fixedNbrs A t b = v) := fun c => huv (e.symm.trans c.2)
+        rw [if_pos ⟨hb, e⟩, if_neg hn, e, Nat.mul_one, Nat.mul_zero, Nat.add_zero]
+      · have hn : ¬ (t b = b ∧ fixedNbrs A t b = u) := fun c => huv (c.2.symm.trans e)
+        rw [if_neg hn, if_pos ⟨hb, e⟩, e, Nat.mul_one, Nat.mul_zero, Nat.zero_add]
+    else
+      have hn1 : ¬ (t b = b ∧ fixedNbrs A t b = u) := fun c => hb c.1
+      have hn2 : ¬ (t b = b ∧ fixedNbrs A t b = v) := fun c => hb c.1
+      rw [if_neg hb, if_neg hn1, if_neg hn2, Nat.mul_zero, Nat.mul_zero]
+  unfold cnt
+  rw [sumFin_congr hpt, sumFin_add, sumFin_mul_left, sumFin_mul_left]
+
+theorem one_fixed_of_alpha0 (h1 : alpha0 t = 1) : HasExactlyOneFixedPoint t := by
+  have h1' : sumFin (fun x => if t x = x then (1 : Nat) else 0) = 1 := h1
+  obtain ⟨x, hx1⟩ := NoOrder5.exists_pos (f := fun x => if t x = x then (1 : Nat) else 0)
+    (Nat.le_of_eq h1'.symm)
+  have hx : t x = x := by
+    if e : t x = x then
+      exact e
+    else
+      rw [if_neg e] at hx1
+      exact absurd hx1 (by decide)
+  refine ⟨x, hx, ?_⟩
+  intro i hi
+  if e : i = x then
+    exact e
+  else
+    exfalso
+    have hge := sum_ge_two (fun x => if t x = x then (1 : Nat) else 0) e
+      (by show 1 ≤ (if t i = i then (1 : Nat) else 0); rw [if_pos hi]; exact Nat.le_refl 1)
+      (by show 1 ≤ (if t x = x then (1 : Nat) else 0); rw [if_pos hx]; exact Nat.le_refl 1)
+    omega
+
+/-- A nontrivial involutory automorphism has exactly one fixed vertex: α₀ = 1. -/
+theorem alpha0_eq_one (hA : ConwayAdj A) (hbij : Function.Bijective t)
+    (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^[2] = id) (hnt : ∃ i, t i ≠ i) :
+    alpha0 t = 1 := by
+  obtain ⟨K, hK⟩ := fixed_count_eq (g := t) isPrime_two h2
+  have hK' : 99 = alpha0 t + 2 * K := hK
+  have hodd : alpha0 t % 2 = 1 := by omega
+  obtain ⟨a, ha1⟩ := NoOrder5.exists_pos (f := fun x => if t x = x then (1 : Nat) else 0)
+    (show 1 ≤ alpha0 t by omega)
+  have ha : t a = a := by
+    if e : t a = a then
+      exact e
+    else
+      rw [if_neg e] at ha1
+      exact absurd ha1 (by decide)
+  have hE1 := edge_count hA hiso
+  have hPV := pv_sum hA hiso h2
+  have hE3 := count_le A t
+  have hchar : (nI A t 1 + 4 * alpha0 t) % 7 = 4 := by
+    have hc := CharInt.char_integrality hA t hbij hiso
+    rw [alpha1_eq hA hiso h2] at hc
+    exact hc
+  have hwin : ∀ b, t b = b → fixedNbrs A t b * fixedNbrs A t b + 2 ≤ 2 * alpha0 t ∧
+      2 * alpha0 t + fixedNbrs A t b ≤ fixedNbrs A t b * fixedNbrs A t b + 16 := by
+    intro b hb
+    obtain ⟨p1, p2⟩ := per_vertex hA hiso h2 hb
+    constructor <;> omega
+  if hbig : 10 ≤ alpha0 t then
+    exfalso
+    have hall : ∀ b, t b = b → fixedNbrs A t b = fixedNbrs A t a := fun b hb =>
+      window_unique _ _ _ (deg_cases hA hiso h2 hnt hb) (deg_cases hA hiso h2 hnt ha)
+        (hwin b hb).1 (hwin b hb).2 (hwin a ha).1 (hwin a ha).2 hbig
+    have hS1 : sumFin (fun b => if t b = b then fixedNbrs A t b else 0) =
+        fixedNbrs A t a * alpha0 t := sum_const (fun d => d) hall
+    have hS2 : sumFin (fun b => if t b = b then fixedNbrs A t b * fixedNbrs A t b else 0) =
+        fixedNbrs A t a * fixedNbrs A t a * alpha0 t := sum_const (fun d => d * d) hall
+    exact arith_big _ _ _ _ _ _ hodd hbig (deg_cases hA hiso h2 hnt ha) (hwin a ha).1
+      (hwin a ha).2 hS1 hS2 hE1 hPV hE3 hchar
+  else if h9 : alpha0 t = 9 then
+    exfalso
+    have h24 : ∀ b, t b = b → fixedNbrs A t b = 2 ∨ fixedNbrs A t b = 4 := by
+      intro b hb
+      have hw := hwin b hb
+      rw [h9] at hw
+      exact win_nine (deg_cases hA hiso h2 hnt hb) hw.1 hw.2
+    have hc : alpha0 t = 1 * cnt A t 2 + 1 * cnt A t 4 :=
+      split_two (fun _ => 1) (by decide) h24
+    have hS1 : sumFin (fun b => if t b = b then fixedNbrs A t b else 0) =
+        2 * cnt A t 2 + 4 * cnt A t 4 := split_two (fun d => d) (by decide) h24
+    have hS2 : sumFin (fun b => if t b = b then fixedNbrs A t b * fixedNbrs A t b else 0) =
+        2 * 2 * cnt A t 2 + 4 * 4 * cnt A t 4 := split_two (fun d => d * d) (by decide) h24
+    have hC2 : cnt A t 2 = 0 ∨ 3 ≤ cnt A t 2 := cnt_gap hA hiso h2 2
+    have hC4 : cnt A t 4 = 0 ∨ 5 ≤ cnt A t 4 := cnt_gap hA hiso h2 4
+    rw [h9] at hE1 hPV hchar
+    exact arith_nine _ _ _ _ (cnt A t 2) (cnt A t 4) (by omega) hS1 (by omega) hC2 hC4
+      hE1 hPV hchar
+  else
+    have hle : alpha0 t ≤ 8 := by omega
+    have h02 : ∀ b, t b = b → fixedNbrs A t b = 0 ∨ fixedNbrs A t b = 2 := fun b hb =>
+      win_small (deg_cases hA hiso h2 hnt hb) (hwin b hb).1 hle
+    have hc : alpha0 t = 1 * cnt A t 0 + 1 * cnt A t 2 :=
+      split_two (fun _ => 1) (by decide) h02
+    have hS1 : sumFin (fun b => if t b = b then fixedNbrs A t b else 0) =
+        0 * cnt A t 0 + 2 * cnt A t 2 := split_two (fun d => d) (by decide) h02
+    have hS2 : sumFin (fun b => if t b = b then fixedNbrs A t b * fixedNbrs A t b else 0) =
+        0 * 0 * cnt A t 0 + 2 * 2 * cnt A t 2 := split_two (fun d => d * d) (by decide) h02
+    have hC : cnt A t 2 = 0 ∨ 3 ≤ cnt A t 2 := cnt_gap hA hiso h2 2
+    have hres := arith_small (alpha0 t) (nI A t 1) (nI A t 2)
+      (sumFin (fun b => if t b = b then fixedNbrs A t b else 0)) (cnt A t 2) hodd hle
+      (by omega) (by omega) hC hE1 (by omega) hchar
+    rcases hres with h1 | ⟨h5, hc5⟩
+    · exact h1
+    · exfalso
+      have hall : ∀ b, t b = b → fixedNbrs A t b = 2 := by
+        intro b hb
+        rcases h02 b hb with e | e
+        · have hm : 0 + 1 ≤ cnt A t 0 := by
+            have hm0 := mult hA hiso h2 hb
+            rw [e] at hm0
+            exact hm0
+          exfalso
+          omega
+        · exact e
+      exact five_all_two_false hA hiso h5 hall
+
+end assemble
+
+/-- **Involution clause of hLit** (Makhnev–Minakova 2004, Thm 1(1)): a nontrivial involutory
+automorphism of a Conway 99-graph has exactly one fixed vertex. -/
+theorem conway_involution_fixed {A : Matrix99 Nat} (hA : ConwayAdj A) (t : Fin 99 → Fin 99)
+    (hbij : Function.Bijective t) (hiso : ∀ i j, A (t i) (t j) = A i j)
+    (h2 : t^[2] = id) (hnt : ∃ i, t i ≠ i) : HasExactlyOneFixedPoint t :=
+  one_fixed_of_alpha0 (alpha0_eq_one hA hbij hiso h2 hnt)
+
+#print axioms conway_involution_fixed
 #print axioms R_total
 #print axioms pv_sum
 #print axioms mult
