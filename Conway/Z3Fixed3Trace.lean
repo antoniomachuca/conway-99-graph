@@ -10,6 +10,14 @@
   * `trace_mod7`: tr B ≡ 4 (mod 7).  With N = diag(n), the matrix
     Y = B + 4 I + 3 J N satisfies Y² = 7 (B + 4 I + 143 J N), so it is
     square-zero mod 7 (`SquareZero.sqzero_trace`), and tr Y = tr B + 437.
+  * `trace_le_40`: each fixed point has 4 neighbour orbits (pairwise disjoint,
+    no internal edge), so tr B ≤ 2 * 20.  With parity: `trace_cases`
+    tr B ∈ {4, 18, 32}.
+  * `trace_le_28`: every neighbour-orbit row has exactly one off-diagonal 2,
+    lying in a column with no fixed neighbour; a non-triangle W-row has at most
+    two 2s and a triangle W-row none.  Double counting: 12 ≤ 40 - tr B.
+    `trace_cases'`: tr B ∈ {4, 18}.  The branches 4 and 18 remain open
+    (hF3 is EXPLORED).
 
   Status: PROVED if `#print axioms` below lists only [propext, Quot.sound].
 -/
@@ -459,12 +467,376 @@ theorem trace_cases :
 
 end nbhd
 
+/-! ## Counting the 2-entries: tr B ≤ 28, hence tr B ∈ {4, 18} -/
+
+section twos
+open Z3FpfOrbitMatrix (sumFin_le sumFin_elem_le)
+
+/-- Number of fixed points adjacent to the orbit `j` (0 or 1 for size-3 orbits). -/
+def nb (j : Fin 35) : Nat := adj3 M 0 j + adj3 M 1 j + adj3 M 2 j
+
+theorem adj3_le_one (a j : Fin 35) : adj3 M a j ≤ 1 := by
+  unfold adj3
+  if h : M.B a j = 3 then
+    rw [if_pos h]
+    exact Nat.le_refl 1
+  else
+    rw [if_neg h]
+    exact Nat.zero_le 1
+
+/-- For a fixed point `b` and a size-3 orbit `j`: B j b = [B b j = 3]. -/
+theorem fixed_col_eq {b j : Fin 35} (hb : b.val < 3) (hj : ¬ j.val < 3) :
+    M.B j b = adj3 M b j := by
+  have h := fixed_row_mul3 M hb hj
+  unfold adj3
+  rcases fixed_entry M hb hj with h0 | h3
+  · rw [h0] at h ⊢
+    rw [if_neg (by decide)]
+    omega
+  · rw [h3, if_pos rfl]
+    rw [h3] at h
+    omega
+
+theorem nb_le_one {j : Fin 35} (hj : ¬ j.val < 3) : nb M j ≤ 1 := by
+  unfold nb adj3
+  if h0 : M.B 0 j = 3 then
+    have n1 : ¬ M.B 1 j = 3 := fun h1 => nbr_disjoint M (by decide) (by decide) (by decide) hj h0 h1
+    have n2 : ¬ M.B 2 j = 3 := fun h2 => nbr_disjoint M (by decide) (by decide) (by decide) hj h0 h2
+    rw [if_pos h0, if_neg n1, if_neg n2]
+    omega
+  else if h1 : M.B 1 j = 3 then
+    have n2 : ¬ M.B 2 j = 3 := fun h2 => nbr_disjoint M (by decide) (by decide) (by decide) hj h1 h2
+    rw [if_neg h0, if_pos h1, if_neg n2]
+    omega
+  else
+    rw [if_neg h0, if_neg h1]
+    if h2 : M.B 2 j = 3 then
+      rw [if_pos h2]
+      omega
+    else
+      rw [if_neg h2]
+      omega
+
+theorem sym3 {j k : Fin 35} (hj : ¬ j.val < 3) (hk : ¬ k.val < 3) : M.B k j = M.B j k := by
+  have h := M.degree_symmetry j k
+  rw [size_orbit hj, size_orbit hk] at h
+  omega
+
+theorem adj3_sq (a j : Fin 35) : adj3 M a j * (3 * adj3 M a j) = 3 * adj3 M a j := by
+  have h := adj3_le_one M a j
+  have : adj3 M a j = 0 ∨ adj3 M a j = 1 := by omega
+  rcases this with e | e <;> rw [e]
+
+/-- Row sum split: tail of row `j` plus nb = 14. -/
+theorem row_tail {j : Fin 35} (hj : ¬ j.val < 3) : tail (fun k => M.B j k) + nb M j = 14 := by
+  have hr := row_sf M j
+  rw [split3] at hr
+  rw [fixed_col_eq M (by decide) hj, fixed_col_eq M (by decide) hj,
+    fixed_col_eq M (by decide) hj] at hr
+  dsimp only [tail, nb]
+  omega
+
+/-- Diagonal quotient equation: tail of squares + 3 nb + B j j = 18. -/
+theorem sq_tail {j : Fin 35} (hj : ¬ j.val < 3) :
+    tail (fun k => M.B j k * M.B j k) + 3 * nb M j + M.B j j = 18 := by
+  have hs := srg_sf M j j
+  rw [split3] at hs
+  have hd : delta35 j j = 1 := by unfold delta35; rw [if_pos rfl]
+  rw [hd, size_orbit hj] at hs
+  have e : ∀ b : Fin 35, b.val < 3 → M.B j b * M.B b j = 3 * adj3 M b j := by
+    intro b hb
+    rw [fixed_col_eq M hb hj, fixed_row_mul3 M hb hj, fixed_col_eq M hb hj]
+    exact adj3_sq M b j
+  rw [e 0 (by decide), e 1 (by decide), e 2 (by decide)] at hs
+  have ht : sumFin (fun k => if k.val < 3 then 0 else M.B j k * M.B k j) =
+      tail (fun k => M.B j k * M.B j k) := by
+    dsimp only [tail]
+    apply sumFin_congr
+    intro k
+    if hk : k.val < 3 then rw [if_pos hk, if_pos hk]
+    else rw [if_neg hk, if_neg hk, sym3 M hj hk]
+  rw [ht] at hs
+  unfold nb
+  omega
+
+/-- Off-diagonal 2-entries between size-3 orbits. -/
+def two (j k : Fin 35) : Nat :=
+  if ¬ j.val < 3 ∧ ¬ k.val < 3 ∧ j ≠ k ∧ M.B j k = 2 then 1 else 0
+
+def c2 (j : Fin 35) : Nat := sumFin (fun k => two M j k)
+
+def c3 (j : Fin 35) : Nat := tail (fun k => if M.B j k = 3 then 1 else 0)
+
+theorem two_symm (j k : Fin 35) : two M j k = two M k j := by
+  unfold two
+  if hj : j.val < 3 then
+    rw [if_neg (fun h => h.1 hj), if_neg (fun h => h.2.1 hj)]
+  else if hk : k.val < 3 then
+    rw [if_neg (fun h => h.2.1 hk), if_neg (fun h => h.1 hk)]
+  else
+    rw [sym3 M hj hk]
+    if hjk : j = k then
+      rw [if_neg (fun h => h.2.2.1 hjk), if_neg (fun h => h.2.2.1 hjk.symm)]
+    else if h2 : M.B j k = 2 then
+      rw [if_pos ⟨hj, hk, hjk, h2⟩, if_pos ⟨hk, hj, fun e => hjk e.symm, h2⟩]
+    else
+      rw [if_neg (fun h => h2 h.2.2.2), if_neg (fun h => h2 h.2.2.2)]
+
+theorem sq_point (b : Nat) (hb : b ≤ 3) :
+    b * b = b + 2 * (if b = 2 then 1 else 0) + 6 * (if b = 3 then 1 else 0) := by
+  have : b = 0 ∨ b = 1 ∨ b = 2 ∨ b = 3 := by omega
+  rcases this with rfl | rfl | rfl | rfl <;> rfl
+
+/-- (A): c2 j + 3 c3 j + nb j + B j j = 2 for a size-3 orbit. -/
+theorem row_twos {j : Fin 35} (hj : ¬ j.val < 3) :
+    c2 M j + 3 * c3 M j + nb M j + M.B j j = 2 := by
+  have hsq := sq_tail M hj
+  have hrow := row_tail M hj
+  have hpt : ∀ k : Fin 35, (if k.val < 3 then 0 else M.B j k * M.B j k) =
+      (if k.val < 3 then 0 else M.B j k) +
+        2 * (if k.val < 3 then 0 else (if M.B j k = 2 then 1 else 0)) +
+        6 * (if k.val < 3 then 0 else (if M.B j k = 3 then 1 else 0)) := by
+    intro k
+    if hk : k.val < 3 then rw [if_pos hk, if_pos hk, if_pos hk, if_pos hk]
+    else
+      rw [if_neg hk, if_neg hk, if_neg hk, if_neg hk]
+      have hb := M.entry_bound j k
+      rw [size_orbit hk] at hb
+      exact sq_point _ hb
+  have hsq' := hsq
+  dsimp only [tail] at hsq'
+  rw [sumFin_congr hpt, sumFin_add, sumFin_add, sumFin_mul_left, sumFin_mul_left] at hsq'
+  -- 2-entries on the tail = off-diagonal ones + the diagonal one
+  have h2 : sumFin (fun k : Fin 35 => if k.val < 3 then 0 else (if M.B j k = 2 then 1 else 0)) =
+      c2 M j + (if M.B j j = 2 then 1 else 0) := by
+    have hp2 : ∀ k : Fin 35, (if k.val < 3 then 0 else (if M.B j k = 2 then 1 else 0)) =
+        two M j k + (if k = j then (if M.B j k = 2 then 1 else 0) else 0) := by
+      intro k
+      unfold two
+      if hk : k.val < 3 then
+        have hc : ¬ (¬ j.val < 3 ∧ ¬ k.val < 3 ∧ j ≠ k ∧ M.B j k = 2) := fun h => h.2.1 hk
+        have hkj : ¬ k = j := fun e => hj (by rw [← e]; exact hk)
+        rw [if_pos hk, if_neg hc, if_neg hkj]
+      else if hkj : k = j then
+        subst hkj
+        have hc : ¬ (¬ k.val < 3 ∧ ¬ k.val < 3 ∧ k ≠ k ∧ M.B k k = 2) := fun h => h.2.2.1 rfl
+        rw [if_neg hk, if_neg hc, if_pos rfl, Nat.zero_add]
+      else
+        rw [if_neg hk, if_neg hkj, Nat.add_zero]
+        if h22 : M.B j k = 2 then
+          rw [if_pos h22, if_pos ⟨hj, hk, fun e => hkj e.symm, h22⟩]
+        else
+          rw [if_neg h22, if_neg (fun h => h22 h.2.2.2)]
+    rw [sumFin_congr hp2, sumFin_add]
+    unfold c2
+    rw [Z3FpfOrbitMatrix.sumFin_eq_single j (fun k => if M.B j k = 2 then 1 else 0)]
+  rw [h2] at hsq'
+  have hjj : 2 * (if M.B j j = 2 then 1 else 0) = M.B j j := by
+    have hp := M.diag_parity j
+    have hb := M.entry_bound j j
+    rw [size_orbit hj] at hb
+    if h : M.B j j = 2 then rw [if_pos h, h] else
+      rw [if_neg h]
+      omega
+  dsimp only [tail] at hrow
+  dsimp only [c3, tail]
+  omega
+
+/-- (B): for a size-3 orbit `j` and a fixed point `b`. -/
+theorem fixed_col_count {j b : Fin 35} (hj : ¬ j.val < 3) (hb : b.val < 3) :
+    tail (fun k => M.B j k * adj3 M b k) + nb M j = 2 := by
+  have hs := srg_sf M j b
+  rw [split3, delta35_ne (fun e : j = b => hj (by rw [e]; exact hb)), size_fixed hb] at hs
+  have htail : sumFin (fun k => if k.val < 3 then 0 else M.B j k * M.B k b) =
+      tail (fun k => M.B j k * adj3 M b k) := by
+    dsimp only [tail]
+    apply sumFin_congr
+    intro k
+    if hk : k.val < 3 then rw [if_pos hk, if_pos hk]
+    else rw [if_neg hk, if_neg hk, fixed_col_eq M hb hk]
+  rw [htail, fixed_col_eq M (by decide) hj, fixed_col_eq M (by decide) hj,
+    fixed_col_eq M (by decide) hj, fixed_col_eq M hb hj] at hs
+  unfold nb
+  rcases fixed_cases b hb with rfl | rfl | rfl
+  · rw [M.diag_fixed 0 (by decide), fixed_adj M (by decide) (by decide) (by decide),
+      fixed_adj M (by decide) (by decide) (by decide)] at hs
+    omega
+  · rw [M.diag_fixed 1 (by decide), fixed_adj M (by decide) (by decide) (by decide),
+      fixed_adj M (by decide) (by decide) (by decide)] at hs
+    omega
+  · rw [M.diag_fixed 2 (by decide), fixed_adj M (by decide) (by decide) (by decide),
+      fixed_adj M (by decide) (by decide) (by decide)] at hs
+    omega
+
+/-- The 2-entry of a neighbour orbit lies in a column with no fixed neighbour. -/
+theorem nrow_two_in_W {j k : Fin 35} (hj : ¬ j.val < 3) (hnj : nb M j = 1)
+    (hk : ¬ k.val < 3) (h2 : M.B j k = 2) : nb M k = 0 := by
+  have hb : ∀ b : Fin 35, b.val < 3 → adj3 M b k = 0 := by
+    intro b hb
+    have hc := fixed_col_count M hj hb
+    have hel := sumFin_elem_le (fun k => if k.val < 3 then 0 else M.B j k * adj3 M b k) k
+    rw [if_neg hk, h2] at hel
+    dsimp only [tail] at hc
+    have := adj3_le_one M b k
+    omega
+  unfold nb
+  rw [hb 0 (by decide), hb 1 (by decide), hb 2 (by decide)]
+
+def isN (j : Fin 35) : Nat := if ¬ j.val < 3 ∧ nb M j = 1 then 1 else 0
+def isW (j : Fin 35) : Nat := if ¬ j.val < 3 ∧ nb M j = 0 then 1 else 0
+
+theorem count_N : sumFin (fun j => isN M j) = 12 := by
+  have hpt : ∀ j : Fin 35, isN M j = (if j.val < 3 then 0 else nb M j) := by
+    intro j
+    unfold isN
+    if hj : j.val < 3 then rw [if_neg (fun h => h.1 hj), if_pos hj]
+    else
+      rw [if_neg hj]
+      have := nb_le_one M hj
+      if h1 : nb M j = 1 then rw [if_pos ⟨hj, h1⟩, h1]
+      else rw [if_neg (fun h => h1 h.2)]; omega
+  have hn : ∀ j : Fin 35, (if j.val < 3 then 0 else nb M j) =
+      (if j.val < 3 then 0 else adj3 M 0 j) + (if j.val < 3 then 0 else adj3 M 1 j) +
+        (if j.val < 3 then 0 else adj3 M 2 j) := by
+    intro j
+    if hj : j.val < 3 then rw [if_pos hj, if_pos hj, if_pos hj, if_pos hj]
+    else rw [if_neg hj, if_neg hj, if_neg hj, if_neg hj]; rfl
+  rw [sumFin_congr hpt, sumFin_congr hn, sumFin_add, sumFin_add]
+  have c0 := nbr_count M (a := 0) (by decide)
+  have c1 := nbr_count M (a := 1) (by decide)
+  have c2' := nbr_count M (a := 2) (by decide)
+  dsimp only [tail] at c0 c1 c2'
+  omega
+
+theorem count_NW : sumFin (fun j => isN M j) + sumFin (fun j => isW M j) = 32 := by
+  rw [← sumFin_add]
+  have hpt : ∀ j : Fin 35, isN M j + isW M j = (if j.val < 3 then 0 else 1) := by
+    intro j
+    unfold isN isW
+    if hj : j.val < 3 then
+      rw [if_neg (fun h => h.1 hj), if_neg (fun h => h.1 hj), if_pos hj]
+    else
+      rw [if_neg hj]
+      have := nb_le_one M hj
+      if h1 : nb M j = 1 then
+        rw [if_pos ⟨hj, h1⟩, if_neg (fun h => by omega)]
+      else
+        have h0 : nb M j = 0 := by omega
+        rw [if_neg (fun h => h1 h.2), if_pos ⟨hj, h0⟩]
+  rw [sumFin_congr hpt]
+  decide
+
+/-- tr B ≤ 28. -/
+theorem trace_le_28 : topologicalTrace35 M.B ≤ 28 := by
+  -- every N-row has exactly one off-diagonal 2
+  have hNc : ∀ j, isN M j * c2 M j = isN M j := by
+    intro j
+    unfold isN
+    if h : ¬ j.val < 3 ∧ nb M j = 1 then
+      rw [if_pos h]
+      have hA := row_twos M h.1
+      have hz : M.B j j = 0 := by
+        unfold nb adj3 at h
+        if h0 : M.B 0 j = 3 then exact nbr_diag_zero M (by decide) h.1 h0
+        else if h1 : M.B 1 j = 3 then exact nbr_diag_zero M (by decide) h.1 h1
+        else if h2 : M.B 2 j = 3 then exact nbr_diag_zero M (by decide) h.1 h2
+        else
+          rw [if_neg h0, if_neg h1, if_neg h2] at h
+          exact absurd h.2 (by decide)
+      omega
+    else
+      rw [if_neg h, Nat.zero_mul]
+  -- pointwise: an N-row 2 sits in a W column
+  have hle : ∀ j k, isN M j * two M j k ≤ isW M k * two M j k := by
+    intro j k
+    unfold isN isW
+    if hN : ¬ j.val < 3 ∧ nb M j = 1 then
+      rw [if_pos hN]
+      unfold two
+      if ht : ¬ j.val < 3 ∧ ¬ k.val < 3 ∧ j ≠ k ∧ M.B j k = 2 then
+        rw [if_pos ht, if_pos ⟨ht.2.1, nrow_two_in_W M hN.1 hN.2 ht.2.1 ht.2.2.2⟩]
+        exact Nat.le_refl _
+      else
+        rw [if_neg ht, Nat.mul_zero, Nat.mul_zero]
+        exact Nat.le_refl 0
+    else
+      rw [if_neg hN, Nat.zero_mul]
+      exact Nat.zero_le _
+  -- every W-row: c2 + B k k ≤ 2
+  have hW : ∀ k, isW M k * c2 M k + isW M k * M.B k k ≤ 2 * isW M k := by
+    intro k
+    unfold isW
+    if h : ¬ k.val < 3 ∧ nb M k = 0 then
+      rw [if_pos h]
+      have hA := row_twos M h.1
+      omega
+    else
+      rw [if_neg h]
+      omega
+  have hNsum : sumFin (fun j => isN M j * c2 M j) = 12 := by
+    rw [sumFin_congr hNc]
+    exact count_N M
+  have hswap : sumFin (fun j => isN M j * c2 M j) ≤ sumFin (fun k => isW M k * c2 M k) := by
+    have e1 : sumFin (fun j => isN M j * c2 M j) =
+        sumFin (fun j => sumFin (fun k => isN M j * two M j k)) := by
+      apply sumFin_congr; intro j; unfold c2
+      exact (sumFin_mul_left (isN M j) (fun k => two M j k)).symm
+    have e2 : sumFin (fun k => isW M k * c2 M k) =
+        sumFin (fun j => sumFin (fun k => isW M k * two M j k)) := by
+      rw [sumFin_swap]
+      apply sumFin_congr; intro k; unfold c2
+      rw [← sumFin_mul_left]
+      apply sumFin_congr; intro j
+      rw [two_symm M k j]
+    rw [e1, e2]
+    apply sumFin_le; intro j
+    apply sumFin_le; intro k
+    exact hle j k
+  have hWsum := sumFin_le hW
+  rw [sumFin_add, sumFin_mul_left] at hWsum
+  have hNW := count_NW M
+  have hN := count_N M
+  -- trace = Σ_W B k k
+  have htr : topologicalTrace35 M.B = sumFin (fun k => isW M k * M.B k k) := by
+    rw [trace_sf]
+    apply sumFin_congr
+    intro k
+    unfold isW
+    if hk : k.val < 3 then
+      rw [if_neg (fun h => h.1 hk), Nat.zero_mul, M.diag_fixed k hk]
+    else
+      have := nb_le_one M hk
+      if h0 : nb M k = 0 then rw [if_pos ⟨hk, h0⟩, Nat.one_mul]
+      else
+        rw [if_neg (fun h => h0 h.2), Nat.zero_mul]
+        have h1 : nb M k = 1 := by omega
+        unfold nb adj3 at h1
+        if a0 : M.B 0 k = 3 then exact nbr_diag_zero M (by decide) hk a0
+        else if a1 : M.B 1 k = 3 then exact nbr_diag_zero M (by decide) hk a1
+        else if a2 : M.B 2 k = 3 then exact nbr_diag_zero M (by decide) hk a2
+        else
+          rw [if_neg a0, if_neg a1, if_neg a2] at h1
+          exact absurd h1 (by decide)
+  have hW20 : sumFin (isW M) = 20 := (by omega : sumFin (fun j => isW M j) = 20)
+  rw [htr]
+  omega
+
+/-- The two remaining spectral-trace branches: tr B ∈ {4, 18}. -/
+theorem trace_cases' : topologicalTrace35 M.B = 4 ∨ topologicalTrace35 M.B = 18 := by
+  have h := trace_cases M
+  have h28 := trace_le_28 M
+  omega
+
+end twos
+
 #print axioms split3
 #print axioms fixed_triangle
 #print axioms Ymat_sqzero
 #print axioms trace_mod7
 #print axioms trace_le_40
 #print axioms trace_cases
+#print axioms trace_le_28
+#print axioms trace_cases'
 
 end Z3Fixed3OrbitMatrix
 end Matrix99
