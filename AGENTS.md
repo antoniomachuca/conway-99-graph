@@ -121,10 +121,13 @@ hypotheses (status: COMPILED, conditional reduction; axioms [propext, Quot.sound
    introduced `Classical.choice`; nested `if` on atomic tests avoids it.
    `rw [...] at h` on a `tsum` over 323433 tuples tried to unfold it
    (> 10 min); use typed `have` + `generalize` before `omega`.
-5. `hT6 : NoZ3FpfT6` — the t = 6 branch (18 automorphism edges).  PENDING.
-   An earlier campaign reported 3017/3716 profiles closed in a summary log,
-   but the per-profile logs and proofs are no longer on disk; no verifiable
-   certificate exists for this branch.
+5. `hT6 : Z3FpfT6CnfUnsat` — the six Lean-exported t = 6 CNFs `cnfT6 n`
+   (n ≤ 5, `lake exe z3t6cnf`) are unsatisfiable.  Lean side PROVED
+   (choice-free): `T6.normalize_t6`, exhaustive split, `CnfT6.cnfT6_sound`,
+   `CnfT6.conway_no_z3_fpf_t6_of_cnf` (Conway/Z3FpfT6.lean,
+   Conway/Z3FpfCNFIneq.lean, Conway/Z3FpfCNFT6.lean).  Refutations PENDING:
+   runs on omarchy under ~/conway_kit/t6_lean_20261016 (status.log).
+   The older Python-encoder campaign left no verifiable certificate.
 6. `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
    cnfS10) unsatisfiable; certified externally by CaDiCaL + drat-trim under
    proofs/z3_fpf_t27/ (`s UNSATISFIABLE` + `s VERIFIED`).  PROVED at CNF

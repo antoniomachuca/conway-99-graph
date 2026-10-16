@@ -31,12 +31,11 @@
   - hF3   (`¬ HasZ3Fixed3OrbitMatrix`): EXPLORED.  The DRAT certificates
           under proofs/z3_fixed3/ are INVALID (encoding bug and planted
           contradiction; see the correction in audit_report.md there).
-  - hT6   (`NoZ3FpfT6`): the t = 6 branch (6 triangle orbits, 18 automorphism
-          edges).  PENDING.  An earlier campaign (Python encoder
-          scratch/avenue2_20261011/z3fpf_groupring_sat.py, profile split not
-          formalized) reported 3017/3716 profiles closed in a summary log,
-          but the per-profile logs and proofs are no longer on disk; no
-          verifiable certificate exists for this branch.
+  - hT6   (`Z3FpfT6CnfUnsat`): the six Lean-exported t = 6 CNFs are
+          unsatisfiable.  The Lean side (normal form, exhaustive split n ≤ 5,
+          CNF soundness) is PROVED (choice-free); the refutations are
+          PENDING (solver runs started 2026-10-16).  Formerly `NoZ3FpfT6`.
+          An earlier Python-encoder campaign left no verifiable certificate.
   - hT27  (`Z3FpfT27CnfUnsat`): exactly the six Lean-exported CNFs
           (cnfB 6/7/8/9/11, cnfS10) refuted by CaDiCaL + drat-trim
           (proofs/z3_fpf_t27/, all `s UNSATISFIABLE` / `s VERIFIED`).
@@ -53,6 +52,7 @@ import Conway.Z3FpfNonExistence
 import Conway.Z3Fixed3NonExistence
 import Conway.Z3FpfCNFT27
 import Conway.Z3FpfTraceDichotomy
+import Conway.Z3FpfCNFT6
 
 namespace Matrix99
 
@@ -81,9 +81,27 @@ def Z3FpfTraceDichotomy : Prop := ∀ (A : Matrix99 Nat) (g : Fin 99 → Fin 99)
 theorem conway_z3_fpf_trace_dichotomy_holds : Z3FpfTraceDichotomy :=
   fun A g hA hg => conway_z3_fpf_trace_dichotomy A g hA hg
 
-/-- H_t6: the t = 6 branch (6 triangle orbits, 18 automorphism edges).  Open. -/
+/-- Statement of the t = 6 branch (6 triangle orbits, 18 automorphism edges). -/
 def NoZ3FpfT6 : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
   ∃ g : Fin 99 → Fin 99, IsZ3FpfAutomorphism A g ∧ autEdgeCount A g = 18
+
+/-- H_t6: exactly the six Lean-exported t = 6 CNFs (`lake exe z3t6cnf`) are
+    unsatisfiable.  External; PENDING until certified (runs started
+    2026-10-16 on omarchy, ~/conway_kit/t6_lean_20261016). -/
+def Z3FpfT6CnfUnsat : Prop :=
+  ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 0).2 ∧
+  ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 1).2 ∧
+  ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 2).2 ∧
+  ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 3).2 ∧
+  ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 4).2 ∧
+  ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 5).2
+
+/-- The t = 6 branch follows from the six CNF refutations.
+    Status: PROVED (choice-free) as an implication; bridge
+    `conway_no_z3_fpf_t6_of_cnf` in Conway/Z3FpfCNFT6.lean. -/
+theorem no_z3_fpf_t6_of_cnf_unsat (h : Z3FpfT6CnfUnsat) : NoZ3FpfT6 := by
+  obtain ⟨h0, h1, h2, h3, h4, h5⟩ := h
+  exact Z3FpfGroupRing.CnfT6.conway_no_z3_fpf_t6_of_cnf h0 h1 h2 h3 h4 h5
 
 /-- H_t27: exactly the six Lean-exported CNFs refuted by CaDiCaL + drat-trim
     (external; see proofs/z3_fpf_t27/). -/
@@ -104,12 +122,12 @@ def Z3FpfT27CnfUnsat : Prop :=
   Status: COMPILED (conditional on hT6, hT27).  Axioms: [propext, Quot.sound].
 -/
 theorem conway_no_z3_fpf_of_hypotheses
-    (hT6 : NoZ3FpfT6) (hT27 : Z3FpfT27CnfUnsat) :
+    (hT6 : Z3FpfT6CnfUnsat) (hT27 : Z3FpfT27CnfUnsat) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
       ∃ g : Fin 99 → Fin 99, IsZ3FpfAutomorphism A g := by
   rintro ⟨A, hA, g, hg⟩
   rcases conway_z3_fpf_trace_dichotomy_holds A g hA hg with h18 | h81
-  · exact hT6 ⟨A, hA, g, hg, h18⟩
+  · exact no_z3_fpf_t6_of_cnf_unsat hT6 ⟨A, hA, g, hg, h18⟩
   · obtain ⟨h6, h7, h8, h9, h11, h10⟩ := hT27
     have h81' :
         sumFin (fun x : Fin 99 => if A x (g x) = 1 then (1 : Nat) else 0) = 81 :=
@@ -234,7 +252,7 @@ theorem conway_aut_trivial_of_hypotheses
     (hLit : ∀ (A : Matrix99 Nat), ConwayAdj A → ConwayLiteratureBounds A)
     (hZ2 : NoInvolutionOneFixed)
     (hF3 : ¬ HasZ3Fixed3OrbitMatrix)
-    (hT6 : NoZ3FpfT6) (hT27 : Z3FpfT27CnfUnsat)
+    (hT6 : Z3FpfT6CnfUnsat) (hT27 : Z3FpfT27CnfUnsat)
     (A : Matrix99 Nat) (hA : ConwayAdj A) (g : Fin 99 → Fin 99)
     (hbij : Function.Bijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
     g = id := by
@@ -254,6 +272,7 @@ theorem conway_aut_trivial_of_hypotheses
   exact funext h_eq
 
 #print axioms conway_z3_fpf_trace_dichotomy_holds
+#print axioms no_z3_fpf_t6_of_cnf_unsat
 #print axioms conway_no_z3_fpf_of_hypotheses
 #print axioms conway_no_z7_deduction
 #print axioms conway_no_order_14_deduction
