@@ -146,7 +146,10 @@ axioms [propext, Quot.sound]):
    `cnfZ2 n` for n ∈ {cn2, cn1, cn0} (`lake exe z2cnf`: Z2_case2/1/0.cnf, 963144 vars,
    1897814 clauses), `cnfZ2_sound`, `noInvolution_of_cnf`,
    `GrandClassification.noInvolutionOneFixed_of_cnf : Z2CnfUnsat → NoInvolutionOneFixed`.
-   Refutations PENDING.  Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
+   Refutations PENDING: runs started 2026-10-17 16:30 on omarchy under
+   ~/conway_kit/z2_lean_20261017 (CaDiCaL + DRAT + drat-trim, 3 in parallel, 48 h,
+   nice 10; sha256 checked against the Lean export).  The two exploratory nf_cuts runs
+   (no DRAT) were stopped to free the cores.  Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
    contains `List.filter … (List.finRange 84)` with `B_val` (the unifier unfolds L before
    reducing the projection); prove such lemmas by `unfold f; dsimp only`.
 3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
