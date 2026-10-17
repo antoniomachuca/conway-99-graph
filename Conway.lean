@@ -14,6 +14,7 @@ import Conway.Z2Classification
 import Conway.CesarzWoldarTheorems
 import Conway.ParityRigidity
 import Conway.GrandClassification
+import Conway.Z3Fixed3WSort
 import Conway.Z2Partner
 import Conway.Z2Cases
 import Conway.Z2CNF

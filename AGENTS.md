@@ -178,6 +178,13 @@ axioms [propext, Quot.sound]):
    files rebuilt there from fixed3_tr04.cnf plus unit tails and accepted only on a sha256
    match with the Lean export).  The older DRAT certificates under proofs/z3_fixed3/ are
    INVALID (shared auxiliary variables; planted contradiction) — see audit_report.md there.
+   Route (4), W symmetry breaking (Conway/Z3Fixed3WSort.lean, PROVED choice-free): the 20 W
+   orbits 15..34 were never ordered, so each case kept an S₂₀ symmetry.  `bn_of_table` (each
+   case representative is BlockNormal), `exists_rep_sorted` (sort W by `wkey`, the three block
+   patterns read lexicographically), `wClauses` (94905 aux-free pattern clauses between
+   consecutive W rows, sound by `rowBlock`), `cnfCaseW r`, `no_trace4_of_casesW`,
+   `conway_no_z3_fixed3_of_casesW`; exporter `lake exe z3fixed3casesw` (writes wtail.txt and
+   the 24 full files; rebuild = fixed3_case<r>.cnf + wtail.txt, sha256-checked).
    Lessons: a DRAT `s VERIFIED` only certifies the CNF; inspect the core (`drat-trim -c`)
    when a hard instance dies in few conflicts.  In Lean, `omega` on a conjunction goal or
    with an ↔ hypothesis pulled `Classical.choice`; prove each conjunct separately.

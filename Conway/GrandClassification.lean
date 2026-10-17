@@ -83,6 +83,7 @@ import Conway.Z3Fixed3CNF
 import Conway.Z3Fixed3Mod3
 import Conway.Z3Fixed3CNFNF
 import Conway.Z3Fixed3CNFCases
+import Conway.Z3Fixed3WSort
 import Conway.PrimeOrbits
 import Conway.NoOrder5
 import Conway.Order3Fixed
@@ -183,14 +184,18 @@ theorem conway_literature_bounds {A : Matrix99 Nat} (hA : ConwayAdj A)
 /-- H_f3: one of three Lean-exported routes is refuted (any one suffices):
     (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
     (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);
-    (3) all 24 case CNFs `cnfCase r`, r ∈ `Cases.reps` (`lake exe z3fixed3cases`).
+    (3) all 24 case CNFs `cnfCase r`, r ∈ `Cases.reps` (`lake exe z3fixed3cases`);
+    (4) all 24 W-sorted case CNFs `cnfCaseW r` (Conway/Z3Fixed3WSort.lean,
+        `lake exe z3fixed3casesw`).
     External; PENDING until certified.  The branch tr B = 18 is excluded in Lean
     (`Z3Fixed3Mod3.induced_trace_four`). -/
 def Z3Fixed3CnfUnsat : Prop :=
   ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.Cnf.cnfFixed3 4).2 ∨
   ¬ ConwayCNF.Satisfiable Z3Fixed3OrbitMatrix.Cnf.cnfFixed3NF.2 ∨
   (∀ r, r ∈ Z3Fixed3OrbitMatrix.Cases.reps →
-    ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.Cnf.cnfCase r).2)
+    ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.Cnf.cnfCase r).2) ∨
+  (∀ r, r ∈ Z3Fixed3OrbitMatrix.Cases.reps →
+    ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.cnfCaseW r).2)
 
 /-- No order-3 automorphism with three fixed points, given the CNF refutation.
     Status: PROVED (choice-free) as an implication. -/
@@ -206,7 +211,8 @@ theorem no_z3_fixed3_of_cnf_unsat (h : Z3Fixed3CnfUnsat) :
   match h with
   | Or.inl h4 => Z3Fixed3Mod3.conway_no_z3_fixed3_of_cnf4 h4
   | Or.inr (Or.inl hnf) => conway_no_z3_fixed3_of_cnfNF hnf
-  | Or.inr (Or.inr hc) => conway_no_z3_fixed3_of_cases hc
+  | Or.inr (Or.inr (Or.inl hc)) => conway_no_z3_fixed3_of_cases hc
+  | Or.inr (Or.inr (Or.inr hw)) => conway_no_z3_fixed3_of_casesW hw
 
 /-- H_t6: for every level n ≤ 5, the Lean-exported t = 6 CNF `cnfT6 n`
     (`lake exe z3t6cnf`), its strengthened version `cnfT6L n`

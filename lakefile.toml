@@ -44,3 +44,7 @@ root = "Z2Cnf"
 [[lean_exe]]
 name = "z2cnf2"
 root = "Z2Cnf2"
+
+[[lean_exe]]
+name = "z3fixed3casesw"
+root = "Z3Fixed3CasesWCnf"
