@@ -1,0 +1,9 @@
+2026-10-17 Lean-exported sigma-normalized t = 6 CNFs (Claude session), repo commit 1deb43a.
+Exporter: lake exe z3t6scnf (Z3T6SCnf.lean); sha256 of the 12 files in sha256.txt (verified after upload).
+cnfT6S n b = cnfT6L n + 132 unit clauses fixing S i j 0 (i != j in P) to the canonical matching cp n b.
+Lean bridge: Matrix99.conway_no_z3_fpf_t6_of_cnfS, axioms [propext, Quot.sound]:
+  (all 12 cnfT6S n b, (n,b) in casesT6S, unsatisfiable) -> no fixed-point-free order-3 automorphism with t = 6.
+  Per level: CnfT6S.no_sysT6_of_cnfS (third disjunct of GrandClassification.Z3FpfT6CnfUnsat).
+Normal form: T6S.sigma_normal (Conway/Z3FpfT6Sigma.lean).
+Queue: run_one.sh <name> 172800 (CaDiCaL 1.9.5 + DRAT + drat-trim -c core), 6 in parallel, nice 10.
+Replaces the six cnfT6L runs in ../t6l_lean_20261017 (stopped after 26 min, s UNKNOWN).

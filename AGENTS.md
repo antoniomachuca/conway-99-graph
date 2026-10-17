@@ -176,6 +176,11 @@ axioms [propext, Quot.sound]):
    `Classical.choice` — `clear` it first; `(⟨…⟩ : isS …)` elaborates to the unfolded
    type, so `rw [if_pos …]` misses the folded `if` — use `show isS … from ⟨…⟩`;
    `omega` treats `Fin.val` and `fun x => ↑x` as different atoms.
+   cnfT6S runs: ~/conway_kit/t6s_lean_20261017 (12 cases, 6 in parallel, 48 h,
+   nice 10; the six cnfT6L runs were stopped after 26 min, s UNKNOWN).  Case
+   (n, b) = (2, 0): PROVED at CNF scope (CaDiCaL `s UNSATISFIABLE` in 37 s,
+   drat-trim `s VERIFIED`, core 4609 clauses local to orbits 0, 1, 2;
+   proofs/z3_fpf_t6s/).  The other 11 cases are PENDING.
    The older Python-encoder campaign left no verifiable certificate.
 6. `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
    cnfS10) unsatisfiable; certified externally by CaDiCaL + drat-trim under

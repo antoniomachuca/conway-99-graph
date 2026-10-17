@@ -1,0 +1,25 @@
+[
+  {
+    "hypothesis": "hT6 : Z3FpfT6CnfUnsat, third disjunct at level n = 2 (Conway/GrandClassification.lean); case b = 0 only",
+    "cnf": "T6S_n2_b0.cnf, written by `lake exe z3t6scnf <dir>` (Z3T6SCnf.lean, Conway/Z3FpfCNFT6S.lean `CnfT6S.cnfT6S 2 0`)",
+    "cnf_sha256": "9870b12a8a4d0549bbeaad70437cf80eace2558a0f38490a8253ce4dc8c025c5",
+    "cnf_header": "p cnf 864954 2637059",
+    "exporter_commit": "1deb43a",
+    "lean_bridge": "Matrix99.Z3FpfGroupRing.CnfT6S.cnfT6S_sound and no_sysT6_of_cnfS, axioms [propext, Quot.sound]",
+    "solver": "CaDiCaL 1.9.5 (omarchy ~/conway_kit/tools/cadical/build/cadical)",
+    "solver_status": "s UNSATISFIABLE",
+    "solver_exit_code": 20,
+    "solver_conflicts": 4568,
+    "solver_time_s": 36.91,
+    "drat_bytes": 48064054,
+    "drat_sha256": "02b361b24911ee79dbf851b0ab58ffb8392b098f16b722162e586f1e80656a63",
+    "drat_location": "omarchy ~/conway_kit/t6s_lean_20261017/T6S_n2_b0.drat (not committed; *.drat is gitignored)",
+    "checker": "drat-trim (omarchy ~/conway_kit/tools/drat-trim/drat-trim), -c core output",
+    "checker_status": "s VERIFIED",
+    "core_clauses": 4609,
+    "core_lemmas": 2034,
+    "checked_at": "2026-10-17T15:23:04",
+    "core_notes": "Core (T6S_n2_b0.core.cnf) uses the sigma units of orbits 1 and 2 only (x(1,2,0) true, x(1,j,0) and x(2,j,0) false for j = 6..15), the row-0 and triangle units, and the group-ring equations at (i,j,s) in {(0,1,2),(0,2,2),(1,1,1),(1,2,0),(1,2,1),(1,2,2),(2,2,1)} plus counter clauses. No sigma unit between N orbits occurs.",
+    "operational_state": "PROVED at CNF scope for the single case (n, b) = (2, 0) (DRAT proof not replayed in the Lean kernel). Level n = 2 still needs (2, 2); hT6 remains PENDING."
+  }
+]
