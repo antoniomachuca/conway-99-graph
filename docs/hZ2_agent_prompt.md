@@ -2,7 +2,7 @@
 
 You lead a small team of agents in the Lean 4 repository at
 `/Users/antoniomachuca/Documents/Conway's 99-Graph Problem`.
-Start from branch `feat/aut-trivial-reduction` (commit 62de6e2 or later). Create your own
+Start from branch `feat/aut-trivial-reduction` (commit 3802a98 or later). Create your own
 branch (`feat/hz2-<topic>`) and give every agent its own git worktree.
 
 Read these completely before doing anything:
@@ -11,7 +11,9 @@ Read these completely before doing anything:
 - The header of `Conway/GrandClassification.lean`.
 - `docs/hZ2_block_analysis.md`: the hand analysis, the 42-vertex reduction, the positive
   controls and the three-case split.
-- `Conway/Z2Block.lean`, `Conway/Z2Partner.lean`, `Conway/Z2Cases.lean`, `Conway/Z2CNF.lean`.
+- `Conway/Z2Block.lean`, `Conway/Z2Partner.lean`, `Conway/Z2Cases.lean`, `Conway/Z2CNF.lean`,
+  `Conway/Z2Cases2.lean`.
+- `proofs/z2_cases/audit_manifest.json`: the subcases already certified.
 
 ## The target
 
@@ -60,10 +62,19 @@ PROVED in Lean (choice-free, axioms [propext, Quot.sound]):
     (case 1) or {4, 6} (case 0).
   - The 84 normalizing permutations are data, checked by `decide +kernel` (`z_check`).
 - CNF route (`Conway/Z2CNF.lean`):
-  - `cnfZ2 n` and `cnfZ2_sound`;
+  - `cnfZ2 n`, `cnfZ2_sound` and `cnfZ2_eval`;
   - `noInvolution_of_cnf`, and in GrandClassification
     `noInvolutionOneFixed_of_cnf : Z2CnfUnsat → NoInvolutionOneFixed`;
   - exporter `lake exe z2cnf <dir>`.
+- Second-level split (`Conway/Z2Cases2.lean`):
+  - `level2` is generic: a kernel-checked table normalizes the partner orbit of a second far
+    vertex y1_t while keeping the orbits of y0, cn_t and y1_t.
+  - The split gives 23 subcases (`subcases`):
+    - case 2: y1 = {4, 6}, 7 subcases;
+    - case 1: y1 = {0, 3}, 9 subcases;
+    - case 0: y1 = {0, 3}, 7 subcases.
+  - `cnfZ2b n y1 s` is `cnfZ2 n` plus two units; `cnfZ2b_sound`; `noInvolution_of_cnf2`.
+  - Exporter `lake exe z2cnf2 <dir>` writes `Z2_c{t}_s{s}.cnf`.
 
 Hand-derived, not in Lean (PENDING formalization); see `docs/hZ2_block_analysis.md`:
 - X splits as Q ⊕ Σ: Q is the τ-even 42×42 quotient with entries {0, 1, 2}; Σ is the τ-odd
@@ -85,12 +96,20 @@ EXPLORED (numerical, `scripts/z2_bvls_positive_control.py`, `scripts/z2_partner_
 - Both controls realize only case 2. Every star involution there is the twin map.
 - The stabilizer of the distinguished orbit has order 15360 and orbit sizes 1, 20, 20.
 
-Running (certified pipeline, started 2026-10-17 16:30, 48 h each):
-- omarchy `~/conway_kit/z2_lean_20261017`: `Z2_case2.cnf`, `Z2_case1.cnf`, `Z2_case0.cnf`.
-- Each has 963144 variables and 1897814 clauses; the sha256 values in `sha256.txt` match the
-  Lean export of commit f0a50c5.
-- Each run is CaDiCaL 1.9.5 + DRAT, then drat-trim with `-c` core.
+PROVED at CNF scope: 6 of the 23 subcases.
+- Z2_c2_s0, Z2_c2_s1, Z2_c1_s0, Z2_c1_s2, Z2_c0_s0, Z2_c0_s44: CaDiCaL `s UNSATISFIABLE` in about
+  2 s, drat-trim `s VERIFIED`, cores of 4–53 clauses.
+- The cores decode to direct λ/μ or N–Δ count violations: in each, the partner of y1 lies on the
+  orbit of y0 or of cn_t.
+- Recorded in `proofs/z2_cases/`.
+
+Running (certified pipeline):
+- omarchy `~/conway_kit/z2b_lean_20261017`: the other 17 subcases, started 2026-10-17 19:54.
+  - 12 h triage each, 3 in parallel, CaDiCaL 1.9.5 + DRAT, then drat-trim with `-c` core.
+  - The sha256 values in `sha256.txt` match the Lean export of commit ee66f8a.
 - Read `status.log` there first. Do not restart or duplicate these runs.
+- The three level-1 runs in `~/conway_kit/z2_lean_20261017` were stopped after 3.4 h
+  (`s UNKNOWN`, EXPLORED), because each case is the union of its subcases.
 
 Superseded or invalid:
 - An earlier version of this brief listed α₁ ∈ {14, 42, 70, 98}; α₁ = 14 is proved.
@@ -103,24 +122,24 @@ Superseded or invalid:
 
 ## Tracks (run in parallel, one agent each; the lead integrates)
 
-**A. Certify the running cases.**
-- Watch `~/conway_kit/z2_lean_20261017/status.log`.
+**A. Certify the running subcases.**
+- Watch `~/conway_kit/z2b_lean_20261017/status.log`.
 - For each `s UNSATISFIABLE`, `run_one.sh` runs drat-trim. Accept a case only with
   `s VERIFIED`.
-- Record each certificate in `proofs/z2_cases/`, following `proofs/z3_fpf_t6s/`:
-  status.log, solver and check logs, cnf and drat sha256, the core, and
-  `audit_manifest.json`. The DRAT file stays on omarchy, since `*.drat` is gitignored.
+- Add each certificate to `proofs/z2_cases/`, in the same format as the six already there:
+  status.log, solver and check logs, the core, and an `audit_manifest.json` entry with the cnf
+  and drat sha256. The DRAT file stays on omarchy, since `*.drat` is gitignored.
 - Inspect every core. If a case dies in few conflicts, read off which equations the core
   uses: that is a candidate hand lemma, as with T6S (2,0) → `Conway/Z3FpfT6Pair.lean`.
-- If a case hits 48 h, hand it to Track B.
+- If a subcase hits its 12 h limit, hand it to Track B.
 
-**B. Deeper Lean normal form (symmetry breaking).**
-- Inside each case, use the stabilizer of order 15360 to normalize a second orbit: the
-  partner of a second far vertex, or a twin bit.
-- Follow the pattern of `Conway/Z2Cases.lean`: explicit permutation tables plus one kernel
-  check. Produce more but smaller cases.
-- Export them as `cnfZ2` plus extra unit clauses, with soundness and a bridge, following
-  `Conway/Z3FpfCNFT6S.lean`.
+**B. Third-level Lean normal form (only for subcases that time out).**
+- The second level is done (`Conway/Z2Cases2.lean`). Inside a hard subcase, use the remaining
+  stabilizer to normalize a third orbit, for example the partner of a third far vertex.
+- Reuse `level2` (it is generic in the vertex, the representatives and the table), with one
+  kernel check per table. Export as `cnfZ2b` plus further units, with soundness and a bridge.
+- Another option is a W-style lexicographic order on suitable rows, as done for hF3 in
+  `Conway/Z3Fixed3WSort.lean` (aux-free pattern clauses).
 - Lean-proved cases only. Never add a "symmetry-breaking" clause without a proof.
 
 **C. The twin question (hand, then Lean).**
@@ -204,19 +223,24 @@ especially for any published computer search for p = 2.
 
 - Never run SAT on the Mac. Use omarchy: `ssh antoniomachuca@100.124.116.26`. The tools
   (CaDiCaL, Kissat, ParaFROST GPU, drat-trim) are in `~/conway_kit/tools/`.
-- Script template: `run_one.sh` in `~/conway_kit/z2_lean_20261017/` (CaDiCaL + DRAT, then
-  drat-trim with `-c` core).
+- Script template: `run_one.sh` in `~/conway_kit/z2b_lean_20261017/` (CaDiCaL + DRAT, then
+  drat-trim with `-c` core). Queues run as
+  `setsid nohup nice -n 10 sh -c "xargs -P 3 -I{} ./run_one.sh {} <seconds> < queue.txt"`.
 - ParaFROST GPU: always pass `-no-sigmalive` together with `-proof`. Without it the solver
   segfaults (muhos/ParaFROST issue #21).
 - drat-trim:
   - Pass `-t`; the default timeout is 20000 s.
   - Strip `\r` from its log before grepping for the verdict.
   - Keep `-c core.cnf` and inspect the core.
-- omarchy is at full load (about 15 solvers on 8 physical cores). Running as of 2026-10-17:
+- omarchy is at full load (about 15 solvers on 8 physical cores). Running as of 2026-10-17
+  20:10:
   - `t6s_lean_20261017`;
   - `fixed3_nf_lean_20261017`;
-  - `fixed3_cases_20261017`;
-  - `z2_lean_20261017`.
+  - `fixed3_w_20261017`;
+  - `z2b_lean_20261017`.
+
+  Stopped and superseded: `z2_lean_20261017`, `fixed3_cases_20261017`,
+  `fixed3_nf_explore_20261017`.
 
   Never kill a process you did not start; ask the user.
 - Upload new CNFs gzipped and check sha256 on omarchy against the Lean export before
@@ -244,10 +268,10 @@ especially for any published computer search for p = 2.
 
 ## First milestones (in order)
 
-1. Track A: read `~/conway_kit/z2_lean_20261017/status.log`; certify and record any finished
-   case.
-2. Track B: a Lean-proved second-level normal form for at least one case, with exported CNFs
-   and sha256.
+1. Track A: read `~/conway_kit/z2b_lean_20261017/status.log`; certify and record every
+   finished subcase.
+2. Track B: for each subcase that timed out, a Lean-proved third-level split, with exported
+   CNFs, sha256 and a bridge.
 3. Track C: a written answer to the twin question, proved, refuted, or reduced to a precise
    lemma, checked on both controls.
 4. Track D: the quotient reduction (U) and (Ue) in Lean.
