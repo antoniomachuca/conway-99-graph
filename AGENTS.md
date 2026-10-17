@@ -185,6 +185,9 @@ axioms [propext, Quot.sound]):
    consecutive W rows, sound by `rowBlock`), `cnfCaseW r`, `no_trace4_of_casesW`,
    `conway_no_z3_fixed3_of_casesW`; exporter `lake exe z3fixed3casesw` (writes wtail.txt and
    the 24 full files; rebuild = fixed3_case<r>.cnf + wtail.txt, sha256-checked).
+   Runs: ~/conway_kit/fixed3_w_20261017 since 2026-10-17 20:09 (24 cases, 3 in parallel, 12 h
+   triage, CaDiCaL + DRAT + drat-trim).  The unordered-W case queue was stopped (cases 0, 1, 10
+   had timed out at 6 h; 13, 144, 14 stopped after 48 min).
    Lessons: a DRAT `s VERIFIED` only certifies the CNF; inspect the core (`drat-trim -c`)
    when a hard instance dies in few conflicts.  In Lean, `omega` on a conjunction goal or
    with an ↔ hypothesis pulled `Classical.choice`; prove each conjunct separately.
