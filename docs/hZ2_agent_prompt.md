@@ -1,16 +1,17 @@
-# Mission: verifiable progress on hZ2 (no involutions) for Conway's 99-graph
+# Mission: close or further reduce hZ2 (no involutions) for Conway's 99-graph
 
 You lead a small team of agents in the Lean 4 repository at
 `/Users/antoniomachuca/Documents/Conway's 99-Graph Problem`.
-Start from branch `feat/aut-trivial-reduction`. Create your own branch
-(`feat/hz2-<topic>`) and give every agent its own git worktree.
+Start from branch `feat/aut-trivial-reduction` (commit 62de6e2 or later). Create your own
+branch (`feat/hz2-<topic>`) and give every agent its own git worktree.
 
 Read these completely before doing anything:
 - `AGENTS.md`: mandatory rules. Four-state taxonomy (PROVED / COMPILED / EXPLORED / PENDING),
-  honesty protocol, Lean 4.33.1 pitfalls.
+  honesty protocol, Lean 4.33.1 pitfalls. §7 item 2 is the hZ2 status entry.
 - The header of `Conway/GrandClassification.lean`.
-- The header of `Conway/InvolutionFixed.lean`.
-- `docs/hLit_source_audit.md`.
+- `docs/hZ2_block_analysis.md`: the hand analysis, the 42-vertex reduction, the positive
+  controls and the three-case split.
+- `Conway/Z2Block.lean`, `Conway/Z2Partner.lean`, `Conway/Z2Cases.lean`, `Conway/Z2CNF.lean`.
 
 ## The target
 
@@ -25,11 +26,10 @@ def NoInvolutionOneFixed : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     (∀ i j, A (t i) (t j) = A i j)
 ```
 
-`InvolutionFixed.conway_involution_fixed` (PROVED, axioms [propext, Quot.sound]) shows that
-every nontrivial involution fixes exactly one vertex. So hZ2 is equivalent to "Aut(G) contains
-no involution". This is the open core of the problem: Behbahani–Lam (2011) reduce the possible
-prime orders to p ∈ {2, 3}, and p = 2 is open in the literature. Do not expect to close it.
-The goal is verifiable reductions.
+By `InvolutionFixed.conway_involution_fixed`, hZ2 is equivalent to "Aut(G) contains no
+involution". p = 2 is open in the literature (Behbahani–Lam reduce the possible prime orders
+to p ∈ {2, 3}). Do not expect to close it by hand. The realistic routes are certified
+computation and Lean-proved reductions.
 
 Never report hZ2, or any sub-case of it, as proved unless one of these holds:
 - It is a kernel theorem whose `#print axioms` lists only [propext, Quot.sound], labelled
@@ -37,162 +37,190 @@ Never report hZ2, or any sub-case of it, as proved unless one of these holds:
 - It is a Lean-exported CNF with a PROVED Lean bridge, refuted with `s UNSATISFIABLE`, and the
   DRAT proof is checked by drat-trim with `s VERIFIED`. This is PROVED at CNF scope only.
 
-## State of knowledge (check each item before relying on it)
+## State of knowledge (2026-10-17; check each item before relying on it)
 
-PROVED in Lean (choice-free):
-- t fixes exactly one vertex a: `conway_involution_fixed`.
-- `CharInt.char_integrality`: α₁ + 4α₀ ≡ 4 (mod 7), where α₀ = number of fixed vertices and
-  α₁ = #{x : A x (t x) = 1}. With α₀ = 1 this gives α₁ ≡ 0 (mod 7).
-- Tools:
-  - `PrimeOrbits.orbit_count`: orbit counting for any s with s^[p] = id on any Fin n.
-  - `PrimeOrbits.cn`: the unique common neighbour of two adjacent vertices.
-  - `PrimeOrbits.fixed_nbr_even`.
-  - `Conway/SquareZeroTrace.lean`: square-zero matrix ⇒ trace ≡ 0 (mod 7); the proof is
-    specific to 7.
+PROVED in Lean (choice-free, axioms [propext, Quot.sound]):
+- `conway_involution_fixed`: a nontrivial involution t fixes exactly one vertex a.
+- `Z2Block.alpha1_eq_14`: x ~ t x iff x ~ a, so α₁ = 14. `Z2Block.t_swaps`: t swaps the two
+  ends of each of the 7 matching edges of N(a).
+- Block form. In the labelling of `Conway/Z84Relabel.lean` rooted at a, t is one fixed
+  permutation `tau0`:
+  - twin (`tw14`) on the 14 neighbours;
+  - `flip84` on the 84 far pairs: {p, q} ↦ {p′, q′}.
 
-Derived by hand (2026-10-17). The first three items and the equivalence are now PROVED
-(choice-free) in `Conway/Z2Block.lean` (`alpha1_eq_14`, `t_swaps`, `t_comm`,
-`involution_block`, `noInvolution_iff_noFlipResidual`; `noInvolutionOneFixed_iff_block` in
-GrandClassification). Work from the block form: X : Matrix 84 84, `flip84`-invariant,
-`ConwayAdj (block_A X)`.
-- α₁ = 14 exactly. `InvolutionFixed.alpha1_eq` gives α₁ = n₁ (x ~ t x iff x has exactly
-  one fixed neighbour) and `alpha0_eq_one` gives α₀ = 1, so the vertices counted are
-  exactly the 14 neighbours of a. Direct argument: if x ~ t x, the unique common neighbour
-  c of x and t x satisfies t c = c, so c = a and x ∈ N(a). This agrees with α₁ ≡ 0 (mod 7)
-  and with the edge-orbit parity α₁/2 ≡ 693 ≡ 1 (mod 2). An earlier version of this brief
-  listed α₁ ∈ {14, 42, 70, 98}; that list is superseded.
-- t swaps the two ends of each of the 7 matching edges of N(a) (e₀ = 7): for x ∈ N(a),
-  t x ∈ N(a) and x ~ t x, and the only neighbour of x inside N(a) is its partner.
-- The 84 vertices at distance 2 from a correspond bijectively to the pairs {u, v} ⊂ N(a)
-  taken from different matching edges: y ↦ its two neighbours in N(a), using μ = 2 for
-  (a, y) and for (u, v), and λ = 1 on the matching edges. Hence t(y_{u,v}) = y_{t u, t v},
-  so t is completely determined by a. In the labelling of `Conway/Z84Relabel.lean`
-  (`conway_relabel_block`), t becomes one fixed permutation τ₀ of the 99 labels.
-- Consequently hZ2 is equivalent to: no residual matrix X with `block_A X` a Conway matrix is
-  invariant under τ₀. τ₀ has no fixed point among the 84, and y ≁ τ₀ y for all of them
-  (α₁ = 14).
-- Orbit matrix: 50 orbits (1 + 7 + 42), trace α₁/2 = 7. From tr t = 1 and tr(A t) = 14, the
-  character values on the eigenspaces are χ₃(t) = χ₋₄(t) = 0. So in the quotient the
-  eigenvalue 3 has multiplicity 27 and −4 has multiplicity 22. These counts are consistent
-  and give no contradiction by themselves.
+  `t_comm`, `involution_block`, and in GrandClassification `noInvolutionOneFixed_iff_block`:
+  hZ2 ⟺ no `flip84`-invariant residual X : Matrix 84 84 with `ConwayAdj (block_A X)`.
+- `Z2Partner.X_self_flip` and `Z2Partner.partner`: y ≁ flip y, and the common neighbours of y
+  and flip y form one flip-orbit {z, flip z}. So the 42 flip-orbits are paired.
+- Three-case split (`Conway/Z2Cases.lean`):
+  - `relabel`: matching-preserving relabellings, the group W(B₇), keep flip-invariant Conway
+    residuals.
+  - `three_cases` and `noInvolutionOneFixed_iff_three_cases`: hZ2 holds iff no residual has
+    the partner orbit of the far vertex {0, 2} equal to the orbit of {0, 3} (case 2), {0, 4}
+    (case 1) or {4, 6} (case 0).
+  - The 84 normalizing permutations are data, checked by `decide +kernel` (`z_check`).
+- CNF route (`Conway/Z2CNF.lean`):
+  - `cnfZ2 n` and `cnfZ2_sound`;
+  - `noInvolution_of_cnf`, and in GrandClassification
+    `noInvolutionOneFixed_of_cnf : Z2CnfUnsat → NoInvolutionOneFixed`;
+  - exporter `lake exe z2cnf <dir>`.
 
-Earlier hZ2 work in the worktree `.worktrees/z2-exploration` is uncommitted. Read
-`docs/z2_exploration_report.md` there critically. An audit found:
-- **Spectrum:** the correct spectrum is 14¹, 3⁵⁴, (−4)⁴⁴; the report's §2 is wrong.
-- **Literature:** §2.1 misquotes Makhnev–Minakova.
-- **Delsarte LP section:** unsound.
-- **Taxonomy:** items labelled PROVED there are Python or hand arguments, EXPLORED at best.
-- **`Conway/Z2OneFixed.lean`:**
-  - It redefines `Matrix99.HasExactlyOneFixedPoint`, which clashes with
-    `Conway/CauchyReduction.lean`; reuse the existing definition.
-  - It only reformulates a fixed `tau99` in block form; there is no bridge from an arbitrary
-    involution.
-- **SAT certificates** under `proofs/z2_h8` and `proofs/z2_h10`: drat-trim verified for
-  their CNFs, but the Python reduction to those CNFs is not certified.
+Hand-derived, not in Lean (PENDING formalization); see `docs/hZ2_block_analysis.md`:
+- X splits as Q ⊕ Σ: Q is the τ-even 42×42 quotient with entries {0, 1, 2}; Σ is the τ-odd
+  signed quotient. The equations are (U) Q² + Q = 12I + 4J − M, (Ue), (S) Σ² + Σ = 12I − G and
+  (So).
+- Forced spectra:
+  - X: 12, 0⁷, (−2)⁶, 3⁴⁰, (−4)³⁰;
+  - Q: 12, (−2)⁶, 3²⁰, (−4)¹⁵;
+  - Σ: 0⁷, 3²⁰, (−4)¹⁵.
+- Twin bits and the star involutions μ_p (inside star(p)) and ν̃_p (star(p) ↔ star(p′)). The
+  partner type at {p, u} is [μ_p(u) = ν̃_p(u)] + [μ_u(p) = ν̃_u(p)].
+  - Case 2: they agree from both sides, with value the twin.
+  - Case 1: they agree from exactly one side.
+  - Case 0: they agree from neither side.
+
+EXPLORED (numerical, `scripts/z2_bvls_positive_control.py`, `scripts/z2_partner_cases.py`):
+- Paley(9) and the Berlekamp–van Lint–Seidel graph srg(243, 22, 1, 2) with x ↦ −x satisfy
+  every k-independent identity above. So λ = 1, μ = 2 counting alone cannot refute hZ2.
+- Both controls realize only case 2. Every star involution there is the twin map.
+- The stabilizer of the distinguished orbit has order 15360 and orbit sizes 1, 20, 20.
+
+Running (certified pipeline, started 2026-10-17 16:30, 48 h each):
+- omarchy `~/conway_kit/z2_lean_20261017`: `Z2_case2.cnf`, `Z2_case1.cnf`, `Z2_case0.cnf`.
+- Each has 963144 variables and 1897814 clauses; the sha256 values in `sha256.txt` match the
+  Lean export of commit f0a50c5.
+- Each run is CaDiCaL 1.9.5 + DRAT, then drat-trim with `-c` core.
+- Read `status.log` there first. Do not restart or duplicate these runs.
+
+Superseded or invalid:
+- An earlier version of this brief listed α₁ ∈ {14, 42, 70, 98}; α₁ = 14 is proved.
+- `proofs/z2_h8`, `proofs/z2_h10`: drat-trim verified for their CNFs, but the Python encoder
+  has no Lean bridge, so they do not count.
+- `.worktrees/z2-exploration` (uncommitted): its spectrum section is wrong (the correct one is
+  14¹, 3⁵⁴, (−4)⁴⁴), it misquotes Makhnev–Minakova, its Delsarte LP section is unsound, and
+  its `Conway/Z2OneFixed.lean` clashes with `HasExactlyOneFixedPoint` and has no bridge.
+  Read it critically or not at all.
 
 ## Tracks (run in parallel, one agent each; the lead integrates)
 
-**A. Pencil-in-Lean invariants.** Highest priority; cheap; must be choice-free.
-1. State `alpha1_eq_14` (from `alpha1_eq` and `alpha0_eq_one`) and `t_swaps_Na`
-   (t x is the N(a)-partner of x for every x ∈ N(a)) as Lean theorems.
-2. Search systematically for more parity and mod-7 invariants. Take small substructures
-   whose total count is fixed by the parameters (99, 14, 1, 2), count the t-invariant ones,
-   and express that count through α₁, e₀ and local counts. Candidates:
-   - 4-cycles: 2079 in total; every non-edge is a diagonal of exactly one.
-   - Paths of length 2 and 3.
-   - Flags.
-   - The 84 non-neighbours of a (42 orbits).
-   - Pairs at distance 2 with their μ-structure.
+**A. Certify the running cases.**
+- Watch `~/conway_kit/z2_lean_20261017/status.log`.
+- For each `s UNSATISFIABLE`, `run_one.sh` runs drat-trim. Accept a case only with
+  `s VERIFIED`.
+- Record each certificate in `proofs/z2_cases/`, following `proofs/z3_fpf_t6s/`:
+  status.log, solver and check logs, cnf and drat sha256, the core, and
+  `audit_manifest.json`. The DRAT file stays on omarchy, since `*.drat` is gitignored.
+- Inspect every core. If a case dies in few conflicts, read off which equations the core
+  uses: that is a candidate hand lemma, as with T6S (2,0) → `Conway/Z3FpfT6Pair.lean`.
+- If a case hits 48 h, hand it to Track B.
 
-   Each congruence is a small Lean theorem. Look for a contradiction, or for a reduction to
-   a few cases.
-3. Local structure at a. The 14 neighbours of a fall into 7 t-orbits, which pair up into
-   matching edges. The second subconstituent (84 vertices) has an equitable partition by
-   distance to a and t-structure. Follow the fixed-3 work: `Conway/Z3Fixed3Trace.lean`,
-   `Conway/Z3Fixed3Normal.lean`.
+**B. Deeper Lean normal form (symmetry breaking).**
+- Inside each case, use the stabilizer of order 15360 to normalize a second orbit: the
+  partner of a second far vertex, or a twin bit.
+- Follow the pattern of `Conway/Z2Cases.lean`: explicit permutation tables plus one kernel
+  check. Produce more but smaller cases.
+- Export them as `cnfZ2` plus extra unit clauses, with soundness and a bridge, following
+  `Conway/Z3FpfCNFT6S.lean`.
+- Lean-proved cases only. Never add a "symmetry-breaking" clause without a proof.
 
-**B. Orbit-matrix route (Lean side first).**
-- Define the 50×50 orbit matrix of an involution, with orbit sizes (1, 2⁴⁹). Patterns:
-  `Conway/Z3Fixed3OrbitMatrix.lean`, `Conway/Z3Fixed3NonExistence.lean`,
-  `ConwayOrbit.z3Fixed3OrbitIndexing`.
-- Prove the bridge from the graph, trace = α₁/2, the four α₁ cases, and the row facts.
-- Only then consider a Lean-exported CNF (patterns: `Conway/Z3Fixed3CNF.lean`,
-  `Conway/Z3Fixed3CNFNF.lean`). A 50×50 matrix with size-2 orbits is far larger than the
-  cases solved so far, so a Lean-proved normal form (symmetry breaking) is mandatory.
+**C. The twin question (hand, then Lean).**
+- Is μ_p = ν̃_p = twin for every point p?
+  - A proof eliminates cases 1 and 0, leaving case 2.
+  - A structural obstruction would show the controls are misleading.
+- Check every identity on both controls before formalizing (Track F).
+- Anything that holds for Paley(9) and BvLS(243) cannot refute case 2. Killing case 2 needs
+  k = 14-specific arithmetic (for example r − s = 7) or a search.
 
-**C. Literature and feasibility.** Read-only; no claim without a page number. Files under
-`references/`:
-- `thesis_behbahani_lam_2009.pdf` (the p = 2 material)
-- `paper_behbahani_lam_2011.md`
-- `slides_makhnev_2009.pdf`
-- `paper_makhnev_minakova_2004.md`
-- `paper_cesarz_woldar.pdf`
-- `paper_crnkovic_maksimovic.pdf`
-- `paper_thakkar_2026.pdf`
+**D. The 42-vertex quotient in Lean.**
+- Formalize facts 3.2 (incidence counts) and the reduction X ≅ Q ⊕ Σ with (U), (Ue), (S),
+  (So).
+- If it proves cleanly, consider a second, smaller CNF on the quotient. The soundness
+  direction must go from the graph to the CNF.
 
-Also read `manuscript/conway_involutions.tex` and `docs/technical_report.md`.
+**E. Literature.** Read-only; no claim without a page number. Files under `references/`:
+- `thesis_behbahani_lam_2009.pdf` (the p = 2 material);
+- `paper_behbahani_lam_2011.md`;
+- `slides_makhnev_2009.pdf`;
+- `paper_makhnev_minakova_2004.md`;
+- `paper_cesarz_woldar.pdf`;
+- `paper_crnkovic_maksimovic.pdf`;
+- `paper_thakkar_2026.pdf`.
 
-Produce `docs/hZ2_literature.md`: every known constraint on involutions of srg(99, 14, 1, 2),
-each with its exact source, and whether it is already formalized.
+Produce `docs/hZ2_literature.md`. List every known constraint on involutions of
+srg(99, 14, 1, 2), with its exact source and whether it is already formalized. Look
+especially for any published computer search for p = 2.
 
-**D. Skeptical verifier (always running).**
+**F. Skeptical verifier (always running).**
 - Re-derive every new claim independently.
 - Run `#print axioms` and grep for `sorry`.
 - Check that each Lean statement says what the report claims.
-- Use positive controls. Paley(9) = srg(9, 4, 1, 2) also has λ = 1, μ = 2 and has
-  involutions. Any identity that uses only λ = 1, μ = 2 must hold there; check it by
-  computation before formalizing.
+- Run `python3 -I scripts/z2_bvls_positive_control.py` after any change to the identities.
 
 ## Lean rules (learned in this repository)
 
 **Toolchain:**
 - Lean 4.33.1, core library only, with no Mathlib.
-- Use the project's `sumFin`, `PrimeOrbits.orbit_count` and the `Z3FpfOrbitMatrix.sumFin_*`
-  helpers.
+- Use the project's `sumFin`, `PrimeOrbits.orbit_count`, the `Z3FpfOrbitMatrix.sumFin_*`
+  helpers, and the `ConwayCNF` counter infrastructure (`eqEncode`, `allocSpecs`,
+  `allocBlock_true`).
 
 **Axioms:**
 - Target [propext, Quot.sound]; check `#print axioms` after every theorem.
 - Observed sources of Classical.choice:
   - `by_cases`, `split`, `grind`;
   - some `simp` lemmas;
-  - `omega` on goals that are conjunctions, or with ↔ or negated-conjunction hypotheses;
-  - `beq_self_eq_true` on Nat.
+  - `beq_self_eq_true` on Nat, and `Int.natCast_eq_zero` (use `Int.ofNat.inj`);
+  - `omega` on goals that are conjunctions, or with ↔ hypotheses, or with a negated
+    conjunction anywhere in the context (`clear` it first).
 - Use `if h : P then … else …` on atomic tests, and close conjunction goals with
   `⟨by omega, by omega⟩`.
 
 **Tactic behaviour:**
-- The `rfl` that `rw` tries at the end uses reducible transparency only.
-- `omega` treats `Fin.val` of an anonymous constructor as an opaque atom; use `show` first.
-- Do not use `rfl` or `decide` on large sums; kernel `decide` on large searches is
-  infeasible.
+- `omega` treats `Fin.val` and `fun x => ↑x` as different atoms. It also treats `Fin.val` of
+  an anonymous constructor as opaque; use `show` or a typed `have` first.
+- `(⟨…⟩ : isS …)` elaborates to the unfolded type, so `rw [if_pos …]` then misses the folded
+  `if`. Use `show isS … from ⟨…⟩`.
+- `rw` cannot match `block_A ?X …` lemmas against `block_A (fun y z => …)`. Use a named
+  function such as `Z2Block.pullX`.
+- `(a, L).2 = L` by `rfl` hits max recursion when L contains `List.filter … (List.finRange 84)`
+  with `B_val`. Prove such lemmas by `unfold f; dsimp only`.
+- Kernel `decide` must not range over `B_val`/`K_val` arrays. Check against the structural
+  generators (`nePair`, `ind`, `pairIndex`) with Bool `List.all` checks, as in
+  `Z2Block.far_check` and `Z2Block.z_check`.
+- `pkill -f` over ssh matches its own shell. Use a bracket pattern such as
+  `pkill -f "[c]adical …"`.
 
 **Building:**
 - Build one heavy target per `lake build`; memory on the Mac is limited.
 - Use `lake env lean <file>` while iterating.
+- The root `Conway.lean` must keep loading (`lake env lean Conway.lean`).
 
 **Documentation:**
 - Every new theorem gets a docstring with its status and axiom set, and a `#print axioms`
   line in its file.
 - Update AGENTS.md §7 and the GrandClassification header only for facts that are proved.
 
-## SAT rules (only if a track reaches a Lean-exported CNF)
+## SAT rules
 
 - Never run SAT on the Mac. Use omarchy: `ssh antoniomachuca@100.124.116.26`. The tools
   (CaDiCaL, Kissat, ParaFROST GPU, drat-trim) are in `~/conway_kit/tools/`.
-- Script templates in `~/conway_kit/fixed3_nf_lean_20261017/`: `run_one.sh` (CaDiCaL),
-  `run_kissat.sh`, `run_parafrost.sh`.
+- Script template: `run_one.sh` in `~/conway_kit/z2_lean_20261017/` (CaDiCaL + DRAT, then
+  drat-trim with `-c` core).
 - ParaFROST GPU: always pass `-no-sigmalive` together with `-proof`. Without it the solver
   segfaults (muhos/ParaFROST issue #21).
 - drat-trim:
   - Pass `-t`; the default timeout is 20000 s.
   - Strip `\r` from its log before grepping for the verdict.
-  - Keep `-c core.cnf` and inspect the core when a hard instance dies in few conflicts.
-- Do not disturb the runs started 2026-10-17 12:19:
-  - `~/conway_kit/fixed3_nf_lean_20261017`: CaDiCaL, Kissat and ParaFROST on
-    `fixed3_nf.cnf`, 48 h.
-  - `~/conway_kit/fixed3_nf_explore_20261017`.
+  - Keep `-c core.cnf` and inspect the core.
+- omarchy is at full load (about 15 solvers on 8 physical cores). Running as of 2026-10-17:
+  - `t6s_lean_20261017`;
+  - `fixed3_nf_lean_20261017`;
+  - `fixed3_cases_20261017`;
+  - `z2_lean_20261017`.
 
   Never kill a process you did not start; ask the user.
+- Upload new CNFs gzipped and check sha256 on omarchy against the Lean export before
+  launching. Write a `provenance.txt` with the commit and the Lean bridge.
 - Suspend is disabled on omarchy. Its disk is LUKS-encrypted, so never reboot it unless the
   user is at the machine. If SSH authenticates but then hangs, systemd-logind is stuck: stop
   and tell the user.
@@ -216,9 +244,11 @@ each with its exact source, and whether it is already formalized.
 
 ## First milestones (in order)
 
-1. Track A1: done (`Conway/Z2Block.lean`). Next: consequences for a `flip84`-invariant X
-   (see the hand analysis in `docs/hZ2_block_analysis.md` once it exists).
-2. Track C: `docs/hZ2_literature.md`.
-3. Track A2: at least three new invariant congruences, each checked first on Paley(9); or a
-   clear note on why a candidate fails.
-4. Track B: the 50×50 orbit-matrix bridge and the trace lemma.
+1. Track A: read `~/conway_kit/z2_lean_20261017/status.log`; certify and record any finished
+   case.
+2. Track B: a Lean-proved second-level normal form for at least one case, with exported CNFs
+   and sha256.
+3. Track C: a written answer to the twin question, proved, refuted, or reduced to a precise
+   lemma, checked on both controls.
+4. Track D: the quotient reduction (U) and (Ue) in Lean.
+5. Track E: `docs/hZ2_literature.md`.
