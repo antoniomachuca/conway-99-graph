@@ -149,7 +149,12 @@ axioms [propext, Quot.sound]):
    Refutations PENDING: runs started 2026-10-17 16:30 on omarchy under
    ~/conway_kit/z2_lean_20261017 (CaDiCaL + DRAT + drat-trim, 3 in parallel, 48 h,
    nice 10; sha256 checked against the Lean export).  The two exploratory nf_cuts runs
-   (no DRAT) were stopped to free the cores.  Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
+   (no DRAT) were stopped to free the cores.
+   Second level (Conway/Z2Cases2.lean, PROVED choice-free): `level2` fixes a second far vertex
+   y1_t per case and normalizes its partner orbit with kernel-checked tables (`l2_check2/1/0`),
+   giving 23 subcases (7 + 9 + 7; 6 of them put the partner on the orbit of y0 or cn_t and are
+   refuted by the μ-count); `cnfZ2b_sound`, `noInvolution_of_cnf2`; exporter `lake exe z2cnf2`
+   (Z2_c{t}_s{s}.cnf).  Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
    contains `List.filter … (List.finRange 84)` with `B_val` (the unifier unfolds L before
    reducing the projection); prove such lemmas by `unfold f; dsimp only`.
 3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:

@@ -301,13 +301,19 @@ theorem spec_counts {X : Matrix 84 84} (hX : ConwayAdj (block_A X))
     unfold mterm
     omega
 
-theorem cnfZ2_sound (n : Fin 84) (X : Matrix 84 84) (hC : FlipConway X)
-    (hP : PartnerAt X n) : Satisfiable (cnfZ2 n).2 := by
+/-- The primary literals keep their values under the counter extension. -/
+theorem ext_x {X : Matrix 84 84} (hX : ConwayAdj (block_A X)) (y z : Fin 84) :
+    evalLit (extAll (baseAssign X) (allocSpecs specs baseVars)) (xl y z) = (X y z == 1) := by
+  obtain ⟨_, xs, _, _, _, _⟩ := (second_subconstituent_reduction X).mp hX
+  rw [evalLit_agree _ _ _ (extAll_low _ specs baseVars _ (xl_natAbs y z)), ev_x xs]
+
+theorem cnfZ2_eval (n : Fin 84) (X : Matrix 84 84) (hC : FlipConway X)
+    (hP : PartnerAt X n) :
+    evalCNF (extAll (baseAssign X) (allocSpecs specs baseVars)) (cnfZ2 n).2 = true := by
   obtain ⟨hX, hinv⟩ := hC
   obtain ⟨xd, xs, xb, _, _, _⟩ := (second_subconstituent_reduction X).mp hX
   have hsf := X_self_flip hX hinv
   let τ := extAll (baseAssign X) (allocSpecs specs baseVars)
-  refine ⟨τ, ?_⟩
   have hag : ∀ l : Lit, l.natAbs < baseVars → evalLit τ l = evalLit (baseAssign X) l :=
     fun l hl => evalLit_agree _ _ _ (extAll_low _ specs baseVars _ hl)
   have hx : ∀ y z, evalLit τ (xl y z) = (X y z == 1) := fun y z => by
@@ -356,6 +362,10 @@ theorem cnfZ2_sound (n : Fin 84) (X : Matrix 84 84) (hC : FlipConway X)
   · exact allocBlock_true (baseAssign X) specs baseVars
       (fun pr hm x hx => (spec_lits pr hm x hx).1) (by unfold baseVars; omega)
       (fun pr hm x hx => (spec_lits pr hm x hx).2) (fun pr hm => spec_counts hX pr hm)
+
+theorem cnfZ2_sound (n : Fin 84) (X : Matrix 84 84) (hC : FlipConway X)
+    (hP : PartnerAt X n) : Satisfiable (cnfZ2 n).2 :=
+  ⟨_, cnfZ2_eval n X hC hP⟩
 
 end Cnf
 
