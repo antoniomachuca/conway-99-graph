@@ -739,10 +739,10 @@ theorem diagC_true : evalCNF (fullAssign M l) diagC = true := by
 
 end sound
 
-/-- Soundness: every orbit matrix with trace `tr` satisfies `cnfFixed3 tr`. -/
-theorem cnfFixed3_sound (M : Z3Fixed3OrbitMatrix) (tr : Nat)
-    (htr : topologicalTrace35 M.B = tr) : Satisfiable (cnfFixed3 tr).2 := by
-  refine ⟨fullAssign M (allSpecs tr), ?_⟩
+/-- The assignment read off an orbit matrix with trace `tr` satisfies `cnfFixed3 tr`. -/
+theorem cnfFixed3_eval (M : Z3Fixed3OrbitMatrix) (tr : Nat)
+    (htr : topologicalTrace35 M.B = tr) :
+    evalCNF (fullAssign M (allSpecs tr)) (cnfFixed3 tr).2 = true := by
   show evalCNF _ (andC ++ monoC ++ parC ++ symC ++ triC ++ disjC ++ diagC ++
       ((allocSpecs (allSpecs tr) baseVars).flatMap
         fun sp => eqEncode sp.base sp.lits sp.b)) = true
@@ -756,6 +756,11 @@ theorem cnfFixed3_sound (M : Z3Fixed3OrbitMatrix) (tr : Nat)
     (fun pr hpr x hx => (allSpecs_ok tr pr hpr x hx).1)
     (fun pr hpr => allSpecs_count M tr htr pr hpr)
 
+/-- Soundness: every orbit matrix with trace `tr` satisfies `cnfFixed3 tr`. -/
+theorem cnfFixed3_sound (M : Z3Fixed3OrbitMatrix) (tr : Nat)
+    (htr : topologicalTrace35 M.B = tr) : Satisfiable (cnfFixed3 tr).2 :=
+  ⟨fullAssign M (allSpecs tr), cnfFixed3_eval M tr htr⟩
+
 /-- hF3 reduced to two CNF refutations: if neither `cnfFixed3 4` nor
     `cnfFixed3 18` is satisfiable, no 35 x 35 fixed-3 orbit matrix exists. -/
 theorem no_fixed3_orbit_matrix_of_cnf
@@ -766,6 +771,7 @@ theorem no_fixed3_orbit_matrix_of_cnf
   · exact h4 (cnfFixed3_sound M 4 h)
   · exact h18 (cnfFixed3_sound M 18 h)
 
+#print axioms cnfFixed3_eval
 #print axioms cnfFixed3_sound
 #print axioms no_fixed3_orbit_matrix_of_cnf
 
