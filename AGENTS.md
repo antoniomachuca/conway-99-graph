@@ -154,12 +154,19 @@ axioms [propext, Quot.sound]):
    introduced `Classical.choice`; nested `if` on atomic tests avoids it.
    `rw [...] at h` on a `tsum` over 323433 tuples tried to unfold it
    (> 10 min); use typed `have` + `generalize` before `omega`.
-5. `hT6 : Z3FpfT6CnfUnsat` — the six Lean-exported t = 6 CNFs `cnfT6 n`
-   (n ≤ 5, `lake exe z3t6cnf`) are unsatisfiable.  Lean side PROVED
-   (choice-free): `T6.normalize_t6`, exhaustive split, `CnfT6.cnfT6_sound`,
-   `CnfT6.conway_no_z3_fpf_t6_of_cnf` (Conway/Z3FpfT6.lean,
-   Conway/Z3FpfCNFIneq.lean, Conway/Z3FpfCNFT6.lean).  Refutations PENDING:
-   runs on omarchy under ~/conway_kit/t6_lean_20261016 (status.log).
+5. `hT6 : Z3FpfT6CnfUnsat` — for every level n ≤ 5, the Lean-exported t = 6 CNF
+   `cnfT6 n` (`lake exe z3t6cnf`) OR its strengthened version `cnfT6L n`
+   (`lake exe z3t6lcnf`) is unsatisfiable.  Lean side PROVED (choice-free):
+   `T6.normalize_t6`, exhaustive split, `CnfT6.cnfT6_sound`
+   (Conway/Z3FpfT6.lean, Conway/Z3FpfCNFIneq.lean, Conway/Z3FpfCNFT6.lean);
+   `T6L.lemA/lemB1/lemB2/lemC` (Conway/Z3FpfT6Local.lean: around the triangle
+   orbit 0 the 12 neighbour orbits carry a shift-0 perfect matching and a
+   shift-1 permutation, every other orbit meets them twice per shift) and
+   `CnfT6L.cnfT6L_sound` (Conway/Z3FpfCNFT6L.lean).  Refutations PENDING.  The
+   2026-10-16 cnfT6 runs hit 21 h without a result and were stopped by a reboot;
+   cnfT6L runs started 2026-10-17 under ~/conway_kit/t6l_lean_20261017 (48 h,
+   nice 10).  Counting (σ, φ) up to relabelling gives 12550 classes for n ≤ 5, too
+   many for a full case split; a σ normal form (12 cases) is the next step.
    The older Python-encoder campaign left no verifiable certificate.
 6. `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
    cnfS10) unsatisfiable; certified externally by CaDiCaL + drat-trim under
