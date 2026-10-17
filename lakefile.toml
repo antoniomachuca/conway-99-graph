@@ -36,3 +36,7 @@ root = "Z3T6LCnf"
 [[lean_exe]]
 name = "z3t6scnf"
 root = "Z3T6SCnf"
+
+[[lean_exe]]
+name = "z2cnf"
+root = "Z2Cnf"

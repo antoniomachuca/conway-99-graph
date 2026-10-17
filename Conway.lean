@@ -16,6 +16,7 @@ import Conway.ParityRigidity
 import Conway.GrandClassification
 import Conway.Z2Partner
 import Conway.Z2Cases
+import Conway.Z2CNF
 import Conway.Structural
 import Conway.Z7ExteriorFinite
 import Conway.Z7Row0Symmetry

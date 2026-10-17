@@ -142,6 +142,13 @@ axioms [propext, Quot.sound]):
    none of the normalized partner configurations {0,3}, {0,4}, {4,6} of the far
    vertex {0,2} admits a residual.  The 84 normalizing permutations are data
    checked by `decide +kernel` (`z_check`).  No case is refuted.
+   CNF route (Conway/Z2CNF.lean, PROVED choice-free as an implication):
+   `cnfZ2 n` for n ∈ {cn2, cn1, cn0} (`lake exe z2cnf`: Z2_case2/1/0.cnf, 963144 vars,
+   1897814 clauses), `cnfZ2_sound`, `noInvolution_of_cnf`,
+   `GrandClassification.noInvolutionOneFixed_of_cnf : Z2CnfUnsat → NoInvolutionOneFixed`.
+   Refutations PENDING.  Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
+   contains `List.filter … (List.finRange 84)` with `B_val` (the unifier unfolds L before
+   reducing the projection); prove such lemmas by `unfold f; dsimp only`.
 3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

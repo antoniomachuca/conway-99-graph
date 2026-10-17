@@ -88,7 +88,7 @@ import Conway.NoOrder5
 import Conway.Order3Fixed
 import Conway.Z11CNF
 import Conway.InvolutionFixed
-import Conway.Z2Cases
+import Conway.Z2CNF
 
 namespace Matrix99
 
@@ -115,6 +115,19 @@ theorem noInvolutionOneFixed_iff_three_cases :
        (¬ ∃ X, Z2Block.FlipConway X ∧ Z2Block.PartnerAt X Z2Block.cn1) ∧
        (¬ ∃ X, Z2Block.FlipConway X ∧ Z2Block.PartnerAt X Z2Block.cn0)) :=
   Z2Block.noInvolution_iff_three_cases
+
+/-- H_Z2 via CNF: the three Lean-exported CNFs of the normalized hZ2 cases
+    (`lake exe z2cnf`, Conway/Z2CNF.lean) are unsatisfiable.  External; PENDING until
+    certified. -/
+def Z2CnfUnsat : Prop :=
+  ¬ ConwayCNF.Satisfiable (Z2Block.Cnf.cnfZ2 Z2Block.cn2).2 ∧
+  ¬ ConwayCNF.Satisfiable (Z2Block.Cnf.cnfZ2 Z2Block.cn1).2 ∧
+  ¬ ConwayCNF.Satisfiable (Z2Block.Cnf.cnfZ2 Z2Block.cn0).2
+
+/-- hZ2 follows from the three CNF refutations.  Status: PROVED (choice-free) as an
+    implication (`Z2Block.noInvolution_of_cnf`, soundness `Z2Block.Cnf.cnfZ2_sound`). -/
+theorem noInvolutionOneFixed_of_cnf (h : Z2CnfUnsat) : NoInvolutionOneFixed :=
+  Z2Block.noInvolution_of_cnf h.1 h.2.1 h.2.2
 
 /-- hZ2 in block form (Conway/Z2Block.lean): no involution with one fixed vertex iff no
     `flip84`-invariant residual X makes `block_A X` a Conway matrix.  The involution is
@@ -404,6 +417,7 @@ theorem conway_aut_trivial_of_hypotheses
 #print axioms conway_no_dihedral_group_deduction
 #print axioms noInvolutionOneFixed_iff_block
 #print axioms noInvolutionOneFixed_iff_three_cases
+#print axioms noInvolutionOneFixed_of_cnf
 #print axioms conway_aut_trivial_of_hypotheses
 
 end Matrix99
