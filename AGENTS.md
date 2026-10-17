@@ -156,7 +156,8 @@ axioms [propext, Quot.sound]):
    (> 10 min); use typed `have` + `generalize` before `omega`.
 5. `hT6 : Z3FpfT6CnfUnsat` — for every level n ≤ 5, the Lean-exported t = 6 CNF
    `cnfT6 n` (`lake exe z3t6cnf`) OR its strengthened version `cnfT6L n`
-   (`lake exe z3t6lcnf`) is unsatisfiable.  Lean side PROVED (choice-free):
+   (`lake exe z3t6lcnf`) OR every σ case `cnfT6S n b` (b ≤ n, n - b even;
+   `lake exe z3t6scnf`, 12 files) is unsatisfiable.  Lean side PROVED (choice-free):
    `T6.normalize_t6`, exhaustive split, `CnfT6.cnfT6_sound`
    (Conway/Z3FpfT6.lean, Conway/Z3FpfCNFIneq.lean, Conway/Z3FpfCNFT6.lean);
    `T6L.lemA/lemB1/lemB2/lemC` (Conway/Z3FpfT6Local.lean: around the triangle
@@ -166,7 +167,15 @@ axioms [propext, Quot.sound]):
    2026-10-16 cnfT6 runs hit 21 h without a result and were stopped by a reboot;
    cnfT6L runs started 2026-10-17 under ~/conway_kit/t6l_lean_20261017 (48 h,
    nice 10).  Counting (σ, φ) up to relabelling gives 12550 classes for n ≤ 5, too
-   many for a full case split; a σ normal form (12 cases) is the next step.
+   many for a full case split.  The σ normal form is PROVED (choice-free):
+   `T6S.sigma_normal` (Conway/Z3FpfT6Sigma.lean) relabels the T-block [1, n] and
+   the N-block [6, 17-n] by rank keys so that the shift-0 matching inside P is
+   `cp n b`; `CnfT6S.no_sysT6_of_cnfS` (Conway/Z3FpfCNFT6S.lean) adds 132 unit
+   clauses to `cnfT6L n` per case.  Lean lessons from that module: a negated
+   conjunction anywhere in the context (not only in the goal) makes `omega` pull
+   `Classical.choice` — `clear` it first; `(⟨…⟩ : isS …)` elaborates to the unfolded
+   type, so `rw [if_pos …]` misses the folded `if` — use `show isS … from ⟨…⟩`;
+   `omega` treats `Fin.val` and `fun x => ↑x` as different atoms.
    The older Python-encoder campaign left no verifiable certificate.
 6. `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
    cnfS10) unsatisfiable; certified externally by CaDiCaL + drat-trim under

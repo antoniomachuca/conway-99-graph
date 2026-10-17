@@ -49,12 +49,15 @@
           Z3Fixed3CNF / Z3Fixed3CNFNF / Z3Fixed3CNFCases (soundness).
           Refutations PENDING.  The older Python-encoder DRAT certificates under
           proofs/z3_fixed3/ are INVALID.
-  - hT6   (`Z3FpfT6CnfUnsat`): for every level n ≤ 5, `cnfT6 n` or the
-          strengthened `cnfT6L n` is unsatisfiable.  Lean side PROVED
+  - hT6   (`Z3FpfT6CnfUnsat`): for every level n ≤ 5, `cnfT6 n`, the
+          strengthened `cnfT6L n`, or all σ-normalized cases `cnfT6S n b`
+          (b ≤ n, n - b even) are unsatisfiable.  Lean side PROVED
           (choice-free): normal form and exhaustive split n ≤ 5 (Z3FpfT6),
-          local structure around the triangle orbit 0 (Z3FpfT6Local), CNF
-          soundness (Z3FpfCNFT6, Z3FpfCNFT6L).  Refutations PENDING (cnfT6L
-          runs started 2026-10-17 on omarchy, ~/conway_kit/t6l_lean_20261017).
+          local structure around the triangle orbit 0 (Z3FpfT6Local),
+          normal form of the shift-0 matching σ (Z3FpfT6Sigma), CNF
+          soundness (Z3FpfCNFT6, Z3FpfCNFT6L, Z3FpfCNFT6S).  Refutations
+          PENDING (cnfT6L runs started 2026-10-17 on omarchy,
+          ~/conway_kit/t6l_lean_20261017).
           An earlier Python-encoder campaign left no verifiable certificate.
   - hT27  (`Z3FpfT27CnfUnsat`): exactly the six Lean-exported CNFs
           (cnfB 6/7/8/9/11, cnfS10) refuted by CaDiCaL + drat-trim
@@ -74,6 +77,7 @@ import Conway.Z3FpfCNFT27
 import Conway.Z3FpfTraceDichotomy
 import Conway.Z3FpfCNFT6
 import Conway.Z3FpfCNFT6L
+import Conway.Z3FpfCNFT6S
 import Conway.Z3Fixed3CNF
 import Conway.Z3Fixed3Mod3
 import Conway.Z3Fixed3CNFNF
@@ -171,21 +175,26 @@ theorem no_z3_fixed3_of_cnf_unsat (h : Z3Fixed3CnfUnsat) :
   | Or.inr (Or.inr hc) => conway_no_z3_fixed3_of_cases hc
 
 /-- H_t6: for every level n ≤ 5, the Lean-exported t = 6 CNF `cnfT6 n`
-    (`lake exe z3t6cnf`) or its strengthened version `cnfT6L n`
-    (`lake exe z3t6lcnf`, local structure around the triangle orbit 0) is
-    unsatisfiable.  External; PENDING until certified. -/
+    (`lake exe z3t6cnf`), its strengthened version `cnfT6L n`
+    (`lake exe z3t6lcnf`, local structure around the triangle orbit 0), or
+    every σ-normalized case `cnfT6S n b` with b ≤ n, n - b even
+    (`lake exe z3t6scnf`) is unsatisfiable.  External; PENDING until
+    certified. -/
 def Z3FpfT6CnfUnsat : Prop :=
   ∀ n, n ≤ 5 → ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 n).2 ∨
-    ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6L.cnfT6L n).2
+    ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6L.cnfT6L n).2 ∨
+    (∀ b, b ≤ n → (n - b) % 2 = 0 →
+      ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6S.cnfT6S n b).2)
 
 /-- The t = 6 branch follows from the CNF refutations, level by level.
     Status: PROVED (choice-free) as an implication; soundness
-    `CnfT6.cnfT6_sound` and `CnfT6L.cnfT6L_sound`. -/
+    `CnfT6.cnfT6_sound`, `CnfT6L.cnfT6L_sound` and `CnfT6S.no_sysT6_of_cnfS`. -/
 theorem no_z3_fpf_t6_of_cnf_unsat (h : Z3FpfT6CnfUnsat) : NoZ3FpfT6 := by
   have hT := Z3FpfGroupRing.T6.conway_no_z3_fpf_t6 (fun n hn ⟨G, hG⟩ =>
     match h n hn with
     | Or.inl h1 => h1 (Z3FpfGroupRing.CnfT6.cnfT6_sound n G hG)
-    | Or.inr h2 => h2 (Z3FpfGroupRing.CnfT6L.cnfT6L_sound n G hG))
+    | Or.inr (Or.inl h2) => h2 (Z3FpfGroupRing.CnfT6L.cnfT6L_sound n G hG)
+    | Or.inr (Or.inr h3) => Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS n hn h3 ⟨G, hG⟩)
   exact hT
 
 /-- H_t27: exactly the six Lean-exported CNFs refuted by CaDiCaL + drat-trim

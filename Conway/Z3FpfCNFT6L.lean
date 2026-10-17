@@ -181,11 +181,12 @@ theorem count_local (G : Z3FpfGroupRing) (n : Nat) (h : SysT6 n G) (pr : Nat × 
 
 /-! ## Soundness -/
 
-theorem cnfT6L_sound (n : Nat) (G : Z3FpfGroupRing) (h : SysT6 n G) :
-    Satisfiable (cnfT6L n).2 := by
+/-- The explicit satisfying assignment of `cnfT6L n` built from a frame. -/
+theorem cnfT6L_eval (n : Nat) (G : Z3FpfGroupRing) (h : SysT6 n G) :
+    evalCNF (extAll (baseAssign G) (allocSpecs (eqSpecsL n ++ geSpecs6 n) baseVars))
+      (cnfT6L n).2 = true := by
   obtain ⟨htri, hgauge, hrow, hcnt⟩ := h
   let L := eqSpecsL n ++ geSpecs6 n
-  refine ⟨extAll (baseAssign G) (allocSpecs L baseVars), ?_⟩
   show evalCNF _ (andClauses ++ triUnits6 ++ gaugeClauses ++ row0Clauses6 n ++
       (((allocSpecs (eqSpecsL n) baseVars).flatMap fun sp => eqEncode sp.base sp.lits sp.b) ++
        ((allocSpecs (geSpecs6 n) (baseVars + specAux (eqSpecsL n))).flatMap fun sp =>
@@ -207,6 +208,10 @@ theorem cnfT6L_sound (n : Nat) (G : Z3FpfGroupRing) (h : SysT6 n G) :
         exact count_a0 G n hcnt
     · exact count_local G n ⟨htri, hgauge, hrow, hcnt⟩ pr hl
   · exact count_ge G n hcnt
+
+theorem cnfT6L_sound (n : Nat) (G : Z3FpfGroupRing) (h : SysT6 n G) :
+    Satisfiable (cnfT6L n).2 :=
+  ⟨_, cnfT6L_eval n G h⟩
 
 end CnfT6L
 end Z3FpfGroupRing
