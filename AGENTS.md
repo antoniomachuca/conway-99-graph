@@ -135,6 +135,13 @@ axioms [propext, Quot.sound]):
    reduction to a 42-vertex signed quotient and positive controls (Paley(9),
    BvLS(243): no contradiction can come from λ = 1, μ = 2 identities alone):
    docs/hZ2_block_analysis.md, scripts/z2_bvls_positive_control.py.
+   Three-case split PROVED (choice-free) in Conway/Z2Cases.lean:
+   `relabel` (matching-preserving relabellings keep flip-invariant Conway
+   residuals), `three_cases`, `noInvolution_iff_three_cases`
+   (= `noInvolutionOneFixed_iff_three_cases` in GrandClassification): hZ2 iff
+   none of the normalized partner configurations {0,3}, {0,4}, {4,6} of the far
+   vertex {0,2} admits a residual.  The 84 normalizing permutations are data
+   checked by `decide +kernel` (`z_check`).  No case is refuted.
 3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

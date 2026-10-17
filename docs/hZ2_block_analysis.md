@@ -165,7 +165,20 @@ reduced structure. Counting identities derived from λ = 1, μ = 2 alone cannot 
   - For k = 14 it was **not** derived. Whether type 2 is forced is an open sub-question. If
     it is, it would fix P completely, up to the parity choice per edge-pair.
 
-## 7. A split of hZ2 into three cases (hand-derived; group computation EXPLORED)
+## 7. A split of hZ2 into three cases (PROVED, choice-free)
+
+The split is a Lean theorem: `Z2Block.noInvolution_iff_three_cases` in `Conway/Z2Cases.lean`,
+restated as `GrandClassification.noInvolutionOneFixed_iff_three_cases`, with axioms
+[propext, Quot.sound].
+- `relabel`: matching-preserving relabellings keep `ConwayAdj (block_A ·)` and
+  `flip84`-invariance.
+- `three_cases`: every residual relabels into one of the three cases. The 84 normalizing
+  permutations are data, checked in the kernel by `z_check`.
+
+In Lean indexing, y₀ = {0, 2} and the normal partners are {0, 3}, {0, 4} and {4, 6}. These are
+{1⁰, 2¹}, {1⁰, 3⁰} and {3⁰, 4⁰} in the edge notation below. The stabilizer computation
+(`scripts/z2_partner_cases.py`) shows the three cases are pairwise inequivalent; Lean does not
+need that fact.
 
 **Symmetry.** W(B₇) acts on `flip84`-invariant residuals. Let π be a permutation of the 14
 points that maps matching edges to matching edges. Then:
@@ -221,9 +234,8 @@ graph CP(5), and each R(f) induces a perfect matching (5 Δ-triangles through f)
    (So)). This is the bridge any certified computation needs.
 2. **Hand.** Attempt the twin question of §6: is {p, u} ~ {p, u′} forced for k = 14? A proof
    would collapse P. A counterexample structure would show the controls are misleading.
-3. **Lean, for the split of §7.** Prove that matching-preserving relabellings keep
-   `ConwayAdj (block_A X)` and `flip84`-invariance, then the three-case normal form, following
-   `Conway/Z3FpfT6Sigma.lean`.
+3. **Lean, after §7.** Done: `Conway/Z2Cases.lean`. The next refinement is to normalize a
+   second orbit inside each case with the stabilizer (order 15360), the same way.
 4. **When SAT is allowed.** Export (U), (Ue), (S), (So) as a CNF from Lean, with the three
    normalized cases as unit clauses. The search space is 42
    vertices, 10-regular, with signs: much smaller than the 84×84 residual.

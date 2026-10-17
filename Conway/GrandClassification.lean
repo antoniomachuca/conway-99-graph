@@ -88,7 +88,7 @@ import Conway.NoOrder5
 import Conway.Order3Fixed
 import Conway.Z11CNF
 import Conway.InvolutionFixed
-import Conway.Z2Block
+import Conway.Z2Cases
 
 namespace Matrix99
 
@@ -105,6 +105,16 @@ def NoInvolutionOneFixed : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
   ∃ t : Fin 99 → Fin 99,
     Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
     (∀ i j, A (t i) (t j) = A i j)
+
+/-- hZ2 split into three cases (Conway/Z2Cases.lean): after a matching-preserving
+    relabelling, the partner orbit of the far vertex {0, 2} is the orbit of {0, 3}, {0, 4}
+    or {4, 6}.  Status: PROVED (choice-free) as an equivalence; each case is PENDING. -/
+theorem noInvolutionOneFixed_iff_three_cases :
+    NoInvolutionOneFixed ↔
+      ((¬ ∃ X, Z2Block.FlipConway X ∧ Z2Block.PartnerAt X Z2Block.cn2) ∧
+       (¬ ∃ X, Z2Block.FlipConway X ∧ Z2Block.PartnerAt X Z2Block.cn1) ∧
+       (¬ ∃ X, Z2Block.FlipConway X ∧ Z2Block.PartnerAt X Z2Block.cn0)) :=
+  Z2Block.noInvolution_iff_three_cases
 
 /-- hZ2 in block form (Conway/Z2Block.lean): no involution with one fixed vertex iff no
     `flip84`-invariant residual X makes `block_A X` a Conway matrix.  The involution is
@@ -393,6 +403,7 @@ theorem conway_aut_trivial_of_hypotheses
 #print axioms conway_no_order_4_group_deduction
 #print axioms conway_no_dihedral_group_deduction
 #print axioms noInvolutionOneFixed_iff_block
+#print axioms noInvolutionOneFixed_iff_three_cases
 #print axioms conway_aut_trivial_of_hypotheses
 
 end Matrix99
