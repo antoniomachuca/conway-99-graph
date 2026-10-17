@@ -129,7 +129,12 @@ axioms [propext, Quot.sound]):
    Conway/Z84Relabel.lean (`beq_mem_erase_of_ne`, `beq_length_erase_mem`,
    `beq_nodup_sub_length_le`): they clashed with Conway/CauchyReduction.lean, so
    the root module Conway.lean, which imports both, failed with a duplicate
-   declaration before 2026-10-17.
+   declaration before 2026-10-17.  Conway/Z2Partner.lean (PROVED, choice-free):
+   `X_self_flip`, `partner` (the common neighbours of y and flip84 y are one
+   flip84-orbit {z, flip84 z}: the 42 orbits are paired).  Hand analysis,
+   reduction to a 42-vertex signed quotient and positive controls (Paley(9),
+   BvLS(243): no contradiction can come from λ = 1, μ = 2 identities alone):
+   docs/hZ2_block_analysis.md, scripts/z2_bvls_positive_control.py.
 3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

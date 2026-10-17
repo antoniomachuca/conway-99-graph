@@ -1,0 +1,176 @@
+# hZ2 in block form: hand analysis of a flip-invariant residual
+
+Date: 2026-10-17. Scope: hypothesis hZ2 of `Conway/GrandClassification.lean` (no involution of a
+Conway 99-graph). Outcome: a reduction and a set of forced identities. **No contradiction was
+found.** The positive controls in §5 show that none of the identities below can give one
+by itself.
+
+States, following AGENTS.md:
+- **PROVED (choice-free):** a Lean theorem with `#print axioms` ⊆ [propext, Quot.sound].
+- **Hand-derived:** a written argument below, not formalized. This is PENDING in Lean.
+- **EXPLORED:** checked numerically on the positive controls by
+  `scripts/z2_bvls_positive_control.py`.
+
+## 1. The block form (PROVED, choice-free)
+
+`Conway/Z2Block.lean`, with `GrandClassification.noInvolutionOneFixed_iff_block`:
+
+- **The fixed vertex.** A nontrivial involution t fixes exactly one vertex a
+  (`conway_involution_fixed`).
+- **α₁ = 14** (`alpha1_eq_14`): x ~ t x if and only if x ~ a.
+- **t on N(a)** (`t_swaps`): t swaps the two ends of each of the 7 matching edges of N(a).
+- **t is fixed in the block labelling.** In any labelling rooted at a, with
+  A(σ i, σ j) = block_A X(i, j), we have t ∘ σ = σ ∘ tau0 (`t_comm`):
+  - the root is fixed;
+  - a neighbour u goes to its twin u′ (`tw14`);
+  - the far vertex labelled by the pair {p, q} goes to the one labelled {p′, q′} (`flip84`).
+- **The equivalence.** hZ2 holds if and only if no residual X : Matrix 84 84 with
+  `ConwayAdj (block_A X)` is `flip84`-invariant.
+
+Notation below:
+- **N:** the 14 points; i⁰ and i¹ are the ends of matching edge Eᵢ, for i = 1..7.
+- **Δ:** the 84 pairs {p, q} with p, q in different edges.
+- **τ:** `flip84`, acting on Δ by {p, q} ↦ {p′, q′}.
+- **X:** the adjacency on Δ.
+
+## 2. Orbits
+
+τ has no fixed point on Δ, since p′ ∉ {p, q}. So Δ has 42 orbits.
+
+For an edge-pair {i, j} of K₇, the four pairs {iᵅ, jᵝ} form two orbits:
+- {i⁰j⁰, i¹j¹};
+- {i⁰j¹, i¹j⁰}.
+
+So the orbits are indexed by 21 edge-pairs × 2. Write e(O) for the edge-pair of an orbit O, and
+M(O, O′) = |e(O) ∩ e(O′)| ∈ {0, 1, 2}.
+
+The symmetries of the block form that commute with τ are W(B₇) = 2⁷ ⋊ S₇: permute the 7
+edges, and swap the two ends inside any edge. τ itself is the central element −1. This group
+is the residual symmetry available for any later normal form.
+
+## 3. Local facts (EXPLORED on both controls; 3.1 and 3.3 PROVED in Lean)
+
+Fact 3.1 and the first two sentences of fact 3.3 are PROVED (choice-free) in block form in
+`Conway/Z2Partner.lean`: `X_self_flip` and `partner` (existence and uniqueness of the partner
+orbit). That O ↦ O* is an involution follows in one line (y and τy are the common neighbours
+of w and τw), but it is not stated in Lean. The other facts are hand-derived.
+
+Let y = {p, q} ∈ Δ.
+
+1. **y ≁ τy.** Only vertices of N are adjacent to their image (α₁ = 14).
+   - Directly: y and τy have no common neighbour in N ∪ {a}.
+   - If y ~ τy, its unique common neighbour w would satisfy τw = w, which is impossible on Δ.
+2. **Incidence counts.** For each point v, let c_y(v) = #{z ∈ Δ : v ∈ z, z ~ y}. Then:
+   - c_y(v) = 1 for v ∈ {p, q, p′, q′};
+   - c_y(v) = 2 for the other 10 points.
+
+   The first case uses λ = 1 when v ∈ y. When v is a twin of a point of y, it uses μ = 2,
+   with the twin as one of the two common neighbours. The other points use μ = 2 directly.
+3. **Partner pairing.** The two common neighbours of y and τy are {w, τw}, a single orbit
+   O*. This follows from μ = 2 and fact 1: no common neighbour lies in N ∪ {a}, and the set
+   of common neighbours is τ-invariant. The map O ↦ O* is a fixed-point-free involution on
+   the 42 orbits: 21 partner pairs. Each pair gives an induced 4-cycle {y, τy, w, τw}.
+4. **Quadrangles.** Every non-edge lies in exactly one induced quadrangle, and there are
+   2079 quadrangles. Exactly 21 of them are τ-invariant, namely the partner 4-cycles. A
+   reflection-type invariant quadrangle would need two edges inside N that join different
+   matching edges. This agrees with 2079 being odd.
+5. **Triangles.** There are 231 triangles:
+   - 7 contain a;
+   - 84 have the form {p, y, z} with y ∩ z = {p};
+   - 140 lie inside Δ, falling into 70 τ-orbits.
+
+   Each point p has 12 Δ-neighbours, perfectly matched into 6 such triangles.
+
+## 4. The 42-vertex reduction (hand-derived; EXPLORED on both controls)
+
+Fix a representative y_O in each orbit. X commutes with τ, so R^Δ splits into τ-even and
+τ-odd parts.
+
+- **τ-even part.** X acts as the orbit quotient Q, where Q[O, O′] is the number of
+  neighbours of y_O in O′. Entries lie in {0, 1, 2} and Q[O, O] = 0.
+- **τ-odd part.** X acts as the signed matrix Σ, where Σ[O, O′] = +1 if y_O ~ y_O′, −1 if
+  y_O ~ τy_O′, and 0 otherwise. A partner pair contributes 0 to Σ.
+
+Write Q = Q₁ + 2P, where P is the partner permutation matrix and Q₁ is a 0/1 matrix with
+10 ones per row. Then Σ is Q₁ with signs. The conditions of `ConwayAdj (block_A X)` become:
+
+| | equation | meaning |
+|---|---|---|
+| (U) | Q² + Q = 12 I + 4 J − M | even part of X² + X = 10 I + 2 J − S |
+| (Ue) | Σ_{O′ : v ∈ e(O′)} Q[O, O′] = 4 − 2·[v ∈ e(O)] for every edge index v = 1..7 | even part of the N–Δ rows |
+| (S) | Σ² + Σ = 12 I − G | odd part |
+| (So) | Σ gᵢ = 0 for i = 1..7 | odd part of the N–Δ rows |
+
+Definitions used in the table:
+- S is the "share a point" graph on Δ. It is the line graph of the cocktail-party graph
+  CP(7), with spectrum 22¹, 10⁷, 8⁶, (−2)⁷⁰.
+- gᵢ(O) = ±1 according to which end of Eᵢ lies in y_O, and 0 if i ∉ e(O).
+- G = Σᵢ gᵢ gᵢᵀ = 12 Π₀, where Π₀ is the projector onto span{gᵢ}.
+
+Conversely, any (P, Q₁, signs) satisfying (U), (Ue), (S) and (So) rebuilds a
+flip-invariant X with `ConwayAdj (block_A X)`. So:
+
+> **hZ2 ⟺ no partner matching P, 10-regular graph Q₁ disjoint from P, and signing of Q₁ on
+> the 42 orbits satisfies (U), (Ue), (S), (So).**
+
+The diagonal of (U) reads Σ_O′ Q[O, O′]² = 14 with row sum 12. This forces exactly one entry 2
+per row, the partner.
+
+### Forced spectra (k = 14)
+
+1. **X:** 12¹, 0⁷, (−2)⁶, 3⁴⁰, (−4)³⁰.
+   - S commutes with X, so X acts on the S-eigenspaces 10⁷, 8⁶, (−2)⁷⁰ with eigenvalue pairs
+     {0, −1}, {1, −2}, {3, −4} respectively.
+   - tr X = 0, tr X² = 1008 and tr X³ = 6·140 then leave only the solution above. No
+     involution is needed for this step.
+2. **Characters of τ on these eigenspaces.**
+   - τ = −1 on the S-10 space and +1 on the S-8 space.
+   - tr(Xτ) = 0 and tr(X²τ) = 168 give χ₃ = χ₋₄ = 0 on ker B.
+3. **Q and Σ.**
+   - Q (τ-even): 12¹, (−2)⁶, 3²⁰, (−4)¹⁵.
+   - Σ (τ-odd): 0⁷, 3²⁰, (−4)¹⁵. Its kernel is span{gᵢ}.
+
+All multiplicities are integers and all parities agree, so the spectral and character
+conditions are consistent.
+
+## 5. Positive controls (EXPLORED)
+
+Run `python3 -I scripts/z2_bvls_positive_control.py`. Two known graphs have λ = 1, μ = 2 and
+an involution x ↦ −x fixing only 0:
+- Paley(9) = srg(9, 4, 1, 2);
+- the Berlekamp–van Lint–Seidel graph srg(243, 22, 1, 2).
+
+In both, the following hold with k in place of 14:
+- α₁ = k;
+- the partner pairing is a perfect matching, with one entry 2 per row of Q;
+- (U), (Ue), (S) and (So);
+- the predicted spectra. For BvLS:
+  - Q: 20¹, (−2)¹⁰, 4⁵⁵, (−5)⁴⁴;
+  - Σ: 0¹¹, 4⁵⁵, (−5)⁴⁴;
+  - X: 20¹, 0¹¹, (−2)¹⁰, 4¹¹⁰, (−5)⁸⁸.
+
+Consequence: every fact in §§3–4 that does not use k = 14 is satisfiable. A proof of hZ2
+must use arithmetic specific to k = 14 (for example r − s = 7), or a finite search over the
+reduced structure. Counting identities derived from λ = 1, μ = 2 alone cannot do it.
+
+## 6. What was not obtained
+
+- **No counting contradiction.**
+- **No split into a few global cases.** The natural split is the partner type
+  M(O, O*) ∈ {0, 1, 2}, but it is chosen per partner pair (21 choices), not globally.
+  - In both controls every partner lies over the same edge-pair (type 2). This is the "twin"
+    property {p, u} ~ {p, u′}.
+  - In an abelian Cayley graph it is automatic, since (p + u) − (p − u) = 2u = −u ∈ S.
+  - For k = 14 it was **not** derived. Whether type 2 is forced is an open sub-question. If
+    it is, it would fix P completely, up to the parity choice per edge-pair.
+
+## 7. Suggested next steps
+
+1. **Lean.** Facts 3.1 and 3.3 are done (`Conway/Z2Partner.lean`). Still to formalize: the
+   incidence counts 3.2 and the reduction of §4 (X ≅ Q ⊕ Σ and the equations (U), (Ue), (S),
+   (So)). This is the bridge any certified computation needs.
+2. **Hand.** Attempt the twin question of §6: is {p, u} ~ {p, u′} forced for k = 14? A proof
+   would collapse P. A counterexample structure would show the controls are misleading.
+3. **When SAT is allowed.** Export (U), (Ue), (S), (So) as a CNF from Lean, with a Lean-proved
+   W(B₇) normal form for P, following `Conway/Z3FpfT6Sigma.lean`. The search space is 42
+   vertices, 10-regular, with signs: much smaller than the 84×84 residual.
