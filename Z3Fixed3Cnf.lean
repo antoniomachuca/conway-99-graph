@@ -8,6 +8,9 @@ first command-line argument, serialized exactly from
 `Matrix99.Z3Fixed3OrbitMatrix.Cnf.cnfFixed3 4` / `cnfFixed3 18` via
 `ConwayCNF.toDimacs`.  By `no_fixed3_orbit_matrix_of_cnf`, certified
 refutations of both files exclude every 35 x 35 fixed-3 orbit matrix.
+For hF3 only `fixed3_tr04.cnf` is needed: `Z3Fixed3Mod3.induced_trace_four`
+shows that an order-3 automorphism with three fixed points induces a matrix
+of trace 4 (`Z3Fixed3Mod3.conway_no_z3_fixed3_of_cnf4`).
 -/
 
 open Matrix99.Z3Fixed3OrbitMatrix.Cnf ConwayCNF

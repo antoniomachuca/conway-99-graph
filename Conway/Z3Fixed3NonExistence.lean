@@ -55,13 +55,14 @@ theorem hasZ3Fixed3Symmetry_iff :
 def HasZ3Fixed3OrbitMatrix : Prop :=
   Nonempty Z3Fixed3OrbitMatrix
 
-theorem conway_z3_fixed3_induces_orbit_matrix :
-    HasZ3Fixed3Symmetry → HasZ3Fixed3OrbitMatrix := by
-  intro ⟨A, hA, g, hg⟩
-  have _hbij := hg.1
-  have h3 := hg.2.1
-  obtain ⟨f1, f2, f3, h12, h23, h13, hf1, hf2, hf3, hfixed_all⟩ := hg.2.2.1
-  have hpres := hg.2.2.2
+/-- The 35 x 35 orbit matrix induced by an order-3 automorphism `g` with fixed
+    points `f1, f2, f3`; its entries are `r.matrix` for the orbit indexing
+    `r = z3Fixed3OrbitIndexing ...` (`z3Fixed3InducedMatrix_B`). -/
+def z3Fixed3InducedMatrix (A : Matrix99 Nat) (hA : ConwayAdj A) (g : Fin 99 → Fin 99)
+    (h3 : g^[3] = id) (hpres : ∀ u v, A (g u) (g v) = A u v)
+    (f1 f2 f3 : Fin 99) (h12 : f1 ≠ f2) (h23 : f2 ≠ f3) (h13 : f1 ≠ f3)
+    (hf1 : g f1 = f1) (hf2 : g f2 = f2) (hf3 : g f3 = f3)
+    (hfixed_all : ∀ i, g i = i → i = f1 ∨ i = f2 ∨ i = f3) : Z3Fixed3OrbitMatrix := by
   let r := z3Fixed3OrbitIndexing A g h3 hpres f1 f2 f3 h12 h23 h13 hf1 hf2 hf3 hfixed_all
   have hw := z3Fixed3_orbit_sizes A g h3 hpres f1 f2 f3 h12 h23 h13 hf1 hf2 hf3 hfixed_all
   have hpoly : ∀ u v, sumFin (fun w => A u w * A w v) + A u v =
@@ -80,7 +81,7 @@ theorem conway_z3_fixed3_induces_orbit_matrix :
     have heven := h hodd
     change r.matrix i i % 2 = 0 at heven
     exact heven
-  have hB : Z3Fixed3OrbitMatrix := {
+  exact {
     B := r.matrix
     row_sum := by
       intro i
@@ -119,7 +120,22 @@ theorem conway_z3_fixed3_induces_orbit_matrix :
       rw [hw j] at hle
       exact hle
   }
-  exact ⟨hB⟩
+
+theorem z3Fixed3InducedMatrix_B (A : Matrix99 Nat) (hA : ConwayAdj A) (g : Fin 99 → Fin 99)
+    (h3 : g^[3] = id) (hpres : ∀ u v, A (g u) (g v) = A u v)
+    (f1 f2 f3 : Fin 99) (h12 : f1 ≠ f2) (h23 : f2 ≠ f3) (h13 : f1 ≠ f3)
+    (hf1 : g f1 = f1) (hf2 : g f2 = f2) (hf3 : g f3 = f3)
+    (hfixed_all : ∀ i, g i = i → i = f1 ∨ i = f2 ∨ i = f3) (i j : Fin 35) :
+    (z3Fixed3InducedMatrix A hA g h3 hpres f1 f2 f3 h12 h23 h13 hf1 hf2 hf3 hfixed_all).B i j =
+      (z3Fixed3OrbitIndexing A g h3 hpres f1 f2 f3 h12 h23 h13 hf1 hf2 hf3 hfixed_all).matrix
+        i j := rfl
+
+theorem conway_z3_fixed3_induces_orbit_matrix :
+    HasZ3Fixed3Symmetry → HasZ3Fixed3OrbitMatrix := by
+  intro ⟨A, hA, g, hg⟩
+  obtain ⟨f1, f2, f3, h12, h23, h13, hf1, hf2, hf3, hfixed_all⟩ := hg.2.2.1
+  exact ⟨z3Fixed3InducedMatrix A hA g hg.2.1 hg.2.2.2 f1 f2 f3 h12 h23 h13 hf1 hf2 hf3
+    hfixed_all⟩
 
 theorem conway_no_z3_fixed3_from_orbit_matrix_reduction
     (h_red : HasZ3Fixed3Symmetry → HasZ3Fixed3OrbitMatrix)
@@ -152,6 +168,7 @@ theorem conway_no_z3_fixed3_automorphism_of_orbit_matrix_nonexistence
   exact h_not h_ex
 
 #print axioms hasZ3Fixed3Symmetry_iff
+#print axioms z3Fixed3InducedMatrix_B
 #print axioms conway_z3_fixed3_induces_orbit_matrix
 #print axioms conway_no_z3_fixed3_from_orbit_matrix_reduction
 #print axioms conway_no_z3_fixed3_automorphism_of_orbit_matrix_nonexistence

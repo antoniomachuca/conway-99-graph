@@ -99,32 +99,41 @@ on `Classical.choice`; the module uses its own choice-free replacements.
 `Conway/GrandClassification.lean` proves
 `Matrix99.conway_aut_trivial_of_hypotheses` — every automorphism of a Conway
 adjacency matrix is the identity — conditional on five explicitly named
-hypotheses (status: COMPILED, conditional reduction; axioms [propext, Quot.sound]):
+hypotheses hZ2, hP11, hF3, hT6, hT27 (status: COMPILED, conditional reduction;
+axioms [propext, Quot.sound]):
 
-1. `hLit : ∀ A, ConwayAdj A → ConwayLiteratureBoundsNarrow A` — PENDING.
-   Only clause left: `involution_fixed` (Makhnev–Minakova 2004 Thm 1).
-   `order3_fixed` is PROVED (choice-free) by `Order3Fixed.conway_order3_fixed`.
-   Order 11 moved to the separate hypothesis `hP11 : Z11CnfUnsat` (the
-   Lean-exported 9x9 orbit-matrix CNF `cnfZ11`, `lake exe z11cnf`; bridge
-   `no_order11_fpf_of_cnf`, PROVED choice-free; refutation PENDING on omarchy
-   under ~/conway_kit/z11_lean_20261016).  The old prime_order clause is derived
-   in Lean by `literatureBounds_of_narrow` from `PrimeOrbits.prime_order_cases`
-   (p ∈ {2,3,5,7,11}), `NoOrder5.conway_no_order5` and
-   `PrimeOrbits.order11_fpf`, all PROVED (choice-free).
-   `CharInt.char_integrality` (α₁ + 4α₀ ≡ 4 mod 7, Makhnev–Minakova's χ₂ ∈ ℤ)
-   is PROVED (choice-free).  Sources: docs/hLit_source_audit.md (p = 11 is
-   excluded in the literature only by the Behbahani–Lam computer search).
+1. (removed 2026-10-16) `hLit`.  Every clause of `ConwayLiteratureBounds` is
+   now the theorem `conway_literature_bounds` (given hP11), PROVED
+   (choice-free): `involution_fixed` by `InvolutionFixed.conway_involution_fixed`
+   (Makhnev–Minakova 2004 Thm 1(1)), `order3_fixed` by
+   `Order3Fixed.conway_order3_fixed`, `prime_order` from
+   `PrimeOrbits.prime_order_cases` (p ∈ {2,3,5,7,11}), `NoOrder5.conway_no_order5`,
+   `PrimeOrbits.order11_fpf` and hP11.  `CharInt.char_integrality`
+   (α₁ + 4α₀ ≡ 4 mod 7) is PROVED (choice-free).  Sources:
+   docs/hLit_source_audit.md (p = 11 is excluded in the literature only by
+   the Behbahani–Lam computer search).
+   `hP11 : Z11CnfUnsat` — the Lean-exported 9x9 orbit-matrix CNF `cnfZ11`
+   (`lake exe z11cnf`); bridge `no_order11_fpf_of_cnf` PROVED (choice-free);
+   refutation PROVED at CNF scope: CaDiCaL 1.9.5 and Kissat 4.0.4 both
+   `s UNSATISFIABLE`, both DRAT proofs `s VERIFIED` by drat-trim
+   (proofs/z11_order11/).
 2. `hZ2 : NoInvolutionOneFixed` — no involution with exactly one fixed point.
-   PENDING.
-3. `hF3 : Z3Fixed3CnfUnsat` — the Lean-exported CNFs `cnfFixed3 4` and
-   `cnfFixed3 18` (`lake exe z3fixed3cnf`) are unsatisfiable.  Lean side PROVED
+   PENDING.  With `conway_involution_fixed` this is equivalent to "no
+   involution at all".
+3. `hF3 : Z3Fixed3CnfUnsat` — the single Lean-exported CNF `cnfFixed3 4`
+   (`lake exe z3fixed3cnf`) is unsatisfiable.  Lean side PROVED
    (choice-free): `Z3Fixed3Trace.trace_cases'` (tr B ∈ {4, 18}),
-   `Cnf.cnfFixed3_sound`, `Cnf.no_fixed3_orbit_matrix_of_cnf`.  Refutations
-   PENDING: runs on omarchy under ~/conway_kit/fixed3_lean_20261016.  The older
-   DRAT certificates under proofs/z3_fixed3/ are INVALID (shared auxiliary
-   variables; planted contradiction) — see audit_report.md there.  Lesson: a
-   DRAT `s VERIFIED` only certifies the CNF; inspect the core
-   (`drat-trim -c`) when a hard instance dies in few conflicts.
+   `Z3Fixed3Mod3.induced_trace_four` (tr B = 4 for the matrix induced by any
+   order-3 automorphism with three fixed points: counting oriented triangles
+   with `orbit_count` gives 462 ≡ 2 + 2K (mod 3), K = number of triangle
+   orbits = tr B / 2; so the branch tr B = 18 needs no SAT run),
+   `Cnf.cnfFixed3_sound`, `Z3Fixed3Mod3.conway_no_z3_fixed3_of_cnf4`.
+   Refutation PENDING: run on omarchy under ~/conway_kit/fixed3_lean_20261016
+   (fixed3_tr04).  The older DRAT certificates under proofs/z3_fixed3/ are
+   INVALID (shared auxiliary variables; planted contradiction) — see
+   audit_report.md there.  Lesson: a DRAT `s VERIFIED` only certifies the
+   CNF; inspect the core (`drat-trim -c`) when a hard instance dies in few
+   conflicts.
 4. (removed 2026-10-16) `Z3FpfTraceDichotomy` — fpf automorphism-edge count
    ∈ {18, 81} — is now the theorem `conway_z3_fpf_trace_dichotomy_holds`,
    PROVED (choice-free) in `Conway/Z3FpfTraceDichotomy.lean` from
