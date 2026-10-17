@@ -119,7 +119,17 @@ axioms [propext, Quot.sound]):
    (proofs/z11_order11/).
 2. `hZ2 : NoInvolutionOneFixed` — no involution with exactly one fixed point.
    PENDING.  With `conway_involution_fixed` this is equivalent to "no
-   involution at all".
+   involution at all".  Block form PROVED (choice-free) in Conway/Z2Block.lean:
+   `alpha1_eq_14` (x ~ t x iff x ~ a), `t_swaps` (t swaps each matching edge of
+   N(a)), `t_comm` (in any block labelling rooted at a, t = σ ∘ tau0 ∘ σ⁻¹ for
+   the fixed permutation `tau0`: twin on N(a), `flip84` on the 84 pairs),
+   `involution_block`, and `noInvolutionOneFixed_iff_block` in
+   GrandClassification: hZ2 ⟺ no `flip84`-invariant residual X with
+   `ConwayAdj (block_A X)`.  Building it required renaming three list lemmas of
+   Conway/Z84Relabel.lean (`beq_mem_erase_of_ne`, `beq_length_erase_mem`,
+   `beq_nodup_sub_length_le`): they clashed with Conway/CauchyReduction.lean, so
+   the root module Conway.lean, which imports both, failed with a duplicate
+   declaration before 2026-10-17.
 3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

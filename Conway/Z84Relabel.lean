@@ -115,7 +115,7 @@ theorem length_filter_add_not {α : Type} (p : α → Bool) (l : List α) :
       omega
 
 /-- Choice-free erase membership for a distinct element. -/
-theorem mem_erase_of_ne {α : Type} [BEq α] [LawfulBEq α] {l : List α} {a x : α}
+theorem beq_mem_erase_of_ne {α : Type} [BEq α] [LawfulBEq α] {l : List α} {a x : α}
     (hne : a ≠ x) : a ∈ l.erase x ↔ a ∈ l := by
   induction l with
   | nil => exact Iff.rfl
@@ -176,7 +176,7 @@ theorem not_mem_erase_self {α : Type} [BEq α] [LawfulBEq α] {l : List α} {x 
       exact hnd.1 (hya ▸ h)
 
 /-- Choice-free length of `List.erase` at a member. -/
-theorem length_erase_mem {α : Type} [BEq α] [LawfulBEq α] {l : List α} {a : α}
+theorem beq_length_erase_mem {α : Type} [BEq α] [LawfulBEq α] {l : List α} {a : α}
     (h : a ∈ l) : (l.erase a).length = l.length - 1 := by
   induction l with
   | nil => exact nomatch h
@@ -228,7 +228,7 @@ theorem my_perm_ext {α : Type} [BEq α] [LawfulBEq α] {l m : List α}
       constructor
       · intro ha
         have hne : a ≠ x := fun e => by rw [e] at ha; exact hnd.1 ha
-        exact (mem_erase_of_ne hne).mpr
+        exact (beq_mem_erase_of_ne hne).mpr
           ((hs a).mp (List.mem_cons.mpr (Or.inr ha)))
       · intro h
         have ham : a ∈ m := mem_of_mem_erase h
@@ -242,7 +242,7 @@ theorem my_perm_ext {α : Type} [BEq α] [LawfulBEq α] {l m : List α}
     have hpm := ih hnd.2 (hm.erase x) hsub
     exact (List.Perm.cons x hpm).trans (erase_cons_perm hxm).symm
 
-theorem nodup_sub_length_le {α : Type} [BEq α] [LawfulBEq α] {l m : List α}
+theorem beq_nodup_sub_length_le {α : Type} [BEq α] [LawfulBEq α] {l m : List α}
     (hl : l.Nodup) (hm : m.Nodup) (hs : ∀ a ∈ l, a ∈ m) : l.length ≤ m.length := by
   induction l generalizing m with
   | nil => exact Nat.zero_le _
@@ -254,9 +254,9 @@ theorem nodup_sub_length_le {α : Type} [BEq α] [LawfulBEq α] {l m : List α}
       intro a ha
       have ham : a ∈ m := hs a (List.mem_cons.mpr (Or.inr ha))
       have hne : a ≠ x := fun e => by subst e; exact hnd.1 ha
-      exact (mem_erase_of_ne hne).mpr ham
+      exact (beq_mem_erase_of_ne hne).mpr ham
     have ih' := ih hnd.2 (hm.erase x) hsub
-    have hlen := length_erase_mem hxm
+    have hlen := beq_length_erase_mem hxm
     rw [List.length_cons]
     omega
 
@@ -1119,7 +1119,7 @@ theorem relList_complete (hA : ConwayAdj A) (v : Fin 99) : v ∈ relList A := by
       List.nodup_cons.mpr ⟨h, relList_nodup A hA⟩
     have hsub : ∀ a ∈ v :: relList A, a ∈ List.finRange 99 := by
       intro a _; exact List.mem_finRange a
-    have hle := nodup_sub_length_le hnd (List.nodup_finRange 99) hsub
+    have hle := beq_nodup_sub_length_le hnd (List.nodup_finRange 99) hsub
     rw [List.length_cons, relList_length A hA, List.length_finRange] at hle
     omega
 
@@ -1356,7 +1356,7 @@ theorem conway_exists_iff_residual :
 #print axioms Matrix99.foldl_ge_three_of_mem_distinct
 #print axioms Matrix99.foldl_two_exists_second
 #print axioms Matrix99.length_filter_add_not
-#print axioms Matrix99.nodup_sub_length_le
+#print axioms Matrix99.beq_nodup_sub_length_le
 #print axioms Matrix99.nodup_map_injOn
 #print axioms Matrix99.foldl_perm
 #print axioms Matrix99.getD_append_left

@@ -50,8 +50,11 @@ PROVED in Lean (choice-free):
   - `Conway/SquareZeroTrace.lean`: square-zero matrix ⇒ trace ≡ 0 (mod 7); the proof is
     specific to 7.
 
-Derived by hand (2026-10-17), NOT yet stated in Lean, but immediate from PROVED lemmas
-(first tasks; verify them):
+Derived by hand (2026-10-17). The first three items and the equivalence are now PROVED
+(choice-free) in `Conway/Z2Block.lean` (`alpha1_eq_14`, `t_swaps`, `t_comm`,
+`involution_block`, `noInvolution_iff_noFlipResidual`; `noInvolutionOneFixed_iff_block` in
+GrandClassification). Work from the block form: X : Matrix 84 84, `flip84`-invariant,
+`ConwayAdj (block_A X)`.
 - α₁ = 14 exactly. `InvolutionFixed.alpha1_eq` gives α₁ = n₁ (x ~ t x iff x has exactly
   one fixed neighbour) and `alpha0_eq_one` gives α₀ = 1, so the vertices counted are
   exactly the 14 neighbours of a. Direct argument: if x ~ t x, the unique common neighbour
@@ -213,9 +216,8 @@ each with its exact source, and whether it is already formalized.
 
 ## First milestones (in order)
 
-1. Track A1: `Conway/Z2Invariants.lean` with `alpha1_eq_14` and `t_swaps_Na`, both
-   choice-free. Then the bridge: every Conway matrix with an involution is a relabelling of
-   some `block_A X` with X invariant under the fixed permutation τ₀.
+1. Track A1: done (`Conway/Z2Block.lean`). Next: consequences for a `flip84`-invariant X
+   (see the hand analysis in `docs/hZ2_block_analysis.md` once it exists).
 2. Track C: `docs/hZ2_literature.md`.
 3. Track A2: at least three new invariant congruences, each checked first on Paley(9); or a
    clear note on why a candidate fails.

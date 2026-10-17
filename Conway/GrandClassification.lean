@@ -88,6 +88,7 @@ import Conway.NoOrder5
 import Conway.Order3Fixed
 import Conway.Z11CNF
 import Conway.InvolutionFixed
+import Conway.Z2Block
 
 namespace Matrix99
 
@@ -104,6 +105,15 @@ def NoInvolutionOneFixed : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
   ∃ t : Fin 99 → Fin 99,
     Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
     (∀ i j, A (t i) (t j) = A i j)
+
+/-- hZ2 in block form (Conway/Z2Block.lean): no involution with one fixed vertex iff no
+    `flip84`-invariant residual X makes `block_A X` a Conway matrix.  The involution is
+    then the fixed permutation `Z2Block.tau0`.  Status: PROVED (choice-free) as an
+    equivalence; hZ2 itself is PENDING. -/
+theorem noInvolutionOneFixed_iff_block :
+    NoInvolutionOneFixed ↔ ¬ ∃ X : Matrix 84 84, ConwayAdj (block_A X) ∧
+      ∀ y z, X (Z2Block.flip84 y) (Z2Block.flip84 z) = X y z :=
+  Z2Block.noInvolution_iff_noFlipResidual
 
 /-- Trace dichotomy statement: T ∈ {6,27} triangle orbits, i.e. 18 or 81
     automorphism edges.  Proved below (`conway_z3_fpf_trace_dichotomy_holds`). -/
@@ -382,6 +392,7 @@ theorem conway_aut_trivial_of_hypotheses
 #print axioms conway_parity_rigidity_deduction
 #print axioms conway_no_order_4_group_deduction
 #print axioms conway_no_dihedral_group_deduction
+#print axioms noInvolutionOneFixed_iff_block
 #print axioms conway_aut_trivial_of_hypotheses
 
 end Matrix99
