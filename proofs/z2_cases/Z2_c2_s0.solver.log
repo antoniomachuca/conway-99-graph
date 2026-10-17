@@ -1,0 +1,80 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.5 146207318796f094dcded87349a64f0c6927309e
+c g++ (GCC) 16.2.1 20260810 -Wall -Wextra -O3 -DNDEBUG
+c Mon Oct 12 16:04:53 CEST 2026 Linux omarchy 7.2.5-3-omarchy x86_64
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write '/home/antoniomachuca/conway_kit/z2b_lean_20261017/Z2_c2_s0.drat'
+c writing binary proof trace to '/home/antoniomachuca/conway_kit/z2b_lean_20261017/Z2_c2_s0.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/home/antoniomachuca/conway_kit/z2b_lean_20261017/Z2_c2_s0.cnf'
+c opening file to read '/home/antoniomachuca/conway_kit/z2b_lean_20261017/Z2_c2_s0.cnf'
+c found 'p cnf 963144 1897816' header
+c parsed 1897816 clauses in 1.17 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reductions  redundant   irredundant
+c          MB    restarts       trail        variables
+c           level   conflicts       glue           remaining
+c 
+c 0  1.38 354  0 0   0    0    0  0% 0 1863581 480192 50%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c DRAT proof file '/home/antoniomachuca/conway_kit/z2b_lean_20261017/Z2_c2_s0.drat' closed
+c DRAT 49989 added clauses 50.35%
+c DRAT 49285 deleted clauses 49.65%
+c DRAT 770009 bytes (0.73 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         1.17  542.43% parse
+c         0.00    0.00% search
+c         0.00    0.00% simplify
+c   =================================
+c         0.21   15.56% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c fixed:                     34938         3.63 %  of all variables
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                      0         0.00 %  learned literals
+c minishrunken:                  0         0.00 %  learned literals
+c propagations:              34938         0.16 M  per second
+c trail reuses:                  0         0.00 %  of incremental calls
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         1.38    seconds
+c total real time since initialization:            1.42    seconds
+c maximum resident set size of process:          354.02    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20
