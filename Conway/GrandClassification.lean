@@ -39,13 +39,16 @@
           `s VERIFIED` by drat-trim (proofs/z11_order11/).
           Replaces the Behbahani–Lam 2011 computer-search input for p = 11.
   - hZ2   (`NoInvolutionOneFixed`): open in the reviewed literature.  PENDING.
-  - hF3   (`Z3Fixed3CnfUnsat`): the Lean-exported fixed-3 orbit-matrix CNF
-          `cnfFixed3 4` is unsatisfiable.  Lean side PROVED (choice-free):
-          Conway/Z3Fixed3Trace.lean (tr B ∈ {4, 18}), Conway/Z3Fixed3Mod3.lean
-          (tr B = 4 for every induced matrix: oriented-triangle orbit count
-          mod 3; the branch tr B = 18 needs no SAT run) and
-          Conway/Z3Fixed3CNF.lean (soundness).  Refutation PENDING.  The older
-          Python-encoder DRAT certificates under proofs/z3_fixed3/ are INVALID.
+  - hF3   (`Z3Fixed3CnfUnsat`): one of three Lean-exported routes is refuted:
+          `cnfFixed3 4`, the normal-form CNF `cnfFixed3NF`, or all 24 case CNFs
+          `cnfCase r`.  Lean side PROVED (choice-free): Conway/Z3Fixed3Trace.lean
+          (tr B ∈ {4, 18}), Conway/Z3Fixed3Mod3.lean (tr B = 4: oriented-triangle
+          orbit count mod 3), Conway/Z3Fixed3Normal.lean (normal form),
+          Conway/Z3Fixed3Cases.lean + Conway/Z3Fixed3Sym.lean (24 cases with the
+          15 x 15 block fixed, symmetry data kernel-checked) and the CNF modules
+          Z3Fixed3CNF / Z3Fixed3CNFNF / Z3Fixed3CNFCases (soundness).
+          Refutations PENDING.  The older Python-encoder DRAT certificates under
+          proofs/z3_fixed3/ are INVALID.
   - hT6   (`Z3FpfT6CnfUnsat`): the six Lean-exported t = 6 CNFs are
           unsatisfiable.  The Lean side (normal form, exhaustive split n ≤ 5,
           CNF soundness) is PROVED (choice-free); the refutations are
@@ -70,6 +73,8 @@ import Conway.Z3FpfTraceDichotomy
 import Conway.Z3FpfCNFT6
 import Conway.Z3Fixed3CNF
 import Conway.Z3Fixed3Mod3
+import Conway.Z3Fixed3CNFNF
+import Conway.Z3Fixed3CNFCases
 import Conway.PrimeOrbits
 import Conway.NoOrder5
 import Conway.Order3Fixed
@@ -134,11 +139,17 @@ theorem conway_literature_bounds {A : Matrix99 Nat} (hA : ConwayAdj A)
   involution_fixed := fun h hb hi h2 hnt => InvolutionFixed.conway_involution_fixed hA h hb hi h2 hnt
   order3_fixed := fun h hb hi h3 hnt => Order3Fixed.conway_order3_fixed hA h hb hi h3 hnt
 
-/-- H_f3: the Lean-exported fixed-3 orbit-matrix CNF `cnfFixed3 4` (`lake exe
-    z3fixed3cnf`) is unsatisfiable.  External; PENDING until certified.
-    The branch tr B = 18 is excluded in Lean (`Z3Fixed3Mod3.induced_trace_four`). -/
+/-- H_f3: one of three Lean-exported routes is refuted (any one suffices):
+    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
+    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);
+    (3) all 24 case CNFs `cnfCase r`, r ∈ `Cases.reps` (`lake exe z3fixed3cases`).
+    External; PENDING until certified.  The branch tr B = 18 is excluded in Lean
+    (`Z3Fixed3Mod3.induced_trace_four`). -/
 def Z3Fixed3CnfUnsat : Prop :=
-  ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.Cnf.cnfFixed3 4).2
+  ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.Cnf.cnfFixed3 4).2 ∨
+  ¬ ConwayCNF.Satisfiable Z3Fixed3OrbitMatrix.Cnf.cnfFixed3NF.2 ∨
+  (∀ r, r ∈ Z3Fixed3OrbitMatrix.Cases.reps →
+    ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.Cnf.cnfCase r).2)
 
 /-- No order-3 automorphism with three fixed points, given the CNF refutation.
     Status: PROVED (choice-free) as an implication. -/
@@ -151,7 +162,10 @@ theorem no_z3_fixed3_of_cnf_unsat (h : Z3Fixed3CnfUnsat) :
           g f1 = f1 ∧ g f2 = f2 ∧ g f3 = f3 ∧
           (∀ i, g i = i → i = f1 ∨ i = f2 ∨ i = f3)) ∧
         (∀ i j, A (g i) (g j) = A i j) :=
-  Z3Fixed3Mod3.conway_no_z3_fixed3_of_cnf4 h
+  match h with
+  | Or.inl h4 => Z3Fixed3Mod3.conway_no_z3_fixed3_of_cnf4 h4
+  | Or.inr (Or.inl hnf) => conway_no_z3_fixed3_of_cnfNF hnf
+  | Or.inr (Or.inr hc) => conway_no_z3_fixed3_of_cases hc
 
 /-- H_t6: exactly the six Lean-exported t = 6 CNFs (`lake exe z3t6cnf`) are
     unsatisfiable.  External; PENDING until certified (runs started
@@ -311,7 +325,7 @@ theorem conway_no_dihedral_group_deduction (order_G : Nat)
   every automorphism of a matrix A satisfying `ConwayAdj A` is the identity,
   conditional on the five named hypotheses documented in the module header:
   no 1-fixed-point involution (hZ2), the order-11 orbit-matrix CNF refutation
-  (hP11), the fixed-3 orbit-matrix CNF refutation `cnfFixed3 4` (hF3), the six t = 6
+  (hP11), a fixed-3 orbit-matrix CNF refutation (hF3, any of three routes), the six t = 6
   CNF refutations (hT6) and the six t = 27 CNF refutations (hT27).  All
   literature bounds are proved (`conway_literature_bounds`).  The fpf trace
   dichotomy is proved (`conway_z3_fpf_trace_dichotomy_holds`).  Order 7 is refuted unconditionally in the kernel

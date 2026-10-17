@@ -120,20 +120,31 @@ axioms [propext, Quot.sound]):
 2. `hZ2 : NoInvolutionOneFixed` — no involution with exactly one fixed point.
    PENDING.  With `conway_involution_fixed` this is equivalent to "no
    involution at all".
-3. `hF3 : Z3Fixed3CnfUnsat` — the single Lean-exported CNF `cnfFixed3 4`
-   (`lake exe z3fixed3cnf`) is unsatisfiable.  Lean side PROVED
-   (choice-free): `Z3Fixed3Trace.trace_cases'` (tr B ∈ {4, 18}),
-   `Z3Fixed3Mod3.induced_trace_four` (tr B = 4 for the matrix induced by any
-   order-3 automorphism with three fixed points: counting oriented triangles
-   with `orbit_count` gives 462 ≡ 2 + 2K (mod 3), K = number of triangle
-   orbits = tr B / 2; so the branch tr B = 18 needs no SAT run),
-   `Cnf.cnfFixed3_sound`, `Z3Fixed3Mod3.conway_no_z3_fixed3_of_cnf4`.
-   Refutation PENDING: run on omarchy under ~/conway_kit/fixed3_lean_20261016
-   (fixed3_tr04).  The older DRAT certificates under proofs/z3_fixed3/ are
-   INVALID (shared auxiliary variables; planted contradiction) — see
-   audit_report.md there.  Lesson: a DRAT `s VERIFIED` only certifies the
-   CNF; inspect the core (`drat-trim -c`) when a hard instance dies in few
-   conflicts.
+3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
+   (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
+   (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);
+   (3) all 24 case CNFs `cnfCase r`, r ∈ `Cases.reps` (`lake exe z3fixed3cases`).
+   Lean side PROVED (choice-free):
+   - `Z3Fixed3Trace.trace_cases'` (tr B ∈ {4, 18}) and `Z3Fixed3Mod3.induced_trace_four`
+     (tr B = 4: counting oriented triangles with `orbit_count` gives 462 ≡ 2 + 2K (mod 3),
+     K = number of triangle orbits = tr B / 2; the branch tr B = 18 needs no SAT run);
+   - `Z3Fixed3Normal.exists_normalC` (neighbour orbits in blocks 3..6, 7..10, 11..14,
+     matching {3,4},{5,6}, identity matchings from the first block);
+   - `Z3Fixed3Cases.block15` (the 15 x 15 block equals the table `T` of the configuration
+     read off the matrix) and `Z3Fixed3Sym.exists_rep_table` (24 representatives; the 216
+     relabellings are data checked in the kernel by `decide`);
+   - soundness and graph-level bridges: `conway_no_z3_fixed3_of_cnf4`,
+     `conway_no_z3_fixed3_of_cnfNF`, `conway_no_z3_fixed3_of_cases`.
+   Refutations PENDING; runs on omarchy: ~/conway_kit/fixed3_nf_lean_20261017 (CaDiCaL,
+   Kissat, ParaFROST `-no-sigmalive` on fixed3_nf.cnf, 48 h) and
+   ~/conway_kit/fixed3_cases_20261017 (24 cases, CaDiCaL + DRAT, 3 in parallel, 6 h triage;
+   files rebuilt there from fixed3_tr04.cnf plus unit tails and accepted only on a sha256
+   match with the Lean export).  The older DRAT certificates under proofs/z3_fixed3/ are
+   INVALID (shared auxiliary variables; planted contradiction) — see audit_report.md there.
+   Lessons: a DRAT `s VERIFIED` only certifies the CNF; inspect the core (`drat-trim -c`)
+   when a hard instance dies in few conflicts.  In Lean, `omega` on a conjunction goal or
+   with an ↔ hypothesis pulled `Classical.choice`; prove each conjunct separately.
+   `Nat.xor` does not reduce under `rfl`; use `decide` after removing free variables.
 4. (removed 2026-10-16) `Z3FpfTraceDichotomy` — fpf automorphism-edge count
    ∈ {18, 81} — is now the theorem `conway_z3_fpf_trace_dichotomy_holds`,
    PROVED (choice-free) in `Conway/Z3FpfTraceDichotomy.lean` from
