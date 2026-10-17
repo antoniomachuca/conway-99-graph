@@ -156,21 +156,74 @@ reduced structure. Counting identities derived from λ = 1, μ = 2 alone cannot 
 ## 6. What was not obtained
 
 - **No counting contradiction.**
-- **No split into a few global cases.** The natural split is the partner type
-  M(O, O*) ∈ {0, 1, 2}, but it is chosen per partner pair (21 choices), not globally.
+- **No reduction of the partner pairing to one global pattern.** The partner type
+  M(O, O*) ∈ {0, 1, 2} is chosen per partner pair (21 choices). §7 splits on the partner of
+  one orbit only.
   - In both controls every partner lies over the same edge-pair (type 2). This is the "twin"
     property {p, u} ~ {p, u′}.
   - In an abelian Cayley graph it is automatic, since (p + u) − (p − u) = 2u = −u ∈ S.
   - For k = 14 it was **not** derived. Whether type 2 is forced is an open sub-question. If
     it is, it would fix P completely, up to the parity choice per edge-pair.
 
-## 7. Suggested next steps
+## 7. A split of hZ2 into three cases (hand-derived; group computation EXPLORED)
+
+**Symmetry.** W(B₇) acts on `flip84`-invariant residuals. Let π be a permutation of the 14
+points that maps matching edges to matching edges. Then:
+- π preserves the 7K₂ block M and the incidence block B;
+- relabelling the root, the neighbours by π, and the far vertices by the induced map on pairs
+  sends `block_A X` to `block_A X′`, which is again Conway;
+- π commutes with the twin map, so X′ is again `flip84`-invariant.
+
+Exact computation (`python3 -I scripts/z2_partner_cases.py`, all 645120 elements):
+- W(B₇) is transitive on the 42 orbits;
+- the stabilizer of O₀ = {1⁰2⁰, 1¹2¹} has order 15360;
+- its orbits on the other 41 orbits have sizes 1, 20 and 20, and are exactly the orbits sharing
+  2, 1 and 0 edges with the edge-pair {1, 2}.
+
+**The split.** Since the partner O₀* exists and is unique (`partner`), every counterexample to
+hZ2 can be relabelled into exactly one of three cases:
+
+| case | normalized partner O₀* | what it forces at y = {1⁰, 2⁰} |
+|---|---|---|
+| (a) type 2 | {1⁰2¹, 1¹2⁰} | both twin bits of {1, 2} are 1 (see below) |
+| (b) type 1 | {1⁰3⁰, 1¹3¹} | y's star-partner at 1⁰ is {1⁰, 3⁰}; y's unique neighbour through 1¹ is {1¹, 3¹} |
+| (c) type 0 | {3⁰4⁰, 3¹4¹} | y ~ {3⁰,4⁰}, {3¹,4¹}; both edges are disjoint-type and lie in Δ-triangles |
+
+So hZ2 holds if and only if none of the three normalized cases admits a `flip84`-invariant
+Conway residual.
+
+**Twin bits.** The case is read off local data. For an ordered edge-pair (i → j) and p ∈ Eᵢ,
+let a(i→j) = 1 if {p, j⁰} ~ {p, j¹}. By τ, this does not depend on which p ∈ Eᵢ is chosen.
+- The partner of an orbit over {i, j} is the other orbit over {i, j} (type 2) exactly when
+  a(i→j) = a(j→i) = 1. So case (a) means both bits of {1, 2} are 1, and cases (b), (c) mean at
+  least one is 0.
+- For each i, the number of j with a(i→j) = 0 is never exactly 1. In star(p), the elements
+  over the non-twin edges are matched among themselves; a single non-twin edge would have to
+  be matched with itself, which is a twin pair.
+- With A = Σ a(i→j), the Δ-edges split by |e(y) ∩ e(z)| into 2A (type 2), 168 − 4A (type 1)
+  and 336 + 2A (type 0), and 84 = 2A + (84 − 2A) meeting edges. These identities hold for
+  every A, so counting does not fix A.
+
+**Case (a) in more detail.** Let F = {y, z, τy, τz} be the four pairs over {1, 2}. The 40 pairs
+avoiding E₁ ∪ E₂ are partitioned into the four 10-sets R(f) = N(f) ∩ Δ′, for f ∈ F. These are
+pairwise disjoint because any two members of F are either adjacent (λ = 1, common neighbour
+in N) or τ-mates whose partner orbit is inside F. Each R(f) covers each of the 10 points of
+E₃..E₇ exactly twice. So the R(f) form a τ-symmetric 2-factorization of the cocktail-party
+graph CP(5), and each R(f) induces a perfect matching (5 Δ-triangles through f).
+
+**Positive controls.** In Paley(9) and BvLS(243) every orbit is in case (a): all twin bits are
+1. Cases (b) and (c) have no known model, and no contradiction was derived for any case.
+
+## 8. Suggested next steps
 
 1. **Lean.** Facts 3.1 and 3.3 are done (`Conway/Z2Partner.lean`). Still to formalize: the
    incidence counts 3.2 and the reduction of §4 (X ≅ Q ⊕ Σ and the equations (U), (Ue), (S),
    (So)). This is the bridge any certified computation needs.
 2. **Hand.** Attempt the twin question of §6: is {p, u} ~ {p, u′} forced for k = 14? A proof
    would collapse P. A counterexample structure would show the controls are misleading.
-3. **When SAT is allowed.** Export (U), (Ue), (S), (So) as a CNF from Lean, with a Lean-proved
-   W(B₇) normal form for P, following `Conway/Z3FpfT6Sigma.lean`. The search space is 42
+3. **Lean, for the split of §7.** Prove that matching-preserving relabellings keep
+   `ConwayAdj (block_A X)` and `flip84`-invariance, then the three-case normal form, following
+   `Conway/Z3FpfT6Sigma.lean`.
+4. **When SAT is allowed.** Export (U), (Ue), (S), (So) as a CNF from Lean, with the three
+   normalized cases as unit clauses. The search space is 42
    vertices, 10-regular, with signs: much smaller than the 84×84 residual.
