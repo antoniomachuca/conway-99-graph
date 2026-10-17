@@ -50,16 +50,28 @@ PROVED in Lean (choice-free):
   - `Conway/SquareZeroTrace.lean`: square-zero matrix ⇒ trace ≡ 0 (mod 7); the proof is
     specific to 7.
 
-Derived by hand in the previous session, NOT yet in Lean (first tasks; verify them):
-- α₁ ≡ 2 (mod 4). t permutes the 693 edges. Only one vertex is fixed, so an edge mapped to
-  itself is {x, t x} with x ~ t x, and there are α₁/2 of them. Orbit counting gives
-  α₁/2 ≡ 693 ≡ 1 (mod 2).
-- Hence α₁ ∈ {14, 42, 70, 98}, since α₁ ≤ 98, α₁ ≡ 0 (mod 7) and α₁ ≡ 2 (mod 4).
-- The orbit matrix (1 + 49 orbits, sizes 1 and 2) then has trace α₁/2 ∈ {7, 21, 35, 49} and
-  eigenvalue 3 with multiplicity 26 + α₁/14.
-- t acts on N(a), a perfect matching of 7 edges, without fixed vertices. The number e₀ of
-  t-invariant edges inside N(a) is odd. The t-invariant triangles are exactly the e₀
-  triangles {a, x, t x}; this agrees with 231 triangles being odd.
+Derived by hand (2026-10-17), NOT yet stated in Lean, but immediate from PROVED lemmas
+(first tasks; verify them):
+- α₁ = 14 exactly. `InvolutionFixed.alpha1_eq` gives α₁ = n₁ (x ~ t x iff x has exactly
+  one fixed neighbour) and `alpha0_eq_one` gives α₀ = 1, so the vertices counted are
+  exactly the 14 neighbours of a. Direct argument: if x ~ t x, the unique common neighbour
+  c of x and t x satisfies t c = c, so c = a and x ∈ N(a). This agrees with α₁ ≡ 0 (mod 7)
+  and with the edge-orbit parity α₁/2 ≡ 693 ≡ 1 (mod 2). An earlier version of this brief
+  listed α₁ ∈ {14, 42, 70, 98}; that list is superseded.
+- t swaps the two ends of each of the 7 matching edges of N(a) (e₀ = 7): for x ∈ N(a),
+  t x ∈ N(a) and x ~ t x, and the only neighbour of x inside N(a) is its partner.
+- The 84 vertices at distance 2 from a correspond bijectively to the pairs {u, v} ⊂ N(a)
+  taken from different matching edges: y ↦ its two neighbours in N(a), using μ = 2 for
+  (a, y) and for (u, v), and λ = 1 on the matching edges. Hence t(y_{u,v}) = y_{t u, t v},
+  so t is completely determined by a. In the labelling of `Conway/Z84Relabel.lean`
+  (`conway_relabel_block`), t becomes one fixed permutation τ₀ of the 99 labels.
+- Consequently hZ2 is equivalent to: no residual matrix X with `block_A X` a Conway matrix is
+  invariant under τ₀. τ₀ has no fixed point among the 84, and y ≁ τ₀ y for all of them
+  (α₁ = 14).
+- Orbit matrix: 50 orbits (1 + 7 + 42), trace α₁/2 = 7. From tr t = 1 and tr(A t) = 14, the
+  character values on the eigenspaces are χ₃(t) = χ₋₄(t) = 0. So in the quotient the
+  eigenvalue 3 has multiplicity 27 and −4 has multiplicity 22. These counts are consistent
+  and give no contradiction by themselves.
 
 Earlier hZ2 work in the worktree `.worktrees/z2-exploration` is uncommitted. Read
 `docs/z2_exploration_report.md` there critically. An audit found:
@@ -78,9 +90,8 @@ Earlier hZ2 work in the worktree `.worktrees/z2-exploration` is uncommitted. Rea
 ## Tracks (run in parallel, one agent each; the lead integrates)
 
 **A. Pencil-in-Lean invariants.** Highest priority; cheap; must be choice-free.
-1. Prove α₁ ≡ 2 (mod 4) by orbit counting on edges. Encode edges as a `Fin n`, the way
-   `Conway/Z3Fixed3Mod3.lean` encodes vertex triples as `Fin 970299` to apply
-   `orbit_count`. Then prove α₁ ∈ {14, 42, 70, 98} and e₀ odd.
+1. State `alpha1_eq_14` (from `alpha1_eq` and `alpha0_eq_one`) and `t_swaps_Na`
+   (t x is the N(a)-partner of x for every x ∈ N(a)) as Lean theorems.
 2. Search systematically for more parity and mod-7 invariants. Take small substructures
    whose total count is fixed by the parameters (99, 14, 1, 2), count the t-invariant ones,
    and express that count through α₁, e₀ and local counts. Candidates:
@@ -202,8 +213,9 @@ each with its exact source, and whether it is already formalized.
 
 ## First milestones (in order)
 
-1. Track A1: `Conway/Z2Invariants.lean` with `alpha1_mod4`, `alpha1_cases`
-   (α₁ ∈ {14, 42, 70, 98}) and `e0_odd`, all choice-free.
+1. Track A1: `Conway/Z2Invariants.lean` with `alpha1_eq_14` and `t_swaps_Na`, both
+   choice-free. Then the bridge: every Conway matrix with an involution is a relabelling of
+   some `block_A X` with X invariant under the fixed permutation τ₀.
 2. Track C: `docs/hZ2_literature.md`.
 3. Track A2: at least three new invariant congruences, each checked first on Paley(9); or a
    clear note on why a candidate fails.
