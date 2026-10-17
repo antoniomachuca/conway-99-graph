@@ -227,6 +227,34 @@ graph CP(5), and each R(f) induces a perfect matching (5 Δ-triangles through f)
 **Positive controls.** In Paley(9) and BvLS(243) every orbit is in case (a): all twin bits are
 1. Cases (b) and (c) have no known model, and no contradiction was derived for any case.
 
+## 7b. What the three cases mean locally (hand-derived)
+
+Fix a point p ∈ Eᵢ. Its star(p) holds the 12 far vertices {p, v}. Two fixed-point-free
+involutions of the 12 points v ∉ Eᵢ describe the local structure:
+
+- **μ_p:** {p, v} ~ {p, μ_p(v)}. Each element of star(p) has exactly one neighbour in star(p),
+  since c(p) = 1.
+- **ν̃_p:** each element of star(p) has exactly one neighbour in star(p′), since c(p′) = 1.
+  Write this neighbour as {p′, ν̃_p(v)′}.
+  - Applying τ to the edge {p, v} ~ {p′, ν̃_p(v)′} shows that ν̃_p is an involution.
+  - ν̃_p(v) ≠ v, since y ≁ τy.
+
+The twin bits are read off these maps: a(i→j) = 1 iff μ_p(u) = u′, and a(j→i) = 1 iff
+ν̃_p(u) = u′, for u ∈ Eⱼ. The partner orbit of y = {p, u} meets star(p) iff μ_p(u) = ν̃_p(u).
+The common vertex is then {p, μ_p(u)}, adjacent to y by μ_p and to τy by ν̃_p.
+
+Hence the partner type M(O_y, O_y*) is [μ_p(u) = ν̃_p(u)] + [μ_u(p) = ν̃_u(p)]. Both terms hold
+only when μ_p(u) = ν̃_p(u) = u′ and μ_u(p) = ν̃_u(p) = p′, because the partner orbit has just
+two vertices. The cases of §7, read at y₀ = {1⁰, 2⁰}:
+
+- **(a)** μ and ν̃ agree at y₀ from both sides, with value the twin.
+- **(b)** they agree from exactly one side, at a point of a third edge.
+- **(c)** they agree from neither side.
+
+Agreements come in pairs v ↔ μ_p(v), so |{v : μ_p(v) = ν̃_p(v)}| is even. The twin property
+holds iff μ_p = ν̃_p = the twin map for every p; it is what both controls satisfy. Proving or
+refuting it for k = 14 would decide cases (b) and (c). Neither was achieved.
+
 ## 8. Suggested next steps
 
 1. **Lean.** Facts 3.1 and 3.3 are done (`Conway/Z2Partner.lean`). Still to formalize: the
