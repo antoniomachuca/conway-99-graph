@@ -51,10 +51,11 @@
           proofs/z3_fixed3/ are INVALID.
   - hT6   (`Z3FpfT6CnfUnsat`): for every level n ≤ 5, `cnfT6 n`, the
           strengthened `cnfT6L n`, or all σ-normalized cases `cnfT6S n b`
-          (b ≤ n, n - b even) are unsatisfiable.  Lean side PROVED
+          (b ≤ n, n - b even, (n, b) ≠ (2, 0)) are unsatisfiable.  Lean side PROVED
           (choice-free): normal form and exhaustive split n ≤ 5 (Z3FpfT6),
           local structure around the triangle orbit 0 (Z3FpfT6Local),
-          normal form of the shift-0 matching σ (Z3FpfT6Sigma), CNF
+          normal form of the shift-0 matching σ (Z3FpfT6Sigma), a T-T pair
+          of σ forces n ≥ 3 (Z3FpfT6Pair), CNF
           soundness (Z3FpfCNFT6, Z3FpfCNFT6L, Z3FpfCNFT6S).  Refutations
           PENDING (cnfT6L runs started 2026-10-17 on omarchy,
           ~/conway_kit/t6l_lean_20261017).
@@ -177,24 +178,25 @@ theorem no_z3_fixed3_of_cnf_unsat (h : Z3Fixed3CnfUnsat) :
 /-- H_t6: for every level n ≤ 5, the Lean-exported t = 6 CNF `cnfT6 n`
     (`lake exe z3t6cnf`), its strengthened version `cnfT6L n`
     (`lake exe z3t6lcnf`, local structure around the triangle orbit 0), or
-    every σ-normalized case `cnfT6S n b` with b ≤ n, n - b even
-    (`lake exe z3t6scnf`) is unsatisfiable.  External; PENDING until
+    every σ-normalized case `cnfT6S n b` with b ≤ n, n - b even, other than
+    (2, 0) (`lake exe z3t6scnf`; (2, 0) is excluded in Lean by
+    `T6P.no_case_2_0`) is unsatisfiable.  External; PENDING until
     certified. -/
 def Z3FpfT6CnfUnsat : Prop :=
   ∀ n, n ≤ 5 → ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 n).2 ∨
     ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6L.cnfT6L n).2 ∨
-    (∀ b, b ≤ n → (n - b) % 2 = 0 →
+    (∀ b, b ≤ n → (n - b) % 2 = 0 → ¬ (n = 2 ∧ b = 0) →
       ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6S.cnfT6S n b).2)
 
 /-- The t = 6 branch follows from the CNF refutations, level by level.
     Status: PROVED (choice-free) as an implication; soundness
-    `CnfT6.cnfT6_sound`, `CnfT6L.cnfT6L_sound` and `CnfT6S.no_sysT6_of_cnfS`. -/
+    `CnfT6.cnfT6_sound`, `CnfT6L.cnfT6L_sound` and `CnfT6S.no_sysT6_of_cnfS'`. -/
 theorem no_z3_fpf_t6_of_cnf_unsat (h : Z3FpfT6CnfUnsat) : NoZ3FpfT6 := by
   have hT := Z3FpfGroupRing.T6.conway_no_z3_fpf_t6 (fun n hn ⟨G, hG⟩ =>
     match h n hn with
     | Or.inl h1 => h1 (Z3FpfGroupRing.CnfT6.cnfT6_sound n G hG)
     | Or.inr (Or.inl h2) => h2 (Z3FpfGroupRing.CnfT6L.cnfT6L_sound n G hG)
-    | Or.inr (Or.inr h3) => Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS n hn h3 ⟨G, hG⟩)
+    | Or.inr (Or.inr h3) => Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS' n hn h3 ⟨G, hG⟩)
   exact hT
 
 /-- H_t27: exactly the six Lean-exported CNFs refuted by CaDiCaL + drat-trim

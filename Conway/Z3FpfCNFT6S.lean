@@ -9,12 +9,13 @@
   T-N pairs with `b ≤ n` and `n - b` even: 12 formulas in total.
 
   `no_sysT6_of_cnfS`: if every `cnfT6S n b` of level `n` is unsatisfiable, no
-  frame satisfies `SysT6 n`.
+  frame satisfies `SysT6 n`.  `no_sysT6_of_cnfS'` drops the case (2, 0), which
+  `T6P.no_case_2_0` (Conway/Z3FpfT6Pair.lean) excludes in Lean: 11 CNFs remain.
 
   Status: PROVED if `#print axioms` below lists only [propext, Quot.sound]; the
   unsatisfiability of the 12 CNFs is NOT established here.
 -/
-import Conway.Z3FpfT6Sigma
+import Conway.Z3FpfT6Pair
 import Conway.Z3FpfCNFT6L
 
 namespace Matrix99
@@ -82,6 +83,20 @@ theorem no_sysT6_of_cnfS (n : Nat) (hn : n ≤ 5)
   obtain ⟨b, hb, hpar, G', hG', hs⟩ := sigma_normal hn hG
   exact hu b hb hpar (cnfT6S_sound n b G' hG' hs)
 
+/-- Same as `no_sysT6_of_cnfS` without the case (2, 0), excluded by `T6P.no_case_2_0`. -/
+theorem no_sysT6_of_cnfS' (n : Nat) (hn : n ≤ 5)
+    (hu : ∀ b, b ≤ n → (n - b) % 2 = 0 → ¬ (n = 2 ∧ b = 0) →
+      ¬ Satisfiable (cnfT6S n b).2) :
+    ¬ ∃ G, SysT6 n G := by
+  intro ⟨G, hG⟩
+  obtain ⟨b, hb, hpar, G', hG', hs⟩ := sigma_normal hn hG
+  if hc : n = 2 ∧ b = 0 then
+    obtain ⟨rfl, rfl⟩ := hc
+    have h12 : G'.S 1 2 0 = true := (hs 1 2 (by decide) (by decide)).mpr (by decide)
+    exact T6P.no_case_2_0 hG' h12
+  else
+    exact hu b hb hpar hc (cnfT6S_sound n b G' hG' hs)
+
 /-- The list `casesT6S` covers every `(n, b)` with `n ≤ 5`, `b ≤ n`, `n - b` even. -/
 theorem mem_casesT6S : ∀ n, n ≤ 5 → ∀ b, b ≤ n → (n - b) % 2 = 0 → (n, b) ∈ casesT6S := by
   intro n hn b hb hpar
@@ -92,20 +107,23 @@ theorem mem_casesT6S : ∀ n, n ≤ 5 → ∀ b, b ≤ n → (n - b) % 2 = 0 →
 end CnfT6S
 end Z3FpfGroupRing
 
-/-- The t = 6 branch is excluded once the 12 σ-normalized CNFs are refuted. -/
+/-- The t = 6 branch is excluded once the σ-normalized CNFs other than (2, 0) are
+    refuted (11 CNFs; the case (2, 0) is `T6P.no_case_2_0`). -/
 theorem conway_no_z3_fpf_t6_of_cnfS
-    (h : ∀ nb ∈ Z3FpfGroupRing.CnfT6S.casesT6S,
+    (h : ∀ nb ∈ Z3FpfGroupRing.CnfT6S.casesT6S, nb ≠ (2, 0) →
       ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6S.cnfT6S nb.1 nb.2).2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ g : Fin 99 → Fin 99,
       IsZ3FpfAutomorphism A g ∧
       sumFin (fun x : Fin 99 => if A x (g x) = 1 then (1 : Nat) else 0) = 18 := by
   apply Z3FpfGroupRing.T6.conway_no_z3_fpf_t6
   intro n hn
-  exact Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS n hn fun b hb hpar =>
+  exact Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS' n hn fun b hb hpar hc =>
     h (n, b) (Z3FpfGroupRing.CnfT6S.mem_casesT6S n hn b hb hpar)
+      (fun e => hc ⟨congrArg Prod.fst e, congrArg Prod.snd e⟩)
 
 #print axioms Z3FpfGroupRing.CnfT6S.cnfT6S_sound
 #print axioms Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS
+#print axioms Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS'
 #print axioms Z3FpfGroupRing.CnfT6S.mem_casesT6S
 #print axioms conway_no_z3_fpf_t6_of_cnfS
 

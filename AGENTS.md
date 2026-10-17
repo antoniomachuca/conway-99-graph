@@ -156,8 +156,9 @@ axioms [propext, Quot.sound]):
    (> 10 min); use typed `have` + `generalize` before `omega`.
 5. `hT6 : Z3FpfT6CnfUnsat` — for every level n ≤ 5, the Lean-exported t = 6 CNF
    `cnfT6 n` (`lake exe z3t6cnf`) OR its strengthened version `cnfT6L n`
-   (`lake exe z3t6lcnf`) OR every σ case `cnfT6S n b` (b ≤ n, n - b even;
-   `lake exe z3t6scnf`, 12 files) is unsatisfiable.  Lean side PROVED (choice-free):
+   (`lake exe z3t6lcnf`) OR every σ case `cnfT6S n b` (b ≤ n, n - b even,
+   (n, b) ≠ (2, 0); `lake exe z3t6scnf` writes all 12 files) is unsatisfiable.
+   Lean side PROVED (choice-free):
    `T6.normalize_t6`, exhaustive split, `CnfT6.cnfT6_sound`
    (Conway/Z3FpfT6.lean, Conway/Z3FpfCNFIneq.lean, Conway/Z3FpfCNFT6.lean);
    `T6L.lemA/lemB1/lemB2/lemC` (Conway/Z3FpfT6Local.lean: around the triangle
@@ -180,7 +181,12 @@ axioms [propext, Quot.sound]):
    nice 10; the six cnfT6L runs were stopped after 26 min, s UNKNOWN).  Case
    (n, b) = (2, 0): PROVED at CNF scope (CaDiCaL `s UNSATISFIABLE` in 37 s,
    drat-trim `s VERIFIED`, core 4609 clauses local to orbits 0, 1, 2;
-   proofs/z3_fpf_t6s/).  The other 11 cases are PENDING.
+   proofs/z3_fpf_t6s/), and also PROVED (choice-free) in Lean, read off that
+   core: `T6P.tt_pair_n_ge3` (Conway/Z3FpfT6Pair.lean) shows that a σ pair of two
+   triangle neighbours t1, t2 of orbit 0 forces n ≥ 3 (each orbit ≥ 18 - n has at
+   most one edge to {t1, t2}, by the equations (t, t, u) and (t1, t2, u); the
+   masses give 2(12 - n) ≤ 15 + n), so `T6P.no_case_2_0`.  For n = 3 the bound
+   is tight (18 ≤ 18); for n = 4, 5 it has slack.  The other 11 cases are PENDING.
    The older Python-encoder campaign left no verifiable certificate.
 6. `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
    cnfS10) unsatisfiable; certified externally by CaDiCaL + drat-trim under
