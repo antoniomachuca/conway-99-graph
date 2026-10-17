@@ -255,6 +255,22 @@ Agreements come in pairs v ↔ μ_p(v), so |{v : μ_p(v) = ν̃_p(v)}| is even. 
 holds iff μ_p = ν̃_p = the twin map for every p; it is what both controls satisfy. Proving or
 refuting it for k = 14 would decide cases (b) and (c). Neither was achieved.
 
+## 7c. The twin question, reformulated (hand-derived)
+
+The twin property at the root a reads: for any two non-adjacent neighbours p, u of a, the far
+vertex of {p, u} is adjacent to the far vertex of {p, u′}. The involution does not appear in
+this statement. It is a local regularity of the graph at a. In an abelian Cayley graph with
+connection set S = −S it holds at every vertex: the far vertices are p + u and p − u, and their
+difference is 2u = −u ∈ S (both controls have this form). So the twin property says that a 99-graph
+looks "locally Cayley" at the fixed vertex. Nothing derived from λ = 1, μ = 2 and τ forces
+it. The relations found are:
+- μ_{p′} = t μ_p t and ν̃_{p′} = t ν̃_p t, where t is the twin map;
+- {p, ν̃_p(v)} ~ τ{p, v};
+- agreements come in pairs.
+
+None of them ties μ_p to ν̃_p. No proof or refutation was found. The second-level SAT subcases of
+§8 now test cases 1 and 0 directly (Z2_c1_*, Z2_c0_*).
+
 ## 8. Suggested next steps
 
 1. **Lean.** Facts 3.1 and 3.3 are done (`Conway/Z2Partner.lean`). Still to formalize: the
