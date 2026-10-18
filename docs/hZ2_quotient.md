@@ -76,9 +76,62 @@ every other helper [propext, Quot.sound].  The finite identities `kq` (K(y,z) + 
   place of 14, so a refutation must use k = 14 arithmetic or a finite search.
 - No CNF is proposed from this quotient here.
 
+## Separate result: no all-twin quotient (Conway/Z2TwinQuotient.lean)
+
+This formalizes the lead's candidate argument (feat-hz2-reductions
+scratch/twin_obstruction_candidate.md, steps 1–4).  It is kept apart from the quotient
+deliverable above and imports only `Conway.Z2Quotient`.
+
+Data.  `mate o` (orbits 2c ↔ 2c+1), `base o = o / 2` (index of the edge-pair in the
+literal list `basePairs`), `lift c = 2c`; all arithmetic on `Fin`.  Kernel checks:
+`E_base` (orbit o lies over edge-pair `base o`, all 7 × 42 entries) and `mate_twin`
+(rep (mate o) = {p, twin q} when rep o = {p, q}, so `mate` is the twin orbit).
+
+Hypothesis.  `TwinQ X` := `ConwayAdj (block_A X)` ∧ `flip84`-invariance ∧
+`∀ o, Q X o (mate o) = 2` (every partner orbit is the mate).
+
+Results (all PROVED (choice-free); axiom sets from run
+`scratch/hz2_team_audit/feat-hz2-quotient_1792320290595569000`, rc 0; no warnings in this
+file; `lake build Conway.Z2TwinQuotient` run `..._1792320296741729000` succeeded):
+
+| theorem | line | statement | axioms |
+|---|---|---|---|
+| `zero_meet` | 254 | w ≠ mate o, e(w) ∩ e(o) ≠ ∅ → Q o w = 0 (from (Ue)) | propext, Quot.sound |
+| `no_both` | 279 | Q x z · Q x (mate z) = 0 (from (U) at (z, mate z)) | propext, Quot.sound |
+| `sat` | 289 | e(x) ∩ e(z) = ∅ → Q x z + Q x (mate z) = 1 (row sum 12 = 2 + C(5,2)) | propext, Quot.sound |
+| `tri` | 406 | x ~ w, x ~ u, bases pairwise disjoint → Q w u = 1 (from (U) at (x, u)) | propext, Quot.sound |
+| `pair_eq` | 476 | complementary pairs c, d in the common complement contribute equally to (Q²)(x, y) | propext, Quot.sound |
+| `no_twinQ` | 489 | `TwinQ X → False` | propext, Quot.sound |
+| `no_twin_residual` | 527 | no flip-invariant Conway residual with X (rep o) v = 1 for both v in the orbit of rep (mate o), for all o | propext, Quot.sound |
+
+Kernel-checked finite facts used: `rowB_sum` (2 + 10 = 12 for every base), `triB_sum`
+(3 common disjoint edge-pairs for disjoint bases), `low_meet`, `high_free`, `bm_facts`
+(axioms [propext]).  The contradiction is at x = orbit 0 over {0,1}, y = orbit 2 over
+{0,2}: (U) gives (Q²)(x, y) = 3, the six edge-pairs inside {3,4,5,6} carry all of it, and
+the complementary pairs ({3,4},{5,6}), ({3,5},{4,6}), ({3,6},{4,5}) contribute equally.
+
+What this does not establish:
+- It does not prove that every flip-invariant Conway residual is all-twin, and it does not
+  prove hZ2.  Track C's `noInvolution_iff_twin_split` (feat/hz2-twin, Conway/Z2Twin.lean)
+  states hZ2 ⟺ (case 1 empty ∧ case 0 empty ∧ ¬∃ X, FlipConway X ∧ Twin X).  With the
+  bridge below, `no_twin_residual` discharges the third conjunct, so hZ2 would be
+  equivalent to the emptiness of cases 1 and 0 (both PENDING).  That combination is not in
+  this file and has not been compiled.
+- The bridge from `Twin X` (`∀ y, PairAt X y (twinPair y)`) to the hypothesis of
+  `no_twin_residual` is not written here: take y = rep o and use
+  `twinPair (rep o) = rep (mate o)` for all 42 o, a `decide +kernel` check that needs both
+  files imported (expected from `mate_twin` and the definition of `twinPair`, not run).
+- The k = 14 specificity enters through `rowB_sum` (row sum 12 = 2 + C(5, 2)).  For BvLS
+  (seven replaced by eleven edges, row sum 20 = 2 + 18 against C(9, 2) = 36) the saturation
+  step has no analogue; no control script was run for this file.
+
 ## Reproduce
 
 ```bash
 python3 "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py" \
   lake env lean -M2048 -j1 Conway/Z2Quotient.lean
+python3 "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py" \
+  lake build Conway.Z2Quotient   # needed before checking the next file
+python3 "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py" \
+  lake env lean -M2048 -j1 Conway/Z2TwinQuotient.lean
 ```
