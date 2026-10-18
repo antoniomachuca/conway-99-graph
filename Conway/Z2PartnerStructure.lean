@@ -191,27 +191,41 @@ theorem subcase_excluded_of_remaining_cnf
 #print axioms subcase_excluded_of_remaining_cnf
 
 /-- PROVED (choice-free), axioms [propext, Quot.sound], as an implication.
-Only the 17 remaining CNF refutations are needed to discharge hZ2. Their
-unsatisfiability is still PENDING and is an explicit hypothesis here. -/
-theorem noInvolution_of_cnf17
-    (h : ∀ c ∈ remainingSubcases, ¬ ConwayCNF.Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2) :
+Excluding all normalized second-level graph configurations discharges hZ2.
+This interface permits a mixture of kernel exclusions and further normal forms,
+without asserting that their parent CNFs are unsatisfiable. -/
+theorem noInvolution_of_subcase_exclusions
+    (h : ∀ c ∈ subcases,
+      ¬ ∃ X : Matrix 84 84, FlipConway X ∧ PartnerAt X c.1 ∧ PairAt X c.2.1 c.2.2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
       Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) := by
   apply noInvolution_iff_three_cases.mpr
   refine ⟨fun ⟨X, hC, hp⟩ => ?_, fun ⟨X, hC, hp⟩ => ?_, fun ⟨X, hC, hp⟩ => ?_⟩
   · obtain ⟨X', hC', hp', s, hs, hq⟩ := level2 cn2 y1c2 reps2 tab2 l2_check2 hC hp
-    apply subcase_excluded_of_remaining_cnf h (cn2, y1c2, s) ?_ ⟨X', hC', hp', hq⟩
+    apply h (cn2, y1c2, s) ?_ ⟨X', hC', hp', hq⟩
     unfold subcases
     exact List.mem_append_left _ (List.mem_append_left _ (List.mem_map.mpr ⟨s, hs, rfl⟩))
   · obtain ⟨X', hC', hp', s, hs, hq⟩ := level2 cn1 y1c1 reps1 tab1 l2_check1 hC hp
-    apply subcase_excluded_of_remaining_cnf h (cn1, y1c1, s) ?_ ⟨X', hC', hp', hq⟩
+    apply h (cn1, y1c1, s) ?_ ⟨X', hC', hp', hq⟩
     unfold subcases
     exact List.mem_append_left _ (List.mem_append_right _ (List.mem_map.mpr ⟨s, hs, rfl⟩))
   · obtain ⟨X', hC', hp', s, hs, hq⟩ := level2 cn0 y1c0 reps0 tab0 l2_check0 hC hp
-    apply subcase_excluded_of_remaining_cnf h (cn0, y1c0, s) ?_ ⟨X', hC', hp', hq⟩
+    apply h (cn0, y1c0, s) ?_ ⟨X', hC', hp', hq⟩
     unfold subcases
     exact List.mem_append_right _ (List.mem_map.mpr ⟨s, hs, rfl⟩)
+
+#print axioms noInvolution_of_subcase_exclusions
+
+/-- PROVED (choice-free), axioms [propext, Quot.sound], as an implication.
+Only the 17 remaining CNF refutations are needed to discharge hZ2. Their
+unsatisfiability is still PENDING and is an explicit hypothesis here. -/
+theorem noInvolution_of_cnf17
+    (h : ∀ c ∈ remainingSubcases, ¬ ConwayCNF.Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2) :
+    ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
+      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      (∀ i j, A (t i) (t j) = A i j) :=
+  noInvolution_of_subcase_exclusions (subcase_excluded_of_remaining_cnf h)
 
 #print axioms noInvolution_of_cnf17
 
