@@ -1,0 +1,19 @@
+'Matrix99.Z2Block.pair_symm' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.allPairs_two' depends on axioms: [propext]
+'Matrix99.Z2Block.sv_pairs' depends on axioms: [propext]
+'Matrix99.Z2Block.y2_pairs' depends on axioms: [propext]
+'Matrix99.Z2Block.eval_two_units' does not depend on any axioms
+'Matrix99.Z2Block.hard3_sub' does not depend on any axioms
+'Matrix99.Z2Block.subcases3_length' does not depend on any axioms
+'Matrix99.Z2Block.hard3_cases' depends on axioms: [propext]
+'Matrix99.Z2Block.pairs_pull' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.level3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.l3_check_s2' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.l3_check_s6' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.l3_check_s45' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.cnfZ2c_sound' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_sub_of_cnf3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_c2_s2_of_cnf3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_c2_s6_of_cnf3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_c2_s45_of_cnf3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.noInvolution_of_cnf3' depends on axioms: [propext, Quot.sound]
