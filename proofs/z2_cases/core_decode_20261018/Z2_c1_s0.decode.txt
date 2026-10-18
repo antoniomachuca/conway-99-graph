@@ -1,0 +1,9 @@
+cnf header clauses=1897816  base blocks: and<444528 flip<448014 unit<448184 counters<1897814  extra=2
+core clauses=4 located=4 missing=0
+origin counts: {'unit': 1, 'spec:NF': 2, 'subcase_unit': 1}
+--- unit (1)
+  [448182] x(0{0,2},2{0,4})
+--- subcase_unit (1)
+  [1897814] x(0{0,2},1{0,3})
+--- counter blocks used (1)
+  spec 1848: NF a=0 j=0{0,2}  sum=1 over 12 lits  (2 core clauses)

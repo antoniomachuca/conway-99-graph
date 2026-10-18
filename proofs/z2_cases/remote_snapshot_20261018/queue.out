@@ -1,0 +1,3 @@
+Terminated                 /usr/bin/time -v -o "$D/$N.solve.time" timeout "$S" "$T/cadical/build/cadical" "$D/$N.cnf" "$D/$N.drat" > "$D/$N.solver.log" 2>&1
+Terminated                 /usr/bin/time -v -o "$D/$N.solve.time" timeout "$S" "$T/cadical/build/cadical" "$D/$N.cnf" "$D/$N.drat" > "$D/$N.solver.log" 2>&1
+Terminated                 /usr/bin/time -v -o "$D/$N.solve.time" timeout "$S" "$T/cadical/build/cadical" "$D/$N.cnf" "$D/$N.drat" > "$D/$N.solver.log" 2>&1

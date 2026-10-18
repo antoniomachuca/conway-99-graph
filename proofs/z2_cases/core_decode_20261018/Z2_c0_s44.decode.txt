@@ -1,0 +1,15 @@
+cnf header clauses=1897816  base blocks: and<444528 flip<448014 unit<448184 counters<1897814  extra=2
+core clauses=16 located=16 missing=0
+origin counts: {'and': 2, 'unit': 2, 'spec:K': 10, 'subcase_unit': 2}
+and-clauses on a(0,k,1): 2 values of k, k = [44, 53]
+--- unit (2)
+  [448182] x(0{0,2},44{4,6})
+  [448183] x(0{0,2},53{5,7})
+--- subcase_unit (2)
+  [1897814] x(1{0,3},44{4,6})
+  [1897815] x(1{0,3},53{5,7})
+--- and (2)
+  [134] -x(1{0,3},44{4,6}) -x(0{0,2},44{4,6}) a(0{0,2},44{4,6},1{0,3})
+  [161] -x(1{0,3},53{5,7}) -x(0{0,2},53{5,7}) a(0{0,2},53{5,7},1{0,3})
+--- counter blocks used (1)
+  spec 84: K 0{0,2},1{0,3}  sum=1 over 85 lits  (10 core clauses)

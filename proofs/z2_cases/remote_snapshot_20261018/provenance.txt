@@ -1,0 +1,9 @@
+2026-10-17 Lean-exported second-level hZ2 subcase CNFs (Claude session), repo commit ee66f8a.
+Exporter: lake exe z2cnf2 (Z2Cnf2.lean); sha256 in sha256.txt (verified after upload). p cnf 963144 1897816 each.
+Z2_c{t}_s{s}: case t of Conway/Z2Cases.lean (partner orbit of {0,2} = orbit of cn_t), and the partner orbit of
+  the second vertex y1_t is the orbit of pair index s (Conway/Z2Cases2.lean: y1c2 = 44, y1c1 = y1c0 = 1).
+Lean bridge: Matrix99.Z2Block.noInvolution_of_cnf2, axioms [propext, Quot.sound]:
+  (all 23 cnfZ2b unsatisfiable) -> no involution of a Conway matrix.
+The first six (s on the orbit of y0 or cn_t) should be refuted by the lambda/mu counts alone.
+Queue: run_one.sh <name> 43200 (12 h triage; CaDiCaL 1.9.5 + DRAT + drat-trim -c core), 3 in parallel, nice 10.
+Replaces the three level-1 runs in ../z2_lean_20261017 (stopped after 3.4 h, s UNKNOWN).
