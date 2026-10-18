@@ -20,6 +20,12 @@ import Conway.Z2Partner
 import Conway.Z2Cases
 import Conway.Z2CNF
 import Conway.Z2Cases2
+import Conway.Z2PartnerStructure
+import Conway.Z2Cases3
+import Conway.Z2Cases3Reuse
+import Conway.Z2Twin
+import Conway.Z2TwinBridge
+import Conway.Z2Quotient
 import Conway.Z2Cube
 import Conway.Structural
 import Conway.Z7ExteriorFinite

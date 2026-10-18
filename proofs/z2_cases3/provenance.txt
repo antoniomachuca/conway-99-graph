@@ -1,0 +1,16 @@
+Third-level hZ2 exports (Track B), 2026-10-18.  Refutation status of all 32 CNFs: PENDING.
+Code commit: fb35ded (Conway/Z2Cases3.lean sha256 fb126d449a1ad7fe36d4a719fddc2d713b073186b097ebc4951e274c225a73a8,
+  Z2Cnf3.lean a2b38b0d7088c5559a53b64a17edc6069e5e4cc92f60270065bff118bffa62f8,
+  scripts/z2_cases3.py 764acd3b6afbc60b0920e20dafc9e23860a6314f716d2cbc9418e2d8d8c15fb5).
+Lean 4.33.1 (819816b2e0a3).  Baseline 3c9c665.
+Export: lake exe z2cnf3 <dir>, 2026-10-18T09:50:01Z, rc 0, audit stem
+  scratch/hz2_team_audit/feat-hz2-third-level_1792317001407009000 (original workspace).
+  The sources used were last modified before the export (11:22 / 11:29 CEST). fb35ded changes only docstrings
+  in Conway/Z2Cases3.lean; s45 re-exported after it, sha256 identical.
+Parents: lake exe z2cnf2 <dir>, 2026-10-18T09:54:45Z, rc 0, stem feat-hz2-third-level_1792317285215696000;
+  all 23 match proofs/z2_cases/cnf_sha256.txt (roundtrip_20261018.txt).
+Child = parent cnfZ2b file, header clause count + 2, then "x(y2,r) 0" and "x(y2,flip84 r) 0",
+  xvar(y,z) = 1 + min(y,z)*84 + max(y,z).  Rebuild: scripts/z2_cases3.py rebuild; compare with cnf3_sha256.txt.
+Files: cnf3_sha256.txt (32 full-file hashes), tails.txt (validate output), roundtrip_20261018.txt,
+  axioms_20261018.txt (#print axioms, stem feat-hz2-third-level_1792319329243051000), gen_summary.txt.
+Full CNFs not committed; scratch copies (export3, export2) live under the predecessor scratchpad in /private/tmp.
