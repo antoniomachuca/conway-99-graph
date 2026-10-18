@@ -345,3 +345,35 @@ Scope: `noInvolution_of_noQuotient : (¬ ∃ Q S, QuotientSystem Q S) → hZ2` i
 A solution of `QuotientSystem` would not give a residual, and the converse is not
 claimed. No QuotientSystem is refuted, so hZ2 is PENDING. The positive controls satisfy the
 k-analogue of these equations (§1.5), so a refutation must use k = 14.
+
+## 7. Track B commit b774e23 (Conway/Z2Cases3Reuse.lean)
+
+b774e23 imports `Conway.Z2PartnerStructure`, a lead-owned file that is not on B's branch.
+Replay tree: the clean fb35ded archive of §5.3, overlaid with `git archive b774e23` and
+`git show cfc2ed5:Conway/Z2PartnerStructure.lean` (sha256 `6a2c1045…a2d48`, identical to the
+file at lead HEAD 96e6880). `lake build Conway.Z2PartnerStructure` rc 0 (stem
+`f_b_fb35ded_1792320044803289000`); `lake env lean -M2048 -j1` on a copy with an audit
+appendix rc 0 (stem `f_b_fb35ded_1792320048939426000`). Output
+`trackB/Z2Cases3Reuse_b774e23.out.txt`.
+
+Axioms: `not_reuse3`, `no_sub_of_cnf3r`, `no_c2_s{2,6,45}_of_cnf3r`,
+`noInvolution_of_cnf14_25` [propext, Quot.sound]; `reps3r_vals`, `mem_reps3r`,
+`subcases3r_length`, `hard3_remaining`, `remaining14_length` [propext]. All PROVED
+(choice-free). The docstrings state the same sets.
+
+Statements:
+
+- `not_reuse3`: in a residual where all pairs of L hold and `PairAt X y2 r`, `reuse3 L y2 r` is
+  false. `reuse3` is true when, for some pair p of L, y2 lies outside both orbits of p and
+  r lies on one of them. This is `pairAt_no_reuse` lifted to the list.
+- `#eval` of the excluded children gives (s, r) = (2,0), (2,2), (2,44), (6,0), (6,6), (6,44),
+  (45,0). These are the seven I derived by hand in §5.2.
+- `remaining14` = c2: s ∈ {46, 72}; c1: {3, 4, 24, 25, 26, 44, 60}; c0: {2, 6, 45, 46, 72}.
+- `noInvolution_of_cnf14_25`: CNF refutations of `remaining14` (14) and of `subcases3r` (25)
+  imply the body of `NoInvolutionOneFixed`. The proof goes through the lead's
+  `noInvolution_of_subcase_exclusions`. For each of the 23 subcases it uses the elementary
+  exclusion, the graph-level third-level exclusion (for `hard3`), or `cnfZ2b_sound`. It
+  never turns a child refutation into a parent-CNF refutation.
+
+Limitations. The module builds only after Z2PartnerStructure.lean is integrated. The 39 CNF
+refutations are PENDING, so hZ2 is PENDING.
