@@ -1,10 +1,13 @@
 import Conway.Z2PartnerStructure
 import Conway.Z2Twin
+import Conway.Z2NoTwin
 
 /-!
-Composition of the global twin split with the kernel partner-reuse exclusions.
-The remaining obligations are twelve case-1/case-0 CNFs and the all-twin CNF.
-Their refutations and hZ2 remain PENDING.
+Composition of the case split with the kernel partner-reuse exclusions.
+`noInvolution_of_cnf12` uses `Z2NoTwin.noInvolution_iff_case10`: the remaining
+obligations are the twelve case-1/case-0 CNFs of `remainingSubcases10`.
+`noInvolution_of_cnf13` is the earlier route through the twin split, which also
+needs the all-twin CNF `cnfZ2T`.  The CNF refutations and hZ2 remain PENDING.
 -/
 
 namespace Matrix99
@@ -47,18 +50,13 @@ theorem subcase10_excluded_of_remaining_cnf
 #print axioms subcase10_excluded_of_remaining_cnf
 
 /-- PROVED (choice-free) as an implication: axioms [propext, Quot.sound].
-The global twin split reduces hZ2 to twelve case-1/case-0 CNFs and cnfZ2T.
-This is an implication with explicit unsatisfiability premises. -/
-theorem noInvolution_of_cnf13
+The twelve CNF refutations of `remainingSubcases10` leave cases 1 and 0 without a
+residual. -/
+theorem cases10_empty_of_remaining_cnf
     (h2 : ∀ c ∈ remainingSubcases10,
-      ¬ ConwayCNF.Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2)
-    (hT : ¬ ConwayCNF.Satisfiable cnfZ2T.2) :
-    ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
-      (∀ i j, A (t i) (t j) = A i j) := by
-  apply noInvolution_iff_twin_split.mpr
-  refine ⟨fun ⟨X, hC, hp⟩ => ?_, fun ⟨X, hC, hp⟩ => ?_,
-    fun ⟨X, hC, hTw⟩ => hT (cnfZ2T_sound X hC hTw)⟩
+      ¬ ConwayCNF.Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2) :
+    (¬ ∃ X, FlipConway X ∧ PartnerAt X cn1) ∧ (¬ ∃ X, FlipConway X ∧ PartnerAt X cn0) := by
+  refine ⟨fun ⟨X, hC, hp⟩ => ?_, fun ⟨X, hC, hp⟩ => ?_⟩
   · obtain ⟨X', hC', hp', s, hs, hq⟩ :=
       level2 cn1 y1c1 reps1 tab1 l2_check1 hC hp
     apply subcase10_excluded_of_remaining_cnf h2 (cn1, y1c1, s) ?_
@@ -72,7 +70,36 @@ theorem noInvolution_of_cnf13
     unfold subcases
     exact List.mem_append_right _ (List.mem_map.mpr ⟨s, hs, rfl⟩)
 
+#print axioms cases10_empty_of_remaining_cnf
+
+/-- PROVED (choice-free) as an implication: axioms [propext, Quot.sound].
+The global twin split reduces hZ2 to twelve case-1/case-0 CNFs and cnfZ2T.
+This is an implication with explicit unsatisfiability premises. -/
+theorem noInvolution_of_cnf13
+    (h2 : ∀ c ∈ remainingSubcases10,
+      ¬ ConwayCNF.Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2)
+    (hT : ¬ ConwayCNF.Satisfiable cnfZ2T.2) :
+    ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
+      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      (∀ i j, A (t i) (t j) = A i j) := by
+  have h10 := cases10_empty_of_remaining_cnf h2
+  exact noInvolution_iff_twin_split.mpr
+    ⟨h10.1, h10.2, fun ⟨X, hC, hTw⟩ => hT (cnfZ2T_sound X hC hTw)⟩
+
 #print axioms noInvolution_of_cnf13
+
+/-- PROVED (choice-free) as an implication: axioms [propext, Quot.sound].
+`Z2NoTwin.noInvolution_iff_case10` removes case 2, so hZ2 follows from the twelve
+CNF refutations of `remainingSubcases10` alone; `cnfZ2T` is not needed. -/
+theorem noInvolution_of_cnf12
+    (h2 : ∀ c ∈ remainingSubcases10,
+      ¬ ConwayCNF.Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2) :
+    ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
+      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      (∀ i j, A (t i) (t j) = A i j) :=
+  Z2NoTwin.noInvolution_iff_case10.mpr (cases10_empty_of_remaining_cnf h2)
+
+#print axioms noInvolution_of_cnf12
 
 end Z2Block
 end Matrix99

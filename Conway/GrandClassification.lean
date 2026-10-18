@@ -162,6 +162,20 @@ theorem noInvolutionOneFixed_of_cnf17 (h : Z2RemainingCnfUnsat) : NoInvolutionOn
 
 #print axioms noInvolutionOneFixed_of_cnf17
 
+/-- The twelve case-1/case-0 second-level formulas not excluded by partner
+    uniqueness (`Z2Block.remainingSubcases10`). Their unsatisfiability is PENDING. -/
+def Z2Cnf12Unsat : Prop :=
+  ∀ c ∈ Z2Block.remainingSubcases10,
+    ¬ ConwayCNF.Satisfiable (Z2Block.cnfZ2b c.1 c.2.1 c.2.2).2
+
+/-- PROVED (choice-free) as an implication, axioms [propext, Quot.sound].
+    `Z2NoTwin.noTwin` removes case 2, so refuting these twelve formulas discharges hZ2. -/
+theorem noInvolutionOneFixed_of_cnf12 (h : Z2Cnf12Unsat) : NoInvolutionOneFixed :=
+  Z2Block.noInvolution_of_cnf12 h
+
+#print axioms noInvolutionOneFixed_of_cnf12
+
+
 /-- The twelve case-1/case-0 refutations and the all-twin refutation.
     These thirteen CNF obligations are PENDING. -/
 def Z2Cnf13Unsat : Prop :=
