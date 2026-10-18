@@ -35,6 +35,9 @@ Checks (shared serial wrapper, logs in the original workspace under scratch/hz2_
 - `lake build Conway.Z2Quotient`, `lake build Conway.Z2Twin`: stems
   feat-hz2-twin_1792320231028747000 and feat-hz2-twin_1792320424681618000, rc 0.
 - `lake build Conway.Z2NoTwin`: stem feat-hz2-twin_1792320766225291000, rc 0, 52 axiom lines.
+- Final gate after the last Z2Twin.lean header edit: `lake env lean` on Conway/Z2Twin.lean
+  (stem feat-hz2-twin_1792320908891289000) and `lake build Conway.Z2NoTwin`
+  (stem feat-hz2-twin_1792320929034817000), both rc 0.
 - `python3 -I scripts/z2_twin_controls.py`: all checks pass on Paley(9) and BvLS(243).
 
 Conway/Z2NoTwin.lean imports Conway/Z2Quotient.lean from Track D at commit cb86f80 (merged
