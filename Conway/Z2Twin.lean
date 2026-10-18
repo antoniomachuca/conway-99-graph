@@ -30,7 +30,8 @@
 
   Status: every theorem is PROVED (choice-free); the exact axiom set is in its docstring and
   the `#print axioms` lines at the end (all ⊆ [propext, Quot.sound]).  Nothing here refutes
-  any case; the twin property itself is PENDING (equivalent to cases 1 and 0).
+  any case.  `Conway/Z2NoTwin.lean` (`noTwin`) shows that no residual is twin, so the
+  universal twin statement holds only vacuously and hZ2 reduces to cases 1 and 0.
 -/
 import Conway.Z2Cases2
 
