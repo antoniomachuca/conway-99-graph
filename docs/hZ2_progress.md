@@ -77,3 +77,22 @@ The integration also exposes `Z2RemainingCnfUnsat` and
 GrandClassification build and `lake env lean -M2048 -j1 Conway.lean` both exited 0.
 Their retained logs are `scratch/grand_build.log` and `scratch/root_check.log`
 in the integration worktree.
+
+Integration commit `9d164cc` also passed all nine tests in
+`tests/test_grand_classification_axioms.py`. Evidence:
+`scratch/grand_axiom_test.log` (exit 0, October 18 at 08:44 UTC).
+
+## 2026-10-18 composition of graph exclusions
+
+Implementing commit: `cfc2ed5`.
+
+PROVED (choice-free), axioms [propext, Quot.sound], as an implication:
+`Z2Block.noInvolution_of_subcase_exclusions`. This theorem accepts exclusions of
+the 23 normalized graph configurations. It allows a third-level normal form to
+replace a parent configuration without requiring a proof that the parent CNF has
+no spurious satisfying assignments. `noInvolution_of_cnf17` is now a corollary
+with its original statement and axiom set.
+
+Validation: `lake build Conway.Z2PartnerStructure` exited 0; both bridge axiom
+reports are [propext, Quot.sound]. Evidence:
+`scratch/partner_interface_build.log` in the integration worktree.
