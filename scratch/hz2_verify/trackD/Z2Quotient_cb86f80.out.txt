@@ -1,0 +1,132 @@
+Waiting for Lean lock: feat-hz2-verifier
+Audit stem: /Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_team_audit/feat-hz2-verifier_1792317277046399000
+'Matrix99.Z2Quotient.orb_rep' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.rep_even' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.orb_flip' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.rep_orb' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.rep_inj' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.sum84_orbits' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.tw_pt0' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.tw_pt1' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Ev_B' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Ev_flip' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.M_eq_twin' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.sum_M_B' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.kq' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Mq_diag' depends on axioms: [propext]
+'Matrix99.Z2Quotient.sq_eq' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.row12' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.X_le_one' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.incidence' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.expand4' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Q_mul' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.quotient_U' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.quotient_Ue' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Q_le_two' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Q_diag' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Q_symm' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Q_row' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Q_sq_row' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.sq_of_le_two' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.two_le_sum' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.Q_two_unique' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Quotient.rep_check' depends on axioms: [propext]
+'Matrix99.Z2Quotient.orb_check' depends on axioms: [propext]
+'Matrix99.Z2Quotient.e_check' depends on axioms: [propext]
+'Matrix99.Z2Quotient.kq_check' depends on axioms: [propext]
+'Matrix99.Z2Quotient.bool_or_true' does not depend on any axioms
+'Matrix99.Z2Quotient.eCheck_of' depends on axioms: [propext, Quot.sound]
+@Matrix99.Z2Quotient.quotient_U : ∀ {X : Matrix99.Matrix 84 84},
+  (Matrix99.block_A X).ConwayAdj →
+    (∀ (y z : Fin 84), X (Matrix99.Z2Block.flip84 y) (Matrix99.Z2Block.flip84 z) = X y z) →
+      ∀ (o o' : Fin 42),
+        (ConwayOrbit.sumFin fun w => Matrix99.Z2Quotient.Q X o w * Matrix99.Z2Quotient.Q X w o') +
+              Matrix99.Z2Quotient.Q X o o' +
+            Matrix99.Z2Quotient.Mq o o' =
+          (if o = o' then 12 else 0) + 4
+@Matrix99.Z2Quotient.quotient_Ue : ∀ {X : Matrix99.Matrix 84 84},
+  (Matrix99.block_A X).ConwayAdj →
+    ∀ (o : Fin 42) (v : Fin 7),
+      (ConwayOrbit.sumFin fun w => Matrix99.Z2Quotient.E v w * Matrix99.Z2Quotient.Q X o w) +
+          2 * Matrix99.Z2Quotient.E v o =
+        4
+@Matrix99.Z2Quotient.incidence : ∀ {X : Matrix99.Matrix 84 84},
+  (Matrix99.block_A X).ConwayAdj →
+    ∀ (b : Fin 14) (y : Fin 84),
+      (ConwayOrbit.sumFin fun z => Matrix99.B_val b z * X y z) + Matrix99.B_val b y +
+          Matrix99.B_val (Matrix99.Z2Block.tw14 b) y =
+        2
+@Matrix99.Z2Quotient.Q_two_unique : ∀ {X : Matrix99.Matrix 84 84},
+  (Matrix99.block_A X).ConwayAdj →
+    (∀ (y z : Fin 84), X (Matrix99.Z2Block.flip84 y) (Matrix99.Z2Block.flip84 z) = X y z) →
+      ∀ (o : Fin 42), ∃ w, Matrix99.Z2Quotient.Q X o w = 2 ∧ ∀ (w' : Fin 42), Matrix99.Z2Quotient.Q X o w' = 2 → w' = w
+[(0, 2),
+ (0, 3),
+ (0, 4),
+ (0, 5),
+ (0, 6),
+ (0, 7),
+ (0, 8),
+ (0, 9),
+ (0, 10),
+ (0, 11),
+ (0, 12),
+ (0, 13),
+ (2, 4),
+ (2, 5),
+ (2, 6),
+ (2, 7),
+ (2, 8),
+ (2, 9),
+ (2, 10),
+ (2, 11),
+ (2, 12),
+ (2, 13),
+ (4, 6),
+ (4, 7),
+ (4, 8),
+ (4, 9),
+ (4, 10),
+ (4, 11),
+ (4, 12),
+ (4, 13),
+ (6, 8),
+ (6, 9),
+ (6, 10),
+ (6, 11),
+ (6, 12),
+ (6, 13),
+ (8, 10),
+ (8, 11),
+ (8, 12),
+ (8, 13),
+ (10, 12),
+ (10, 13)]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-I",
+    "-B",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py",
+    "--exec",
+    "/Users/antoniomachuca/orca/workspaces/Conway's 99-Graph Problem/feat-hz2-verifier",
+    "lake",
+    "env",
+    "lean",
+    "-M2048",
+    "-j1",
+    "scratch/hz2_verify/trackD/Z2Quotient_cb86f80.lean"
+  ],
+  "started_at": "2026-10-18T09:54:37.091699+00:00",
+  "max_seconds": 600,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 742688640,
+  "stop_reason": null,
+  "state": "finished",
+  "pid": 90219,
+  "returncode": 0,
+  "elapsed_seconds": 8.117783625028096,
+  "finished_at": "2026-10-18T09:54:45.209477+00:00"
+}

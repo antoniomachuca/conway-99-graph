@@ -1,0 +1,216 @@
+Waiting for Lean lock: feat-hz2-verifier
+Audit stem: /Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_team_audit/feat-hz2-verifier_1792319770646640000
+'Matrix99.Z2Block.pair_symm' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.allPairs_two' depends on axioms: [propext]
+'Matrix99.Z2Block.sv_pairs' depends on axioms: [propext]
+'Matrix99.Z2Block.y2_pairs' depends on axioms: [propext]
+'Matrix99.Z2Block.eval_two_units' does not depend on any axioms
+'Matrix99.Z2Block.hard3_sub' does not depend on any axioms
+'Matrix99.Z2Block.subcases3_length' does not depend on any axioms
+'Matrix99.Z2Block.hard3_cases' depends on axioms: [propext]
+'Matrix99.Z2Block.pairs_pull' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.level3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.l3_check_s2' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.l3_check_s6' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.l3_check_s45' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.cnfZ2c_sound' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_sub_of_cnf3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_c2_s2_of_cnf3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_c2_s6_of_cnf3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_c2_s45_of_cnf3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.noInvolution_of_cnf3' depends on axioms: [propext, Quot.sound]
+level3 : ∀ (L : List (Fin 84 × Fin 84)) (y2 : Fin 84) (reps : List (Fin 84)) (tab : List (List Nat)),
+  (List.finRange 84).all (l3Check L y2 reps tab) = true →
+    ∀ {X : Matrix 84 84},
+      FlipConway X → AllPairs X L → ∃ X', FlipConway X' ∧ AllPairs X' L ∧ ∃ r, r ∈ reps ∧ PairAt X' y2 r
+pairs_pull : ∀ (π : Fin 14 → Fin 14),
+  (∀ (a b : Fin 14), π a = π b → a = b) →
+    (∀ (a : Fin 14), π (tw14 a) = tw14 (π a)) →
+      ∀ {X : Matrix 84 84},
+        FlipConway X →
+          ∀ {L : List (Fin 84 × Fin 84)},
+            AllPairs X L → L.all (pairOK (rhoP π) L) = true → AllPairs (pullX X (rhoP π)) L
+cnfZ2c_sound : ∀ (n y1 s y2 r : Fin 84) (X : Matrix 84 84),
+  FlipConway X → PartnerAt X n → PairAt X y1 s → PairAt X y2 r → ConwayCNF.Satisfiable (cnfZ2c n y1 s y2 r).snd
+no_sub_of_cnf3 : ∀ (n y1 s y2 : Fin 84) (reps : List (Fin 84)) (tab : List (List Nat)),
+  (List.finRange 84).all (l3Check [(cy0, n), (y1, s)] y2 reps tab) = true →
+    (∀ (r : Fin 84), r ∈ reps → ¬ConwayCNF.Satisfiable (cnfZ2c n y1 s y2 r).snd) →
+      ¬∃ X, FlipConway X ∧ PartnerAt X n ∧ PairAt X y1 s
+no_c2_s2_of_cnf3 : (∀ (r : Fin 84), r ∈ reps3s2 → ¬ConwayCNF.Satisfiable (cnfZ2c cn2 y1c2 sv2 y2s2 r).snd) →
+  ¬∃ X, FlipConway X ∧ PartnerAt X cn2 ∧ PairAt X y1c2 sv2
+no_c2_s6_of_cnf3 : (∀ (r : Fin 84), r ∈ reps3s6 → ¬ConwayCNF.Satisfiable (cnfZ2c cn2 y1c2 sv6 y2s6 r).snd) →
+  ¬∃ X, FlipConway X ∧ PartnerAt X cn2 ∧ PairAt X y1c2 sv6
+no_c2_s45_of_cnf3 : (∀ (r : Fin 84), r ∈ reps3s45 → ¬ConwayCNF.Satisfiable (cnfZ2c cn2 y1c2 sv45 y2s45 r).snd) →
+  ¬∃ X, FlipConway X ∧ PartnerAt X cn2 ∧ PairAt X y1c2 sv45
+noInvolution_of_cnf3 : (∀ (c : Fin 84 × Fin 84 × Fin 84),
+    c ∈ subcases → ¬c ∈ hard3 → ¬ConwayCNF.Satisfiable (cnfZ2b c.fst c.snd.fst c.snd.snd).snd) →
+  (∀ (d : Fin 84 × Fin 84 × Fin 84 × Fin 84 × Fin 84),
+      d ∈ subcases3 →
+        ¬ConwayCNF.Satisfiable (cnfZ2c d.fst d.snd.fst d.snd.snd.fst d.snd.snd.snd.fst d.snd.snd.snd.snd).snd) →
+    ¬∃ A,
+        A.ConwayAdj ∧
+          ∃ t, Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧ ∀ (i j : Fin 99), A (t i) (t j) = A i j
+def Matrix99.Z2Block.pairOK : (Fin 84 → Fin 84) → List (Fin 84 × Fin 84) → Fin 84 × Fin 84 → Bool :=
+fun ρ L p =>
+  L.any fun q => inOrb (ρ p.fst) q.fst && inOrb (ρ p.snd) q.snd || inOrb (ρ p.fst) q.snd && inOrb (ρ p.snd) q.fst
+def Matrix99.Z2Block.l3Check : List (Fin 84 × Fin 84) → Fin 84 → List (Fin 84) → List (List Nat) → Fin 84 → Bool :=
+fun L y2 reps tab z =>
+  inOrb z y2 ||
+    permOK (tabPerm tab z) && L.all (pairOK (rhoP (tabPerm tab z)) L) && inOrb (rhoP (tabPerm tab z) y2) y2 &&
+      reps.any fun r => inOrb (rhoP (tabPerm tab z) r) z
+def Matrix99.Z2Block.cnfZ2c : Fin 84 → Fin 84 → Fin 84 → Fin 84 → Fin 84 → Nat × ConwayCNF.CNF :=
+fun n y1 s y2 r => ((cnfZ2b n y1 s).fst, (cnfZ2b n y1 s).snd ++ [[Cnf.xl y2 r], [Cnf.xl y2 (flip84 r)]])
+(1, 44, 2, 6, 45, 3, 7, 72)
+[(1, 44, 2), (1, 44, 6), (1, 44, 45)]
+[(2, 3, 0, 13),
+ (2, 3, 2, 15),
+ (2, 3, 4, 17),
+ (2, 3, 5, 16),
+ (2, 3, 6, 19),
+ (2, 3, 24, 35),
+ (2, 3, 26, 37),
+ (2, 3, 28, 39),
+ (2, 3, 44, 53),
+ (2, 3, 45, 52),
+ (2, 3, 46, 55),
+ (2, 3, 60, 67),
+ (2, 3, 72, 77),
+ (6, 7, 0, 13),
+ (6, 7, 2, 15),
+ (6, 7, 6, 19),
+ (6, 7, 8, 21),
+ (6, 7, 24, 35),
+ (6, 7, 28, 39),
+ (6, 7, 30, 41),
+ (6, 7, 44, 53),
+ (6, 7, 45, 52),
+ (6, 7, 46, 55),
+ (6, 7, 48, 57),
+ (6, 7, 72, 77),
+ (6, 7, 80, 83),
+ (45, 72, 0, 13),
+ (45, 72, 2, 15),
+ (45, 72, 6, 19),
+ (45, 72, 10, 23),
+ (45, 72, 73, 76),
+ (45, 72, 74, 79)]
+[[false, false, false, false], [false, false, false, false], [false, false, false, false]]
+[[(0, true),
+  (2, true),
+  (4, false),
+  (5, false),
+  (6, false),
+  (24, false),
+  (26, false),
+  (28, false),
+  (44, true),
+  (45, false),
+  (46, false),
+  (60, false),
+  (72, false)],
+ [(0, true),
+  (2, false),
+  (6, true),
+  (8, false),
+  (24, false),
+  (28, false),
+  (30, false),
+  (44, true),
+  (45, false),
+  (46, false),
+  (48, false),
+  (72, false),
+  (80, false)],
+ [(0, true), (2, false), (6, false), (10, false), (73, false), (74, false)]]
+[[[4], [266]],
+ [[172], [268]],
+ [[257], [270]],
+ [[258], [269]],
+ [[259], [272]],
+ [[277], [288]],
+ [[279], [290]],
+ [[281], [292]],
+ [[297], [306]],
+ [[298], [305]],
+ [[299], [308]],
+ [[313], [320]],
+ [[325], [330]],
+ [[8], [602]],
+ [[176], [604]],
+ [[512], [608]],
+ [[597], [610]],
+ [[613], [624]],
+ [[617], [628]],
+ [[619], [630]],
+ [[633], [642]],
+ [[634], [641]],
+ [[635], [644]],
+ [[637], [646]],
+ [[661], [666]],
+ [[669], [672]],
+ [[73], [1165]],
+ [[241], [1333]],
+ [[577], [1669]],
+ [[913], [2005]],
+ [[6122], [6125]],
+ [[6123], [6128]]]
+[(963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818),
+ (963144, 1897818)]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-I",
+    "-B",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py",
+    "--exec",
+    "/Users/antoniomachuca/orca/workspaces/Conway's 99-Graph Problem/feat-hz2-verifier",
+    "lake",
+    "env",
+    "lean",
+    "-M2048",
+    "-j1",
+    "scratch/hz2_verify/trackB/Z2Cases3_fb35ded.lean"
+  ],
+  "started_at": "2026-10-18T10:36:10.678451+00:00",
+  "max_seconds": 600,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 1375211776,
+  "stop_reason": null,
+  "state": "finished",
+  "pid": 71936,
+  "returncode": 0,
+  "elapsed_seconds": 24.29052100001718,
+  "finished_at": "2026-10-18T10:36:34.968722+00:00"
+}

@@ -1,0 +1,22 @@
+== Paley(9): n=9 k=4 m=2, unique fixed vertex 0
+alpha1 = k: True | t swaps each matching edge of N(r): True | no y in Delta adjacent to t y: True
+orbits on Delta: 2; partner pairing is a perfect matching: True | one entry 2 per row of Q: True
+(U)  Q^2 + Q = (k-2)I + 4J - M: True
+(Ue) sum_{O' : v in e(O')} Q[O,O'] = 4 - 2[v in e(O)]: True
+(S)  Sigma^2 + Sigma = (k-2)I - G: True | (So) Sigma g_i = 0: True
+spectrum Q: [(-2.0, 1), (2.0, 1)]
+spectrum Sigma: [(0.0, 2)]
+spectrum X: [(-2.0, 1), (0.0, 2), (2.0, 1)]
+partner type |e(O) & e(O*)| distribution: {2: 2}
+triangles: total 6 | inside Delta 0
+== BvLS(243): n=243 k=22 m=11, unique fixed vertex 0
+alpha1 = k: True | t swaps each matching edge of N(r): True | no y in Delta adjacent to t y: True
+orbits on Delta: 110; partner pairing is a perfect matching: True | one entry 2 per row of Q: True
+(U)  Q^2 + Q = (k-2)I + 4J - M: True
+(Ue) sum_{O' : v in e(O')} Q[O,O'] = 4 - 2[v in e(O)]: True
+(S)  Sigma^2 + Sigma = (k-2)I - G: True | (So) Sigma g_i = 0: True
+spectrum Q: [(-5.0, 44), (-2.0, 10), (4.0, 55), (20.0, 1)]
+spectrum Sigma: [(-5.0, 44), (0.0, 11), (4.0, 55)]
+spectrum X: [(-5.0, 88), (-2.0, 10), (0.0, 11), (4.0, 110), (20.0, 1)]
+partner type |e(O) & e(O*)| distribution: {2: 110}
+triangles: total 891 | inside Delta 660

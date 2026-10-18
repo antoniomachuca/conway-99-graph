@@ -1,0 +1,98 @@
+Waiting for Lean lock: f_b_fb35ded
+Audit stem: /Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_team_audit/f_b_fb35ded_1792320048939426000
+'Matrix99.Z2Block.not_reuse3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_sub_of_cnf3r' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.reps3r_vals' depends on axioms: [propext]
+'Matrix99.Z2Block.mem_reps3r' depends on axioms: [propext]
+'Matrix99.Z2Block.no_c2_s2_of_cnf3r' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_c2_s6_of_cnf3r' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.no_c2_s45_of_cnf3r' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.subcases3r_length' depends on axioms: [propext]
+'Matrix99.Z2Block.hard3_remaining' depends on axioms: [propext]
+'Matrix99.Z2Block.remaining14_length' depends on axioms: [propext]
+'Matrix99.Z2Block.noInvolution_of_cnf14_25' depends on axioms: [propext, Quot.sound]
+@not_reuse3 : ∀ {X : Matrix 84 84},
+  FlipConway X → ∀ {L : List (Fin 84 × Fin 84)}, AllPairs X L → ∀ {y2 r : Fin 84}, PairAt X y2 r → reuse3 L y2 r = false
+no_sub_of_cnf3r : ∀ (n y1 s y2 : Fin 84) (reps : List (Fin 84)) (tab : List (List Nat)),
+  (List.finRange 84).all (l3Check [(cy0, n), (y1, s)] y2 reps tab) = true →
+    (∀ (r : Fin 84),
+        r ∈ reps → reuse3 [(cy0, n), (y1, s)] y2 r = false → ¬ConwayCNF.Satisfiable (cnfZ2c n y1 s y2 r).snd) →
+      ¬∃ X, FlipConway X ∧ PartnerAt X n ∧ PairAt X y1 s
+noInvolution_of_cnf14_25 : (∀ (c : Fin 84 × Fin 84 × Fin 84),
+    c ∈ remaining14 → ¬ConwayCNF.Satisfiable (cnfZ2b c.fst c.snd.fst c.snd.snd).snd) →
+  (∀ (d : Fin 84 × Fin 84 × Fin 84 × Fin 84 × Fin 84),
+      d ∈ subcases3r →
+        ¬ConwayCNF.Satisfiable (cnfZ2c d.fst d.snd.fst d.snd.snd.fst d.snd.snd.snd.fst d.snd.snd.snd.snd).snd) →
+    ¬∃ A,
+        A.ConwayAdj ∧
+          ∃ t, Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧ ∀ (i j : Fin 99), A (t i) (t j) = A i j
+def Matrix99.Z2Block.reuse3 : List (Fin 84 × Fin 84) → Fin 84 → Fin 84 → Bool :=
+fun L y2 r => L.any fun p => !inOrb y2 p.fst && !inOrb y2 p.snd && (inOrb r p.fst || inOrb r p.snd)
+[(1, 44, 46),
+ (1, 44, 72),
+ (2, 1, 3),
+ (2, 1, 4),
+ (2, 1, 24),
+ (2, 1, 25),
+ (2, 1, 26),
+ (2, 1, 44),
+ (2, 1, 60),
+ (44, 1, 2),
+ (44, 1, 6),
+ (44, 1, 45),
+ (44, 1, 46),
+ (44, 1, 72)]
+[(2, 3, 4),
+ (2, 3, 5),
+ (2, 3, 6),
+ (2, 3, 24),
+ (2, 3, 26),
+ (2, 3, 28),
+ (2, 3, 45),
+ (2, 3, 46),
+ (2, 3, 60),
+ (2, 3, 72),
+ (6, 7, 2),
+ (6, 7, 8),
+ (6, 7, 24),
+ (6, 7, 28),
+ (6, 7, 30),
+ (6, 7, 45),
+ (6, 7, 46),
+ (6, 7, 48),
+ (6, 7, 72),
+ (6, 7, 80),
+ (45, 72, 2),
+ (45, 72, 6),
+ (45, 72, 10),
+ (45, 72, 73),
+ (45, 72, 74)]
+[(2, 0), (2, 2), (2, 44), (6, 0), (6, 6), (6, 44), (45, 0)]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-I",
+    "-B",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py",
+    "--exec",
+    "/private/tmp/f_b_fb35ded",
+    "lake",
+    "env",
+    "lean",
+    "-M2048",
+    "-j1",
+    "scratch/f/Z2Cases3Reuse_b774e23.lean"
+  ],
+  "started_at": "2026-10-18T10:40:48.970529+00:00",
+  "max_seconds": 600,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 8012992,
+  "stop_reason": null,
+  "state": "finished",
+  "pid": 89775,
+  "returncode": 0,
+  "elapsed_seconds": 2.0301562499953434,
+  "finished_at": "2026-10-18T10:40:51.000683+00:00"
+}

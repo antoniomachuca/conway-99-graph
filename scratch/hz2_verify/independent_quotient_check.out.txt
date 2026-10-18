@@ -1,0 +1,43 @@
+== Paley(9) via F_9: n=9 k=4 edges=2 orbits=2
+  OK   lambda=1,mu=2
+  OK   t automorphism
+  OK   one fixed vertex
+  OK   each far vertex sees 2 points on distinct edges
+  OK   t fixed-point-free on Delta, y !~ ty
+  OK   partner = one t-orbit in Delta
+  OK   reciprocity O** = O, O* != O
+  OK   Q, Sig symmetric; zero diagonal
+  OK   Q = 2 exactly at the partner
+  OK   Sig != 0 iff Q = 1
+  OK   (U)  Q^2+Q = (k-2)I + 4J - M
+  OK   (Ue) row sums over edge i = 4 - 2[i in e(O)]
+  OK   (S)  Sig^2+Sig = (k-2)I - G
+  OK   (So) Sig g_i = 0
+  OK   G = (k-2) * projector (g_i orthogonal, |g_i|^2 = k-2)
+  neg-control rejects: (U) with M[O,O] = 0
+  neg-control rejects: (U) with (k-4) I
+  neg-control rejects: (S) with +G
+  neg-control rejects: (S) with (k-4) I
+  neg-control rejects: (Ue) with 4 - [i in e(O)]
+== BvLS(243) via F_243, 11th roots: n=243 k=22 edges=11 orbits=110
+  OK   lambda=1,mu=2
+  OK   t automorphism
+  OK   one fixed vertex
+  OK   each far vertex sees 2 points on distinct edges
+  OK   t fixed-point-free on Delta, y !~ ty
+  OK   partner = one t-orbit in Delta
+  OK   reciprocity O** = O, O* != O
+  OK   Q, Sig symmetric; zero diagonal
+  OK   Q = 2 exactly at the partner
+  OK   Sig != 0 iff Q = 1
+  OK   (U)  Q^2+Q = (k-2)I + 4J - M
+  OK   (Ue) row sums over edge i = 4 - 2[i in e(O)]
+  OK   (S)  Sig^2+Sig = (k-2)I - G
+  OK   (So) Sig g_i = 0
+  OK   G = (k-2) * projector (g_i orthogonal, |g_i|^2 = k-2)
+  neg-control rejects: (U) with M[O,O] = 0
+  neg-control rejects: (U) with (k-4) I
+  neg-control rejects: (S) with +G
+  neg-control rejects: (S) with (k-4) I
+  neg-control rejects: (Ue) with 4 - [i in e(O)]
+ALL IDENTITIES HOLD, ALL NEGATIVE CONTROLS REJECTED

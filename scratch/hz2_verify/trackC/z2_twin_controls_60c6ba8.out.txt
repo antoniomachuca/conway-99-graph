@@ -1,0 +1,43 @@
+== Paley(9): n=9 k=4 m=2, fixed vertex 0
+  [ok] t swaps the ends of every matching edge of N(a) (alpha_1 = k at a)
+  [ok] mu_p is a fixed-point-free involution of N_p, for every p
+  [ok] nu~_p is a fixed-point-free involution of N_p, for every p
+  [ok] mu_{p'} = t mu_p t and nu~_{p'} = t nu~_p t
+  [ok] {p, nu~_p(u)} ~ tau{p, u}  (tau{p,u} = {p', u'})
+  [ok] cross identity: nu~_p(u) = u'  <=>  mu_u(p) = p'
+  [ok] all twin bits are 1 (A = m(m-1) = 2)
+  [ok] partner orbit meets star(p) iff mu_p(u) = nu~_p(u), at {p, mu_p(u)}
+  [ok] partner type M(O, O*) = [mu_p(u) = nu~_p(u)] + [mu_u(p) = nu~_u(p)]
+  [ok] every partner has type 2
+  [ok (vacuous on this control)] row defect: #{j : a(i->j) = 0} != 1 for every i
+  [ok (vacuous on this control)] column defect: #{i : a(i->j) = 0} != 1 for every j
+  [ok (vacuous on this control)] a(i->j) = 0 => mu_p maps E_j into non-twin edges E_k (k != j) of the same row
+  [ok] C_count: [mu_p(u)=v]+[mu_u(p)=v]+[nu~_p(u)=v']+[nu~_u(p)=v'] <= 2
+  [ok] C_tri: mu_p(u) = mu_u(p) = v  =>  mu_v(p) != u
+  [ok] commutation: mu_p nu~_p = nu~_p mu_p for every p (edge pp' regular)
+  [ok] every edge is regular (phi_xy intertwines the local matchings); 36 of 36 directed edges
+  [ok] edge {a,p} regular  <=>  mu_p = t on N_p (here both true)
+== BvLS(243): n=243 k=22 m=11, fixed vertex 0
+  [ok] t swaps the ends of every matching edge of N(a) (alpha_1 = k at a)
+  [ok] mu_p is a fixed-point-free involution of N_p, for every p
+  [ok] nu~_p is a fixed-point-free involution of N_p, for every p
+  [ok] mu_{p'} = t mu_p t and nu~_{p'} = t nu~_p t
+  [ok] {p, nu~_p(u)} ~ tau{p, u}  (tau{p,u} = {p', u'})
+  [ok] cross identity: nu~_p(u) = u'  <=>  mu_u(p) = p'
+  [ok] all twin bits are 1 (A = m(m-1) = 110)
+  [ok] partner orbit meets star(p) iff mu_p(u) = nu~_p(u), at {p, mu_p(u)}
+  [ok] partner type M(O, O*) = [mu_p(u) = nu~_p(u)] + [mu_u(p) = nu~_u(p)]
+  [ok] every partner has type 2
+  [ok (vacuous on this control)] row defect: #{j : a(i->j) = 0} != 1 for every i
+  [ok (vacuous on this control)] column defect: #{i : a(i->j) = 0} != 1 for every j
+  [ok (vacuous on this control)] a(i->j) = 0 => mu_p maps E_j into non-twin edges E_k (k != j) of the same row
+  [ok] C_count: [mu_p(u)=v]+[mu_u(p)=v]+[nu~_p(u)=v']+[nu~_u(p)=v'] <= 2
+  [ok] C_tri: mu_p(u) = mu_u(p) = v  =>  mu_v(p) != u
+  [ok] commutation: mu_p nu~_p = nu~_p mu_p for every p (edge pp' regular)
+  [ok] every edge is regular (phi_xy intertwines the local matchings); 5346 of 5346 directed edges
+  [ok] edge {a,p} regular  <=>  mu_p = t on N_p (here both true)
+all checks passed
+
+real	0m0.355s
+user	0m0.313s
+sys	0m0.021s

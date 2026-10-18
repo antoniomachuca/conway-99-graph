@@ -1,0 +1,4 @@
+random: n=200 rowsum/rowsq/symmetric True; (Ue) True; (U) on disjoint pairs <=> balanced True (balanced: 0); (U) fails at some intersecting pair True; (H^2)(x,y) values there [0, 1, 2, 3, 4, 5, 6]
+coboundary: n=200 rowsum/rowsq/symmetric True; (Ue) True; (U) on disjoint pairs <=> balanced True (balanced: 200); (U) fails at some intersecting pair True; (H^2)(x,y) values there [0, 6]
+zero: n=1 rowsum/rowsq/symmetric True; (Ue) True; (U) on disjoint pairs <=> balanced True (balanced: 1); (U) fails at some intersecting pair True; (H^2)(x,y) values there [0, 6]
+consistent with steps 3-4

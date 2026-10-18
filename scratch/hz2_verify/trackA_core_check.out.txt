@@ -1,0 +1,7 @@
+Z2_c2_s0: core clauses 52, all in Lean export: True, core UNSAT: True
+Z2_c2_s1: core clauses 52, all in Lean export: True, core UNSAT: True
+Z2_c1_s0: core clauses 4, all in Lean export: True, core UNSAT: True
+Z2_c1_s2: core clauses 4, all in Lean export: True, core UNSAT: True
+Z2_c0_s0: core clauses 53, all in Lean export: True, core UNSAT: True
+Z2_c0_s44: core clauses 16, all in Lean export: True, core UNSAT: True
+failures: 0
