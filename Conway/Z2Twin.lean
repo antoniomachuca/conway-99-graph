@@ -28,8 +28,9 @@
     `noInvolution_of_cnf_twin`: refuting the 16 level-2 subcases of cases 1 and 0
     (`Conway/Z2Cases2.lean`) and `cnfZ2T` proves hZ2.  The 7 case-2 subcases are not needed.
 
-  Status: PROVED if `#print axioms` below lists only [propext, Quot.sound].  Nothing here
-  refutes any case; the twin property itself is PENDING (equivalent to cases 1 and 0).
+  Status: every theorem is PROVED (choice-free); the exact axiom set is in its docstring and
+  the `#print axioms` lines at the end (all ⊆ [propext, Quot.sound]).  Nothing here refutes
+  any case; the twin property itself is PENDING (equivalent to cases 1 and 0).
 -/
 import Conway.Z2Cases2
 
@@ -47,18 +48,24 @@ def twinPair (y : Fin 84) : Fin 84 := pidx (sortP (np1 y).val (tw14 (np2 y)).val
     partner orbit of every orbit is the other orbit over the same edge pair. -/
 def Twin (X : Matrix 84 84) : Prop := ∀ y : Fin 84, PairAt X y (twinPair y)
 
+/-- twinPair {0, 2} = {0, 3} (= cn2).  Kernel computation.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem twinPair_cy0 : twinPair cy0 = cn2 := by decide +kernel
 
+/-- cn1 = {0, 4} and cn0 = {4, 6} are not in the orbit of cn2.  Kernel computation.
+    Status: PROVED (choice-free), axioms [propext]. -/
 theorem cn_distinct : (cn1 ≠ cn2 ∧ cn1 ≠ flip84 cn2) ∧ (cn0 ≠ cn2 ∧ cn0 ≠ flip84 cn2) := by
   decide +kernel
 
 /-! ## Orbit membership -/
 
+/-- Orbit membership is symmetric.  Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem orb_symm {w z : Fin 84} (h : w = z ∨ w = flip84 z) : z = w ∨ z = flip84 w := by
   rcases h with h | h
   · exact Or.inl h.symm
   · exact Or.inr (by rw [h, flip84_invol])
 
+/-- Orbit membership is transitive.  Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem orb_trans {a b c : Fin 84} (h1 : a = b ∨ a = flip84 b) (h2 : b = c ∨ b = flip84 c) :
     a = c ∨ a = flip84 c := by
   rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2
@@ -67,6 +74,8 @@ theorem orb_trans {a b c : Fin 84} (h1 : a = b ∨ a = flip84 b) (h2 : b = c ∨
   · exact Or.inr (by rw [h1, h2])
   · exact Or.inl (by rw [h1, h2, flip84_invol])
 
+/-- Orbit membership is preserved by flip84 on the left.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem orb_flip {a b : Fin 84} (h : a = b ∨ a = flip84 b) :
     flip84 a = b ∨ flip84 a = flip84 b := by
   rcases h with h | h
@@ -75,7 +84,8 @@ theorem orb_flip {a b : Fin 84} (h : a = b ∨ a = flip84 b) :
 
 /-! ## Uniqueness of the partner orbit -/
 
-/-- Two partner orbits of the same far vertex coincide. -/
+/-- Two partner orbits of the same far vertex coincide.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem pair_unique {X : Matrix 84 84} (hC : FlipConway X) {u v w : Fin 84}
     (hv : PairAt X u v) (hw : PairAt X u w) : w = v ∨ w = flip84 v := by
   obtain ⟨hX, hinv⟩ := hC
@@ -90,7 +100,8 @@ theorem pair_unique {X : Matrix 84 84} (hC : FlipConway X) {u v w : Fin 84}
     · exact Or.inr (farV_inj h)
   exact orb_trans (common w hw) (orb_symm (common v hv))
 
-/-- A partner orbit of the relabelled residual, read in the original residual. -/
+/-- A partner orbit of the relabelled residual, read in the original residual.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem pair_push (π : Fin 14 → Fin 14) (hinj : ∀ a b, π a = π b → a = b)
     (htw : ∀ a, π (tw14 a) = tw14 (π a)) {X : Matrix 84 84} {u v : Fin 84}
     (h : PairAt (pullX X (rhoP π)) u v) : PairAt X (rhoP π u) (rhoP π v) := by
@@ -101,11 +112,14 @@ theorem pair_push (π : Fin 14 → Fin 14) (hinj : ∀ a b, π a = π b → a = 
 
 /-! ## Twin residuals are in case 2 only -/
 
+/-- A twin residual is in case 2.  Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem twin_partnerAt {X : Matrix 84 84} (hT : Twin X) : PartnerAt X cn2 := by
   have h := hT cy0
   rw [twinPair_cy0] at h
   exact h
 
+/-- A twin residual is in neither case 1 nor case 0.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem twin_not_case10 {X : Matrix 84 84} (hC : FlipConway X) (hT : Twin X) :
     ¬ PartnerAt X cn1 ∧ ¬ PartnerAt X cn0 := by
   have h2 : PairAt X cy0 cn2 := twin_partnerAt hT
@@ -209,6 +223,9 @@ def twinCheck (y : Fin 84) : Bool :=
   permOK (tabPerm tabT y) && inOrb (rhoP (tabPerm tabT y) cy0) y &&
     inOrb (rhoP (tabPerm tabT y) cn2) (twinPair y)
 
+/-- Kernel check of `tabT`: each row is matching-preserving, sends y0 into the orbit of y
+    and cn2 into the orbit of `twinPair y`.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem twin_check : (List.finRange 84).all twinCheck = true := by decide +kernel
 
 /-- Every partner z of y0 outside the orbits of y0 and cn2 normalizes (by `normTab`) into
@@ -218,10 +235,14 @@ def typeCheck (z : Fin 84) : Bool :=
   (permOK (normT z) && inOrb (rhoP (normT z) cy0) cy0 &&
     (inOrb (rhoP (normT z) cn1) z || inOrb (rhoP (normT z) cn0) z))
 
+/-- Kernel check of `typeCheck` for all 84 far vertices.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem type_check : (List.finRange 84).all typeCheck = true := by decide +kernel
 
 /-! ## If cases 1 and 0 are empty, every residual is twin -/
 
+/-- If cases 1 and 0 admit no residual, every flip-invariant Conway residual is twin.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem twin_of_no10 (h1 : ¬ ∃ X, FlipConway X ∧ PartnerAt X cn1)
     (h0 : ¬ ∃ X, FlipConway X ∧ PartnerAt X cn0) {X : Matrix 84 84} (hC : FlipConway X) :
     Twin X := by
@@ -272,7 +293,8 @@ theorem twin_of_no10 (h1 : ¬ ∃ X, FlipConway X ∧ PartnerAt X cn1)
 /-! ## The equivalences -/
 
 /-- "Every star map is the twin, in every residual" is equivalent to "cases 1 and 0 of
-    `noInvolution_iff_three_cases` admit no residual". -/
+    `noInvolution_iff_three_cases` admit no residual".
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem twin_iff_no_case10 :
     (∀ X : Matrix 84 84, FlipConway X → Twin X) ↔
       ((¬ ∃ X, FlipConway X ∧ PartnerAt X cn1) ∧ (¬ ∃ X, FlipConway X ∧ PartnerAt X cn0)) := by
@@ -283,7 +305,8 @@ theorem twin_iff_no_case10 :
   · intro ⟨h1, h0⟩ X hC
     exact twin_of_no10 h1 h0 hC
 
-/-- The twin property everywhere is equivalent to type 2 at the single orbit of y0. -/
+/-- The twin property everywhere is equivalent to type 2 at the single orbit of y0.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem twin_iff_case2_all :
     (∀ X : Matrix 84 84, FlipConway X → Twin X) ↔
       (∀ X : Matrix 84 84, FlipConway X → PartnerAt X cn2) := by
@@ -302,7 +325,8 @@ theorem twin_iff_case2_all :
       · exact cn_distinct.2.1 e
       · exact cn_distinct.2.2 e
 
-/-- hZ2 with case 2 replaced by the twin case. -/
+/-- hZ2 with case 2 replaced by the twin case.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem noInvolution_iff_twin_split :
     (¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
       Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
@@ -326,6 +350,8 @@ def twinUnits : CNF :=
 /-- Case 2 with the twin property: `cnfZ2 cn2` plus the twin units. -/
 def cnfZ2T : Nat × CNF := ((Cnf.cnfZ2 cn2).1, (Cnf.cnfZ2 cn2).2 ++ twinUnits)
 
+/-- Soundness of `cnfZ2T`: a twin flip-invariant Conway residual satisfies it.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem cnfZ2T_sound (X : Matrix 84 84) (hC : FlipConway X) (hT : Twin X) :
     Satisfiable cnfZ2T.2 := by
   refine ⟨extAll (Cnf.baseAssign X) (allocSpecs Cnf.specs Cnf.baseVars), ?_⟩
@@ -344,9 +370,11 @@ theorem cnfZ2T_sound (X : Matrix 84 84) (hC : FlipConway X) (hT : Twin X) :
 def subcases10 : List (Fin 84 × Fin 84 × Fin 84) :=
   (reps1.map fun s => (cn1, y1c1, s)) ++ (reps0.map fun s => (cn0, y1c0, s))
 
+/-- Status: PROVED (choice-free), no axioms. -/
 theorem subcases10_length : subcases10.length = 16 := by decide
 
-/-- hZ2 from the refutation of the 16 level-2 subcases of cases 1 and 0 and of `cnfZ2T`. -/
+/-- hZ2 from the refutation of the 16 level-2 subcases of cases 1 and 0 and of `cnfZ2T`.
+    Status: PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem noInvolution_of_cnf_twin
     (h : ∀ c ∈ subcases10, ¬ Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2)
     (hT : ¬ Satisfiable cnfZ2T.2) :
@@ -367,13 +395,23 @@ theorem noInvolution_of_cnf_twin
       exact List.mem_append_right _ (List.mem_map.mpr ⟨s, hs, rfl⟩))
       (cnfZ2b_sound _ _ _ X' hC' hP' hq)
 
+#print axioms twinPair_cy0
+#print axioms cn_distinct
+#print axioms orb_symm
+#print axioms orb_trans
+#print axioms orb_flip
 #print axioms pair_unique
+#print axioms pair_push
+#print axioms twin_partnerAt
 #print axioms twin_not_case10
+#print axioms twin_check
+#print axioms type_check
 #print axioms twin_of_no10
 #print axioms twin_iff_no_case10
 #print axioms twin_iff_case2_all
 #print axioms noInvolution_iff_twin_split
 #print axioms cnfZ2T_sound
+#print axioms subcases10_length
 #print axioms noInvolution_of_cnf_twin
 
 end Z2Block
