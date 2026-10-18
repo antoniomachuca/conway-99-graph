@@ -1,0 +1,10 @@
+c down fraction = 0.020 and down exponent = 0.300
+c cubes are emitted to cubes_d1.icnf
+c the DIMACS p-line indicates a CNF of 963144 variables and 1897816 clauses.
+c equivalence reasoning is turned off.
+c literal-weight heuristic with magic constants: min = 8.00, bin = 25.00, and max = 550.00
+c init_lookahead: longest clause has size 3
+c number of free variables = 428347
+c highest active variable  = 963142
+c dynamic_preselect_setsize :: off
+c |----------------------------------------------------------------|

@@ -1,0 +1,42 @@
+Cube certificates for the hZ2 subcase Z2_c2_s2 (Track A, feat/hz2-certificates, 2026-10-18).
+
+Lean side (checkout HEAD 3c9c665):
+  Conway/CnfCube.lean   ConwayCNF.unsat_of_cubes, CubeTree.cubes, CubeTree.cubesText
+  Conway/Z2Cube.lean    Cube.treeA1 (38 cubes), Cube.treeA2 (1298 cubes), bridges
+                        Cube.z2_c2_s2_of_cubes1/2: refuting every cube of ONE tree refutes
+                        (cnfZ2b cn2 y1c2 s2).2, the CNF Z2_c2_s2.cnf.
+  Neither tree is fully refuted.  The parent Z2_c2_s2 and hZ2 remain PENDING.
+
+Remote run directory (not created by Track A): omarchy:~/conway_kit/z2cube_20261018.
+  Copied verbatim into remote_snapshot_20261018/: provenance.txt, status.log, run_one.sh,
+  run_queue.sh, run_sample.sh, make_cube.sh, the march_cu / simplification logs, and every
+  solver/check/core/time file of the sample leaves.  First copy about 12:34 CEST; status.log,
+  run_sample.out and the logs of the six timed-out leaves were copied again at
+  2026-10-18T12:49:27+02:00, after `SAMPLE DONE` (12:47:58).  The 36 MB cube CNFs and the DRAT files stay
+  on omarchy; their sha256 values are in audit_manifest.json.
+  remote_snapshot_20261018/trackA_recheck/ is the predecessor Track A worker's independent
+  drat-trim re-check of A2_0037 (omarchy:~/conway_kit/hz2_trackA_audit_20261018, 2026-10-18T11:32,
+  nice 19, -t 600): s VERIFIED, core byte-identical to the original core.
+
+Independent reproduction from Lean (this checkout, through scratch/hz2_serial.py):
+  lake env lean --run proofs/z2_cubes/audit_export.lean <dir> A1_002:A1:2 A2_0002:A2:2 \
+    A2_0009:A2:9 A2_0016:A2:16 A2_0023:A2:23 A2_0030:A2:30 A2_0037:A2:37
+  2026-10-18T10:32:01Z, rc 0, 16.2 s, peak RSS 0.67 GB,
+  audit stem scratch/hz2_team_audit/feat-hz2-certificates_1792319521678032000.
+  Output hashes: lean_export_20261018/sha256_lean_export.txt.  treeA1.cubes, treeA2.cubes and the
+  seven cube CNFs equal the remote files (sha256, 2026-10-18T12:32:41+02:00).  Each cube CNF was also
+  checked line by line: the same header with the clause count increased by the cube length, the
+  body of the fresh Z2_c2_s2.cnf export (z2cnf2, sha256 316111ed...), and then one "lit 0" line per
+  literal of the cube line, in order.
+  audit_export.lean writes toDimacs nv (F ++ units p) for (nv, F) = cnfZ2b cn2 y1c2 Cube.s2 and p
+  the cube on the given line: this is the formula in the hypothesis of Cube.z2_c2_s2_of_cubes1/2.
+
+Core decoding: decode_core.py CNF CORE LEANDIR locates every core clause in the exact Lean export
+by its literal set and names its block of Cnf.cnfZ2 (and / flip / unit / counter spec / subcase
+unit / cube unit) using far.tsv, specs.tsv, blocks.txt written by audit_export.lean.  It reads
+files only and proves nothing.  specs.tsv (1.15 MB) is not committed; regenerate it with the
+command above (sha256 07e890f0... in sha256_lean_export.txt).
+
+Trust boundary: the Lean theorems take ¬Satisfiable of a Lean CNF term.  The step from the DIMACS
+text to that term (toDimacs) and the DRAT check (drat-trim) are outside the Lean kernel, as for
+every other SAT certificate in this repository.
