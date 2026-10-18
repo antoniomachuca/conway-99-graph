@@ -19,9 +19,17 @@
   * `quotient_Ue`: Σ_{o'} E v o' * Q o o' + 2 E v o = 4.
   * Entry facts: `Q_le_two`, `Q_diag`, `Q_symm`, `Q_row` (row sum 12), `Q_sq_row`
     (Σ_w Q o w ² = 14), `Q_two_unique` (exactly one entry 2 per row).
+  * Odd part: `Sg X o o' = X (rep o) (rep o') - X (rep o) (flip84 (rep o'))` in Int,
+    `g i o` = ±1 by the end of the matching edge i met by rep o, `G = Σ_i g_i g_iᵀ`.
+    `quotient_S`: Σ² + Σ = 12 I - G.  `quotient_So`: Σ_w g i w * Sg o w = 0.
+    `Sg_diag`, `Sg_symm`, `Sg_range` (entries in {-1, 0, 1}, 0 at the partner),
+    `Q_one_iff` (Q = 1 iff Sg ≠ 0).
+  * `QuotientSystem Q S` bundles these facts; `quotient_forward` and
+    `noInvolution_of_noQuotient` (¬∃ quotient system → hZ2 body) are one-directional.
+    Nonexistence of a quotient system is PENDING; it is not claimed here.
 
-  Status: PROVED (choice-free) for every theorem whose `#print axioms` below lists a subset
-  of [propext, Quot.sound].
+  Status: every theorem below is PROVED (choice-free); its docstring records the exact
+  axiom set printed by the `#print axioms` lines at the end of the file.
 -/
 import Conway.Z2Partner
 import Conway.OrbitReindex
@@ -57,14 +65,19 @@ def orb (y : Fin 84) : Fin 42 := ⟨orbTab.getD y.val 0 % 42, Nat.mod_lt _ (by d
 def repCheck (o : Fin 42) : Bool :=
   (orb (rep o)).val == o.val && (nePair (rep o)).1 % 2 == 0
 
+/-- Kernel check of the representative table.
+    PROVED (choice-free): axioms [propext]. -/
 theorem rep_check : (List.finRange 42).all repCheck = true := by decide +kernel
 
 def orbCheck (y : Fin 84) : Bool :=
   ((rep (orb y)).val == y.val || (rep (orb y)).val == (flip84 y).val) &&
   (orb (flip84 y)).val == (orb y).val
 
+/-- Kernel check of the orbit table.
+    PROVED (choice-free): axioms [propext]. -/
 theorem orb_check : (List.finRange 84).all orbCheck = true := by decide +kernel
 
+/-- PROVED (choice-free): no axioms. -/
 theorem bool_or_true {a b : Bool} (h : (a || b) = true) : a = true ∨ b = true := by
   cases a with
   | true => exact Or.inl rfl
@@ -171,9 +184,12 @@ def eCheck (v : Fin 7) (y : Fin 84) : Bool :=
   (eInc v.val (nePair y) == ind (2 * v.val) (nePair y) + ind (2 * v.val + 1) (nePair y)) &&
   (eInc v.val (nePair (flip84 y)) == eInc v.val (nePair y))
 
+/-- Kernel check of the edge-incidence table.
+    PROVED (choice-free): axioms [propext]. -/
 theorem e_check : (List.finRange 7).all (fun v => (List.finRange 84).all (eCheck v)) = true := by
   decide +kernel
 
+/-- PROVED (choice-free): axioms [propext, Quot.sound]. -/
 theorem eCheck_of (v : Fin 7) (y : Fin 84) : eCheck v y = true := by
   have h0 := all_of_mem (p := fun c => (List.finRange 84).all (eCheck c)) e_check
     (List.mem_finRange v)
@@ -215,6 +231,8 @@ def kqCheck (o o' : Fin 42) : Bool :=
     kEntry (nePair (rep o)) (nePair (flip84 (rep o'))) + Mq o o' ==
   (if o == o' then 16 else 4)
 
+/-- Kernel check of K(y, z) + K(y, flip z) + M = 12 δ + 4 on representatives.
+    PROVED (choice-free): axioms [propext]. -/
 theorem kq_check :
     (List.finRange 42).all (fun o => (List.finRange 42).all (kqCheck o)) = true := by
   decide +kernel
@@ -458,6 +476,242 @@ theorem Q_two_unique (hX : ConwayAdj (block_A X))
 
 end quotient
 
+/-! ## The odd quotient Σ -/
+
+/-- Integer sums over Fin n. -/
+def sumI {n : Nat} (f : Fin n → Int) : Int := ((List.finRange n).map f).sum
+
+/-- PROVED (choice-free): axioms [Quot.sound]. -/
+theorem sumI_congr {n : Nat} {f g : Fin n → Int} (h : ∀ j, f j = g j) : sumI f = sumI g :=
+  congrArg sumI (funext h)
+
+/-- PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem list_sum_sub {α : Type} (l : List α) (a b : α → Nat) :
+    (l.map (fun x => (a x : Int) - (b x : Int))).sum =
+      ((l.map a).sum : Int) - ((l.map b).sum : Int) := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [List.map_cons, List.map_cons, List.map_cons, List.sum_cons, List.sum_cons,
+      List.sum_cons, ih, Int.natCast_add, Int.natCast_add]
+    omega
+
+/-- PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem sumI_sub {n : Nat} (a b : Fin n → Nat) :
+    sumI (fun j => (a j : Int) - (b j : Int)) = (sumFin a : Int) - (sumFin b : Int) :=
+  list_sum_sub (List.finRange n) a b
+
+/-- PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem mul_sub4 (a b c d : Nat) :
+    ((a : Int) - b) * ((c : Int) - d) =
+      ((a * c + b * d : Nat) : Int) - ((a * d + b * c : Nat) : Int) := by
+  rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.natCast_add, Int.natCast_add,
+    Int.natCast_mul, Int.natCast_mul, Int.natCast_mul, Int.natCast_mul]
+  omega
+
+/-- Sg X o o' = +1 if rep o ~ rep o', -1 if rep o ~ flip84 (rep o'), 0 otherwise. -/
+def Sg (X : Matrix 84 84) (o o' : Fin 42) : Int :=
+  (X (rep o) (rep o') : Int) - (X (rep o) (flip84 (rep o')) : Int)
+
+/-- g i o = +1 or -1 according to which end (2i or 2i+1) of the matching edge i lies in
+    rep o, and 0 if i ∉ e(o). -/
+def g (i : Fin 7) (o : Fin 42) : Int :=
+  (ind (2 * i.val) (nePair (rep o)) : Int) - (ind (2 * i.val + 1) (nePair (rep o)) : Int)
+
+/-- G = Σ_i g_i g_iᵀ. -/
+def G (o o' : Fin 42) : Int := sumI (fun i : Fin 7 => g i o * g i o')
+
+def kgCheck (o o' : Fin 42) : Bool :=
+  ((kEntry (nePair (rep o)) (nePair (rep o')) : Int) -
+      (kEntry (nePair (rep o)) (nePair (flip84 (rep o'))) : Int)) ==
+    (if o == o' then 12 else 0) - G o o'
+
+/-- Kernel check of K(y, z) - K(y, flip z) = 12 δ - G on representatives.
+    PROVED (choice-free): axioms [propext]. -/
+theorem kg_check :
+    (List.finRange 42).all (fun o => (List.finRange 42).all (kgCheck o)) = true := by
+  decide +kernel
+
+/-- K(y, z) - K(y, flip z) = 12 δ - G on representatives.
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem kg (o o' : Fin 42) :
+    (K_val (rep o) (rep o') : Int) - (K_val (rep o) (flip84 (rep o')) : Int) =
+      (if o = o' then 12 else 0) - G o o' := by
+  have h0 := all_of_mem (p := fun c => (List.finRange 42).all (kgCheck c)) kg_check
+    (List.mem_finRange o)
+  have h : kgCheck o o' = true := all_of_mem (p := kgCheck o) h0 (List.mem_finRange o')
+  unfold kgCheck at h
+  have hb : (if (o == o') = true then (12 : Int) else 0) = if o = o' then 12 else 0 := by
+    if hh : o = o' then rw [if_pos (beq_iff_eq.mpr hh), if_pos hh]
+    else rw [if_neg (fun e => hh (beq_iff_eq.mp e)), if_neg hh]
+  rw [K_val_eq, K_val_eq, ← hb]
+  exact beq_iff_eq.mp h
+
+/-- PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem g_B (i : Fin 7) (w : Fin 42) :
+    g i w = (B_val (pt0 i) (rep w) : Int) - (B_val (pt1 i) (rep w) : Int) := by
+  rw [B_val_eq, B_val_eq]
+  rfl
+
+section odd
+variable {X : Matrix 84 84}
+
+/-- PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem Sg_mul (hinv : ∀ y z, X (flip84 y) (flip84 z) = X y z) (o w o' : Fin 42) :
+    Sg X o w * Sg X w o' =
+      ((X (rep o) (rep w) * X (rep w) (rep o') +
+          X (rep o) (flip84 (rep w)) * X (flip84 (rep w)) (rep o') : Nat) : Int) -
+        ((X (rep o) (rep w) * X (rep w) (flip84 (rep o')) +
+          X (rep o) (flip84 (rep w)) * X (flip84 (rep w)) (flip84 (rep o')) : Nat) : Int) := by
+  unfold Sg
+  have e1 : X (flip84 (rep w)) (rep o') = X (rep w) (flip84 (rep o')) := by
+    rw [← hinv (rep w) (flip84 (rep o')), flip84_invol]
+  have e2 : X (flip84 (rep w)) (flip84 (rep o')) = X (rep w) (rep o') := hinv _ _
+  rw [e1, e2]
+  exact mul_sub4 _ _ _ _
+
+/-- Equation (S): Σ² + Σ = 12 I - G on the 42 orbits (in Int).
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem quotient_S (hX : ConwayAdj (block_A X))
+    (hinv : ∀ y z, X (flip84 y) (flip84 z) = X y z) (o o' : Fin 42) :
+    sumI (fun w => Sg X o w * Sg X w o') + Sg X o o' = (if o = o' then 12 else 0) - G o o' := by
+  have hs : sumI (fun w => Sg X o w * Sg X w o') =
+      (sumFin (fun u => X (rep o) u * X u (rep o')) : Int) -
+        (sumFin (fun u => X (rep o) u * X u (flip84 (rep o'))) : Int) := by
+    rw [sumI_congr (fun w => Sg_mul hinv o w o'), sumI_sub,
+      sum84_orbits (fun u => X (rep o) u * X u (rep o')),
+      sum84_orbits (fun u => X (rep o) u * X u (flip84 (rep o')))]
+  have h1 := sq_eq hX (rep o) (rep o')
+  have h2 := sq_eq hX (rep o) (flip84 (rep o'))
+  have hk := kg o o'
+  rw [hs]
+  unfold Sg
+  if h : o = o' then
+    rw [if_pos h] at hk ⊢
+    omega
+  else
+    rw [if_neg h] at hk ⊢
+    omega
+
+/-- PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem g_Sg (o w : Fin 42) (i : Fin 7) :
+    g i w * Sg X o w =
+      ((B_val (pt0 i) (rep w) * X (rep o) (rep w) +
+          B_val (pt0 i) (flip84 (rep w)) * X (rep o) (flip84 (rep w)) : Nat) : Int) -
+        ((B_val (pt1 i) (rep w) * X (rep o) (rep w) +
+          B_val (pt1 i) (flip84 (rep w)) * X (rep o) (flip84 (rep w)) : Nat) : Int) := by
+  have e0 : B_val (pt0 i) (flip84 (rep w)) = B_val (pt1 i) (rep w) := by
+    rw [← tw_pt1, B_flip]
+  have e1 : B_val (pt1 i) (flip84 (rep w)) = B_val (pt0 i) (rep w) := by
+    rw [← tw_pt0, B_flip]
+  rw [g_B, e0, e1]
+  unfold Sg
+  rw [mul_sub4, Nat.add_comm (B_val (pt0 i) (rep w) * X (rep o) (flip84 (rep w)))]
+
+/-- Equation (So): Σ g_i = 0 for each matching edge i.
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem quotient_So (hX : ConwayAdj (block_A X)) (o : Fin 42) (i : Fin 7) :
+    sumI (fun w => g i w * Sg X o w) = 0 := by
+  rw [sumI_congr (fun w => g_Sg o w i), sumI_sub,
+    ← sum84_orbits (fun u => B_val (pt0 i) u * X (rep o) u),
+    ← sum84_orbits (fun u => B_val (pt1 i) u * X (rep o) u)]
+  have i0 := incidence hX (pt0 i) (rep o)
+  have i1 := incidence hX (pt1 i) (rep o)
+  rw [tw_pt0] at i0
+  rw [tw_pt1] at i1
+  omega
+
+/-- PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem Sg_diag (hX : ConwayAdj (block_A X))
+    (hinv : ∀ y z, X (flip84 y) (flip84 z) = X y z) (o : Fin 42) : Sg X o o = 0 := by
+  have h1 : X (rep o) (rep o) = 0 := ((second_subconstituent_reduction X).mp hX).1 (rep o)
+  have h2 := X_self_flip hX hinv (rep o)
+  unfold Sg
+  rw [h1, h2]
+  rfl
+
+/-- PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem Sg_symm (hX : ConwayAdj (block_A X))
+    (hinv : ∀ y z, X (flip84 y) (flip84 z) = X y z) (o o' : Fin 42) :
+    Sg X o o' = Sg X o' o := by
+  have xs := ((second_subconstituent_reduction X).mp hX).2.1
+  unfold Sg
+  have e : X (rep o') (flip84 (rep o)) = X (rep o) (flip84 (rep o')) := by
+    rw [xs, ← hinv (rep o) (flip84 (rep o')), flip84_invol]
+  rw [e, xs (rep o') (rep o)]
+
+/-- Σ has entries in {-1, 0, 1}, and the partner entry (Q = 2) of Σ is 0.
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem Sg_range (hX : ConwayAdj (block_A X)) (o o' : Fin 42) :
+    (Sg X o o' = -1 ∨ Sg X o o' = 0 ∨ Sg X o o' = 1) ∧ (Q X o o' = 2 → Sg X o o' = 0) := by
+  have h1 := X_le_one hX (rep o) (rep o')
+  have h2 := X_le_one hX (rep o) (flip84 (rep o'))
+  unfold Sg Q
+  refine ⟨?_, fun h => by omega⟩
+  have c1 : X (rep o) (rep o') = 0 ∨ X (rep o) (rep o') = 1 := by omega
+  have c2 : X (rep o) (flip84 (rep o')) = 0 ∨ X (rep o) (flip84 (rep o')) = 1 := by omega
+  rcases c1 with e1 | e1 <;> rcases c2 with e2 | e2 <;> rw [e1, e2]
+  · exact Or.inr (Or.inl rfl)
+  · exact Or.inl rfl
+  · exact Or.inr (Or.inr rfl)
+  · exact Or.inr (Or.inl rfl)
+
+/-- Q = 1 exactly where Σ ≠ 0.
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem Q_one_iff (hX : ConwayAdj (block_A X)) (o o' : Fin 42) :
+    Q X o o' = 1 ↔ Sg X o o' ≠ 0 := by
+  have h1 := X_le_one hX (rep o) (rep o')
+  have h2 := X_le_one hX (rep o) (flip84 (rep o'))
+  unfold Sg Q
+  constructor
+  · intro h e
+    omega
+  · intro h
+    have c1 : X (rep o) (rep o') = 0 ∨ X (rep o) (rep o') = 1 := by omega
+    have c2 : X (rep o) (flip84 (rep o')) = 0 ∨ X (rep o) (flip84 (rep o')) = 1 := by omega
+    rcases c1 with e1 | e1 <;> rcases c2 with e2 | e2 <;> rw [e1, e2] at h ⊢ <;>
+      first | rfl | exact absurd rfl h
+
+end odd
+
+/-! ## The quotient system and the reduction of hZ2 -/
+
+/-- The 42-vertex quotient system of docs/hZ2_block_analysis.md §4: an even part Q with
+    entries ≤ 2, zero diagonal, symmetric, row sum 12, (U) and (Ue); an odd part S with
+    entries in {-1, 0, 1}, symmetric, (S) and (So); and the link Q = 1 iff S ≠ 0. -/
+def QuotientSystem (Q : Fin 42 → Fin 42 → Nat) (S : Fin 42 → Fin 42 → Int) : Prop :=
+  (∀ o o', Q o o' ≤ 2) ∧ (∀ o, Q o o = 0) ∧ (∀ o o', Q o o' = Q o' o) ∧
+  (∀ o, sumFin (fun w => Q o w) = 12) ∧
+  (∀ o o', sumFin (fun w => Q o w * Q w o') + Q o o' + Mq o o' =
+    (if o = o' then 12 else 0) + 4) ∧
+  (∀ o (v : Fin 7), sumFin (fun w => E v w * Q o w) + 2 * E v o = 4) ∧
+  (∀ o o', S o o' = -1 ∨ S o o' = 0 ∨ S o o' = 1) ∧ (∀ o o', S o o' = S o' o) ∧
+  (∀ o o', sumI (fun w => S o w * S w o') + S o o' = (if o = o' then 12 else 0) - G o o') ∧
+  (∀ o (i : Fin 7), sumI (fun w => g i w * S o w) = 0) ∧
+  (∀ o o', Q o o' = 1 ↔ S o o' ≠ 0)
+
+/-- Every `flip84`-invariant Conway residual gives a quotient system (forward direction).
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem quotient_forward {X : Matrix 84 84} (hX : ConwayAdj (block_A X))
+    (hinv : ∀ y z, X (flip84 y) (flip84 z) = X y z) : QuotientSystem (Q X) (Sg X) :=
+  ⟨Q_le_two hX, Q_diag hX hinv, Q_symm hX hinv, Q_row hX, quotient_U hX hinv,
+    quotient_Ue hX, fun o o' => (Sg_range hX o o').1, Sg_symm hX hinv, quotient_S hX hinv,
+    quotient_So hX, Q_one_iff hX⟩
+
+/-- Reduction of hZ2 (the body of `GrandClassification.NoInvolutionOneFixed`) to the
+    nonexistence of a 42-vertex quotient system.  The converse is not proved.
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
+theorem noInvolution_of_noQuotient (hno : ¬ ∃ Q S, QuotientSystem Q S) :
+    ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
+      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      (∀ i j, A (t i) (t j) = A i j) := by
+  rw [noInvolution_iff_noFlipResidual]
+  intro ⟨X, hX, hinv⟩
+  exact hno ⟨Q X, Sg X, quotient_forward hX hinv⟩
+
+#print axioms rep_check
+#print axioms orb_check
+#print axioms bool_or_true
 #print axioms orb_rep
 #print axioms rep_even
 #print axioms orb_flip
@@ -466,10 +720,13 @@ end quotient
 #print axioms sum84_orbits
 #print axioms tw_pt0
 #print axioms tw_pt1
+#print axioms e_check
+#print axioms eCheck_of
 #print axioms Ev_B
 #print axioms Ev_flip
 #print axioms M_eq_twin
 #print axioms sum_M_B
+#print axioms kq_check
 #print axioms kq
 #print axioms Mq_diag
 #print axioms sq_eq
@@ -488,6 +745,23 @@ end quotient
 #print axioms sq_of_le_two
 #print axioms two_le_sum
 #print axioms Q_two_unique
+#print axioms sumI_congr
+#print axioms list_sum_sub
+#print axioms sumI_sub
+#print axioms mul_sub4
+#print axioms kg_check
+#print axioms kg
+#print axioms g_B
+#print axioms Sg_mul
+#print axioms quotient_S
+#print axioms g_Sg
+#print axioms quotient_So
+#print axioms Sg_diag
+#print axioms Sg_symm
+#print axioms Sg_range
+#print axioms Q_one_iff
+#print axioms quotient_forward
+#print axioms noInvolution_of_noQuotient
 
 end Z2Quotient
 end Matrix99
