@@ -39,6 +39,12 @@
           `s VERIFIED` by drat-trim (proofs/z11_order11/).
           Replaces the Behbahani–Lam 2011 computer-search input for p = 11.
   - hZ2   (`NoInvolutionOneFixed`): open in the reviewed literature.  PENDING.
+          Six elementary second-level graph configurations are excluded in
+          Conway/Z2PartnerStructure.lean by partner reciprocity and uniqueness,
+          PROVED (choice-free), axioms [propext, Quot.sound].
+          `noInvolutionOneFixed_of_cnf17` requires refutations of only the 17
+          remaining Lean-exported CNFs. This is a conditional bridge, with
+          axioms [propext, Quot.sound]; those refutations remain PENDING.
   - hF3   (`Z3Fixed3CnfUnsat`): one of three Lean-exported routes is refuted:
           `cnfFixed3 4`, the normal-form CNF `cnfFixed3NF`, or all 24 case CNFs
           `cnfCase r`.  Lean side PROVED (choice-free): Conway/Z3Fixed3Trace.lean
@@ -90,6 +96,7 @@ import Conway.Order3Fixed
 import Conway.Z11CNF
 import Conway.InvolutionFixed
 import Conway.Z2CNF
+import Conway.Z2PartnerStructure
 
 namespace Matrix99
 
@@ -129,6 +136,20 @@ def Z2CnfUnsat : Prop :=
     implication (`Z2Block.noInvolution_of_cnf`, soundness `Z2Block.Cnf.cnfZ2_sound`). -/
 theorem noInvolutionOneFixed_of_cnf (h : Z2CnfUnsat) : NoInvolutionOneFixed :=
   Z2Block.noInvolution_of_cnf h.1 h.2.1 h.2.2
+
+/-- The 17 second-level formulas not excluded by partner uniqueness.
+    Their unsatisfiability is PENDING. The other six graph configurations
+    are excluded in the kernel by `Z2Block.elementary_subcase_excluded`. -/
+def Z2RemainingCnfUnsat : Prop :=
+  ∀ c ∈ Z2Block.remainingSubcases,
+    ¬ ConwayCNF.Satisfiable (Z2Block.cnfZ2b c.1 c.2.1 c.2.2).2
+
+/-- PROVED (choice-free), axioms [propext, Quot.sound], as an implication.
+    Refuting the 17 remaining second-level formulas discharges hZ2. -/
+theorem noInvolutionOneFixed_of_cnf17 (h : Z2RemainingCnfUnsat) : NoInvolutionOneFixed :=
+  Z2Block.noInvolution_of_cnf17 h
+
+#print axioms noInvolutionOneFixed_of_cnf17
 
 /-- hZ2 in block form (Conway/Z2Block.lean): no involution with one fixed vertex iff no
     `flip84`-invariant residual X makes `block_A X` a Conway matrix.  The involution is

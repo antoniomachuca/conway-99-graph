@@ -39,3 +39,41 @@ current owner. New CNFs will be prepared with provenance before any launch.
 
 Milestone entries below will record the claim, operational state, evidence,
 and implementing commit. A reduction is not a refutation of its hypotheses.
+
+## 2026-10-18 kernel exclusion of the six elementary configurations
+
+Implementing commit: `c74b17d`.
+
+PROVED (choice-free), axioms [propext, Quot.sound]:
+`pairAt_symm`, `pairAt_unique`, `pairAt_not_self`, `pairAt_right_orbit`,
+`pairAt_no_reuse`, `subcase_excluded_of_reuse`, `elementary_subcase_excluded`,
+`subcase_excluded_of_remaining_cnf`, and `noInvolution_of_cnf17`.
+Source: `Conway/Z2PartnerStructure.lean:15-216`.
+
+PROVED (choice-free), axioms [propext]: `elementary_check` and
+`remainingSubcases_length`. Both use `decide +kernel`. The latter checks that
+exactly 17 of the 23 original configurations survive the reuse test.
+
+The partner relation is symmetric and unique up to `flip84`. If the orbits
+of u and v are partners, a third orbit cannot have either as its partner.
+This excludes configurations c2_s0, c2_s1, c1_s0, c1_s2, c0_s0, c0_s44
+without using a SAT refutation as a premise.
+
+The conclusion concerns graph configurations. Soundness of the encoder alone
+does not turn these graph exclusions into kernel proofs of CNF unsatisfiability.
+The external certificates keep their separate CNF scope.
+
+Validation: `lake build Conway.Z2PartnerStructure` exited 0 on October 18 at
+08:38 UTC. All eleven axiom reports match the sets above. The serial wrapper
+retained the build log and physical-footprint metadata under
+`scratch/hz2_team_audit/feat-hz2-reductions_1792312696182888000` in the original
+workspace. Independent review is assigned to Track F.
+
+The 17 remaining CNF refutations and hZ2 are PENDING.
+
+The integration also exposes `Z2RemainingCnfUnsat` and
+`noInvolutionOneFixed_of_cnf17` in GrandClassification. The latter is PROVED
+(choice-free), axioms [propext, Quot.sound], as an implication. The targeted
+GrandClassification build and `lake env lean -M2048 -j1 Conway.lean` both exited 0.
+Their retained logs are `scratch/grand_build.log` and `scratch/root_check.log`
+in the integration worktree.

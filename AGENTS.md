@@ -169,7 +169,16 @@ axioms [propext, Quot.sound]):
    y1_t per case and normalizes its partner orbit with kernel-checked tables (`l2_check2/1/0`),
    giving 23 subcases (7 + 9 + 7; 6 of them put the partner on the orbit of y0 or cn_t and are
    refuted by the μ-count); `cnfZ2b_sound`, `noInvolution_of_cnf2`; exporter `lake exe z2cnf2`
-   (Z2_c{t}_s{s}.cnf).  Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
+   (Z2_c{t}_s{s}.cnf).
+   Conway/Z2PartnerStructure.lean (2026-10-18): `pairAt_symm`, `pairAt_unique`,
+   `pairAt_no_reuse`, and `elementary_subcase_excluded` are PROVED (choice-free),
+   axioms [propext, Quot.sound]. The six elementary graph configurations are now
+   excluded directly in the kernel, independently of their external CNF certificates.
+   `remainingSubcases_length` is PROVED (choice-free), axioms [propext]: 17 cases remain.
+   `noInvolution_of_cnf17` and `GrandClassification.noInvolutionOneFixed_of_cnf17`
+   are PROVED (choice-free) as implications, axioms [propext, Quot.sound], from
+   refutations of these 17 CNFs. They do not assert those refutations or hZ2.
+   Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
    contains `List.filter … (List.finRange 84)` with `B_val` (the unifier unfolds L before
    reducing the projection); prove such lemmas by `unfold f; dsimp only`.
 3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
