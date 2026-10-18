@@ -1,196 +1,166 @@
-# Conway's 99-Graph Problem: Partial Formalization and Symmetry-Restricted Search
+# Conway's 99-Graph Problem: Formalization and Symmetry-Restricted Search
 
-**Author:** Antonio Machuca — Universidad Rey Juan Carlos, Madrid, Spain
+**Author:** Antonio Machuca — Universidad Rey Juan Carlos, Madrid, Spain  
+**Contact:** [am.machuca.2023@alumnos.urjc.es](mailto:am.machuca.2023@alumnos.urjc.es) / [contactoantoniomachuca@gmail.com](mailto:contactoantoniomachuca@gmail.com)  
+**Repository HEAD:** `dbd68b6` (branch `feat/aut-trivial-reduction`)  
+**Documentation Date:** 18 October 2026  
 
-**Contact:** [am.machuca.2023@alumnos.urjc.es](mailto:am.machuca.2023@alumnos.urjc.es) / [contactoantoniomachuca@gmail.com](mailto:contactoantoniomachuca@gmail.com)
+---
 
-**Documentation audit:** September 21, 2026 (order-7 and literature status updated October 11, 2026; article, release and build figures updated October 12, 2026)
+## 1. Project Overview and Status
 
-**Article (submitted to the *Journal of Automated Reasoning*, October 2026):** *A Kernel-Checked Lean 4 Proof That Conway's 99-Graph Has No Automorphism of Order 7, with Certified SAT Cross-Checks.* Journal version in the Springer Nature template: [LaTeX source](manuscript/jar/conway_order7_jar.tex) · [PDF](manuscript/jar/conway_order7_jar.pdf). Preprint version: [LaTeX source](manuscript/conway_involutions.tex) · [PDF](manuscript/conway_involutions.pdf) · Zenodo [10.5281/zenodo.23307120](https://doi.org/10.5281/zenodo.23307120). `manuscript/jar/make_jar.py` builds the journal version from the preprint, so both have the same text.
+This repository contains a formalization in Lean 4 and verified computational searches for a strongly regular graph with parameters $(99, 14, 1, 2)$ (Conway's 99-graph problem).
 
-**Release for the article:** tag [`v1.0.0`](https://github.com/antoniomachuca/conway-99-graph/tree/v1.0.0), archived on Zenodo as [10.5281/zenodo.23307118](https://doi.org/10.5281/zenodo.23307118). The archive leaves out the copies of third-party papers that earlier commits kept in `references/`.
+The existence problem of the graph remains **open**.
 
-## Certificate deposit
+The primary formal reduction is `Matrix99.conway_aut_trivial_of_hypotheses` in `Conway/GrandClassification.lean`. The theorem states:
 
-CNF files, DRAT traces, and solver logs are gitignored. Cloning this repository does not reproduce the order-7 certificate.
+> Every automorphism of a graph matrix $A$ that satisfies `ConwayAdj A` is the identity ($\mathrm{Aut}(G) = \{1\}$).
 
-Zenodo concept DOI of the certificate record: [10.5281/zenodo.22983775](https://doi.org/10.5281/zenodo.22983775).
+This theorem is **COMPILED** as a conditional deduction in Lean 4. It depends on five specific hypotheses:
 
-- Published record [10.5281/zenodo.22995101](https://doi.org/10.5281/zenodo.22995101) (27 September 2026, version v2). It stores `conway_z7_canonical.cnf` (`p cnf 177097 422508`), the 26,746,488,053-byte `proof_z7_canonical.drat`, the CaDiCaL 1.9.5 log, the `drat-trim` log ending in `s VERIFIED`, and `SHA256SUMS.txt`. Zenodo reports MD5 `f8ec9e423465f4a28ca21402ab00718d` for that proof.
-- Earlier published record [10.5281/zenodo.22983776](https://doi.org/10.5281/zenodo.22983776). It stores the same CNF next to a 192,218,491-byte proof from an earlier run. That record is not the verified certificate.
+$$\mathrm{hLit} \land \mathrm{hP11} \land \mathrm{hT27} \land \mathrm{hZ2} \land \mathrm{hF3} \land \mathrm{hT6} \implies \mathrm{Aut}(G) = \{1\}$$
 
-That formula is **PROVED** only together with `s UNSATISFIABLE` and `s VERIFIED` on the 26,746,488,053-byte proof. The graph-to-CNF implication remains **COMPILED**. The deposit is not the CP-SAT model of Thakkar and Severini. The Lean library and the compilers are not in the deposit.
+All proofs in `Conway/GrandClassification.lean` and its imported modules contain **0 `sorry`** and **0 `sorryAx`**. The kernel verification uses exclusively the foundational axioms `[propext, Quot.sound]`.
 
-## Scope and correction notice
+### Operational Status of the Hypotheses
 
-This repository contains a partial Lean 4 formalization, Python SAT encoders, structural calculations, and records of symmetry-restricted searches for a strongly regular graph with parameters $(99,14,1,2)$. The existence problem remains open. No new mathematical restriction beyond the cited literature is established by this documentation audit.
+| Hypothesis | Mathematical Description | Status | Validation Scope |
+|---|---|---|---|
+| **hLit** | Literature restrictions on prime orders $p \notin \{2, 3\}$ and fixed points | **PROVED** (choice-free) | Fully formalized in Lean 4 kernel (`conway_literature_bounds`). Axioms: `[propext, Quot.sound]`. |
+| **hP11** | No fixed-point-free automorphism of order 11 | **PROVED** (CNF scope) | Lean-exported $9 \times 9$ orbit matrix CNF (`cnfZ11`). Verified `s UNSATISFIABLE` by CaDiCaL and Kissat; DRAT proof verified by `drat-trim`. |
+| **hT27** | No fixed-point-free automorphism of order 3 with trace $T = 27$ | **PROVED** (CNF scope) | Six Lean-exported CNFs (`cnfB 6/7/8/9/11`, `cnfS10`). Verified `s UNSATISFIABLE` by CaDiCaL; DRAT proof verified by `drat-trim`. |
+| **hZ2** | No involution with one fixed point | **PENDING** | Reduced to 12 CNF instances on 18 October 2026 (`noInvolution_of_cnf12`). Case 2 is eliminated in the kernel by `noTwin`. |
+| **hF3** | No automorphism of order 3 with three fixed points | **PENDING** | 24 representative CNFs (`cnfCase r`) and normal-form CNF (`cnfFixed3NF`). Active solver runs on cluster. |
+| **hT6** | No fixed-point-free automorphism of order 3 with trace $T = 6$ | **PENDING** | 11 remaining $\sigma$ cases of `cnfT6S n b`. Case $(2, 0)$ is **PROVED** in kernel (`T6P.no_case_2_0`) and at CNF scope. |
 
-Work on the fixed-point-free order-3 case continues outside the repository. It is **EXPLORED**, it is not part of the submitted article, and no result from it is claimed here.
+---
 
-Earlier versions overstated novelty, the completeness of the Lean formalization, and what the SAT certificates establish. In particular, the claim that the repository contains an unconditional, end-to-end kernel proof excluding involutions with five or seven fixed points is incorrect: **The claim is false according to the current state of the repository.** The corresponding declarations include additional arithmetic premises that are not derived from the graph in those proofs.
+## 2. Results Added on 18 October 2026
 
-**Implementation update (September 21, 2026) — COMPILED:** the literal-1 defect is repaired in the canonical encoders and the separate legacy `build_z3_fpf_cnf.py`. The selected suites pass 39 tests: 20 compiler-helper tests, 11 local $f=1$ input-audit tests, and 8 bounded-runner tests. These are implementation checks, not kernel certificates.
+### 2.1 The Twin Obstruction (`Conway/Z2NoTwin.lean`)
+* **Theorem `noTwin`:** No flip-invariant Conway residual matrix has the twin property:
+  $$\neg \exists X \in \{0, 1\}^{84 \times 84}, \quad \mathrm{FlipConway}(X) \land \mathrm{Twin}(X)$$
+  * **Status:** **PROVED** (choice-free). Axioms: `[propext, Quot.sound]`.
+  * **Mathematical basis:** Derived from edge-pair saturation at $k = 14$, triangle closure in equation $(U)$, and a parity obstruction on complementary edge-pairs in $E_3 \dots E_6$ ($3 \ne \text{even}$).
+* **Theorem `noInvolution_iff_case10`:** Formally proves:
+  $$hZ2 \iff (\text{Case 1 is empty}) \land (\text{Case 0 is empty})$$
+* **Impact on search:** Case 2 is completely eliminated. The three subcases that timed out at 12 hours (`Z2_c2_s2`, `Z2_c2_s6`, `Z2_c2_s45`) are bypassed.
+* **Theorem `noInvolution_of_cnf12` (`Conway/Z2TwinBridge.lean`):** Reduces $hZ2$ to strictly 12 level-2 CNF refutations (`remainingSubcases10`):
+  - Case 1: `Z2_c1_s{3, 4, 24, 25, 26, 44, 60}` (7 instances).
+  - Case 0: `Z2_c0_s{2, 6, 45, 46, 72}` (5 instances).
+  - Four instances are excluded directly in the kernel by partner-orbit uniqueness (`Z2PartnerStructure.lean`).
 
-**Branch C correction:** the historical local C file selects $O_{10}$, whose support is `{1,6}` and intersects the support `{0,1}` of $O_0$. It is another secant representative, not the disjoint branch. The corrected C selects $O_{11}$ with support `{2,3}`. Historical CNFs and cuts remain untouched; new outputs use new directories. The claim that the three historical local CNFs cover all three classes was false. Local base/A/B/legacy-C files were reproduced byte-for-byte from `build_z2_f1_cnf.py` and their recorded cuts; the prior attribution to `agent_b_cnf_compiler.py` is withdrawn because that file currently generates $Z_7$. Remote GCP provenance remains **PENDING**.
+### 2.2 42-Orbit Quotient Algebra (`Conway/Z2Quotient.lean`)
+* Formalizes the 42-orbit quotient system under an involution:
+  - Even quotient equation: $(U) \;\; Q^2 + Q + M_q = 12I + 4J$.
+  - Row degree equation: $(Ue) \;\; \sum_{O': i \in e(O')} Q[O, O'] = 4 - 2[i \in e(O)]$.
+  - Odd quotient equation: $(S) \;\; \Sigma^2 + \Sigma = 12I - G$.
+  - Odd sum equation: $(So) \;\; \sum g_i = 0$.
+* Proves 53 kernel-audited theorems (`QuotientSystem`) with axioms `[propext, Quot.sound]`.
 
-**Campaign conclusion and repository stabilization (September 23, 2026) — EXPLORED:** The remote GCP campaign (`conway-sat-worker`, 16 CaDiCaL solvers) concluded at 20:30 UTC on September 23, 2026 via automated finalizer timer. Across 12.5 days of execution, over 2.4 billion conflicts were accumulated across $f=1$ and order-3 actions without resolving satisfiability (`EXPLORED`). Cloud resources were dismantled and verified at 0 active instances/disks. Ad-hoc launcher and monitor scripts were pruned, and non-TestCase exploratory scripts moved to `scripts/exploratory/`, enabling clean, standard `unittest discover` execution across the 39 regression tests.
+### 2.3 Cube-and-Conquer Soundness (`Conway/CnfCube.lean`)
+* Proves `ConwayCNF.unsat_of_cubes`: a decision tree with valid split variables refutes a CNF formula if and only if each leaf formula (base CNF + cube units) is refuted.
+* **Status:** **PROVED** (choice-free). Axioms: `[propext, Quot.sound]`.
+* Provides formal verification for tree-based SAT decomposition in Lean 4.
 
+---
 
-## 1. Mathematical background and prior work
+## 3. Strict Four-State Taxonomy
 
-For a candidate adjacency matrix $A$,
+Every result in this project conforms to the four-state taxonomy defined in `AGENTS.md`:
 
-$$A=A^T,\qquad \mathrm{diag}(A)=0,\qquad A\in\{0,1\}^{99\times99},\qquad A^2+A=12I+2J.$$
+1. **PROVED:**
+   - In Lean 4: Requires 0 `sorry`, 0 `sorryAx`, and `#print axioms` showing a subset of `[propext, Quot.sound]` (choice-free) or `[propext, Classical.choice, Quot.sound]` (classical).
+   - In SAT: Requires solver log ending in `s UNSATISFIABLE` or `s SATISFIABLE`, and the DRAT proof verified by `drat-trim` returning `s VERIFIED`.
+2. **COMPILED:**
+   - Code that compiles cleanly with `lake build`, but depends on unproved premises or external hypotheses.
+   - Python encoders that pass deterministic unit test suites (`tests/test_canonical_sat_compilers.py`).
+3. **EXPLORED:**
+   - SAT searches interrupted by timeout/SIGTERM or currently running.
+   - `#eval` checks in Lean and exploratory Python/SMT scripts without certified resolution proofs.
+4. **PENDING:**
+   - Open mathematical hypotheses or unrefuted instances ($hZ2$, $hF3$, $hT6$).
 
-The corresponding spectrum is $\{14^1,3^{54},(-4)^{44}\}$. Every neighborhood induces seven disjoint edges, $7K_2$, not seven triangles.
+---
 
-The following are **antecedents from the literature**, not new discoveries of this project. Citing them does not mean their complete proofs have been formalized here.
+## 4. High-Performance Computing Status (Cluster `omarchy`)
 
-- **Involutions already reduce to one fixed vertex.** Theorem 1 in Makhnev's September 2009 lecture slides, attributed to Makhnev–Minakova, states that an automorphism of prime order $p=2$ fixes exactly one vertex. The slides also eliminate the other fixed-subgraph candidates using character integrality. Consequently, excluding $f=3,5,7,\ldots$ is not a new conclusion of this repository. [Makhnev, *Symmetric graphs and their automorphisms*](https://www.math.uni-bielefeld.de/~baumeist/sommerschule/makhnev.pdf).
-- **Order 7 was already excluded.** Behbahani–Lam (2011) restricted possible prime-order automorphisms to orders 2 and 3, as explicitly recalled in the introduction of [Cesarz–Woldar (2025)](https://alco.centre-mersenne.org/articles/10.5802/alco.418/).
-- **Order 3 must not be described as entirely excluded.** Behbahani–Lam prove that an order-3 automorphism has no fixed points (thesis 2009, Theorem 4.14). Their orbit-matrix search for the fixed-point-free case did not finish: the entry is `?` in thesis Table 21. Crnković–Maksimović (2020) exclude groups of orders 6 and 9; they cite the fixed-point-free property from Behbahani–Lam and do not exclude the fixed-point-free order-3 action. [Article](https://cdm.ucalgary.ca/article/view/62323).
-- **Consequence of the cited results (not formalized here):** $|G|$ divides $2\cdot3^3\cdot7\cdot11$ (Makhnev–Minakova), the only primes are 2 and 3 (Behbahani–Lam), $2\mid|G|\Rightarrow|G|\mid6$ (Cesarz–Woldar), and orders 6 and 9 are excluded (Crnković–Maksimović). Together these give $|\mathrm{Aut}(G)|\in\{1,2,3\}$. The open symmetric cases are an involution fixing exactly one vertex and a fixed-point-free automorphism of order 3.
-- **Even-order reduction is inherited from prior results.** Combining the Cesarz–Woldar implication $2\mid |\mathrm{Aut}(G)|\Rightarrow |\mathrm{Aut}(G)|\mid6$ with the exclusion of order 6 leaves order 2. The arithmetic implication is formalized here; the graph-theoretic premises are supplied as assumptions.
+Hardware: 16 physical cores, 32 GB RAM, NVIDIA GPU.
 
-See [the reference index](references/README.md) for bibliographic details. Novelty of a particular implementation or search reduction remains **PENDING**; no priority claim is made.
+### Active Searches (as of 18 October 2026, 14:15 CEST)
+* **`fixed3_nf_lean_20261017` (hF3):** Kissat, ParaFROST GPU, and CaDiCaL running on `fixed3_nf.cnf` (48 h budget, running 26+ h). Status: **EXPLORED**.
+* **`t6s_lean_20261017` (hT6):** CaDiCaL running on 6 cases: $(0,0), (1,1), (2,2), (3,1), (3,3), (4,0)$ (48 h budget, running 23+ h). Status: **EXPLORED**.
+* **`t6s_triage_20261018` (hT6):** CaDiCaL running on the 5 remaining cases: $(4,2), (4,4), (5,1), (5,3), (5,5)$ (6 h triage budget, started 14:15 CEST). Status: **EXPLORED**.
 
-## 2. Status of the repository artifacts
+### Completed Validations
+* **`proofs/z3_fpf_t6s/` (hT6):** Case $(2, 0)$ solved `s UNSATISFIABLE` by CaDiCaL in 37 seconds. Proof verified `s VERIFIED` by `drat-trim`. Lifted to kernel theorem `T6P.no_case_2_0`.
+* **`proofs/z2_cubes/` (hZ2):** Cube leaf `A2_0037` solved `s UNSATISFIABLE` by CaDiCaL in 4 seconds. Proof verified `s VERIFIED` by `drat-trim` (444 core clauses).
 
-The operational labels follow [AGENTS.md](AGENTS.md). A label applies to the stated artifact or proposition, not automatically to the intended graph-theoretic interpretation.
+---
 
-| Artifact or claim | Status | Exact scope |
-|---|---|---|
-| `conway_soundness` and `conway_complete` | **PROVED** | `checkConway A = true` is equivalent to the defined predicate `ConwayAdj A`; audited axiom dependencies are `[propext, Quot.sound]`. This is a checker, not a graph construction. |
-| Audited structural lemmas | **PROVED** | `conway_k4_free`, `conway_neighborhood_one_factor`, `conway_diameter_at_most_two`, and the three-fixed-point dichotomy have only the standard audited axioms. These are not claimed as new mathematical facts. |
-| Arithmetic contradiction lemmas | **PROVED** | Statements such as the impossibility of $7a=62$, or of specified incompatible residues. This does not certify the derivation of their premises from a graph action. |
-| Graph-level conclusions packaged with external spectral, counting, or group-order premises | **COMPILED** | Includes the advertised $f=5$, $f=7$, parity-rigidity, and Cesarz–Woldar wrappers. Complete graph-to-premise formalization remains **PENDING**. |
-| Exclusion of order-7 automorphisms: `conway_no_z7_automorphism` (`Z7Main.lean`) and `conway_no_z7_automorphism_kernel` (`Z7FinalClosure.lean`) | **PROVED** | Kernel-checked from `ConwayAdj` with axioms `[propext, Quot.sound]`; no SAT certificate or external premise is used. This formalizes Behbahani–Lam's known exclusion of order 7; it is not a new mathematical result. See [Section 2.1](#21-order-7-formalization). |
-| `GrandClassification.lean` and the order-3 nonexistence stubs | **COMPILED** | The build succeeds, but `z3_fpf_orbit_matrix_nonexistence` and `z3_fixed3_orbit_matrix_nonexistence` are `sorry`, so the aggregate theorem depends on `sorryAx`. It is not a proof that the automorphism group has order 1 or 2. |
-| Compiler-helper regression suite | **COMPILED** | All 20 tests pass, including the repaired legacy Z3-FPF route. Full graph-to-CNF certification remains pending; the additional 11 input-audit and 8 runner tests have narrower stated scopes. |
-| Stored $f=3$ and order-7 SAT verification records | **PROVED**, at recorded formula level only | Solver logs contain `s UNSATISFIABLE` and checker logs contain `s VERIFIED`. Encoding correctness, branch coverage, and input provenance are separate obligations. These checks were inspected, not rerun during the documentation audit. |
-| Incidence and stabilizer calculations for $f=1$ | **EXPLORED** | The Python calculation reproduces stabilizer suborbit sizes $1,1,20,20$, including the distinguished orbit; the other 41 labels split as $1+20+20$. This is not an audited end-to-end proof of CNF branch coverage. |
-| Inconclusive SAT runs and uncertified Python/SMT analyses | **EXPLORED** | No conclusion follows from timeout, conflict count, proof-file size, or the mere presence of a `.drat` file. |
-| Remaining searches, full rigidity, and graph existence | **PENDING** | A rigid graph, if one exists, is outside all searches imposing a nontrivial automorphism. Even proving rigidity would not decide existence. |
+## 5. Verification Commands
 
-### 2.1 Order-7 formalization
+All Lean commands execute with Lean 4 toolchain `leanprover/lean4:v4.33.1`.
 
-The kernel proof follows this chain; every step is a Lean theorem with axioms `[propext, Quot.sound]`.
-
-1. An order-7 automorphism yields a 15×15 orbit matrix (`conway_z7_induces_orbit_matrix`). Its 12×12 exterior block satisfies `ExteriorEquations`.
-2. Any solution can be relabelled so that its first row is one of 33 canonical rows (`exterior_has_canonical_root`).
-3. Five rows are excluded by short arithmetic arguments (`Z7Root22Arithmetic`, `Z7Root03Arithmetic`, `Z7ComplementParity`). The other 28 are excluded by kernel-checked pinned searches (`Z7RootNN*.lean`).
-4. `no_exterior_equations` then gives `z7_orbit_matrix_nonexistence` and `conway_no_z7_automorphism` (`Z7Main.lean`).
-
-The searches rely on two engineering steps that keep each kernel check small. The root-independent row lists are proved once and stored (`Z7UnaryCache*.lean`). Each search is split into chunks (`scripts/z7_search_template.py`). A sequential rebuild of all modules fits within a 4.5 GiB physical-memory footprint.
-
-The Zenodo DRAT certificate above refutes a CNF whose graph-to-CNF link is only **COMPILED**. The kernel proof does not depend on it.
-
-On a separate branch, `feat/conway84-subconstituent`, `conway_exists_iff_residual` (**PROVED**) reduces existence to the existence of an 84×84 matrix satisfying the second-subconstituent equations. This is a reformulation, not progress on existence.
-
-## 3. Known limitations
-
-### Lean proofs: inspect the statement as well as the axioms
-
-The final $f=5$ declaration assumes an `eps_1` with both `eps_1 = 18 ∨ eps_1 = 15` and `eps_1 % 7 = 6`. The analogous $f=7$ declaration assumes membership in `{7, 10, 13}` and residue 2. Lean correctly refutes those conjunctions, but the required graph-to-count and graph-to-spectrum connections are not supplied by those declarations.
-
-Similarly, `ConwayAutGroupBounds` assumes the external group-order restrictions. The Cesarz–Woldar module verifies terminal arithmetic contradictions and conditional deductions, not the full orbit classification used in the published proofs.
-
-`#print axioms` is necessary but not sufficient for auditing an advertised theorem. An assumption can hide an unformalized step without appearing as `sorryAx`.
-
-### SAT encoders: distinction between Boolean constants and DIMACS literals
-
-In unpatched canonical encoders and the separate legacy `build_z3_fpf_cnf.py`, variable allocation started at 1 while the helpers also treated integer `1` as true. All three routes are now repaired and regression-tested: `0` remains the false/non-edge sentinel, and `1` is an ordinary variable literal. This is **COMPILED**, not a formal kernel proof. Existing CNFs do not change when Python source is repaired; old inputs must not be silently substituted for regenerated ones.
-
-The local $f=1$ compiler uses a separate Tseitin helper without that shortcut. Its base and historical branch inputs were reproduced exactly, and 2,394 cardinality expressions were checked symbolically against adjacency equations in its coordinate model. The corrected branch representatives are A=21, B=1, C=11. These finite software checks do not replace the missing kernel formalization or establish the provenance of remote runs.
-
-### Reproducibility and historical records
-
-The order-7 CNF, DRAT, and logs are gitignored; they are not in a clone. The on-disk files from the 10–11 September run are not the 24–26 September certificate. See [Certificate deposit](#certificate-deposit). A freshly generated CNF must not be assumed identical to either file.
-
-The $f=3$ records provide one Case A pair and one Case B pair of solver/checker logs. Earlier tables claimed additional partitions and conflict counts not individually supported by those retained records. This revision does not certify all historical partitions.
-
-Conflict totals across seeds can overlap in search effort. They are not a percentage of the mathematical search space eliminated, a probability of satisfiability, or a predictor of completion time. Current cloud process counts, disk space, and uptime were not checked in this audit.
-
-## 4. Verification commands
-
-Run from the repository root with the toolchain specified in `lean-toolchain` and the existing Python dependencies installed.
+### Kernel Verification of Lean Modules
+Execute each build command sequentially:
 
 ```bash
-# Build the entire library
-lake build
-lake env lean Conway/TestMatrix.lean
+# Verify the root library and ensure zero duplicate symbols
+lake env lean Conway.lean
 
-# Run the deterministic regression tests
-python3 -B -m unittest discover -s tests -v
+# Verify the master classification theorem and print axioms
+lake build Conway.GrandClassification
 
-# Run the algebraic validation of the f=1 coordinate model
-python3 -B scripts/validate_z2_f1_inputs.py
+# Verify individual modules
+lake build Conway.Z2NoTwin
+lake build Conway.Z2Quotient
+lake build Conway.Z2TwinBridge
+lake build Conway.Z2Cases3
+lake build Conway.CnfCube
 ```
 
-On October 12, 2026, at commit `8387e28`, `lake build` reports all 1004 jobs up to date. The only `sorry` warnings are the two order-3 stubs in `Conway/Z3Fixed3NonExistence.lean` and `Conway/Z3FpfNonExistence.lean`. The test discovery suite runs 123 tests in about 37 seconds, and all pass. Additional targeted axiom checks were run:
+### Deterministic Test Suites
+Execute the Python verification tests:
 
 ```bash
-lake env lean --stdin <<'LEAN'
-import Conway
-#print axioms Matrix99.conway_soundness
-#print axioms Matrix99.conway_complete
-#print axioms Matrix99.conway_k4_free
-#print axioms Matrix99.conway_neighborhood_one_factor
-#print axioms Matrix99.conway_diameter_at_most_two
-#print axioms Matrix99.conway_z2_f3_fixed_points_dichotomy
-#print axioms Matrix99.conway_no_z7_automorphism
-#print axioms Matrix99.z7_orbit_matrix_nonexistence
-#print axioms Matrix99.conway_automorphism_group_restricted
-LEAN
+# Structural and constant regression tests
+python3 -m pytest tests/test_z84_constants.py -q
+
+# Grand classification axiom regression test
+python3 -m pytest tests/test_grand_classification_axioms.py -q
 ```
 
-On October 12, 2026, the first eight declarations report `[propext, Quot.sound]`; the last reports `[propext, sorryAx, Quot.sound]` because it depends on the two order-3 stubs.
+*Note: SAT solver execution on local macOS hardware is strictly forbidden by repository directives. All SAT runs occur on `omarchy`.*
 
-For the retained $f=3$ formula/proof files, independent checker commands are:
+---
 
-```bash
-# Case A (Triangle K_3)
-./drat-trim/drat-trim conway_z2_f3_case_a.cnf proof_z2_f3_case_a.drat
+## 6. Repository Layout
 
-# Case B (Independent Set 3K_1)
-./drat-trim/drat-trim conway_z2_f3_case_b.cnf proof_z2_f3_case_b.drat
-```
+* `Conway/`: Core Lean 4 formalization.
+  * `GrandClassification.lean`: Master conditional classification theorem.
+  * `Z2NoTwin.lean`: Formal proof of the all-twin obstruction (`noTwin`).
+  * `Z2Quotient.lean`: 42-orbit signed quotient system.
+  * `Z2TwinBridge.lean`: 12-CNF and 13-CNF master reduction bridges.
+  * `Z2Cases3.lean`: Third-level normal-form decomposition.
+  * `CnfCube.lean`: Soundness of Cube-and-Conquer in Lean 4.
+  * `Z7FinalClosure.lean`: Kernel proof of order-7 automorphism nonexistence.
+  * `InvolutionFixed.lean`: Formal proof that involutions have exactly one fixed point.
+* `proofs/`: Verified SAT certificates, logs, and core decoders.
+  * `z11_order11/`: DRAT certificate for $hP11$.
+  * `z3_fpf_t27/`: DRAT certificates for $hT27$.
+  * `z3_fpf_t6s/`: DRAT certificate for $hT6$ case $(2, 0)$.
+  * `z2_cubes/`: Cube manifests and certificate logs for $Z_2$.
+* `scripts/`: Verification scripts, DIMACS exporters, and cluster monitors.
+* `docs/`: Technical reports, mathematical proofs, and literature audits.
+  * `docs/audit_directive_20261018.md`: Integration directive for October 18 work.
+  * `docs/hZ2_literature.md`: Exhaustive audit of published literature on involutions.
+  * `docs/hZ2_verification.md`: Independent verification log by Track F.
 
-These check the specified formulas only. The documentation audit read the existing terminal verdicts; it did not run these commands again.
+---
 
-To rebuild the preprint and the journal version:
+## 7. License and Attribution
 
-```bash
-cd manuscript
-latexmk -pdf -interaction=nonstopmode -halt-on-error conway_involutions.tex
-cd jar && python3 make_jar.py
-latexmk -pdf -interaction=nonstopmode -halt-on-error conway_order7_jar.tex
-```
-
-### Controlled local sessions
-
-`python3 -B scripts/validate_z2_f1_inputs.py --prepare-under "/Volumes/Untitled/conway_local_run" --branch C` creates a new timestamped directory with the corrected input, hashes, source snapshots, and `validation.json`; it does not start a solver. `python3 -B scripts/run_bounded_local_search.py --help` describes the separate bounded launcher. It requires explicit time/proof budgets, checks input/source hashes and available disk space, refuses existing run artifacts, and records `manifest.json`, `status.json`, and logs. Do not reuse a previous session directory.
-
-A user-authorized **EXPLORED** run of corrected C started on September 21 at 15:32:09 CEST in `/Volumes/Untitled/conway_local_run/f1_c_drat_20260921T132559366256Z`: one CaDiCaL 1.9.5 process, seed 20260921, `nice 10`, binary DRAT, at most 12 hours or 50 GiB proof, with a 50 GiB free-space reserve. The configured latest stop is September 22 at 03:32:09 CEST. This is a startup record; query the processes and `status.json` for live state. Proof verification remains **PENDING**. No GCP operation or notification was performed.
-
-## 5. Navigation
-
-- [Certificate deposit](#certificate-deposit): which Zenodo record holds the order-7 files, and which published record does not.
-- [Technical audit and analytical reconstructions](docs/technical_report.md): exact proof boundaries, encoding counterexample, incidence calculation, and verification obligations.
-- [Search strategy and evidence limits](docs/solver_strategy_and_probability_report.md): withdrawn probability estimates and requirements for meaningful experiments.
-- [Lean library](Conway): definitions, checker, structural lemmas, conditional deductions, and unfinished nonexistence declarations.
-- [Canonical compiler tests](tests/test_canonical_sat_compilers.py): the existing limited regression suite.
-- [Current handover](agents/handover_briefing.md): corrected context for future work.
-- [Historical audit log](agents/audit_log.md): previous entries preserved with a superseding correction notice. Material in `archive/` and `correspondence/` is historical and may repeat superseded claims.
-
-## 6. What remains useful
-
-The checked Lean components and reproducible orbit calculations remain useful even if no further SAT run concludes. The repository can support work on formalization, encoding validation, and controlled computational experiments. Establishing an original methodological contribution requires additional validation and a comparison with prior work; it is not established by this audit.
-
-Immediate priorities are to repair and test the encoding semantics, establish input provenance and branch completeness, and formalize the missing mathematical interfaces. These are **PENDING** tasks, not changes performed by this documentation revision.
-
-## 7. AI assistance and license
-
-The repository and this documentation revision were developed with AI assistance. Such assistance is not independent mathematical review. Validation claims are limited to the specific theorem statements, test executions, and recorded certificate checks described above; the earlier assertion that every mathematical claim had been deterministically verified is withdrawn.
-
-Licensed under [Apache License 2.0](LICENSE).
+* This repository is licensed under the [Apache License 2.0](LICENSE).
+* Mathematical and formal results conform strictly to the epistemological directives of `AGENTS.md`.
