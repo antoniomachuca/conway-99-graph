@@ -273,7 +273,7 @@ All PROVED (choice-free); each docstring states the same set.
   `noInvolution_of_subcase_exclusions` (§2). Child UNSAT does not give parent-CNF UNSAT,
   and B's docstring says so. These conclusions must not be fed into CNF-level premises such
   as those of `noInvolution_of_cnf17`.
-- `#eval`: (cn2, y1c2) = (1, 44); y2 = 3 {0,5}, 7 {0,9}, 72 {8,10} for s = 2, 6, 45;
+- `#eval` (Lean-evaluated, EXPLORED; not kernel-certified): (cn2, y1c2) = (1, 44); y2 = 3 {0,5}, 7 {0,9}, 72 {8,10} for s = 2, 6, 45;
   `hard3` = (1,44,2), (1,44,6), (1,44,45). Each y2 is outside the orbits of y0, cn2, y1c2
   and s (all 12 `inOrb` tests false).
 - Representatives on a distinguished orbit: s2 {0, 2, 44}, s6 {0, 6, 44}, s45 {0}, seven in
@@ -294,10 +294,11 @@ cache), not from B's working tree:
     python3 .../hz2_serial.py lake exe z2cnf2 <dir>    # rc 0, stem f_b_fb35ded_1792319846428021000
 
 `scratch/hz2_verify/trackB/check_children.py` was written for this audit and shares no code
-with `scripts/z2_cases3.py`. It takes the unit literals from the kernel `#eval` of
-`cnfZ2c … .drop (cnfZ2b …).length`, not from B's formula. Result
+with `scripts/z2_cases3.py`. It takes the unit literals from a Lean-evaluated `#eval` of
+`cnfZ2c … .drop (cnfZ2b …).length` (compiled evaluation, not a kernel certificate), not
+from B's formula. Result
 (`check_children_fb35ded.out.txt`): for all 32 children, file = parent with header
-clause count + 2 followed by the two kernel-computed units, byte for byte; all 32 sha256
+clause count + 2 followed by the two Lean-evaluated units, byte for byte; all 32 sha256
 equal `proofs/z2_cases3/cnf3_sha256.txt`; the three parents equal
 `proofs/z2_cases/cnf_sha256.txt`. All 23 freshly exported parents match the baseline
 table (`parents23_fb35ded.out.txt`). 0 mismatches.
@@ -330,16 +331,16 @@ docstrings and prints for the helpers is resolved: every helper has both.
 Signs and diagonals against §1.4:
 
 - `Sg X o o′ = X(rep o, rep o′) − X(rep o, τ rep o′)` and `g i o = [2i ∈ rep o] − [2i+1 ∈ rep o]`.
-  The `#eval` table confirms, e.g., {0,2} ↦ (1, 1, 0, …), {0,3} ↦ (1, −1, 0, …).
-- `quotient_S`: Σ² + Σ = 12 [o = o′] − G (Int). This is (S): sign −G, diagonal 12, with
-  G(o,o) = 2 checked by `#eval` for all 42 o. `#eval` also gives G² = 12 G on all 42 × 42
-  entries, i.e. G = 12 Π₀, as derived by hand.
+  The `#eval` table (EXPLORED) shows, e.g., {0,2} ↦ (1, 1, 0, …), {0,3} ↦ (1, −1, 0, …).
+- `quotient_S`: Σ² + Σ = 12 [o = o′] − G (Int). This is (S): sign −G, diagonal 12.
+  G(o,o) = 2 for all 42 o and G² = 12 G on all 42 × 42 entries (G = 12 Π₀, as derived by
+  hand) were observed with `#eval` only. EXPLORED; no kernel theorem states them.
 - `quotient_So`: Σ_w g_i(w) Σ(o,w) = 0, needing only `ConwayAdj (block_A X)`. This is (So).
 - `Q_one_iff`: Q = 1 ⟺ Σ ≠ 0; `Sg_range`: Σ ∈ {−1, 0, 1}, and Σ = 0 where Q = 2.
 - `QuotientSystem Q S` is the conjunction of 11 properties, each one a conjunct produced by
   `quotient_forward`: Q ≤ 2, zero diagonal, symmetry, row sum 12, (U), (Ue), the range of
-  S, symmetry of S, (S), (So), and Q = 1 ⟺ S ≠ 0. `Mq` is symmetric with diagonal 2
-  (`#eval`).
+  S, symmetry of S, (S), (So), and Q = 1 ⟺ S ≠ 0. `Mq` has diagonal 2 (kernel theorem
+  `Mq_diag`). Its symmetry was observed with `#eval` only (EXPLORED).
 
 Scope: `noInvolution_of_noQuotient : (¬ ∃ Q S, QuotientSystem Q S) → hZ2` is one-directional.
 A solution of `QuotientSystem` would not give a residual, and the converse is not
@@ -366,7 +367,7 @@ Statements:
 - `not_reuse3`: in a residual where all pairs of L hold and `PairAt X y2 r`, `reuse3 L y2 r` is
   false. `reuse3` is true when, for some pair p of L, y2 lies outside both orbits of p and
   r lies on one of them. This is `pairAt_no_reuse` lifted to the list.
-- `#eval` of the excluded children gives (s, r) = (2,0), (2,2), (2,44), (6,0), (6,6), (6,44),
+- `#eval` (EXPLORED) of the excluded children gives (s, r) = (2,0), (2,2), (2,44), (6,0), (6,6), (6,44),
   (45,0). These are the seven I derived by hand in §5.2.
 - `remaining14` = c2: s ∈ {46, 72}; c1: {3, 4, 24, 25, 26, 44, 60}; c0: {2, 6, 45, 46, 72}.
 - `noInvolution_of_cnf14_25`: CNF refutations of `remaining14` (14) and of `subcases3r` (25)
@@ -392,18 +393,21 @@ Checked from the committed files under `proofs/z2_cases/remote_snapshot_20261018
 - The other six runs have no `s` line: Z2_c2_s2, s6 and s45 timed out (rc 124), and
   Z2_c2_s46, s72 and Z2_c1_s3 got SIGTERM (rc 143). All six are EXPLORED. A records the same.
 
-Independent core check (`scratch/hz2_verify/trackA_core_check.py`, my own DPLL and parser;
-output `trackA_core_check.out.txt`). I re-exported the six CNFs with `lake exe z2cnf2` (rc 0,
-`trackA_export_z2cnf2.out.txt`; hashes as above). For each, every clause of the committed
-drat-trim core occurs in the Lean export, and the core alone is unsatisfiable. Core sizes:
-52, 52, 4, 4, 53, 16. So the six CNFs are unsatisfiable by a check that does not use the
-DRAT files. Hand reading of the 4-clause core of Z2_c1_s0: x({0,2},{0,4}) = 1 (case 1),
-x({0,3},{0,2}) = 1 (the subcase), and the NF counter "exactly one Δ-neighbour of {0,2}
-through point 0". Both {0,4} and {0,3} contain point 0, a contradiction. This agrees with
-A's `core_decode_20261018/Z2_c1_s0.decode.txt`.
+Local core check (`scratch/hz2_verify/trackA_core_check.py`, my own DPLL and parser;
+output `trackA_core_check.out.txt`). Status: EXPLORED. Running it was a protocol error; see
+§12. I re-exported the six CNFs with `lake exe z2cnf2` (rc 0, `trackA_export_z2cnf2.out.txt`;
+hashes as above). The script reported that every clause of the committed drat-trim core
+occurs in the Lean export and that the core alone is unsatisfiable (core sizes 52, 52, 4,
+4, 53, 16). This homemade check certifies nothing under the repository rules. Certification
+of these CNFs rests on the solver and drat-trim logs. My earlier wording ("unsatisfiable by
+a check that does not use the DRAT files") was wrong and is withdrawn. Hand reading of the
+4-clause core of Z2_c1_s0: x({0,2},{0,4}) = 1 (case 1), x({0,3},{0,2}) = 1 (the subcase),
+and the NF counter "exactly one Δ-neighbour of {0,2} through point 0". Both {0,4} and {0,3}
+contain point 0, a contradiction. This agrees with A's
+`core_decode_20261018/Z2_c1_s0.decode.txt`.
 
-Status: the six CNFs are PROVED at CNF scope (solver + drat-trim, and independently
-core-level). The same six graph configurations are also kernel-excluded by
+Status: the six CNFs are PROVED at CNF scope (CaDiCaL `s UNSATISFIABLE`, drat-trim
+`s VERIFIED`). The same six graph configurations are also kernel-excluded by
 `elementary_subcase_excluded` (§2), so the certificates are not needed for any route. hZ2
 PENDING. Not checked: A's uncommitted `docs/hZ2_certificates.md` and `proofs/z2_cubes/*`
 (A2_0037 decode). A2_0037 is a single cube leaf. Its UNSAT says nothing about the parent
@@ -507,7 +511,7 @@ Z2Quotient.
 Statements:
 - `noTwin : ¬ ∃ X, FlipConway X ∧ Twin X`, with C's `Twin` (§4) unchanged. PROVED (choice-free).
 - `Q_mate : Twin X → ∀ o, Q X o (mt o) = 2` is the bridge from `Twin` to the quotient.
-  `mate_check` checks in the kernel that orbit 2c+1 is the twin orbit of 2c. The `#eval` of
+  `mate_check` checks in the kernel that orbit 2c+1 is the twin orbit of 2c. The `#eval` (EXPLORED) of
   `rep (lo c)`, `rep (hi c)` gives {2i, 2j} and {2i, 2j+1} over edge pair {E_i, E_j} for all
   21 c.
 - `noInvolution_iff_case10`: hZ2 ⟺ (case 1 empty) ∧ (case 0 empty).
@@ -553,3 +557,33 @@ Integrating both is harmless: different namespaces, and no clash found. The proo
 discharge hZ2. Cases 1 and 0 remain PENDING. After this, `cnfZ2T`, the seven Z2_c2_* subcases
 and B's third-level children are no longer needed for hZ2, though they remain valid
 implications.
+
+## 12. Corrections and protocol record (2026-10-18)
+
+1. `#eval` is compiled evaluation. It is not a kernel certificate. Earlier wording in §5.3
+   ("kernel `#eval`", "kernel-computed units") was false according to the current state of
+   the repository, and I have corrected it. Every `#eval` observation in this document,
+   including §1.2, §4, §5.2, §6, §7 and §11, is EXPLORED unless a named kernel theorem
+   (`decide +kernel`) states the same fact. The byte-level export comparisons in §5.3 stay
+   valid as file comparisons. The unit literals they compare against are Lean-evaluated.
+2. Local DPLL runs on the Mac. The repository rule forbids SAT on the Mac, with no
+   small-core exception.
+   - `scratch/hz2_verify/trackA_core_check.py` ran once on the six level-2 drat-trim cores.
+     It finished about 2026-10-18T12:42:53+02:00 (mtime of its output), took 39 s
+     wall-clock, and its output is `scratch/hz2_verify/trackA_core_check.out.txt`
+     (committed in e99d387). No other log exists. The command line and timing are in this
+     document, §8. Its result is EXPLORED and is not used for any status.
+   - `scratch/hz2_verify/trackA_cube_core_check.py` (core of cube leaf A2_0037) started at
+     about 2026-10-18T13:11:42+02:00. I killed it at 2026-10-18T11:21:52Z (13:21:52 CEST),
+     after the lead's instruction, without a result. Its output file
+     `trackA_cube_core_check.out.txt` is empty. The exported Z2_c2_s2.cnf it read (sha256
+     `316111ed…`, export log `trackA_cube_export.out.txt`) was deleted afterwards. No further
+     local DPLL/SAT check will be run.
+   - The numerical scripts of §1.5, §4, §9.2 and §11 evaluate given matrices. They do not
+     search for assignments. They are EXPLORED.
+3. A 28b0b5e, Lean-side input of the A2_0037 check: `trackA_cube37.lean` evaluates line 37
+   of `Cube.treeA2.cubes` (1298 cubes) with `#eval`: 37 literals, equal to the cube in the
+   omarchy `status.log` MAKE line (output `trackA_cube37.out.txt`, EXPLORED). The certificate
+   status of A2_0037 rests on its solver log (`s UNSATISFIABLE`) and drat-trim log
+   (`s VERIFIED`, rechecked by A). It is one leaf of 1298 and does not refute Z2_c2_s2.
+   After `noTwin` (§11), no case-2 subcase is needed for hZ2.
