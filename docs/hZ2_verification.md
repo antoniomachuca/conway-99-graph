@@ -1,0 +1,146 @@
+# hZ2 verification log (Track F)
+
+Independent audit of the hZ2 baseline and of later team commits. Branch `feat/hz2-verifier`,
+baseline `3c9c665`. States follow AGENTS.md: PROVED / COMPILED / EXPLORED / PENDING.
+No production file is modified by this track; audit inputs live in `scratch/hz2_verify/`.
+
+## 1. Baseline audit (commit 3c9c665, 2026-10-18)
+
+### 1.1 Kernel axioms
+
+Command (shared serial wrapper, 600 s / 2 GiB):
+
+    python3 ".../scratch/hz2_serial.py" lake env lean -M2048 -j1 scratch/hz2_verify/AuditZ2Baseline.lean
+    python3 ".../scratch/hz2_serial.py" lake env lean -M2048 -j1 scratch/hz2_verify/AuditGrand.lean
+
+Both rc 0 (peak RSS 69 MB and 169 MB; audit stems `feat-hz2-verifier_1792313870815219000`,
+`feat-hz2-verifier_1792314942511117000`). Outputs: `scratch/hz2_verify/Audit*.out.txt`.
+
+| theorem | file | axioms |
+|---|---|---|
+| `alpha1_eq_14`, `t_swaps`, `t_comm`, `X_flip_inv`, `involution_block`, `noInvolution_iff_noFlipResidual` | Z2Block.lean | [propext, Quot.sound] |
+| `far_check`, `nf_check` | Z2Block.lean | [propext] |
+| `X_self_flip`, `partner` | Z2Partner.lean | [propext, Quot.sound] |
+| `disj_check` | Z2Partner.lean | [propext] |
+| `relabel`, `three_cases`, `noInvolution_iff_three_cases`, `z_check` | Z2Cases.lean | [propext, Quot.sound] |
+| `Cnf.spec_counts`, `Cnf.cnfZ2_eval`, `Cnf.cnfZ2_sound`, `noInvolution_of_cnf` | Z2CNF.lean | [propext, Quot.sound] |
+| `level2`, `l2_check2/1/0`, `cnfZ2b_sound`, `noInvolution_of_cnf2` | Z2Cases2.lean | [propext, Quot.sound] |
+| `subcases_length` | Z2Cases2.lean | none |
+| `unsat_of_cubes` | CnfCube.lean | [propext, Quot.sound] |
+| `treeA1_wf`, `treeA2_wf` | Z2Cube.lean | [propext] |
+| `z2_c2_s2_of_cubes1/2` | Z2Cube.lean | [propext, Quot.sound] |
+| `noInvolutionOneFixed_iff_block`, `_iff_three_cases`, `_of_cnf`, `conway_aut_trivial_of_hypotheses`, `InvolutionFixed.conway_involution_fixed` | GrandClassification.lean, InvolutionFixed.lean | [propext, Quot.sound] |
+
+All of these are PROVED (choice-free). No `sorry`, `native_decide`, `axiom`,
+`implemented_by` or `ofReduceBool` token occurs outside comments in Z2Block, Z2Partner,
+Z2Cases, Z2CNF, Z2Cases2, Z2Cube, CnfCube, GrandClassification, Z2Cnf.lean, Z2Cnf2.lean.
+
+### 1.2 Statements against claims
+
+Checked from the elaborated `#check`/`#print` output, not from docstrings:
+
+- `NoInvolutionOneFixed` is `¬ ∃ A, ConwayAdj A ∧ ∃ t, Bijective t ∧ t^[2] = id ∧
+  HasExactlyOneFixedPoint t ∧ ∀ i j, A (t i) (t j) = A i j`; `HasExactlyOneFixedPoint t` is
+  `∃ x, t x = x ∧ ∀ i, t i = i → i = x`. `ConwayAdj` is zero diagonal, symmetric, 0/1 and
+  A² + A = 12 I + 2 J (Matrix.lean:81, `targetRHS`). This matches srg(99, 14, 1, 2).
+- `noInvolution_of_cnf2` has hypothesis "every one of the 23 `cnfZ2b` CNFs in `subcases` is
+  unsatisfiable" and conclusion the body of `NoInvolutionOneFixed`. `#eval` of `subcases`
+  gives exactly the 23 triples (cn, y1, s) named in proofs/z2_cases/cnf_sha256.txt
+  (`Z2_c{t}_s{s}`, s the Fin 84 index): c2: y1 = 44 = {4,6}, s ∈ {0,1,2,6,45,46,72};
+  c1: y1 = 1 = {0,3}, s ∈ {0,2,3,4,24,25,26,44,60}; c0: y1 = 1, s ∈ {0,2,6,44,45,46,72}.
+- `cases_pairs`: y0 = {0,2}, cn2 = {0,3} (orbit {1,2}, same edge-pair {E0,E1}: type 2),
+  cn1 = {0,4} (type 1), cn0 = {4,6} (type 0). Matches docs/hZ2_block_analysis.md §7.
+- `PartnerAt X n` is `X cy0 n = 1 ∧ X cy0 (flip84 n) = 1`. With flip invariance this says
+  that n and flip84 n are the two common neighbours of y0 and flip84 y0, i.e. the partner
+  orbit. `PairAt X u v` is the same for an arbitrary u.
+- `GrandClassification` at 3c9c665 exposes only the 3-case route (`Z2CnfUnsat`). The
+  23-subcase route `noInvolution_of_cnf2` and the cube bridges are not imported there.
+- Z2Cube: `#eval` gives y2a = 3 = {0,5}, y3a = 4 = {0,6}, `treeA1.size` = 38,
+  `treeA2.size` = 1298. 38 = 37 free orbit representatives + the all-negative leaf;
+  1298 = 1 (r = orbit of y3a) + 36 × 36 + 1. The split variables a(y, k, flip84 y) are
+  constrained in the CNF because y < flip84 y makes (y, flip84 y) a `repOK` pair.
+
+### 1.3 What the certificates do and do not give
+
+Three levels must be kept apart:
+
+1. **CNF scope.** A CaDiCaL `s UNSATISFIABLE` with drat-trim `s VERIFIED` certifies that the
+   DIMACS file is unsatisfiable. It is tied to the Lean formula only through the exporter
+   (`toDimacs`, Z3FpfCNF.lean:903) and the sha256 of the exported file. The kernel never
+   sees the DRAT proof.
+2. **Graph configuration exclusion.** Through `cnfZ2b_sound` (PROVED), one CNF refutation
+   gives `¬ ∃ X, FlipConway X ∧ PartnerAt X cn ∧ PairAt X y1 s`, for that one triple,
+   conditional on item 1.
+3. **hZ2.** Needs all 23 triples (or an equivalent cover). The six certified triples
+   (proofs/z2_cases) do not give hZ2. hZ2 remains PENDING.
+
+DIMACS fidelity note (structural argument, not machine-checked): `toDimacs` writes one clause
+per line and ends it with `0`. A literal `0` inside a Lean clause would split the DIMACS
+clause into stronger clauses, so DIMACS UNSAT would not imply Lean UNSAT. In `cnfZ2b`
+every literal is `xl` (> 0), `al` (≥ 7057), a counter variable `sv` (≥ `baseVars` =
+599761) or an in-range `lits.getD` entry, so no literal is 0. The exporter audit belongs
+to Track B.
+
+### 1.4 Hand derivations (independent)
+
+Notation: τ = flip84, y ∈ Δ, O = {y, τy}. X is symmetric 0/1, zero diagonal, τ-invariant,
+X² + X = K with K(y, y) = 12 and K(y, z) = 2 − |y ∩ z| for y ≠ z (`kEntry`,
+Z84Subconstituent.lean:50). Hence K = 10 I + 2 J − S, S the "share a point" 0/1 matrix.
+The N–Δ rows (`second_subconstituent_reduction`) say: the number of Δ-neighbours of y
+through the point v equals c_y(v) = 2 − [v ∈ y] − [v′ ∈ y].
+
+**Partner existence, uniqueness, reciprocity.** y ≁ τy (`X_self_flip`). By μ = 2 they have
+exactly two common neighbours, none in N ∪ {a} (no point lies in both y and τy, and a is not
+adjacent to Δ). The set is τ-invariant and τ has no fixed point on Δ, so it is one orbit
+O* = {w, τw}. Since y ~ w and y ~ τw, y is a common neighbour of w and τw; so is τy. As
+w ≁ τw, μ = 2 gives exactly these two, so O** = O. O* ≠ O because y ≁ y and y ≁ τy.
+
+**The six elementary subcases.** In case t, O(y0)* = O(cn_t), and O(y1) is neither O(y0) nor
+O(cn_t) (c2: {4,6} vs {0,2},{0,3}; c1, c0: {0,3} vs {0,2} and {0,4} resp. {4,6}).
+If O(y1)* = O(y0), reciprocity gives O(y0)* = O(y1) ≠ O(cn_t): contradiction with
+uniqueness. If O(y1)* = O(cn_t), then O(cn_t)* contains both O(y0) and O(y1): four common
+neighbours of cn_t and τcn_t, against μ = 2. So s ∈ {0, 1} (c2), {0, 2} (c1), {0, 44} (c0)
+are excluded at graph level by partner structure alone, without SAT.
+The same argument covers the all-negative leaves of the Z2Cube trees: the partner of y2
+(or y3) would lie in an orbit whose partner is already fixed and different.
+
+**Quotient.** Pick a representative y_O per orbit. Define Q[O,O′] = X(y_O, y_O′) + X(y_O, τy_O′)
+and Σ[O,O′] = X(y_O, y_O′) − X(y_O, τy_O′). τ-invariance makes Q independent of the
+representatives and both matrices symmetric with zero diagonal. On e_O = 1_{y_O} + 1_{τy_O},
+X acts by Q; on d_O = 1_{y_O} − 1_{τy_O}, X acts by Σ. Σ ≠ 0 iff Q = 1.
+Q = 2 at (O, O′) iff y_O is a common neighbour of y_O′ and τy_O′, i.e. O = O′*: exactly one
+2 per row, at the partner.
+
+- Even part of K at O ≠ O′: 2 + 2 − (|y ∩ y′| + |y ∩ τy′|). A point p ∈ E_i of y lies in
+  exactly one of y′, τy′ iff i ∈ e(O′), so the bracket is M(O,O′) = |e(O) ∩ e(O′)|. At
+  O = O′: K(y,y) + K(y,τy) = 12 + 2 = 14 = 12 + 4 − M(O,O) with M(O,O) = 2.
+  So **(U) Q² + Q = 12 I + 4 J − M**, diagonal of M equal to 2.
+- Odd part at O ≠ O′: |y ∩ τy′| − |y ∩ y′| = −Σ_{i ∈ e(O)∩e(O′)} g_i(O) g_i(O′); at O = O′:
+  12 − 2 = 10 = 12 − G(O,O). So **(S) Σ² + Σ = 12 I − G**, G = Σ_i g_i g_iᵀ, diagonal 2.
+  The g_i are pairwise orthogonal with |g_i|² = 12, so G = 12 Π₀.
+- N–Δ rows, even part: Σ over both ends of E_i gives **(Ue)** Σ_{O′: i ∈ e(O′)} Q[O,O′] =
+  4 − 2[i ∈ e(O)]. Odd part: c_y(i⁰) − c_y(i¹) = 0 gives **(So)** Σ g_i = 0.
+- Summing (Ue) over i: 2 · rowsum(Q) = 28 − 4, so rowsum 12. With the diagonal of (U)
+  (Σ Q² = 14) and entries in {0,1,2}: one entry 2 and ten entries 1 per row.
+- General k: replace 12 by k − 2 in (U) and (S); (Ue) and (So) do not depend on k.
+
+These agree with docs/hZ2_block_analysis.md §4 in every sign and diagonal entry.
+Spectra re-derived: M = N Nᵀ with NᵀN = 10 I + 2 J₇, so M has 24¹, 10⁶, 0³⁵. (Ue) reads
+Q N = 4 J − 2 N, so Q = −2 on the 6-dimensional part of col(N) orthogonal to 1, and Q = 12
+on 1. On ker M, Q² + Q = 12 gives {3, −4} with multiplicities 20, 15 from tr Q = 0. Σ: kernel
+span{g_i} (dim 7); elsewhere {3, −4}, multiplicities 20, 15. Union: X has 12, 0⁷, (−2)⁶,
+3⁴⁰, (−4)³⁰. Traces 0, 1008 = 84 · 12 and 840 = 6 · 140 check (140 = 231 − 7 − 84
+triangles inside Δ).
+
+### 1.5 Positive controls
+
+- `python3 -I scripts/z2_bvls_positive_control.py`: every check True for Paley(9) and
+  BvLS(243), spectra as in docs/hZ2_block_analysis.md §5 (log
+  `scratch/hz2_verify/positive_control_baseline.out.txt`).
+- Independent script `scratch/hz2_verify/independent_quotient_check.py` builds BvLS as
+  Cay(F_243, ±⟨ζ⟩), ζ of order 11 (field construction, not the Golay code), chooses orbit
+  representatives at random, and checks partner existence, reciprocity, "Q = 2 exactly at
+  the partner", (U), (Ue), (S), (So) and G = (k−2) Π₀. All hold on both graphs. Five
+  wrong variants ((U) with M(O,O) = 0, (U) with (k−4) I, (S) with +G, (S) with (k−4) I,
+  (Ue) with 4 − [i ∈ e(O)]) are rejected on both graphs, so the checker is not vacuous.
+  Status: EXPLORED.

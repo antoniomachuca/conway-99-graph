@@ -1,0 +1,58 @@
+Waiting for Lean lock: feat-hz2-verifier
+Audit stem: /Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_team_audit/feat-hz2-verifier_1792314942511117000
+def Matrix99.NoInvolutionOneFixed : Prop :=
+¬∃ A,
+    A.ConwayAdj ∧
+      ∃ t, Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧ ∀ (i j : Fin 99), A (t i) (t j) = A i j
+def Matrix99.Z2CnfUnsat : Prop :=
+¬ConwayCNF.Satisfiable (Z2Block.Cnf.cnfZ2 Z2Block.cn2).snd ∧
+  ¬ConwayCNF.Satisfiable (Z2Block.Cnf.cnfZ2 Z2Block.cn1).snd ∧
+    ¬ConwayCNF.Satisfiable (Z2Block.Cnf.cnfZ2 Z2Block.cn0).snd
+noInvolutionOneFixed_iff_block : NoInvolutionOneFixed ↔
+  ¬∃ X, (block_A X).ConwayAdj ∧ ∀ (y z : Fin 84), X (Z2Block.flip84 y) (Z2Block.flip84 z) = X y z
+noInvolutionOneFixed_iff_three_cases : NoInvolutionOneFixed ↔
+  (¬∃ X, Z2Block.FlipConway X ∧ Z2Block.PartnerAt X Z2Block.cn2) ∧
+    (¬∃ X, Z2Block.FlipConway X ∧ Z2Block.PartnerAt X Z2Block.cn1) ∧
+      ¬∃ X, Z2Block.FlipConway X ∧ Z2Block.PartnerAt X Z2Block.cn0
+noInvolutionOneFixed_of_cnf : Z2CnfUnsat → NoInvolutionOneFixed
+conway_aut_trivial_of_hypotheses : NoInvolutionOneFixed →
+  Z11CnfUnsat →
+    Z3Fixed3CnfUnsat →
+      Z3FpfT6CnfUnsat →
+        Z3FpfT27CnfUnsat →
+          ∀ (A : Matrix99 Nat),
+            A.ConwayAdj →
+              ∀ (g : Fin 99 → Fin 99), Function.Bijective g → (∀ (i j : Fin 99), A (g i) (g j) = A i j) → g = id
+'Matrix99.noInvolutionOneFixed_iff_block' depends on axioms: [propext, Quot.sound]
+'Matrix99.noInvolutionOneFixed_iff_three_cases' depends on axioms: [propext, Quot.sound]
+'Matrix99.noInvolutionOneFixed_of_cnf' depends on axioms: [propext, Quot.sound]
+'Matrix99.conway_aut_trivial_of_hypotheses' depends on axioms: [propext, Quot.sound]
+'Matrix99.InvolutionFixed.conway_involution_fixed' depends on axioms: [propext, Quot.sound]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-I",
+    "-B",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py",
+    "--exec",
+    "/Users/antoniomachuca/orca/workspaces/Conway's 99-Graph Problem/feat-hz2-verifier",
+    "lake",
+    "env",
+    "lean",
+    "-M2048",
+    "-j1",
+    "scratch/hz2_verify/AuditGrand.lean"
+  ],
+  "started_at": "2026-10-18T09:15:42.564634+00:00",
+  "max_seconds": 600,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 168609984,
+  "stop_reason": null,
+  "state": "finished",
+  "pid": 40225,
+  "returncode": 0,
+  "elapsed_seconds": 6.071021832991391,
+  "finished_at": "2026-10-18T09:15:48.635703+00:00"
+}
