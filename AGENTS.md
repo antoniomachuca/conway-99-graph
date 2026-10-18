@@ -50,6 +50,12 @@ variables (`T.wf`), refuting every `F ++ units p`, p ∈ `T.cubes`, refutes `F`.
 the cuber refuted itself become explicit leaf cubes, which must also be refuted with DRAT.
 `CubeTree.cubesText` writes the cubes for rebuilding each cube CNF as base CNF + units. This is
 for single instances that a plain CDCL run cannot finish (12 h triage timeouts of 2026-10-18).
+march_cu (built on omarchy at ~/conway_kit/tools/CnC/march_cu, microsat patched to
+`mem_max = 300000000`, `-std=gnu99 -fcommon`) did not finish its root lookahead on Z2_c2_s2, raw
+(963144 vars) or after CaDiCaL `-P3` simplification (217473 free vars), within 5-30 min; it is
+not usable at this size.  `Conway/Z2Cube.lean` instead splits on the partner orbit of further
+far vertices (AND variables a(y, k, flip84 y)); bridges `z2_c2_s2_of_cubes1/2` PROVED
+(choice-free).  Timing sample: ~/conway_kit/z2cube_20261018 (provenance.txt, status.log).
 
 ## 5. Verification Notes for Lean 4.33.1
 - The `by_cases` macro opens `Classical`. `Classical.choice` is accepted (see Section 2), but a proof that depends on it must be labelled PROVED (classical). Prefer constructive case splits where they cost nothing, and always inspect the final theorem's transitive axioms.
