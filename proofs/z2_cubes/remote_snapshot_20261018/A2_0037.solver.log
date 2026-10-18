@@ -1,0 +1,129 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.5 146207318796f094dcded87349a64f0c6927309e
+c g++ (GCC) 16.2.1 20260810 -Wall -Wextra -O3 -DNDEBUG
+c Mon Oct 12 16:04:53 CEST 2026 Linux omarchy 7.2.5-3-omarchy x86_64
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write '/home/antoniomachuca/conway_kit/z2cube_20261018/A2_0037.drat'
+c writing binary proof trace to '/home/antoniomachuca/conway_kit/z2cube_20261018/A2_0037.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/home/antoniomachuca/conway_kit/z2cube_20261018/A2_0037.cnf'
+c opening file to read '/home/antoniomachuca/conway_kit/z2cube_20261018/A2_0037.cnf'
+c found 'p cnf 963144 1897853' header
+c parsed 1897853 clauses in 1.19 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reductions  redundant   irredundant
+c          MB    restarts       trail        variables
+c           level   conflicts       glue           remaining
+c 
+c *  1.19 355  0 0   0    0    0  0% 0 1863581 464209 48%
+c {  1.36 358  0 0   0    0    0  0% 0 1863581 464209 48%
+c i  1.40 359 57 0   0    2    1  8% 0 1863581 464208 48%
+c i  1.47 360 87 0   0    9    7 10% 1 1863581 464207 48%
+c i  1.48 360 93 0   0   11    8 10% 1 1863581 464206 48%
+c i  1.58 362 111 0   0   18   14 12% 1 1863581 464205 48%
+c i  1.81 364 114 0   2   32   27 14% 2 1863581 464204 48%
+c i  2.86 368 84 0  18   93   83 13% 7 1863581 464203 48%
+c i  3.34 370 78 0  27  120  107 12% 7 1863581 464202 48%
+c i  3.49 370 76 0  30  134  120 12% 7 1863581 464201 48%
+c i  3.69 370 74 0  31  152  135 12% 7 1863581 464200 48%
+c i  3.69 370 74 0  31  153  135 12% 7 1863581 464199 48%
+c i  3.72 371 75 0  31  161  138 12% 7 1863581 464195 48%
+c i  3.72 371 75 0  31  163  139 12% 7 1863581 464194 48%
+c i  3.73 371 74 0  31  165  139 12% 7 1863581 464192 48%
+c i  3.73 371 74 0  31  166  139 12% 7 1863581 464191 48%
+c i  3.75 371 74 0  31  169  141 12% 7 1863581 464190 48%
+c i  3.75 371 74 0  31  171  142 12% 6 1863581 464189 48%
+c i  3.75 371 74 0  31  172  142 12% 6 1863581 464188 48%
+c i  3.75 371 74 0  31  174  143 12% 6 1863581 464187 48%
+c 
+c  seconds   reductions  redundant   irredundant
+c          MB    restarts       trail        variables
+c           level   conflicts       glue           remaining
+c 
+c i  3.76 371 74 0  31  178  146 12% 6 1863581 464186 48%
+c i  3.77 371 73 0  31  181  147 12% 6 1863581 464184 48%
+c i  3.77 371 73 0  31  183  147 12% 6 1863581 464177 48%
+c i  3.78 371 73 0  31  184  147 12% 6 1863581 464176 48%
+c i  3.79 371 73 0  31  189  149 12% 6 1863581 464173 48%
+c i  3.80 371 73 0  31  191  150 12% 6 1863581 464172 48%
+c i  3.80 371 73 0  31  193  150 12% 6 1863581 464170 48%
+c i  3.80 371 72 0  31  198  153 12% 6 1863581 464168 48%
+c i  3.81 371 72 0  31  199  153 12% 6 1863581 464167 48%
+c i  3.81 371 72 0  31  202  155 12% 6 1863581 464166 48%
+c i  3.81 371 72 0  31  203  155 12% 6 1863581 464165 48%
+c i  3.81 371 71 0  31  206  157 12% 6 1863581 464164 48%
+c i  3.81 371 71 0  31  208  157 11% 5 1863581 464125 48%
+c i  3.81 371 71 0  31  209  157 11% 5 1863581 464086 48%
+c }  3.82 371 70 0  31  215  157 11% 5 1863581 463998 48%
+c 0  4.10 371 70 0  31  215  157 11% 5 1863581 463998 48%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c DRAT proof file '/home/antoniomachuca/conway_kit/z2cube_20261018/A2_0037.drat' closed
+c DRAT 66302 added clauses 57.36%
+c DRAT 49284 deleted clauses 42.64%
+c DRAT 856849 bytes (0.82 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         2.62   90.31% search
+c         2.45   84.47% unstable
+c         1.19   41.09% parse
+c         0.17    5.83% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         2.90   70.87% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:               134        62.33 %  of conflicts
+c conflicts:                   215        74.05    per second
+c decisions:                  2217       763.53    per second
+c fixed:                     51132         5.31 %  of all variables
+c learned:                     204        94.88 %  per conflict
+c learned_lits:               2653       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                    405        15.27 %  learned literals
+c minishrunken:                 52         1.96 %  learned literals
+c otfs:                          0         0.00 %  of conflict
+c propagations:            2466637         0.85 M  per second
+c restarts:                     31         6.94    interval
+c trail reuses:                  0         0.00 %  of incremental calls
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         4.10    seconds
+c total real time since initialization:            4.43    seconds
+c maximum resident set size of process:          370.18    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

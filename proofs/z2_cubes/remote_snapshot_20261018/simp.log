@@ -1,0 +1,132 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2023 A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt
+c 
+c Version 1.9.5 146207318796f094dcded87349a64f0c6927309e
+c g++ (GCC) 16.2.1 20260810 -Wall -Wextra -O3 -DNDEBUG
+c Mon Oct 12 16:04:53 CEST 2026 Linux omarchy 7.2.5-3-omarchy x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c enabling 3 initial rounds of preprocessing (due to '-P3')
+c setting conflict limit to 0 conflicts (due to '0')
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'Z2_c2_s2.cnf'
+c opening file to read 'Z2_c2_s2.cnf'
+c found 'p cnf 963144 1897816' header
+c parsed 1897816 clauses in 1.08 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reductions  redundant   irredundant
+c          MB    restarts       trail        variables
+c           level   conflicts       glue           remaining
+c 
+c *  1.08 356  0 0   0    0    0  0% 0 1863581 472676 49%
+c d  2.19 407  0 0   0    0    0  0% 0 1642695 453568 47%
+c d  3.11 439  0 0   0    0    0  0% 0 1592253 428347 44%
+c 2  6.12 397  0 0   0    0 178616  0% 0 1591873 425310 44%
+c p  7.58 412  0 0   0    0 189798  0% 0 1591873 424884 44%
+c s 10.20 448  0 0   0    0 189798  0% 0 1591246 424884 44%
+c v 15.20 448  0 0   0    0 189798  0% 0 1591243 424884 44%
+c e 23.89 482  0 0   0    0  469  0% 0 1370879 217882 23%
+c s 25.44 503  0 0   0    0  469  0% 0 1370875 217882 23%
+c e 26.99 503  0 0   0    0  465  0% 0 1370803 217858 23%
+c P 28.14 503  0 0   0    0  465  0% 0 1370803 217858 23%
+c 2 32.20 511  0 0   0    0 2624  0% 0 1369918 217858 23%
+c p 34.07 511  0 0   0    0 25755  0% 0 1369918 217828 23%
+c d 35.17 511  0 0   0    0 25659  0% 0 1369672 217825 23%
+c d 36.11 511  0 0   0    0 25659  0% 0 1369648 217813 23%
+c s 36.75 511  0 0   0    0 25628  0% 0 1367869 217813 23%
+c v 44.70 511  0 0   0    0 25628  0% 0 1367365 217813 23%
+c t 46.12 511  0 0   0    0 25628  0% 0 1367338 217813 23%
+c e 48.06 511  0 0   0    0 19733  0% 0 1367305 217661 23%
+c ^ 49.42 511  0 0   0    0 19733  0% 0 1367305 217661 23%
+c 
+c  seconds   reductions   redundant   irredundant
+c          MB    restarts        trail        variables
+c           level   conflicts        glue           remaining
+c 
+c P 49.42 511  0 0   0    0 19733  0% 0 1367305 217661 23%
+c 2 52.81 511  0 0   0    0 20384  0% 0 1367298 217660 23%
+c p 54.78 511  0 0   0    0 32874  0% 0 1367298 217650 23%
+c d 55.89 511  0 0   0    0 32839  0% 0 1367208 217649 23%
+c d 56.85 511  0 0   0    0 32839  0% 0 1367200 217645 23%
+c s 57.45 511  0 0   0    0 32834  0% 0 1366958 217645 23%
+c e 70.53 511  0 0   0    0 30912  0% 0 1367032 217473 23%
+c ^ 71.91 511  0 0   0    0 30912  0% 0 1367032 217473 23%
+c P 71.91 511  0 0   0    0 30912  0% 0 1367032 217473 23%
+c { 72.12 511  0 0   0    0 30912  0% 0 1367032 217473 23%
+c } 72.12 511  0 0   0    0 30912  0% 0 1367032 217473 23%
+c ? 72.12 511  0 0   0    0 30912  0% 0 1367032 217473 23%
+c 
+c --- [ writing output ] -----------------------------------------------------
+c 
+c writing simplified CNF to DIMACS file 'z2s2_simp.cnf'
+c * 72.12 511  0 0   0    0 30912  0% 0 1367032 217473 23%
+c opening file to write 'z2s2_simp.cnf'
+c writing 'p cnf 963144 1367032' header
+c wrote 1367032 clauses in 0.79 seconds process time
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+c UNKNOWN
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c        70.83   99.70% preprocess
+c        62.89   88.53% simplify
+c        21.25   29.92% vivify
+c        13.38   18.84% elim
+c         7.98   11.23% ternary
+c         5.30    7.46% probe
+c         4.40    6.20% subsume
+c         1.08    1.52% parse
+c         0.21    0.29% search
+c         0.21    0.29% lucky
+c         0.00    0.00% unstable
+c   =================================
+c        71.04   97.43% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c eliminated:               202368        21.01 %  of all variables
+c fixed:                     50940         5.29 %  of all variables
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                      0         0.00 %  learned literals
+c minishrunken:                  0         0.00 %  learned literals
+c propagations:            8437636         0.12 M  per second
+c substituted:               44349         4.60 %  of all variables
+c subsumed:                   4631         0.12 %  of all clauses
+c strengthened:               2699         0.07 %  of all clauses
+c ternary:                  181427         5.73 %  of resolved
+c trail reuses:                  0         0.00 %  of incremental calls
+c vivified:                    524         0.01 %  of all clauses
+c weakened:                 779848         2.37    average size
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:        72.92    seconds
+c total real time since initialization:           73.46    seconds
+c maximum resident set size of process:          555.41    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 0

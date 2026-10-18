@@ -1,0 +1,37 @@
+Remote state snapshot of omarchy:~/conway_kit/z2b_lean_20261017, taken 2026-10-18 by Track A
+(feat/hz2-certificates, Orca task task_88d792407488). Read-only: no solver was started, stopped or
+signalled, and no queue file was edited.
+
+Snapshot times (omarchy clock, CEST = UTC+2):
+  2026-10-18T12:19:21  status.log read (37 lines, last line 08:57:04)
+  2026-10-18T12:32:41  sha256 of every *.cnf, the six certified *.drat, sha256.txt and status.log
+                       (sha256_remote_files_20261018T1232.txt)
+  about 12:34          files of this directory copied (tar over ssh)
+
+Files copied verbatim from the remote directory: status.log, queue.txt, queue.out, run_one.sh,
+provenance.txt, sha256.txt, every *.solver.log, *.solve.time, *.check.log, *.check.time, *.core.cnf.
+The parent directory's status.log and the per-case logs (../Z2_*.log, ../Z2_*.core.cnf) are the
+original 2026-10-17 copies and are left unchanged.  ../status.log equals the first 27 lines of the
+current status.log here; the ten later lines record the timeouts, three new starts, the pause and
+the interruptions.  The solve.time files of the three interrupted runs are empty (the /usr/bin/time
+wrapper was terminated with them).
+The committed ../Z2_*.check.log, ../Z2_*.core.cnf and ../Z2_*.solver.log are byte-identical to the
+remote files copied here (cmp, 2026-10-18).
+
+Fresh Lean export for comparison: `lake exe z2cnf2 <dir>` from this checkout (HEAD 3c9c665), run
+through scratch/hz2_serial.py at 2026-10-18T10:31:37Z (audit stem
+feat-hz2-certificates_1792319497045109000, rc 0, 10.1 s, peak RSS 0.60 GB).  Hashes:
+sha256_fresh_lean_export_z2cnf2.txt.  All 23 equal the remote CNFs, the remote sha256.txt and
+../cnf_sha256.txt.
+
+Runs recorded in status.log that did not finish (all EXPLORED, no certificate; the partial .drat
+files on omarchy are not proofs):
+  Z2_c2_s2   rc=124 s UNKNOWN  43200 s  7977452 conflicts  partial drat 1793781760 bytes
+  Z2_c2_s6   rc=124 s UNKNOWN  43200 s  7133764 conflicts  partial drat 1917353984 bytes
+  Z2_c2_s45  rc=124 s UNKNOWN  43200 s  7068436 conflicts  partial drat 1958363136 bytes
+  Z2_c2_s46  rc=143 s UNKNOWN   3738.8 s  697294 conflicts  partial drat 213401600 bytes
+  Z2_c2_s72  rc=143 s UNKNOWN   3738.5 s  582652 conflicts  partial drat 179548160 bytes
+  Z2_c1_s3   rc=143 s UNKNOWN   3738.4 s  765395 conflicts  partial drat 244523008 bytes
+rc=124 is the 12 h `timeout`; rc=143 is SIGTERM after the operator pause at 08:57:02.
+Not started: Z2_c1_s4, Z2_c1_s24, Z2_c1_s25, Z2_c1_s26, Z2_c1_s44, Z2_c1_s60, Z2_c0_s2, Z2_c0_s6,
+Z2_c0_s45, Z2_c0_s46, Z2_c0_s72 (queue.txt lines 13-23).

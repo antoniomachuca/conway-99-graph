@@ -1,0 +1,9 @@
+2026-10-18 cube-and-conquer test on the hZ2 subcase Z2_c2_s2 (Lean export of commit ee66f8a, sha256 checked
+against ../z2b_lean_20261017/sha256.txt). Plain CaDiCaL timed out at 12 h (8.0M conflicts).
+Cuber: march_cu (github.com/marijnheule/CnC @705b60c, built with -std=gnu99 -fcommon), static depth 8.
+Lean: ConwayCNF.unsat_of_cubes (Conway/CnfCube.lean, commit 5a3a480) turns refutations of all cubes of the
+exhaustive tree built by scripts/cubes_to_lean.py into a refutation of Z2_c2_s2.
+march_cu patched: microsat.c initial mem_max 10000000 -> 300000000 (getMemory realloc invalidated array pointers; segfault in initCDCL for n = 963144)
+2026-10-18T09:36:14 march_cu on the raw CNF stopped: root lookahead > 30 min (d8) and > 8 min (d1) without output; cubing the CaDiCaL-simplified formula instead (cubes still applied to the original CNF)
+2026-10-18T09:42:57 CaDiCaL -P3 simplification: 1897816 -> 1367032 clauses, 217473 free vars; march_cu root lookahead still unfinished after 5 min. Result: lookahead cubing with march_cu is impractical at this size on omarchy. Stopped.
+2026-10-18T09:48:11 Domain cubes from Lean (Conway/Z2Cube.lean, treeA1 = partner of orbit {3,14}: 38 cubes; treeA2 = then partner of orbit {4,17}: 1298 cubes), exported with cubesText; treeA1.cubes sha256 8e47a8d3..., treeA2.cubes sha256 75952bf1.... Cube CNFs = Z2_c2_s2.cnf (sha256 316111ed..., same file as the 12 h triage run) + unit clauses (make_cube.sh). Timing sample (run_sample.sh, CaDiCaL + DRAT, 3 h each, nice 5): A1_002 (level 1: partner of 3 is orbit 5) and six of its level-2 children A2_0002/0009/0016/0023/0030/0037 (0037 = all partner literals of 4 false).
