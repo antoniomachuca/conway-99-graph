@@ -144,3 +144,102 @@ triangles inside Δ).
   wrong variants ((U) with M(O,O) = 0, (U) with (k−4) I, (S) with +G, (S) with (k−4) I,
   (Ue) with 4 − [i ∈ e(O)]) are rejected on both graphs, so the checker is not vacuous.
   Status: EXPLORED.
+
+## 2. Lead commits c74b17d, 9d164cc, cfc2ed5 (Conway/Z2PartnerStructure.lean)
+
+Replay input: `git show cfc2ed5:Conway/Z2PartnerStructure.lean` copied to
+`scratch/hz2_verify/lead/PartnerStructure_cfc2ed5.lean`, with an appendix that restates the
+two GrandClassification additions of 9d164cc as primed copies (`Z2RemainingCnfUnsat'`,
+`noInvolutionOneFixed_of_cnf17'`). rc 0, peak RSS 165 MB, audit stem
+`feat-hz2-verifier_1792317015639035000`. Output: `lead/PartnerStructure_cfc2ed5.out.txt`.
+
+| theorem | axioms |
+|---|---|
+| `pairAt_symm`, `pairAt_unique`, `pairAt_not_self`, `pairAt_right_orbit`, `pairAt_no_reuse` | [propext, Quot.sound] |
+| `elementary_check`, `remainingSubcases_length` | [propext] |
+| `subcase_excluded_of_reuse`, `elementary_subcase_excluded`, `subcase_excluded_of_remaining_cnf`, `noInvolution_of_subcase_exclusions`, `noInvolution_of_cnf17` | [propext, Quot.sound] |
+| `noInvolutionOneFixed_of_cnf17'` (copy of the 9d164cc text) | [propext, Quot.sound] |
+
+All PROVED (choice-free). Statements read from `#check`:
+
+- `pairAt_unique`: `PairAt X u v → PairAt X u w → w = v ∨ w = flip84 v` (uniqueness of the
+  partner orbit). `pairAt_symm`: `PairAt X u v → PairAt X v u` (reciprocity). Both match §1.4.
+- `elementarySubcases` evaluates to (cn, y1, s) = (1,44,0), (1,44,1), (2,1,0), (2,1,2),
+  (44,1,0), (44,1,44): in each case s is the orbit of y0 (= 0) or of cn_t. This is the list
+  derived by hand in §1.4.
+- `remainingSubcases` evaluates to the other 17 triples of `subcases`
+  (c2: s ∈ {2,6,45,46,72}; c1: {3,4,24,25,26,44,60}; c0: {2,6,45,46,72}).
+- `noInvolution_of_subcase_exclusions` takes graph-level exclusions of all 23 triples and
+  concludes the body of `NoInvolutionOneFixed`; `noInvolution_of_cnf17` takes CNF
+  unsatisfiability of the 17 remaining triples.
+
+Limitations. The GrandClassification change of 9d164cc was replayed as a primed copy in the
+audit file, not by building the lead's GrandClassification.lean. The six exclusions are
+graph-level and independent of the six external DRAT certificates. The 17 refutations are
+PENDING, so hZ2 is PENDING.
+
+## 3. Track D commit cb86f80 (Conway/Z2Quotient.lean)
+
+Replay input: `git show cb86f80:Conway/Z2Quotient.lean` →
+`scratch/hz2_verify/trackD/Z2Quotient_cb86f80.lean`. rc 0, peak RSS 743 MB, stem
+`feat-hz2-verifier_1792317277046399000`.
+
+Axioms: 30 theorems [propext, Quot.sound] (including `quotient_U`, `quotient_Ue`,
+`incidence`, `Q_mul`, `Q_two_unique`, `Q_row`, `Q_sq_row`); `Mq_diag`, `rep_check`,
+`orb_check`, `e_check`, `kq_check` [propext]; `bool_or_true` none. All PROVED (choice-free).
+
+Statements against §1.4:
+
+- `quotient_U`: Σ_w Q(o,w) Q(w,o′) + Q(o,o′) + Mq(o,o′) = 12 [o = o′] + 4, under
+  `ConwayAdj (block_A X)` and flip invariance. This is (U) with M = Mq; `Mq_diag` gives
+  diagonal 2, as derived by hand.
+- `quotient_Ue`: Σ_w E(v,w) Q(o,w) + 2 E(v,o) = 4, under `ConwayAdj (block_A X)` only. This
+  is (Ue). Invariance is not needed because Q(o,·) is read off the row of `rep o`.
+- `Q_two_unique`: every row of Q has exactly one entry 2 (partner uniqueness at quotient
+  level).
+
+Limitations. Only the even quotient was in cb86f80. The odd part (S), (So) was not in this
+commit. Track D still has uncommitted changes to Z2Quotient.lean; they are not covered here.
+
+## 4. Track C commit 60c6ba8 (Conway/Z2Twin.lean, scripts/z2_twin_controls.py)
+
+Replay input: `git show 60c6ba8:Conway/Z2Twin.lean` →
+`scratch/hz2_verify/trackC/Z2Twin_60c6ba8.lean` with an audit appendix. rc 0, stem
+`feat-hz2-verifier_1792319580410916000`. Output: `trackC/Z2Twin_60c6ba8.out.txt`.
+
+Axioms: `pair_unique`, `twin_not_case10`, `twin_of_no10`, `twin_iff_no_case10`,
+`twin_iff_case2_all`, `noInvolution_iff_twin_split`, `cnfZ2T_sound`,
+`noInvolution_of_cnf_twin`, `twinPair_cy0`, `orb_symm`, `orb_trans`, `orb_flip`, `pair_push`,
+`twin_partnerAt`, `twin_check`, `type_check`: [propext, Quot.sound]. `cn_distinct`:
+[propext]. `subcases10_length`: none. All PROVED (choice-free). The axiom sets claimed in
+the docstrings of C's uncommitted follow-up agree with these outputs.
+
+Statements:
+
+- `Twin X := ∀ y, PairAt X y (twinPair y)`, `twinPair {p,u} = {p, tw14 u}` for p < u. The
+  `#eval` table of all 84 values was checked by hand on the orbits {0,13} ↔ {1,12}: the twin
+  orbit map is an involution on orbits and never maps an orbit to itself.
+- `noInvolution_iff_twin_split`: hZ2 ⟺ (case 1 empty) ∧ (case 0 empty) ∧ (no twin residual).
+  This is a split of the global problem. It does not say that every residual is twin.
+- `twin_iff_no_case10`: "every residual is twin" ⟺ cases 1 and 0 are empty. So the twin
+  property is not a weaker lemma than refuting cases 1 and 0; it is the same statement.
+- `noInvolution_of_cnf_twin`: refutations of the 16 `subcases10` CNFs (c1 and c0) and of
+  `cnfZ2T` imply hZ2. `cnfZ2T` = `cnfZ2 cn2` (963144 vars, 1897814 clauses) + 168 unit
+  clauses (1897982 clauses). Four of the 16 triples ((2,1,0), (2,1,2), (44,1,0), (44,1,44))
+  are kernel-excluded by `elementary_subcase_excluded` (§2), so a composed route needs 12 +
+  1 = 13 CNF refutations. None exists. hZ2 is PENDING.
+- 60c6ba8 has no DIMACS exporter for `cnfZ2T` and no lakefile target.
+
+Proof check of `twin_of_no10` (read, not only compiled): for each y, `tabT` relabels so that
+y0 ↦ orbit(y), cn2 ↦ orbit(twinPair y); the partner z of y0 in the relabelled residual is
+not in orbit(y0) (zero diagonal, `X_self_flip`), is in orbit(cn2) (gives the twin pair of
+y through `pair_push` and `pair_four`), or normalizes by `normTab` into case 1 or 0
+(contradiction). The case analysis is exhaustive by `type_check`.
+
+Controls: `python3 -I scripts/z2_twin_controls.py` at 60c6ba8 (run from an archive of that
+commit, since the script loads `scripts/z2_bvls_positive_control.py` by relative path):
+rc 0, every check passes on Paley(9) and BvLS(243). Output:
+`trackC/z2_twin_controls_60c6ba8.out.txt`. Caveat: both controls are twin (every partner has
+type 2, all twin bits 1), so the three "defect" checks are vacuous on both, and no check of a
+non-twin configuration is exercised. The controls show only that the identities used are not
+contradictory in the twin case. Status of the script results: EXPLORED.

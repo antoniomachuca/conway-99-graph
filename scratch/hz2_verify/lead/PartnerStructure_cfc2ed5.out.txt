@@ -1,0 +1,105 @@
+Waiting for Lean lock: feat-hz2-verifier
+Audit stem: /Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_team_audit/feat-hz2-verifier_1792317015639035000
+'Matrix99.Z2Block.pairAt_symm' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.pairAt_unique' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.pairAt_not_self' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.pairAt_right_orbit' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.pairAt_no_reuse' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.elementary_check' depends on axioms: [propext]
+'Matrix99.Z2Block.subcase_excluded_of_reuse' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.elementary_subcase_excluded' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.remainingSubcases_length' depends on axioms: [propext]
+'Matrix99.Z2Block.subcase_excluded_of_remaining_cnf' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.noInvolution_of_subcase_exclusions' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2Block.noInvolution_of_cnf17' depends on axioms: [propext, Quot.sound]
+'Matrix99.noInvolutionOneFixed_of_cnf17'' depends on axioms: [propext, Quot.sound]
+@Matrix99.Z2Block.pairAt_symm : ∀ {X : Matrix99.Matrix 84 84},
+  Matrix99.Z2Block.FlipConway X → ∀ {u v : Fin 84}, Matrix99.Z2Block.PairAt X u v → Matrix99.Z2Block.PairAt X v u
+@Matrix99.Z2Block.pairAt_unique : ∀ {X : Matrix99.Matrix 84 84},
+  Matrix99.Z2Block.FlipConway X →
+    ∀ {u v w : Fin 84},
+      Matrix99.Z2Block.PairAt X u v → Matrix99.Z2Block.PairAt X u w → w = v ∨ w = Matrix99.Z2Block.flip84 v
+@Matrix99.Z2Block.pairAt_no_reuse : ∀ {X : Matrix99.Matrix 84 84},
+  Matrix99.Z2Block.FlipConway X →
+    ∀ {u v w s : Fin 84},
+      Matrix99.Z2Block.PairAt X u v →
+        Matrix99.Z2Block.PairAt X w s →
+          Matrix99.Z2Block.inOrb w u = false →
+            Matrix99.Z2Block.inOrb w v = false → Matrix99.Z2Block.inOrb s u = false ∧ Matrix99.Z2Block.inOrb s v = false
+Matrix99.Z2Block.elementary_subcase_excluded : ∀ (c : Fin 84 × Fin 84 × Fin 84),
+  c ∈ Matrix99.Z2Block.elementarySubcases →
+    ¬∃ X,
+        Matrix99.Z2Block.FlipConway X ∧
+          Matrix99.Z2Block.PartnerAt X c.fst ∧ Matrix99.Z2Block.PairAt X c.snd.fst c.snd.snd
+Matrix99.Z2Block.subcase_excluded_of_remaining_cnf : (∀ (c : Fin 84 × Fin 84 × Fin 84),
+    c ∈ Matrix99.Z2Block.remainingSubcases →
+      ¬ConwayCNF.Satisfiable (Matrix99.Z2Block.cnfZ2b c.fst c.snd.fst c.snd.snd).snd) →
+  ∀ (c : Fin 84 × Fin 84 × Fin 84),
+    c ∈ Matrix99.Z2Block.subcases →
+      ¬∃ X,
+          Matrix99.Z2Block.FlipConway X ∧
+            Matrix99.Z2Block.PartnerAt X c.fst ∧ Matrix99.Z2Block.PairAt X c.snd.fst c.snd.snd
+Matrix99.Z2Block.noInvolution_of_subcase_exclusions : (∀ (c : Fin 84 × Fin 84 × Fin 84),
+    c ∈ Matrix99.Z2Block.subcases →
+      ¬∃ X,
+          Matrix99.Z2Block.FlipConway X ∧
+            Matrix99.Z2Block.PartnerAt X c.fst ∧ Matrix99.Z2Block.PairAt X c.snd.fst c.snd.snd) →
+  ¬∃ A,
+      A.ConwayAdj ∧
+        ∃ t,
+          Function.Bijective t ∧
+            t^[2] = id ∧ Matrix99.HasExactlyOneFixedPoint t ∧ ∀ (i j : Fin 99), A (t i) (t j) = A i j
+Matrix99.Z2Block.noInvolution_of_cnf17 : (∀ (c : Fin 84 × Fin 84 × Fin 84),
+    c ∈ Matrix99.Z2Block.remainingSubcases →
+      ¬ConwayCNF.Satisfiable (Matrix99.Z2Block.cnfZ2b c.fst c.snd.fst c.snd.snd).snd) →
+  ¬∃ A,
+      A.ConwayAdj ∧
+        ∃ t,
+          Function.Bijective t ∧
+            t^[2] = id ∧ Matrix99.HasExactlyOneFixedPoint t ∧ ∀ (i j : Fin 99), A (t i) (t j) = A i j
+[(1, 44, 2),
+ (1, 44, 6),
+ (1, 44, 45),
+ (1, 44, 46),
+ (1, 44, 72),
+ (2, 1, 3),
+ (2, 1, 4),
+ (2, 1, 24),
+ (2, 1, 25),
+ (2, 1, 26),
+ (2, 1, 44),
+ (2, 1, 60),
+ (44, 1, 2),
+ (44, 1, 6),
+ (44, 1, 45),
+ (44, 1, 46),
+ (44, 1, 72)]
+[(1, 44, 0), (1, 44, 1), (2, 1, 0), (2, 1, 2), (44, 1, 0), (44, 1, 44)]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-I",
+    "-B",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py",
+    "--exec",
+    "/Users/antoniomachuca/orca/workspaces/Conway's 99-Graph Problem/feat-hz2-verifier",
+    "lake",
+    "env",
+    "lean",
+    "-M2048",
+    "-j1",
+    "scratch/hz2_verify/lead/PartnerStructure_cfc2ed5.lean"
+  ],
+  "started_at": "2026-10-18T09:50:15.671682+00:00",
+  "max_seconds": 600,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 165333248,
+  "stop_reason": null,
+  "state": "finished",
+  "pid": 85994,
+  "returncode": 0,
+  "elapsed_seconds": 6.084397833008552,
+  "finished_at": "2026-10-18T09:50:21.756130+00:00"
+}
