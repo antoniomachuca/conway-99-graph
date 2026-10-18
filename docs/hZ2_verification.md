@@ -311,3 +311,37 @@ hash lists are `children32_sha256.txt` and `parents23_sha256.txt`.
 
 Lean side PROVED (choice-free) as implications. The 32 child CNFs are exported and their
 identity is verified; refutation PENDING, and no SAT run exists. hZ2 PENDING.
+
+## 6. Track D commit a571cba (odd quotient, QuotientSystem)
+
+Replay input: `git show a571cba:Conway/Z2Quotient.lean` →
+`scratch/hz2_verify/trackD/Z2Quotient_a571cba.lean` with an appendix. rc 0, peak RSS 1.10 GB,
+stem `feat-hz2-verifier_1792319991750842000`. Output `trackD/Z2Quotient_a571cba.out.txt`.
+(An earlier run of the same file failed only because of a misnamed identifier in my
+appendix, stem `…_1792319967674913000`; that run is superseded.)
+
+Axioms (53 `#print axioms` lines): `rep_check`, `orb_check`, `e_check`, `kq_check`,
+`kg_check`, `Mq_diag` [propext]; `bool_or_true` none; `sumI_congr` [Quot.sound]; all
+others, including `quotient_S`, `quotient_So`, `Sg_range`, `Q_one_iff`, `quotient_forward`,
+`noInvolution_of_noQuotient`, [propext, Quot.sound]. All PROVED (choice-free); this agrees
+with the table in docs/hZ2_quotient.md at a571cba. The cb86f80 caveat on missing
+docstrings and prints for the helpers is resolved: every helper has both.
+
+Signs and diagonals against §1.4:
+
+- `Sg X o o′ = X(rep o, rep o′) − X(rep o, τ rep o′)` and `g i o = [2i ∈ rep o] − [2i+1 ∈ rep o]`.
+  The `#eval` table confirms, e.g., {0,2} ↦ (1, 1, 0, …), {0,3} ↦ (1, −1, 0, …).
+- `quotient_S`: Σ² + Σ = 12 [o = o′] − G (Int). This is (S): sign −G, diagonal 12, with
+  G(o,o) = 2 checked by `#eval` for all 42 o. `#eval` also gives G² = 12 G on all 42 × 42
+  entries, i.e. G = 12 Π₀, as derived by hand.
+- `quotient_So`: Σ_w g_i(w) Σ(o,w) = 0, needing only `ConwayAdj (block_A X)`. This is (So).
+- `Q_one_iff`: Q = 1 ⟺ Σ ≠ 0; `Sg_range`: Σ ∈ {−1, 0, 1}, and Σ = 0 where Q = 2.
+- `QuotientSystem Q S` is the conjunction of 11 properties, each one a conjunct produced by
+  `quotient_forward`: Q ≤ 2, zero diagonal, symmetry, row sum 12, (U), (Ue), the range of
+  S, symmetry of S, (S), (So), and Q = 1 ⟺ S ≠ 0. `Mq` is symmetric with diagonal 2
+  (`#eval`).
+
+Scope: `noInvolution_of_noQuotient : (¬ ∃ Q S, QuotientSystem Q S) → hZ2` is one-directional.
+A solution of `QuotientSystem` would not give a residual, and the converse is not
+claimed. No QuotientSystem is refuted, so hZ2 is PENDING. The positive controls satisfy the
+k-analogue of these equations (§1.5), so a refutation must use k = 14.
