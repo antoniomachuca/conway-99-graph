@@ -377,3 +377,34 @@ Statements:
 
 Limitations. The module builds only after Z2PartnerStructure.lean is integrated. The 39 CNF
 refutations are PENDING, so hZ2 is PENDING.
+
+## 8. Track A commit 8035c1f (remote snapshot, six level-2 certificates)
+
+Checked from the committed files under `proofs/z2_cases/remote_snapshot_20261018/`:
+
+- For each of Z2_c2_s0, Z2_c2_s1, Z2_c1_s0, Z2_c1_s2, Z2_c0_s0, Z2_c0_s44, `*.solver.log` has
+  the status line `s UNSATISFIABLE` and `*.check.log` ends in `s VERIFIED`. The only other
+  drat-trim lines are "backward mode ignores deletion of (pseudo) unit clause" warnings.
+  These do not affect soundness of an UNSAT check.
+- `run_one.sh` runs drat-trim on the same `$D/$N.cnf` whose sha256 is logged at START. The six
+  START hashes in `status.log` equal my own fresh export (§5.3, `parents23_sha256.txt`, a
+  clean fb35ded tree) and `proofs/z2_cases/cnf_sha256.txt`.
+- The other six runs have no `s` line: Z2_c2_s2, s6 and s45 timed out (rc 124), and
+  Z2_c2_s46, s72 and Z2_c1_s3 got SIGTERM (rc 143). All six are EXPLORED. A records the same.
+
+Independent core check (`scratch/hz2_verify/trackA_core_check.py`, my own DPLL and parser;
+output `trackA_core_check.out.txt`). I re-exported the six CNFs with `lake exe z2cnf2` (rc 0,
+`trackA_export_z2cnf2.out.txt`; hashes as above). For each, every clause of the committed
+drat-trim core occurs in the Lean export, and the core alone is unsatisfiable. Core sizes:
+52, 52, 4, 4, 53, 16. So the six CNFs are unsatisfiable by a check that does not use the
+DRAT files. Hand reading of the 4-clause core of Z2_c1_s0: x({0,2},{0,4}) = 1 (case 1),
+x({0,3},{0,2}) = 1 (the subcase), and the NF counter "exactly one Δ-neighbour of {0,2}
+through point 0". Both {0,4} and {0,3} contain point 0, a contradiction. This agrees with
+A's `core_decode_20261018/Z2_c1_s0.decode.txt`.
+
+Status: the six CNFs are PROVED at CNF scope (solver + drat-trim, and independently
+core-level). The same six graph configurations are also kernel-excluded by
+`elementary_subcase_excluded` (§2), so the certificates are not needed for any route. hZ2
+PENDING. Not checked: A's uncommitted `docs/hZ2_certificates.md` and `proofs/z2_cubes/*`
+(A2_0037 decode). A2_0037 is a single cube leaf. Its UNSAT says nothing about the parent
+Z2_c2_s2 unless all leaves of the tree are refuted (`unsat_of_cubes`).
