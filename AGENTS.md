@@ -42,6 +42,15 @@ Every reported result must be explicitly categorized into one of these four oper
 - If the graph exists, the prevailing consensus in the literature is that it is rigid ($\mathrm{Aut}(G) = \{1\}$).
 - Searches under symmetry groups ($\mathbb{Z}_2, \mathbb{Z}_3, \mathbb{Z}_7$) only cover specific branches with automorphisms; if the graph lacks symmetries, these searches will never find it.
 
+## 4b. Cube-and-conquer (Conway/CnfCube.lean)
+
+`ConwayCNF.unsat_of_cubes` (PROVED, choice-free): for a decision tree `T` with positive split
+variables (`T.wf`), refuting every `F ++ units p`, p ∈ `T.cubes`, refutes `F`.
+`scripts/cubes_to_lean.py` turns a march_cu cube file into a Lean `CubeTree` module. Branches that
+the cuber refuted itself become explicit leaf cubes, which must also be refuted with DRAT.
+`CubeTree.cubesText` writes the cubes for rebuilding each cube CNF as base CNF + units. This is
+for single instances that a plain CDCL run cannot finish (12 h triage timeouts of 2026-10-18).
+
 ## 5. Verification Notes for Lean 4.33.1
 - The `by_cases` macro opens `Classical`. `Classical.choice` is accepted (see Section 2), but a proof that depends on it must be labelled PROVED (classical). Prefer constructive case splits where they cost nothing, and always inspect the final theorem's transitive axioms.
 - Library simplification lemmas can introduce `Classical.choice` even when the source contains no explicit classical command. This was observed for `Int.natCast_eq_zero`; use the axiom output, not a source-text scan, to record the axiom set. `grind` also introduces `Classical.choice` (observed 2026-10-16). `omega` closing a goal like `0 = ys.length + 1` obtained by `rw … at` also pulled `Classical.choice` (Conway/Z11Relabel.lean, `sorted_insDesc`); `Nat.succ_ne_zero` avoids it. A kernel-checked search over 9x9 orbit matrices (`decide +kernel`) was measured infeasible: certifying the candidate-row domains did not finish (details in Conway/Z11Relabel.lean history).
