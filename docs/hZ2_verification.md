@@ -243,3 +243,71 @@ rc 0, every check passes on Paley(9) and BvLS(243). Output:
 type 2, all twin bits 1), so the three "defect" checks are vacuous on both, and no check of a
 non-twin configuration is exercised. The controls show only that the identities used are not
 contradictory in the twin case. Status of the script results: EXPLORED.
+
+## 5. Track B commits fb35ded, 7b5d87a (Conway/Z2Cases3.lean, Z2Cnf3.lean)
+
+### 5.1 Kernel replay
+
+`git show fb35ded:Conway/Z2Cases3.lean` → `scratch/hz2_verify/trackB/Z2Cases3_fb35ded.lean`
+with an audit appendix. rc 0, peak RSS 1.38 GB, 24 s, stem
+`feat-hz2-verifier_1792319770646640000`.
+
+| theorem | axioms |
+|---|---|
+| `pair_symm`, `pairs_pull`, `level3`, `l3_check_s2/s6/s45`, `cnfZ2c_sound`, `no_sub_of_cnf3`, `no_c2_s2_of_cnf3`, `no_c2_s6_of_cnf3`, `no_c2_s45_of_cnf3`, `noInvolution_of_cnf3` | [propext, Quot.sound] |
+| `allPairs_two`, `sv_pairs`, `y2_pairs`, `hard3_cases` | [propext] |
+| `eval_two_units`, `hard3_sub`, `subcases3_length` | none |
+
+All PROVED (choice-free); each docstring states the same set.
+
+### 5.2 Statements and logic
+
+- `level3 L y2 reps tab hchk`: from `FlipConway X` and `AllPairs X L` it produces a relabelled
+  X′ with `FlipConway X′`, `AllPairs X′ L` (the same list L) and `PairAt X′ y2 r` for some
+  r ∈ reps. `pairOK` lets the relabelling permute the pairs of L and swap the two orbits of
+  a pair. Because the conclusion keeps the literal list L, the parent hypotheses
+  `PartnerAt X′ cn2` and `PairAt X′ y1c2 s` survive. This is the point at which `level2`
+  would have been insufficient, and the code handles it.
+- `no_c2_s{2,6,45}_of_cnf3` conclude `¬ ∃ X, FlipConway X ∧ PartnerAt X cn2 ∧ PairAt X y1c2 s`.
+  This is a graph-level exclusion and exactly the premise shape of the lead's
+  `noInvolution_of_subcase_exclusions` (§2). Child UNSAT does not give parent-CNF UNSAT,
+  and B's docstring says so. These conclusions must not be fed into CNF-level premises such
+  as those of `noInvolution_of_cnf17`.
+- `#eval`: (cn2, y1c2) = (1, 44); y2 = 3 {0,5}, 7 {0,9}, 72 {8,10} for s = 2, 6, 45;
+  `hard3` = (1,44,2), (1,44,6), (1,44,45). Each y2 is outside the orbits of y0, cn2, y1c2
+  and s (all 12 `inOrb` tests false).
+- Representatives on a distinguished orbit: s2 {0, 2, 44}, s6 {0, 6, 44}, s45 {0}, seven in
+  total. The orbit of cn2 never appears as a representative. A relabelling that swaps the
+  orbits of y0 and cn2 (for s2, s6 the transposition of points 2, 3) sends it to r = 0, and
+  for s45 the stabilizer also exchanges the two pairs. By partner uniqueness
+  (`pairAt_no_reuse`, §2), each of the seven configurations has no residual. The
+  exclusion is not formalized on B's branch. A composed route would need 14 second-level
+  CNFs plus 25 children, against 20 + 32 in `noInvolution_of_cnf3`.
+
+### 5.3 Independent export
+
+I exported from a clean archive of fb35ded (`git archive`, `.lake` cloned from the baseline
+cache), not from B's working tree:
+
+    python3 .../hz2_serial.py lake build z2cnf3        # rc 0, stem f_b_fb35ded_1792319804908552000
+    python3 .../hz2_serial.py lake exe z2cnf3 <dir>    # rc 0, stem f_b_fb35ded_1792319830155441000
+    python3 .../hz2_serial.py lake exe z2cnf2 <dir>    # rc 0, stem f_b_fb35ded_1792319846428021000
+
+`scratch/hz2_verify/trackB/check_children.py` was written for this audit and shares no code
+with `scripts/z2_cases3.py`. It takes the unit literals from the kernel `#eval` of
+`cnfZ2c … .drop (cnfZ2b …).length`, not from B's formula. Result
+(`check_children_fb35ded.out.txt`): for all 32 children, file = parent with header
+clause count + 2 followed by the two kernel-computed units, byte for byte; all 32 sha256
+equal `proofs/z2_cases3/cnf3_sha256.txt`; the three parents equal
+`proofs/z2_cases/cnf_sha256.txt`. All 23 freshly exported parents match the baseline
+table (`parents23_fb35ded.out.txt`). 0 mismatches.
+
+This settles the provenance gap in `proofs/z2_cases3/provenance.txt`. That file says the s2
+and s6 children were exported before the docstring-only commit. The re-export at the
+committed source gives the same hashes. I deleted the exported files after hashing; the
+hash lists are `children32_sha256.txt` and `parents23_sha256.txt`.
+
+### 5.4 Status
+
+Lean side PROVED (choice-free) as implications. The 32 child CNFs are exported and their
+identity is verified; refutation PENDING, and no SAT run exists. hZ2 PENDING.
