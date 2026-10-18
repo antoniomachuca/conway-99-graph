@@ -42,16 +42,25 @@
           Six elementary second-level graph configurations are excluded in
           Conway/Z2PartnerStructure.lean by partner reciprocity and uniqueness,
           PROVED (choice-free), axioms [propext, Quot.sound].
-          `noInvolutionOneFixed_of_cnf17` requires refutations of only the 17
-          remaining Lean-exported CNFs. This is a conditional bridge, with
-          axioms [propext, Quot.sound]; those refutations remain PENDING.
-          Alternative bridges are `noInvolutionOneFixed_of_cnf13` (twelve
-          case-1/case-0 CNFs and the all-twin CNF) and
-          `noInvolutionOneFixed_of_cnf14_25` (fourteen second-level CNFs and
-          twenty-five third-level CNFs after seven kernel exclusions).
-          Both are PROVED (choice-free) as implications, [propext, Quot.sound].
-          Conway/Z2Quotient.lean proves the four quotient equations (U), (Ue),
-          (S), (So), with axioms [propext, Quot.sound]. Refuting its necessary
+          Conway/Z2NoTwin.lean: `Z2NoTwin.noTwin` (no flip-invariant Conway
+          residual is twin) and `Z2NoTwin.noInvolution_iff_case10` (hZ2 iff
+          cases 1 and 0 admit no residual) are PROVED (choice-free), axioms
+          [propext, Quot.sound].  Case 2 is not needed for hZ2.
+          `noInvolutionOneFixed_of_cnf12` (`Z2Block.noInvolution_of_cnf12`,
+          Conway/Z2TwinBridge.lean) requires refutations of only the 12
+          Lean-exported CNFs of `Z2Block.remainingSubcases10`: the 16 case-1 and
+          case-0 subcases minus the 4 partner-reuse exclusions c1_s0, c1_s2,
+          c0_s0, c0_s44.  PROVED (choice-free) as an implication, axioms
+          [propext, Quot.sound]; the 12 refutations are PENDING.
+          Earlier routes, also PROVED (choice-free) as implications with axioms
+          [propext, Quot.sound]: `noInvolutionOneFixed_of_cnf17` (17 CNFs),
+          `noInvolutionOneFixed_of_cnf13` (the same 12 CNFs and the all-twin CNF
+          `cnfZ2T`, Conway/Z2TwinBridge.lean) and
+          `noInvolutionOneFixed_of_cnf14_25` (14 second-level CNFs and the 25
+          third-level CNFs of Conway/Z2Cases3.lean left by the seven kernel
+          exclusions of Conway/Z2Cases3Reuse.lean).
+          Conway/Z2Quotient.lean proves the 42-orbit quotient equations (U),
+          (Ue), (S), (So), axioms [propext, Quot.sound]. Refuting its necessary
           `QuotientSystem` would also imply hZ2. No such refutation is provided.
   - hF3   (`Z3Fixed3CnfUnsat`): one of three Lean-exported routes is refuted:
           `cnfFixed3 4`, the normal-form CNF `cnfFixed3NF`, or all 24 case CNFs
@@ -174,7 +183,6 @@ theorem noInvolutionOneFixed_of_cnf12 (h : Z2Cnf12Unsat) : NoInvolutionOneFixed 
   Z2Block.noInvolution_of_cnf12 h
 
 #print axioms noInvolutionOneFixed_of_cnf12
-
 
 /-- The twelve case-1/case-0 refutations and the all-twin refutation.
     These thirteen CNF obligations are PENDING. -/

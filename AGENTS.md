@@ -178,6 +178,32 @@ axioms [propext, Quot.sound]):
    `noInvolution_of_cnf17` and `GrandClassification.noInvolutionOneFixed_of_cnf17`
    are PROVED (choice-free) as implications, axioms [propext, Quot.sound], from
    refutations of these 17 CNFs. They do not assert those refutations or hZ2.
+   Conway/Z2Quotient.lean (2026-10-18): the 42-orbit quotient of a flip84-invariant residual.
+   `quotient_U`, `quotient_Ue` (even quotient Q), `quotient_S`, `quotient_So` (odd, signed
+   quotient), `quotient_forward` and `noInvolution_of_noQuotient` (hZ2 from the nonexistence
+   of a `QuotientSystem Q S`) are PROVED (choice-free), axioms [propext, Quot.sound].  No
+   refutation of `QuotientSystem` exists.  Conway/Z2TwinQuotient.lean (`no_twinQ`,
+   `no_twin_residual`, same axioms) is an independent proof of the all-twin obstruction.
+   Conway/Z2NoTwin.lean (2026-10-18): `noTwin` (no flip84-invariant Conway residual is twin,
+   i.e. has every partner orbit equal to the twin orbit; argument in the even quotient, uses
+   k = 14) and `noInvolution_iff_case10` (hZ2 iff cases 1 and 0 of
+   `noInvolution_iff_three_cases` admit no residual) are PROVED (choice-free), axioms
+   [propext, Quot.sound].  Case 2 (all 7 second-level subcases, including the three 12 h
+   timeouts c2_s2, c2_s6, c2_s45) is not needed for hZ2.
+   Conway/Z2TwinBridge.lean: `remainingSubcases10_length` (PROVED (choice-free), [propext]):
+   12 case-1/case-0 subcases remain, the 16 of cases 1 and 0 minus the 4 partner-reuse
+   exclusions c1_s0, c1_s2, c0_s0, c0_s44.  `noInvolution_of_cnf12` and
+   `GrandClassification.noInvolutionOneFixed_of_cnf12` (hZ2 from refutations of these 12
+   CNFs) and the older `noInvolution_of_cnf13` (the 12 CNFs and the all-twin CNF `cnfZ2T`)
+   are PROVED (choice-free) as implications, axioms [propext, Quot.sound].  The 12
+   refutations are PENDING: Z2_c1_s{3,4,24,25,26,44,60} and Z2_c0_s{2,6,45,46,72}.  None
+   has a certificate; the six certified level-2 CNFs are the six kernel-excluded ones.
+   Conway/Z2Cases3.lean, Conway/Z2Cases3Reuse.lean (2026-10-18): third-level normal form of
+   c2_s2, c2_s6, c2_s45 (`level3`, 13 + 13 + 6 = 32 children, `subcases3_length`), seven
+   reused-partner children excluded in the kernel (`subcases3r_length`: 25 remain),
+   `noInvolution_of_cnf14_25` (14 second-level and 25 third-level CNFs; exporter
+   `lake exe z2cnf3`), PROVED (choice-free) as implications, axioms [propext, Quot.sound].
+   After `noTwin` this route is an alternative, not a requirement.
    Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
    contains `List.filter … (List.finRange 84)` with `B_val` (the unifier unfolds L before
    reducing the projection); prove such lemmas by `unfold f; dsimp only`.
