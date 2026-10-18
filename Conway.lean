@@ -26,6 +26,8 @@ import Conway.Z2Cases3Reuse
 import Conway.Z2Twin
 import Conway.Z2TwinBridge
 import Conway.Z2Quotient
+import Conway.Z2TwinQuotient
+import Conway.Z2NoTwin
 import Conway.Z2Cube
 import Conway.Structural
 import Conway.Z7ExteriorFinite
