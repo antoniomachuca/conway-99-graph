@@ -45,6 +45,14 @@
           `noInvolutionOneFixed_of_cnf17` requires refutations of only the 17
           remaining Lean-exported CNFs. This is a conditional bridge, with
           axioms [propext, Quot.sound]; those refutations remain PENDING.
+          Alternative bridges are `noInvolutionOneFixed_of_cnf13` (twelve
+          case-1/case-0 CNFs and the all-twin CNF) and
+          `noInvolutionOneFixed_of_cnf14_25` (fourteen second-level CNFs and
+          twenty-five third-level CNFs after seven kernel exclusions).
+          Both are PROVED (choice-free) as implications, [propext, Quot.sound].
+          Conway/Z2Quotient.lean proves the four quotient equations (U), (Ue),
+          (S), (So), with axioms [propext, Quot.sound]. Refuting its necessary
+          `QuotientSystem` would also imply hZ2. No such refutation is provided.
   - hF3   (`Z3Fixed3CnfUnsat`): one of three Lean-exported routes is refuted:
           `cnfFixed3 4`, the normal-form CNF `cnfFixed3NF`, or all 24 case CNFs
           `cnfCase r`.  Lean side PROVED (choice-free): Conway/Z3Fixed3Trace.lean
@@ -97,6 +105,9 @@ import Conway.Z11CNF
 import Conway.InvolutionFixed
 import Conway.Z2CNF
 import Conway.Z2PartnerStructure
+import Conway.Z2TwinBridge
+import Conway.Z2Cases3Reuse
+import Conway.Z2Quotient
 
 namespace Matrix99
 
@@ -150,6 +161,46 @@ theorem noInvolutionOneFixed_of_cnf17 (h : Z2RemainingCnfUnsat) : NoInvolutionOn
   Z2Block.noInvolution_of_cnf17 h
 
 #print axioms noInvolutionOneFixed_of_cnf17
+
+/-- The twelve case-1/case-0 refutations and the all-twin refutation.
+    These thirteen CNF obligations are PENDING. -/
+def Z2Cnf13Unsat : Prop :=
+  (∀ c ∈ Z2Block.remainingSubcases10,
+    ¬ ConwayCNF.Satisfiable (Z2Block.cnfZ2b c.1 c.2.1 c.2.2).2) ∧
+  ¬ ConwayCNF.Satisfiable Z2Block.cnfZ2T.2
+
+/-- PROVED (choice-free) as an implication, axioms [propext, Quot.sound].
+    The global twin split gives an alternative thirteen-CNF route to hZ2. -/
+theorem noInvolutionOneFixed_of_cnf13 (h : Z2Cnf13Unsat) : NoInvolutionOneFixed :=
+  Z2Block.noInvolution_of_cnf13 h.1 h.2
+
+#print axioms noInvolutionOneFixed_of_cnf13
+
+/-- The fourteen unsplit second-level and twenty-five third-level refutations.
+    All thirty-nine CNF obligations are PENDING. -/
+def Z2Cnf14_25Unsat : Prop :=
+  (∀ c ∈ Z2Block.remaining14,
+    ¬ ConwayCNF.Satisfiable (Z2Block.cnfZ2b c.1 c.2.1 c.2.2).2) ∧
+  (∀ d ∈ Z2Block.subcases3r,
+    ¬ ConwayCNF.Satisfiable
+      (Z2Block.cnfZ2c d.1 d.2.1 d.2.2.1 d.2.2.2.1 d.2.2.2.2).2)
+
+/-- PROVED (choice-free) as an implication, axioms [propext, Quot.sound].
+    Third-level normalization replaces the three timed-out parent configurations. -/
+theorem noInvolutionOneFixed_of_cnf14_25 (h : Z2Cnf14_25Unsat) :
+    NoInvolutionOneFixed :=
+  Z2Block.noInvolution_of_cnf14_25 h.1 h.2
+
+#print axioms noInvolutionOneFixed_of_cnf14_25
+
+/-- PROVED (choice-free) as an implication, axioms [propext, Quot.sound].
+    Nonexistence of the necessary quotient system remains PENDING. -/
+theorem noInvolutionOneFixed_of_noQuotient
+    (h : ¬ ∃ (Q : Fin 42 → Fin 42 → Nat) (S : Fin 42 → Fin 42 → Int),
+      Z2Quotient.QuotientSystem Q S) : NoInvolutionOneFixed :=
+  Z2Quotient.noInvolution_of_noQuotient h
+
+#print axioms noInvolutionOneFixed_of_noQuotient
 
 /-- hZ2 in block form (Conway/Z2Block.lean): no involution with one fixed vertex iff no
     `flip84`-invariant residual X makes `block_A X` a Conway matrix.  The involution is
