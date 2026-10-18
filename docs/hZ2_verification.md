@@ -475,3 +475,13 @@ residual is all-twin.
   stopped by SIGTERM after about 1 h, and the other 11 were never started. As the note says, it
   does not exclude normalized case-2 configurations one by one. A non-twin residual in case 2
   at y0 normalizes into case 1 or 0 at another vertex (`twin_of_no10`).
+
+## 10. Track C commits c430849 and 181cdcd
+
+- c430849 changes only docstrings and adds `#print axioms` lines. With comments and
+  `#print` lines stripped, Conway/Z2Twin.lean at c430849 is identical to 60c6ba8. The
+  docstring axiom sets (cn_distinct [propext], subcases10_length none, the rest [propext,
+  Quot.sound]) agree with my replay of 60c6ba8 (§4). No re-run was needed.
+- 181cdcd merges D's cb86f80 into C's branch. Conway/Z2Quotient.lean there has sha256
+  `4c69a594…81330`, identical to cb86f80 (§3). a571cba is a descendant of cb86f80, so
+  integrating a571cba after this merge needs no manual resolution of that file.
