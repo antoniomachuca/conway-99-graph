@@ -84,7 +84,7 @@ Every result in this project conforms to the four-state taxonomy defined in `AGE
 
 ---
 
-## 4. High-Performance Computing Status (Cluster `omarchy`)
+## 4. High-Performance Computing Status (Remote Compute Cluster)
 
 Hardware: 16 physical cores, 32 GB RAM, NVIDIA GPU.
 
@@ -132,7 +132,7 @@ python3 -m pytest tests/test_z84_constants.py -q
 python3 -m pytest tests/test_grand_classification_axioms.py -q
 ```
 
-*Note: SAT solver execution on local macOS hardware is strictly forbidden by repository directives. All SAT runs occur on `omarchy`.*
+*Note: SAT solver execution on local macOS hardware is strictly forbidden by repository directives. All SAT runs occur on the remote compute cluster.*
 
 ---
 
