@@ -485,3 +485,71 @@ residual is all-twin.
 - 181cdcd merges D's cb86f80 into C's branch. Conway/Z2Quotient.lean there has sha256
   `4c69a594…81330`, identical to cb86f80 (§3). a571cba is a descendant of cb86f80, so
   integrating a571cba after this merge needs no manual resolution of that file.
+
+## 11. All-twin obstruction in Lean: C 684797a..54ceb26 (Z2NoTwin), D 73aef4d (Z2TwinQuotient)
+
+Both commits formalize the argument of §9. Each was replayed from a clean `git archive` of
+the commit with a cloned baseline `.lake`. In each tree I built the imports with one
+`lake build` per module, then ran `lake env lean -M2048 -j1` on a copy with an audit
+appendix.
+
+### 11.1 C, Conway/Z2NoTwin.lean at 54ceb26
+
+Builds `Conway.Z2Quotient` (cb86f80 version, merged on C's branch) and `Conway.Z2Twin` rc 0
+(stems `f_c_tree_1792321668427712000`, `…676608840000`). Replay rc 0, stem
+`f_c_tree_1792321694564616000`, output `trackC/Z2NoTwin_54ceb26.out.txt`. 48 theorems
+[propext, Quot.sound], including `no_twin`, `noTwin`, `twin_iff_noResidual`,
+`noInvolution_iff_case10`, `noInvolution_of_cnf10`, `closure`, `sB_one`, `Q_mate`.
+`pair_check`, `meet_false_e1` and `sum21` are [propext]; `ff` has no axioms. The docstrings
+agree. No `sorry`, `native_decide`, `axiom` or `implemented_by` appears in Z2NoTwin, Z2Twin or
+Z2Quotient.
+
+Statements:
+- `noTwin : ¬ ∃ X, FlipConway X ∧ Twin X`, with C's `Twin` (§4) unchanged. PROVED (choice-free).
+- `Q_mate : Twin X → ∀ o, Q X o (mt o) = 2` is the bridge from `Twin` to the quotient.
+  `mate_check` checks in the kernel that orbit 2c+1 is the twin orbit of 2c. The `#eval` of
+  `rep (lo c)`, `rep (hi c)` gives {2i, 2j} and {2i, 2j+1} over edge pair {E_i, E_j} for all
+  21 c.
+- `noInvolution_iff_case10`: hZ2 ⟺ (case 1 empty) ∧ (case 0 empty).
+  `noInvolution_of_cnf10`: refutations of the 16 `subcases10` CNFs imply hZ2. Four of
+  the 16 are elementary (§2), so a composed route needs 12 CNF refutations. None exists.
+- Proof route: C does not use the row-sum saturation of the note. `sB_one` derives "exactly
+  one neighbour over each disjoint edge pair" from (Ue) at an edge v ∉ e(o): the 4 edge pairs
+  through v that avoid e(o) carry the total 4. This also uses m = 7 (4 = 7 − 3).
+  `closure` is (U) at (o, ch o c): three common neighbours over the three edge pairs
+  disjoint from both. This is the triangle condition. `no_twin` applies (U) at orbits 0
+  ({0,2}) and 2 ({0,4}), with the six edge pairs 15-20 inside E3..E6 paired as (15,20),
+  (16,19), (17,18). I checked by hand that this matches §9.1 steps 1-4.
+
+Integration check. C compiled against the cb86f80 Z2Quotient. I replaced it with a571cba
+(which adds `Z2Quotient.G`, `g`, `sumI`; C defines its own `Z2NoTwin.G`), rebuilt, and ran
+Z2NoTwin: rc 0, same 48 + 4 axiom lines (stem `f_c_tree_1792321780817185000`, output
+`trackC/Z2NoTwin_54ceb26_vs_Z2Quotient_a571cba.out.txt`). No name clash.
+
+Controls at 54ceb26 (`scripts/z2_twin_controls.py` was changed in 684797a): rc 0, 52 checks
+pass on Paley(9) and BvLS(243) (`trackC/z2_twin_controls_54ceb26.out.txt`). The new step-3/4
+inputs are vacuous on Paley(9). On BvLS, saturation fails (18 vs 36), and triangle closure
+holds in 5940 of 41580 instances, consistent with §9.2. EXPLORED.
+
+### 11.2 D, Conway/Z2TwinQuotient.lean at 73aef4d
+
+`lake build Conway.Z2Quotient` rc 0; replay rc 0, stem `f_d_tree_1792321750002818000`,
+output `trackD/Z2TwinQuotient_73aef4d.out.txt`. 33 theorems [propext, Quot.sound] (including
+`no_twinQ`, `no_twin_residual`, `sat`, `tri`, `mate_twin`). `bm_diag`, `wit_ok`, `rowB_sum`,
+`triB_sum`, `low_meet`, `high_free`, `bm_facts` and `sum21_tail` are [propext]. The docstrings
+agree. (The first run failed only on an identifier in my appendix, stem
+`…1737795840000`; superseded.)
+
+Statements: `no_twinQ : TwinQ X → False`, where `TwinQ X` = `ConwayAdj (block_A X)` ∧
+flip invariance ∧ ∀ o, Q X o (mate o) = 2. `no_twin_residual` takes the same hypothesis on
+representatives. D follows the note literally, with saturation from row sum 12 = 2 + 10.
+D's file does not contain the bridge from C's `Twin`. C's `Q_mate` supplies it.
+
+### 11.3 Verdict
+
+Both are correct formalizations of the same statement, PROVED (choice-free). C's file
+subsumes D's for integration, since it has the `Twin` bridge and the hZ2 consequences.
+Integrating both is harmless: different namespaces, and no clash found. The proof does not
+discharge hZ2. Cases 1 and 0 remain PENDING. After this, `cnfZ2T`, the seven Z2_c2_* subcases
+and B's third-level children are no longer needed for hZ2, though they remain valid
+implications.

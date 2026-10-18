@@ -1,0 +1,58 @@
+== Paley(9): n=9 k=4 m=2, fixed vertex 0
+  [ok] t swaps the ends of every matching edge of N(a) (alpha_1 = k at a)
+  [ok] mu_p is a fixed-point-free involution of N_p, for every p
+  [ok] beta_p: N_p -> N_p is a bijection and beta_{p'} = beta_p^{-1} (no involution used)
+  [ok] beta_{p'} = t beta_p t (uses the involution), hence nu~_p is an involution
+  [ok] nu~_p is a fixed-point-free involution of N_p, for every p
+  [ok] mu_{p'} = t mu_p t and nu~_{p'} = t nu~_p t
+  [ok] {p, nu~_p(u)} ~ tau{p, u}  (tau{p,u} = {p', u'})
+  [ok] cross identity: nu~_p(u) = u'  <=>  mu_u(p) = p'
+  [ok] twin property: mu_p = t on N_p for every p
+  [ok] nu~_p = t on N_p for every p
+  [ok] partner orbit meets star(p) iff mu_p(u) = nu~_p(u), at {p, mu_p(u)}
+  [ok] partner type M(O, O*) = [mu_p(u) = nu~_p(u)] + [mu_u(p) = nu~_u(p)]
+  [ok] every partner has type 2
+  [ok (vacuous on this control)] row defect: #{j : a(i->j) = 0} != 1 for every i
+  [ok] every directed edge is regular (36 of 36)
+  [ok] edge {a, p} regular  <=>  mu_p = t on N_p, for every p in N(a)
+  [ok] Q symmetric, diagonal 0, (U): Q^2 + Q + M = (k-2) I + 4 J
+  [ok] (Ue): sum_{O' : v in e(O')} Q[O, O'] = 4 - 2 [v in e(O)]
+  [ok] twin => Q[O, mate O] = 2
+  [ok] step 1: Q[O, O'] = 0 if e(O') meets e(O) and O' != mate O
+  [ok] Q[O, O'] <= 1 for O' != mate O
+  [ok] step 2 (from U at (O', mate O')): Q[O, O'] * Q[O, mate O'] = 0
+  [ok] step 2 count: per row, 0 disjoint edge-pairs carry total 0
+  [info] saturation (every disjoint edge-pair carries exactly 1): True; needs k - 4 = 0 equal to C(m-2, 2) = 0, true only for m = 2 or m = 7
+  [ok (vacuous on this control)] step 3 input: Q[O, O'] = 1 and e(O), e(O') disjoint => (Q^2)[O, O'] = 3
+  [ok (vacuous on this control)] step 4 input: |e(O) cap e(O')| = 1 => (Q^2)[O, O'] = 3
+  [ok (vacuous on this control)] step 4: common Q-neighbours of O, O' (one shared edge) lie over edge-pairs disjoint from e(O) cup e(O')
+== BvLS(243): n=243 k=22 m=11, fixed vertex 0
+  [ok] t swaps the ends of every matching edge of N(a) (alpha_1 = k at a)
+  [ok] mu_p is a fixed-point-free involution of N_p, for every p
+  [ok] beta_p: N_p -> N_p is a bijection and beta_{p'} = beta_p^{-1} (no involution used)
+  [ok] beta_{p'} = t beta_p t (uses the involution), hence nu~_p is an involution
+  [ok] nu~_p is a fixed-point-free involution of N_p, for every p
+  [ok] mu_{p'} = t mu_p t and nu~_{p'} = t nu~_p t
+  [ok] {p, nu~_p(u)} ~ tau{p, u}  (tau{p,u} = {p', u'})
+  [ok] cross identity: nu~_p(u) = u'  <=>  mu_u(p) = p'
+  [ok] twin property: mu_p = t on N_p for every p
+  [ok] nu~_p = t on N_p for every p
+  [ok] partner orbit meets star(p) iff mu_p(u) = nu~_p(u), at {p, mu_p(u)}
+  [ok] partner type M(O, O*) = [mu_p(u) = nu~_p(u)] + [mu_u(p) = nu~_u(p)]
+  [ok] every partner has type 2
+  [ok (vacuous on this control)] row defect: #{j : a(i->j) = 0} != 1 for every i
+  [ok] every directed edge is regular (5346 of 5346)
+  [ok] edge {a, p} regular  <=>  mu_p = t on N_p, for every p in N(a)
+  [ok] Q symmetric, diagonal 0, (U): Q^2 + Q + M = (k-2) I + 4 J
+  [ok] (Ue): sum_{O' : v in e(O')} Q[O, O'] = 4 - 2 [v in e(O)]
+  [ok] twin => Q[O, mate O] = 2
+  [ok] step 1: Q[O, O'] = 0 if e(O') meets e(O) and O' != mate O
+  [ok] Q[O, O'] <= 1 for O' != mate O
+  [ok] step 2 (from U at (O', mate O')): Q[O, O'] * Q[O, mate O'] = 0
+  [ok] step 2 count: per row, 36 disjoint edge-pairs carry total 18
+  [info] saturation (every disjoint edge-pair carries exactly 1): False; needs k - 4 = 18 equal to C(m-2, 2) = 36, true only for m = 2 or m = 7
+  [ok] step 3 input: Q[O, O'] = 1 and e(O), e(O') disjoint => (Q^2)[O, O'] = 3
+  [ok] step 4 input: |e(O) cap e(O')| = 1 => (Q^2)[O, O'] = 3
+  [ok] step 4: common Q-neighbours of O, O' (one shared edge) lie over edge-pairs disjoint from e(O) cup e(O')
+  [info] triangle closure (step 3) holds in 5940 of 41580 instances; it is forced only when m = 7
+all checks passed

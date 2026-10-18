@@ -1,0 +1,128 @@
+Waiting for Lean lock: f_c_tree
+Audit stem: /Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_team_audit/f_c_tree_1792321694564616000
+'Matrix99.Z2NoTwin.lo_or_hi' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.bs_lo' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.bs_hi' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.mt_lo' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.lo_ne_hi' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.bs_mt' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.mt_ne' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.lo_inj' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.hi_inj' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.sum42' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.sum_at' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.base_check' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.pair_check' depends on axioms: [propext]
+'Matrix99.Z2NoTwin.mate_check' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.baseCheck_of' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.meet_self' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.e1_in' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.E_lohi' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.E_bs' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.pairCheck_of' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.me_spec' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.cnt_spec' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.mateCheck_of' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.meet_false_e1' depends on axioms: [propext]
+'Matrix99.Z2NoTwin.ff' does not depend on any axioms
+'Matrix99.Z2NoTwin.ne_of_meet_false' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.Q_mate' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.Q_le1' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.Q_prod0' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.sB_own' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.sB_le1' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.Ue_base' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.sB_meet' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.sB_one' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.ch_spec' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.Q_ch' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.bs_ch' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.sum_tT' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.tT_comm' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.tT_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.tT_own' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.tT_le' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.tT_agree' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.closure' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.sum21' depends on axioms: [propext]
+'Matrix99.Z2NoTwin.tT_G' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.G_pair' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.no_twin' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.noTwin' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.twin_iff_noResidual' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.noInvolution_iff_case10' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoTwin.noInvolution_of_cnf10' depends on axioms: [propext, Quot.sound]
+@no_twin : ∀ {X : Matrix 84 84}, FlipConway X → Twin X → False
+noTwin : ¬∃ X, FlipConway X ∧ Twin X
+twin_iff_noResidual : (∀ (X : Matrix 84 84), FlipConway X → Twin X) ↔ ¬∃ X, FlipConway X
+noInvolution_iff_case10 : (¬∃ A,
+      A.ConwayAdj ∧
+        ∃ t, Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧ ∀ (i j : Fin 99), A (t i) (t j) = A i j) ↔
+  (¬∃ X, FlipConway X ∧ PartnerAt X cn1) ∧ ¬∃ X, FlipConway X ∧ PartnerAt X cn0
+noInvolution_of_cnf10 : (∀ (c : Fin 84 × Fin 84 × Fin 84),
+    c ∈ subcases10 → ¬ConwayCNF.Satisfiable (cnfZ2b c.fst c.snd.fst c.snd.snd).snd) →
+  ¬∃ A,
+      A.ConwayAdj ∧
+        ∃ t, Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧ ∀ (i j : Fin 99), A (t i) (t j) = A i j
+@closure : ∀ {X : Matrix 84 84},
+  FlipConway X →
+    Twin X →
+      ∀ (o : Fin 42) (c d : Fin 21),
+        meetB c (bs o) = false → meetB d (bs o) = false → meetB d c = false → ch X o d = ch X (ch X o c) d
+@sB_one : ∀ {X : Matrix 84 84},
+  FlipConway X → Twin X → ∀ {o : Fin 42} {c : Fin 21}, meetB c (bs o) = false → sB X o c = 1
+@Q_mate : ∀ {X : Matrix 84 84}, Twin X → ∀ (o : Fin 42), Q X o (mt o) = 2
+def Matrix99.Z2Block.Twin : Matrix 84 84 → Prop :=
+fun X => ∀ (y : Fin 84), PairAt X y (twinPair y)
+[(0, 0, 1, (0, 2), 0, 3),
+ (1, 0, 2, (0, 4), 0, 5),
+ (2, 0, 3, (0, 6), 0, 7),
+ (3, 0, 4, (0, 8), 0, 9),
+ (4, 0, 5, (0, 10), 0, 11),
+ (5, 0, 6, (0, 12), 0, 13),
+ (6, 1, 2, (2, 4), 2, 5),
+ (7, 1, 3, (2, 6), 2, 7),
+ (8, 1, 4, (2, 8), 2, 9),
+ (9, 1, 5, (2, 10), 2, 11),
+ (10, 1, 6, (2, 12), 2, 13),
+ (11, 2, 3, (4, 6), 4, 7),
+ (12, 2, 4, (4, 8), 4, 9),
+ (13, 2, 5, (4, 10), 4, 11),
+ (14, 2, 6, (4, 12), 4, 13),
+ (15, 3, 4, (6, 8), 6, 9),
+ (16, 3, 5, (6, 10), 6, 11),
+ (17, 3, 6, (6, 12), 6, 13),
+ (18, 4, 5, (8, 10), 8, 11),
+ (19, 4, 6, (8, 12), 8, 13),
+ (20, 5, 6, (10, 12), 10, 13)]
+(0, 2, (0, 2), (0, 4), 0, 1)
+[(15, 3, 4), (16, 3, 5), (17, 3, 6), (18, 4, 5), (19, 4, 6), (20, 5, 6)]
+true
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-I",
+    "-B",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py",
+    "--exec",
+    "/private/tmp/f_c_tree",
+    "lake",
+    "env",
+    "lean",
+    "-M2048",
+    "-j1",
+    "scratch/f/Z2NoTwin_54ceb26.lean"
+  ],
+  "started_at": "2026-10-18T11:08:14.595308+00:00",
+  "max_seconds": 600,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 421956352,
+  "stop_reason": null,
+  "state": "finished",
+  "pid": 57894,
+  "returncode": 0,
+  "elapsed_seconds": 4.044582707982045,
+  "finished_at": "2026-10-18T11:08:18.639881+00:00"
+}

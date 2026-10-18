@@ -1,0 +1,225 @@
+Waiting for Lean lock: f_c_tree
+Audit stem: /Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_team_audit/f_c_tree_1792321676608840000
+ms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1353:0: 'Matrix99.conway_exists_iff_residual' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1355:0: 'Matrix99.foldl01_eq_filter_length' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1356:0: 'Matrix99.foldl_ge_three_of_mem_distinct' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1357:0: 'Matrix99.foldl_two_exists_second' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1358:0: 'Matrix99.length_filter_add_not' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1359:0: 'Matrix99.beq_nodup_sub_length_le' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1360:0: 'Matrix99.nodup_map_injOn' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1361:0: 'Matrix99.foldl_perm' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1362:0: 'Matrix99.getD_append_left' depends on axioms: [propext]
+info: Conway/Z84Relabel.lean:1363:0: 'Matrix99.getD_append_right' depends on axioms: [propext]
+info: Conway/Z84Relabel.lean:1364:0: 'Matrix99.flatMap_getD_gen' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1365:0: 'Matrix99.getD_finRange' depends on axioms: [propext]
+info: Conway/Z84Relabel.lean:1366:0: 'Matrix99.map_const_two_sum' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1367:0: 'Matrix99.relN_mem' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1368:0: 'Matrix99.relN_length' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1369:0: 'Matrix99.relPartner_spec' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1370:0: 'Matrix99.relPartner_unique' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1371:0: 'Matrix99.relPartner_ne_self' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1372:0: 'Matrix99.relPartner_invol' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1373:0: 'Matrix99.relPartner_mem_N' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1374:0: 'Matrix99.relPartner_adj_N' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1375:0: 'Matrix99.relFirsts_mem' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1376:0: 'Matrix99.relSeconds_mem' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1377:0: 'Matrix99.relOrd_nodup_go' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1378:0: 'Matrix99.relOrd_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1379:0: 'Matrix99.relOrd_mem' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1380:0: 'Matrix99.relFirsts_seconds_len' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1381:0: 'Matrix99.relFirsts_map_perm_seconds' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1382:0: 'Matrix99.relFirsts_length' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1383:0: 'Matrix99.relOrd_length' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1384:0: 'Matrix99.ordAt_mem_N' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1385:0: 'Matrix99.ordAt_fst' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1386:0: 'Matrix99.ordAt_snd' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1387:0: 'Matrix99.ordAt_inj' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1388:0: 'Matrix99.twin14_lt' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1389:0: 'Matrix99.twin14_half' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1390:0: 'Matrix99.twin14_ne' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1391:0: 'Matrix99.fstAt_mem_N' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1392:0: 'Matrix99.relPartner_ordAt' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1393:0: 'Matrix99.ordAt_adj' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1394:0: 'Matrix99.nePair_spec_check' does not depend on any axioms
+info: Conway/Z84Relabel.lean:1395:0: 'Matrix99.nePair_spec' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1396:0: 'Matrix99.ordAt_adj_zero' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1397:0: 'Matrix99.ordAt_pair_mul' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1398:0: 'Matrix99.relFar_spec' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1399:0: 'Matrix99.relFar_root_nonadj' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1400:0: 'Matrix99.mul_root_nonadj' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1401:0: 'Matrix99.far_incidence' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1402:0: 'Matrix99.far_no_third_nbr' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1403:0: 'Matrix99.nePair_union3_check' does not depend on any axioms
+info: Conway/Z84Relabel.lean:1404:0: 'Matrix99.relFar_inj' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1405:0: 'Matrix99.relList_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1406:0: 'Matrix99.relList_length' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1407:0: 'Matrix99.relList_complete' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1408:0: 'Matrix99.relSigma_inj' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1409:0: 'Matrix99.relSigma_surj' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1410:0: 'Matrix99.relSigma_bij' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1411:0: 'Matrix99.bij_map_perm' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1412:0: 'Matrix99.relSigma_map_perm' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1413:0: 'Matrix99.bij_mul' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1414:0: 'Matrix99.relSigma_root' depends on axioms: [propext]
+info: Conway/Z84Relabel.lean:1415:0: 'Matrix99.relSigma_nbr' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1416:0: 'Matrix99.relSigma_far' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1417:0: 'Matrix99.relMat_eq_block' depends on axioms: [propext, Quot.sound]
+info: Conway/Z84Relabel.lean:1418:0: 'Matrix99.conwayAdj_relabel' depends on axioms: [propext, Quot.sound]
+ℹ [18/34] Replayed Conway.Z2Block
+info: Conway/Z2Block.lean:372:0: 'Matrix99.Z2Block.alpha1_eq_14' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Block.lean:373:0: 'Matrix99.Z2Block.t_swaps' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Block.lean:374:0: 'Matrix99.Z2Block.t_comm' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Block.lean:375:0: 'Matrix99.Z2Block.X_flip_inv' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Block.lean:376:0: 'Matrix99.Z2Block.involution_block' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Block.lean:377:0: 'Matrix99.Z2Block.noInvolution_iff_noFlipResidual' depends on axioms: [propext, Quot.sound]
+ℹ [19/34] Replayed Conway.Z2Partner
+info: Conway/Z2Partner.lean:106:0: 'Matrix99.Z2Block.X_self_flip' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Partner.lean:107:0: 'Matrix99.Z2Block.partner' depends on axioms: [propext, Quot.sound]
+ℹ [20/34] Replayed Conway.Z2Cases
+info: Conway/Z2Cases.lean:541:0: 'Matrix99.Z2Block.relabel' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Cases.lean:542:0: 'Matrix99.Z2Block.three_cases' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Cases.lean:543:0: 'Matrix99.Z2Block.noInvolution_iff_three_cases' depends on axioms: [propext, Quot.sound]
+ℹ [21/34] Replayed Conway.Z7Cycles
+info: Conway/Z7Cycles.lean:454:0: 'ConwayOrbit.list_nodup_length_le' depends on axioms: [propext]
+info: Conway/Z7Cycles.lean:455:0: 'ConwayOrbit.countSet_eq_length_filter' depends on axioms: [propext]
+info: Conway/Z7Cycles.lean:456:0: 'ConwayOrbit.countSet_mem_list' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:457:0: 'ConwayOrbit.countSet_cycle_lower_bound' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:458:0: 'ConwayOrbit.orbit7_fiber_size' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:459:0: 'ConwayOrbit.countSet_mod_seven' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:460:0: 'ConwayOrbit.period7_has_fixed_on_99' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:461:0: 'ConwayOrbit.cycle7' does not depend on any axioms
+info: Conway/Z7Cycles.lean:462:0: 'ConwayOrbit.countSet' does not depend on any axioms
+info: Conway/Z7Cycles.lean:463:0: 'ConwayOrbit.fixedIn' does not depend on any axioms
+info: Conway/Z7Cycles.lean:464:0: 'ConwayOrbit.cycle7_short_return' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:465:0: 'ConwayOrbit.cycle7_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:466:0: 'ConwayOrbit.mem_cycle7_iff' depends on axioms: [propext, Quot.sound]
+ℹ [22/34] Replayed Conway.Z3Cycles
+info: Conway/Z3Cycles.lean:185:0: 'ConwayOrbit.cycle3_short_return' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:186:0: 'ConwayOrbit.cycle3_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:187:0: 'ConwayOrbit.mem_cycle3_iff_pre' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:188:0: 'ConwayOrbit.orbit3_fiber_size' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:189:0: 'ConwayOrbit.orbit3_fiber_size_inactive' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:190:0: 'ConwayOrbit.active3Labels_member_iff' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:191:0: 'ConwayOrbit.active3Labels_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:192:0: 'ConwayOrbit.orbitLabel3_eq_self_of_fixed' depends on axioms: [propext, Quot.sound]
+ℹ [23/34] Replayed Conway.Z3Fixed3OrbitMatrix
+info: Conway/Z3Fixed3OrbitMatrix.lean:98:0: 'Matrix99.z3_fixed3_orbit_sizes_sum' does not depend on any axioms
+info: Conway/Z3Fixed3OrbitMatrix.lean:99:0: 'Matrix99.topologicalTrace35_eq_diagSumGamma32' depends on axioms: [propext]
+info: Conway/Z3Fixed3OrbitMatrix.lean:100:0: 'Matrix99.foldl35_even' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Fixed3OrbitMatrix.lean:101:0: 'Matrix99.diagSumGamma32_even' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Fixed3OrbitMatrix.lean:102:0: 'Matrix99.spectral_trace35_eq' depends on axioms: [propext, Quot.sound]
+ℹ [25/34] Replayed Conway.Z7OrbitEnumeration
+info: Conway/Z7OrbitEnumeration.lean:160:0: 'ConwayOrbit.active7Labels' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:161:0: 'ConwayOrbit.rooted7Labels' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:162:0: 'ConwayOrbit.active7Labels_member_iff' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:163:0: 'ConwayOrbit.active7Labels_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:164:0: 'ConwayOrbit.orbit7_fiber_size_inactive' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:165:0: 'ConwayOrbit.active7Labels_length' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:166:0: 'ConwayOrbit.perm_cons_erase_local' depends on axioms: [propext]
+info: Conway/Z7OrbitEnumeration.lean:167:0: 'ConwayOrbit.rooted7Labels_perm' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:168:0: 'ConwayOrbit.rooted7Labels_length' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:169:0: 'ConwayOrbit.rooted7Labels_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:170:0: 'ConwayOrbit.rooted7Labels_member_iff' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:171:0: 'ConwayOrbit.enumerateZ7Orbits' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:172:0: 'ConwayOrbit.Z7OrbitEnumeration' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:173:0: 'ConwayOrbit.Z7OrbitEnumeration.rep' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:174:0: 'ConwayOrbit.Z7OrbitEnumeration.injective' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:175:0: 'ConwayOrbit.Z7OrbitEnumeration.active' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:176:0: 'ConwayOrbit.Z7OrbitEnumeration.complete' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:177:0: 'ConwayOrbit.Z7OrbitEnumeration.root' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:178:0: 'ConwayOrbit.Z7OrbitEnumeration.left' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:179:0: 'ConwayOrbit.Z7OrbitEnumeration.right' depends on axioms: [propext, Quot.sound]
+ℹ [26/34] Replayed Conway.Z3OrbitEnumeration
+info: Conway/Z3OrbitEnumeration.lean:328:0: 'ConwayOrbit.active3Labels_length_fpf' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:329:0: 'ConwayOrbit.enumerateZ3FpfOrbits' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:330:0: 'ConwayOrbit.z3FpfOrbitIndexing' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:331:0: 'ConwayOrbit.z3Fpf_orbit_sizes' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:332:0: 'ConwayOrbit.active3Labels_length_fixed3' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:333:0: 'ConwayOrbit.enumerateZ3Fixed3Orbits' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:334:0: 'ConwayOrbit.z3Fixed3OrbitIndexing' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:335:0: 'ConwayOrbit.z3Fixed3_orbit_sizes' depends on axioms: [propext, Quot.sound]
+ℹ [27/34] Replayed Conway.Z3FpfNonExistence
+info: Conway/Z3FpfNonExistence.lean:147:0: 'Matrix99.hasZ3FpfSymmetry_iff' does not depend on any axioms
+info: Conway/Z3FpfNonExistence.lean:148:0: 'Matrix99.conway_z3_fpf_induces_orbit_matrix' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfNonExistence.lean:149:0: 'Matrix99.conway_no_z3_fpf_from_orbit_matrix_reduction' does not depend on any axioms
+info: Conway/Z3FpfNonExistence.lean:150:0: 'Matrix99.conway_no_z3_fpf_automorphism_of_orbit_matrix_nonexistence' depends on axioms: [propext, Quot.sound]
+ℹ [28/34] Replayed Conway.Z3FpfGroupRing
+info: Conway/Z3FpfGroupRing.lean:582:0: 'Matrix99.fpfGroupRing' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfGroupRing.lean:583:0: 'Matrix99.conway_z3_fpf_triangle_edge_count' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfGroupRing.lean:584:0: 'Matrix99.conway_z3_fpf_induces_group_ring' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfGroupRing.lean:585:0: 'Matrix99.Z3FpfGroupRing.toOrbitMatrix' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfGroupRing.lean:586:0: 'Matrix99.Z3FpfGroupRing.toOrbitMatrix_B' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfGroupRing.lean:587:0: 'Matrix99.Z3FpfGroupRing.pairMap_injective' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfGroupRing.lean:588:0: 'Matrix99.Z3FpfGroupRing.pairMap_surjective' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfGroupRing.lean:589:0: 'Matrix99.Z3FpfGroupRing.sumFin_pair' depends on axioms: [propext, Quot.sound]
+ℹ [29/34] Replayed Conway.Z3FpfRelabel
+info: Conway/Z3FpfRelabel.lean:192:0: 'Matrix99.Z3FpfGroupRing.perm' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfRelabel.lean:193:0: 'Matrix99.Z3FpfGroupRing.shift' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfRelabel.lean:194:0: 'Matrix99.Z3FpfGroupRing.perm_B' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfRelabel.lean:195:0: 'Matrix99.Z3FpfGroupRing.shift_B' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfRelabel.lean:196:0: 'Matrix99.Z3FpfGroupRing.sumFin_add3' depends on axioms: [propext, Quot.sound]
+⚠ [30/34] Replayed Conway.Z3FpfCNF
+warning: Conway/Z3FpfCNF.lean:687:6: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [31/34] Replayed Conway.Z3FpfCNFIneq
+info: Conway/Z3FpfCNFIneq.lean:208:0: 'ConwayCNF.geEncode_true' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCNFIneq.lean:209:0: 'ConwayCNF.allocSpecs_append' does not depend on any axioms
+info: Conway/Z3FpfCNFIneq.lean:210:0: 'ConwayCNF.allocBlocks_eq_ge_true' depends on axioms: [propext, Quot.sound]
+ℹ [32/34] Replayed Conway.Z2CNF
+info: Conway/Z2CNF.lean:384:0: 'Matrix99.Z2Block.Cnf.spec_counts' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2CNF.lean:385:0: 'Matrix99.Z2Block.Cnf.cnfZ2_sound' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2CNF.lean:386:0: 'Matrix99.Z2Block.noInvolution_of_cnf' depends on axioms: [propext, Quot.sound]
+ℹ [33/34] Replayed Conway.Z2Cases2
+info: Conway/Z2Cases2.lean:415:0: 'Matrix99.Z2Block.level2' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Cases2.lean:416:0: 'Matrix99.Z2Block.cnfZ2b_sound' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Cases2.lean:417:0: 'Matrix99.Z2Block.noInvolution_of_cnf2' depends on axioms: [propext, Quot.sound]
+ℹ [34/34] Built Conway.Z2Twin (7.4s)
+info: Conway/Z2Twin.lean:399:0: 'Matrix99.Z2Block.twinPair_cy0' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:400:0: 'Matrix99.Z2Block.cn_distinct' depends on axioms: [propext]
+info: Conway/Z2Twin.lean:401:0: 'Matrix99.Z2Block.orb_symm' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:402:0: 'Matrix99.Z2Block.orb_trans' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:403:0: 'Matrix99.Z2Block.orb_flip' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:404:0: 'Matrix99.Z2Block.pair_unique' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:405:0: 'Matrix99.Z2Block.pair_push' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:406:0: 'Matrix99.Z2Block.twin_partnerAt' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:407:0: 'Matrix99.Z2Block.twin_not_case10' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:408:0: 'Matrix99.Z2Block.twin_check' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:409:0: 'Matrix99.Z2Block.type_check' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:410:0: 'Matrix99.Z2Block.twin_of_no10' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:411:0: 'Matrix99.Z2Block.twin_iff_no_case10' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:412:0: 'Matrix99.Z2Block.twin_iff_case2_all' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:413:0: 'Matrix99.Z2Block.noInvolution_iff_twin_split' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:414:0: 'Matrix99.Z2Block.cnfZ2T_sound' depends on axioms: [propext, Quot.sound]
+info: Conway/Z2Twin.lean:415:0: 'Matrix99.Z2Block.subcases10_length' does not depend on any axioms
+info: Conway/Z2Twin.lean:416:0: 'Matrix99.Z2Block.noInvolution_of_cnf_twin' depends on axioms: [propext, Quot.sound]
+Build completed successfully (34 jobs).
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-I",
+    "-B",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py",
+    "--exec",
+    "/private/tmp/f_c_tree",
+    "lake",
+    "build",
+    "Conway.Z2Twin"
+  ],
+  "started_at": "2026-10-18T11:07:56.641008+00:00",
+  "max_seconds": 600,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 994858560,
+  "stop_reason": null,
+  "state": "finished",
+  "pid": 57256,
+  "returncode": 0,
+  "elapsed_seconds": 8.091417332994752,
+  "finished_at": "2026-10-18T11:08:04.732403+00:00"
+}

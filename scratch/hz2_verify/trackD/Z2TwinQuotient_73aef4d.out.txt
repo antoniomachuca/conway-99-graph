@@ -1,0 +1,83 @@
+Waiting for Lean lock: f_d_tree
+Audit stem: /Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_team_audit/f_d_tree_1792321750002818000
+'Matrix99.Z2TwinQuotient.mate_mate' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.mate_ne' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.base_mate' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.base_lift' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.lift_base' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.lift_inj' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.same_base' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.sum42' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.E_base' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.mate_twin' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.bm_diag' depends on axioms: [propext]
+'Matrix99.Z2TwinQuotient.wit_ok' depends on axioms: [propext]
+'Matrix99.Z2TwinQuotient.rowB_sum' depends on axioms: [propext]
+'Matrix99.Z2TwinQuotient.triB_sum' depends on axioms: [propext]
+'Matrix99.Z2TwinQuotient.low_meet' depends on axioms: [propext]
+'Matrix99.Z2TwinQuotient.high_free' depends on axioms: [propext]
+'Matrix99.Z2TwinQuotient.bm_facts' depends on axioms: [propext]
+'Matrix99.Z2TwinQuotient.bm_comm' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.Mq_base' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.E_mate' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.Mq_mate_l' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.Mq_mate_r' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.Mq_comm' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.ne_mate_of_bm' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.eq_of_sum_le' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.sum21_tail' depends on axioms: [propext]
+'Matrix99.Z2TwinQuotient.zero_meet' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.le_one' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.no_both' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.sat' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.pick' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.sq_sum' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.Tc_eq' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.term_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.Tc_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.Tc_le' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.tri' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.pair_imp' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.pair_eq' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.no_twinQ' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2TwinQuotient.no_twin_residual' depends on axioms: [propext, Quot.sound]
+@no_twinQ : ∀ {X : Matrix 84 84}, TwinQ X → False
+@no_twin_residual : ∀ {X : Matrix 84 84},
+  (block_A X).ConwayAdj →
+    (∀ (y z : Fin 84), X (flip84 y) (flip84 z) = X y z) →
+      (∀ (o : Fin 42), X (rep o) (rep (mate o)) = 1 ∧ X (rep o) (flip84 (rep (mate o))) = 1) → False
+mate_twin : ∀ (o : Fin 42), nePair (rep (mate o)) = ((nePair (rep o)).fst, twin14 (nePair (rep o)).snd)
+@sat : ∀ {X : Matrix 84 84}, TwinQ X → ∀ (x z : Fin 42), Mq x z = 0 → Q X x z + Q X x (mate z) = 1
+@tri : ∀ {X : Matrix 84 84},
+  TwinQ X → ∀ {x w u : Fin 42}, Q X x w = 1 → Q X x u = 1 → Mq x w = 0 → Mq x u = 0 → Mq w u = 0 → Q X w u = 1
+def Matrix99.Z2TwinQuotient.TwinQ : Matrix 84 84 → Prop :=
+fun X =>
+  (block_A X).ConwayAdj ∧ (∀ (y z : Fin 84), X (flip84 y) (flip84 z) = X y z) ∧ ∀ (o : Fin 42), Q X o (mate o) = 2
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-I",
+    "-B",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/hz2_serial.py",
+    "--exec",
+    "/private/tmp/f_d_tree",
+    "lake",
+    "env",
+    "lean",
+    "-M2048",
+    "-j1",
+    "scratch/f/Z2TwinQuotient_73aef4d.lean"
+  ],
+  "started_at": "2026-10-18T11:09:10.034377+00:00",
+  "max_seconds": 600,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 457983744,
+  "stop_reason": null,
+  "state": "finished",
+  "pid": 59977,
+  "returncode": 0,
+  "elapsed_seconds": 4.048722250008723,
+  "finished_at": "2026-10-18T11:09:14.083086+00:00"
+}
