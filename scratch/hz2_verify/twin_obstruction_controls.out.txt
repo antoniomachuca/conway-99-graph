@@ -1,0 +1,24 @@
+== Paley(9): matching edges m=2, orbits=2
+  OK   all-twin: Q(x, Px) = 2 for all x
+  OK   step 1: Q(x,z) = 0 if e(z) meets e(x), z != Px
+  OK   step 1: remaining row sum = 2(m-2)
+  OK   step 2: no other entry 2
+  OK   step 2: (Q^2)(z, Pz) = 0
+  OK   step 2: each disjoint block row has at most one 1
+  OK   step 3 generic: disjoint a,b
+  OK   step 4 generic: intersecting distinct a,b gives (H^2)(x,y) = 3
+  saturation 2(m-2) = C(m-2,2): 0 vs 0 -> True
+  disjoint 2x2 blocks by number of ones: {} (all permutation blocks: True)
+== BvLS(243): matching edges m=11, orbits=110
+  OK   all-twin: Q(x, Px) = 2 for all x
+  OK   step 1: Q(x,z) = 0 if e(z) meets e(x), z != Px
+  OK   step 1: remaining row sum = 2(m-2)
+  OK   step 2: no other entry 2
+  OK   step 2: (Q^2)(z, Pz) = 0
+  OK   step 2: each disjoint block row has at most one 1
+  OK   step 3 generic: disjoint a,b
+  OK   step 4 generic: intersecting distinct a,b gives (H^2)(x,y) = 3
+  saturation 2(m-2) = C(m-2,2): 18 vs 36 -> False
+  disjoint 2x2 blocks by number of ones: {np.int64(1): 1980} (all permutation blocks: False)
+  ones of H: 1980
+all generic steps hold on both controls

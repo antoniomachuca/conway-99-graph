@@ -408,3 +408,70 @@ core-level). The same six graph configurations are also kernel-excluded by
 PENDING. Not checked: A's uncommitted `docs/hZ2_certificates.md` and `proofs/z2_cubes/*`
 (A2_0037 decode). A2_0037 is a single cube leaf. Its UNSAT says nothing about the parent
 Z2_c2_s2 unless all leaves of the tree are refuted (`unsat_of_cubes`).
+
+## 9. Lead note scratch/twin_obstruction_candidate.md (all-twin obstruction)
+
+Input: the lead's untracked note, snapshot `scratch/hz2_verify/lead/twin_obstruction_candidate_snapshot.md`
+(sha256 `3ee223ae…ba5e1`), and `scratch/TwinParity.lean` (local Boolean step only).
+
+### 9.1 Hand check
+
+Notation: 42 orbits = 21 edge pairs × 2; P = mate (the other orbit over the same edge pair);
+all-twin means Q(x, Px) = 2 for every x (C's `Twin` with `PairAt`). Inputs used: (U), (Ue),
+symmetry, zero diagonal, `Q_two_unique` (all PROVED in D's a571cba / cb86f80).
+
+1. (Ue) at v ∈ e(x): Σ_{w ∋ v} Q(x,w) = 4 − 2 = 2, already used up by w = Px. So Q(x,z) = 0
+   for every z ≠ Px whose edge pair meets e(x). The rest of the row, 12 − 2 = 10, lies on the
+   C(5,2) = 10 disjoint edge pairs. Correct.
+2. (U) at (z, Pz), off-diagonal with M = 2 and Q = 2: (Q²)(z, Pz) = 4 − 2 − 2 = 0. So no x has
+   Q(x,z) = Q(x,Pz) = 1, and each disjoint edge pair carries at most 1 of row x. 10 pairs and
+   sum 10 give exactly 1 each, for x and for Px. Column sums are ≤ 1 by the same argument
+   applied to z, so each 2 × 2 block is a permutation matrix. Q = H + 2P, with H a 2-lift of
+   KG(7,2) and HP = PH. Correct. This is the only step that uses m = 7: 2(m − 2) = C(m − 2, 2)
+   holds only for m = 7 (and trivially for m = 2).
+3. Off-diagonal (U) with Q = H + 2P, P² = I, HP = PH: H² + 4HP + H + 2P + M = 4 off the
+   diagonal. For disjoint base pairs this gives H²(x,y) = 3 H(x,y), using H(x,Py) = 1 − H(x,y).
+   With edge signs σ, the lifts of a common neighbour c (there are 3) agree for x and y
+   iff σ(a,c) = σ(a,b) + σ(b,c). This is the same condition whether H(x,y) = 1 or 0, so every
+   KG(7,2) triangle is balanced. Correct.
+4. For a = {0,1}, b = {0,2}: M = 1, H(x,y) = H(x,Py) = P(x,y) = 0, so H²(x,y) = 3. The six
+   common base neighbours are the 2-subsets of {3,4,5,6}, and complementary pairs {z,w} form
+   triangles with both a and b. Adding the two balance equations gives σ(a,z) + σ(b,z) =
+   σ(a,w) + σ(b,w), since σ is symmetric (a 2 × 2 permutation matrix is its own transpose).
+   So the agreements over z and over w are equal. H²(x,y) is even, which is impossible.
+   Correct.
+
+I found no error. Under these inputs the argument shows that no flip-invariant Conway
+residual is all-twin.
+
+### 9.2 Machine checks (EXPLORED)
+
+- `twin_obstruction_controls.py` (output `.out.txt`): both controls are all-twin. On Paley(9)
+  and BvLS(243) the generic steps hold: the support statement of step 1, remaining row sum
+  2(m − 2), no other entry 2, (Q²)(z, Pz) = 0, at most one 1 per block row, the generic form
+  H² + 2H(x,Py) + 2H(Px,y) + H = 4 at disjoint pairs, and H²(x,y) = 3 at intersecting pairs.
+  Saturation fails for BvLS (18 vs 36). There every one of the 1980 ordered disjoint blocks
+  has exactly one 1, so it is a partial permutation, not a permutation. The controls
+  therefore do not contradict the argument, and they cannot exercise steps 2-4.
+- `twin_obstruction_synthetic.py` (output `.out.txt`): it builds every structure that step 2
+  allows for m = 7 (Q = H + 2P, H a signed 2-lift of KG(7,2)). For 200 random σ, 200 random
+  coboundaries and σ = 0: row sum 12, row-square sum 14, symmetry and (Ue) always hold.
+  (U) at disjoint pairs holds iff all 105 triangles are balanced. (U) fails at some
+  intersecting pair in every sample. For balanced σ the observed values of H²(x,y) at
+  intersecting pairs are only 0 and 6.
+
+### 9.3 What it would and would not give
+
+- Status: PENDING. The derivation is by hand, and no Lean statement or graph-to-quotient bridge
+  for the twin case exists. `TwinParity.lean` covers only the final Boolean parity step.
+- A Lean proof of `¬ ∃ X, FlipConway X ∧ Twin X` would need: `Twin X` ⇒ Q(o, mate o) = 2 for
+  all 42 o; steps 1-2 from `quotient_Ue`, `quotient_U` and `Q_two_unique`; step 3 at the
+  three triangles used; step 4 at one fixed pair (x over {E0,E1}, y over {E0,E2}). Only finitely
+  many quotient entries are involved.
+- With it, C's `noInvolution_iff_twin_split` gives hZ2 ⟺ (case 1 empty) ∧ (case 0 empty).
+  Case 2 then needs no CNF: no `cnfZ2T`, no Z2_c2_s* subcase, and none of B's 25 children.
+  The CNF obligations would be the 12 non-elementary subcases of cases 1 and 0:
+  c1 s ∈ {3, 4, 24, 25, 26, 44, 60}, c0 s ∈ {2, 6, 45, 46, 72}. None is refuted. Z2_c1_s3 was
+  stopped by SIGTERM after about 1 h, and the other 11 were never started. As the note says, it
+  does not exclude normalized case-2 configurations one by one. A non-twin residual in case 2
+  at y0 normalizes into case 1 or 0 at another vertex (`twin_of_no10`).
