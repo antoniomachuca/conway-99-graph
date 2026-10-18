@@ -61,10 +61,9 @@ CNF-level premises such as those of `noInvolution_of_cnf17`.
 
 ## Children
 
-Seven children put the partner of y2 on a distinguished orbit.  Since y2 is outside the
-four distinguished orbits, the lead's `pairAt_no_reuse` (Conway/Z2PartnerStructure.lean)
-should exclude them in the kernel.  This is not checked on this branch.  The table below
-lists all 32 children.
+Seven children put the partner of y2 on a distinguished orbit.  They are excluded in the
+kernel by `Conway/Z2Cases3Reuse.lean` (below); 25 children need a CNF refutation.  The
+table lists all 32 children.
 
 Variable numbering: `xvar(y, z) = 1 + min(y,z)*84 + max(y,z)` (Z2CNF.lean:34).  Every child
 has header `p cnf 963144 1897818` (parent + 2 clauses).
@@ -110,6 +109,31 @@ Z2_c2_s2 `316111ed7113f87641914589871655990fad96d579e2437b3b550b256c9ddac1`,
 Z2_c2_s6 `f606db57e27e9a4f068ede4f6f74affbc101462ceac2b95ed99760472a5eb858`,
 Z2_c2_s45 `7b26f1611f13e455e7716590ae540cf79bc44532565c26a538d7366f5adba45e`.
 
+## Kernel exclusion of reused partners (Conway/Z2Cases3Reuse.lean)
+
+Requires the lead's Conway/Z2PartnerStructure.lean at cfc2ed5 (`pairAt_no_reuse`,
+`elementaryCheck`, `subcase_excluded_of_reuse`, `remainingSubcases`,
+`noInvolution_of_subcase_exclusions`).  That file is not on this branch.  The module was
+checked against an untracked copy (sha256
+6a2c1045f610d86f8b46db65990b6e26dd966f6e954882cfb5b34686ef2a2d48, identical to
+feat-hz2-reductions at 96e6880), which was then deleted.  So on this branch alone the module
+does not build; it builds after integration into feat-hz2-reductions.  Nothing imports it.
+
+- `reuse3 L y2 r`: some pair p of L has y2 outside both orbits of p, and r on one of them.
+- `not_reuse3`: if all pairs of L hold and PairAt X y2 r, then `reuse3 L y2 r = false`.
+- `no_sub_of_cnf3r`, `no_c2_s{2,6,45}_of_cnf3r`: graph-level exclusions from the remaining
+  children `reps3s2r` = [4, 5, 6, 24, 26, 28, 45, 46, 60, 72], `reps3s6r` =
+  [2, 8, 24, 28, 30, 45, 46, 48, 72, 80], `reps3s45r` = [2, 6, 10, 73, 74] (`reps3r_vals`,
+  `decide +kernel`).
+- `remaining14` = `remainingSubcases` minus `hard3` (`hard3_remaining`,
+  `remaining14_length`): Z2_c2_s46, Z2_c2_s72, Z2_c1_s{3,4,24,25,26,44,60},
+  Z2_c0_s{2,6,45,46,72} (evaluated by `#eval`).
+- `noInvolution_of_cnf14_25`: hZ2 from the 14 second-level and 25 third-level CNF
+  refutations.  PROVED (choice-free) as an implication, axioms [propext, Quot.sound].
+
+All axiom sets: `proofs/z2_cases3/axioms_reuse_20261018.txt` (audit stem
+`feat-hz2-third-level_1792319602399869000`, rc 0); `lake build Conway.Z2Cases3Reuse` rc 0.
+
 ## Export and validation
 
 ```
@@ -145,4 +169,6 @@ parent + two units and check the sha256 before use.
   units fix one more partner orbit, and that need not make the CDCL search easier.
 - The choice of y2 maximizes the stabilizer and minimizes the class count.  It was not tuned
   for solver behaviour.
-- `noInvolution_of_cnf3` still takes the 20 other second-level CNFs as hypotheses.
+- `noInvolution_of_cnf3` (Z2Cases3) still takes the 20 other second-level CNFs as
+  hypotheses; `noInvolution_of_cnf14_25` (Z2Cases3Reuse) needs 14 + 25, but only after
+  integration with Z2PartnerStructure.
