@@ -38,8 +38,8 @@
   },
   "core_codebase_files": {
     "Conway/Z2Cubes12.lean": {
-      "size_bytes": 8027,
-      "sha256": "0735a7527533039c5e524b6a33a581deb30b099bd0a049352ffb5281afb602f8"
+      "size_bytes": 9055,
+      "sha256": "fa02c8fe68d8a8e5c9eaf58401b87706f0f24c8ddb41a37f8fba34497d58944a"
     },
     "Conway/TestZ2Cubes12.lean": {
       "size_bytes": 3405,
@@ -58,8 +58,8 @@
       "sha256": "dea1e8d8ddc46eef4b7c9df12253595294671e27a311d6714e9009626234075f"
     },
     "scripts/dispatch_z2_cubes_omarchy.py": {
-      "size_bytes": 18546,
-      "sha256": "bb6801b086f73489e93c9cfa70e8a16d7036142eda2c54fa329d9ce9f3b1943f"
+      "size_bytes": 19922,
+      "sha256": "b2bcf0e51871b793638503888bb52345581b125528248dd4ecf1602ea6ff90e3"
     },
     "proofs/z2_cubes12/triage/triage_manifest.json": {
       "size_bytes": 10420,
@@ -451,5 +451,16 @@
         }
       }
     }
-  ]
+  ],
+  "review_20261019": {
+    "note": "Manifest hashes of Conway/Z2Cubes12.lean and scripts/dispatch_z2_cubes_omarchy.py did not match the committed files of 6d20adf; recomputed after the review edits.",
+    "rehashed": [
+      "Conway/Z2Cubes12.lean",
+      "scripts/dispatch_z2_cubes_omarchy.py"
+    ],
+    "lean_check": "lake build Conway.Z2Cubes12, Conway.TestZ2Cubes12, Conway: success; 12 tree_*_wf [propext]; treeFor_wf, noInvolution_of_cubes12 and the 12 z2_*_of_cubes [propext, Quot.sound]",
+    "cube_check": "#eval of Cube.treeFor cubes for all 12 subcases equals the cube_lits of the 456 omarchy tasks (tasks_pos.json + tasks_leaf37.json): 0 mismatches",
+    "leaf37_omarchy": "remote/worker_status_leaf37.json: 12/12 s UNSATISFIABLE + drat-trim s VERIFIED on omarchy, DRAT sha256 equal to the Mac triage",
+    "positive_cubes": "PENDING; proof-free 600 s pass on omarchy: 300 of 444 ended s UNKNOWN as of 2026-10-19 23:47 CEST"
+  }
 }

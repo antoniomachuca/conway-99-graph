@@ -198,6 +198,21 @@ axioms [propext, Quot.sound]):
    are PROVED (choice-free) as implications, axioms [propext, Quot.sound].  The 12
    refutations are PENDING: Z2_c1_s{3,4,24,25,26,44,60} and Z2_c0_s{2,6,45,46,72}.  None
    has a certificate; the six certified level-2 CNFs are the six kernel-excluded ones.
+   Conway/Z2Cubes12.lean (2026-10-19, branch feat/hz2-cube-and-conquer): `Cube.treeFor c`
+   splits each of the 12 CNFs on the partner orbit of a third far vertex
+   y2 = head of `freeReps [cy0, n, y1, s]` (37 positive cubes + 1 all-negative cube, 456 in
+   all).  `treeFor_wf`, the 12 `z2_*_of_cubes` and `noInvolution_of_cubes12` (hZ2 from the
+   456 cube refutations) are PROVED (choice-free), axioms [propext, Quot.sound]; the 12
+   `tree_*_wf`: [propext].  Exporter `lake exe z2cubes12` (Z2Cubes12Txt.lean); the 456 cube
+   literal lists used on omarchy equal the Lean `treeFor` cubes (checked by `#eval`).
+   Cube 37 of each subcase (partner of y2 on a used orbit): PROVED at CNF scope, CaDiCaL
+   `s UNSATISFIABLE` with 0 conflicts, drat-trim `s VERIFIED` (core 361-580 clauses), on the
+   Mac and again on omarchy with byte-identical DRAT (proofs/z2_cubes12/).  The 444
+   positive cubes: PENDING.  Proof-free 600 s triage under ~/conway_kit/z2_cubes12 (pass 2,
+   started 2026-10-19 18:46): the first 300 all ended `s UNKNOWN`.  The same split on
+   c2_s2 (z2cube_20261018: one tree1 cube and five positive tree2 cubes, 3 h each) also
+   ended `s UNKNOWN`, so one or two partner-orbit splits have not made these CNFs easy
+   for CaDiCaL.
    Conway/Z2Cases3.lean, Conway/Z2Cases3Reuse.lean (2026-10-18): third-level normal form of
    c2_s2, c2_s6, c2_s45 (`level3`, 13 + 13 + 6 = 32 children, `subcases3_length`), seven
    reused-partner children excluded in the kernel (`subcases3r_length`: 25 remain),

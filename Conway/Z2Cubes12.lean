@@ -13,7 +13,11 @@
   - individual tree wf theorems: PROVED (choice-free), axioms [propext].
   - treeFor_wf: PROVED (choice-free), axioms [propext, Quot.sound].
   - noInvolution_of_cubes12: PROVED (choice-free) as an implication, axioms [propext, Quot.sound].
-  - The 456 cube CNF refutations remain PENDING (to be certified via CaDiCaL + drat-trim).
+  - individual subcase bridges z2_*_of_cubes: PROVED (choice-free) as implications,
+    axioms [propext, Quot.sound].
+  - Cube CNF refutations: the 12 all-negative leaves (cube 37) are PROVED at CNF scope
+    (CaDiCaL s UNSATISFIABLE, drat-trim s VERIFIED; proofs/z2_cubes12/).  The other 444
+    remain PENDING.
 -/
 import Conway.Z2TwinBridge
 import Conway.Z2Cube
@@ -79,6 +83,19 @@ theorem tree_c0_s6_wf  : tree_c0_s6.wf = true  := by decide +kernel
 theorem tree_c0_s45_wf : tree_c0_s45.wf = true := by decide +kernel
 theorem tree_c0_s46_wf : tree_c0_s46.wf = true := by decide +kernel
 theorem tree_c0_s72_wf : tree_c0_s72.wf = true := by decide +kernel
+
+#print axioms tree_c1_s3_wf
+#print axioms tree_c1_s4_wf
+#print axioms tree_c1_s24_wf
+#print axioms tree_c1_s25_wf
+#print axioms tree_c1_s26_wf
+#print axioms tree_c1_s44_wf
+#print axioms tree_c1_s60_wf
+#print axioms tree_c0_s2_wf
+#print axioms tree_c0_s6_wf
+#print axioms tree_c0_s45_wf
+#print axioms tree_c0_s46_wf
+#print axioms tree_c0_s72_wf
 
 /-- PROVED (choice-free): axioms [propext, Quot.sound]. All 12 decision trees are well-formed. -/
 theorem treeFor_wf (c : Fin 84 × Fin 84 × Fin 84) (hc : c ∈ remainingSubcases10) :
@@ -166,6 +183,19 @@ theorem z2_c0_s72_of_cubes
     (h : ∀ p ∈ tree_c0_s72.cubes, ¬ Satisfiable ((cnfZ2b c0_s72.1 c0_s72.2.1 c0_s72.2.2).2 ++ units p)) :
     ¬ Satisfiable (cnfZ2b c0_s72.1 c0_s72.2.1 c0_s72.2.2).2 :=
   unsat_of_cubes _ tree_c0_s72 tree_c0_s72_wf h
+
+#print axioms z2_c1_s3_of_cubes
+#print axioms z2_c1_s4_of_cubes
+#print axioms z2_c1_s24_of_cubes
+#print axioms z2_c1_s25_of_cubes
+#print axioms z2_c1_s26_of_cubes
+#print axioms z2_c1_s44_of_cubes
+#print axioms z2_c1_s60_of_cubes
+#print axioms z2_c0_s2_of_cubes
+#print axioms z2_c0_s6_of_cubes
+#print axioms z2_c0_s45_of_cubes
+#print axioms z2_c0_s46_of_cubes
+#print axioms z2_c0_s72_of_cubes
 
 end Cube
 end Z2Block

@@ -52,3 +52,7 @@ root = "Z3Fixed3CasesWCnf"
 [[lean_exe]]
 name = "z2cnf3"
 root = "Z2Cnf3"
+
+[[lean_exe]]
+name = "z2cubes12"
+root = "Z2Cubes12Txt"
