@@ -1,0 +1,20 @@
+{
+  "total": 1,
+  "completed": 1,
+  "remaining": 0,
+  "elapsed_s": 8.304341793060303,
+  "verified_unsat": 1,
+  "results": [
+    {
+      "tag": "Z2_c1_s3_cube_37",
+      "subcase": "Z2_c1_s3",
+      "cube_idx": 37,
+      "status": "UNSATISFIABLE",
+      "verified": true,
+      "solve_time_s": 4.474600553512573,
+      "core_clauses": 361,
+      "drat_sha256": "e57f126daf2d1e55557a0abfa5b88be9b01581e1d4ff72dbc8308382a954c4c5",
+      "core_sha256": "753a3e16a2e75534d1a80ecdb63afff33ccb12172b1bf03625e748c4cb3e6687"
+    }
+  ]
+}
