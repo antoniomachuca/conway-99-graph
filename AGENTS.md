@@ -284,6 +284,23 @@ axioms [propext, Quot.sound]):
    most one edge to {t1, t2}, by the equations (t, t, u) and (t1, t2, u); the
    masses give 2(12 - n) ≤ 15 + n), so `T6P.no_case_2_0`.  For n = 3 the bound
    is tight (18 ≤ 18); for n = 4, 5 it has slack.  The other 11 cases are PENDING.
+   Conway/Z3FpfT6Cover.lean (2026-10-19, docs/hT6_structure.md): `T6C.tt_cover`: for a
+   T-T pair, every orbit of Cov n = [n+1, 5] ∪ [18-n, 32] meets the pair exactly once
+   (row mass 10 + 10 on the 20 orbits of Cov n, each at most 1), for every n ≤ 5, without
+   `CountT6`.  `CnfT6C.cnfT6C n b` = `cnfT6S n b` + 20 six-literal at-least-one clauses
+   per T-T pair (`coverClauses_length`: (2,0), (3,1), (4,2), (5,3): +20; (4,0), (5,1): +40;
+   the other six cases (0,0), (1,1), (2,2), (3,3), (4,4), (5,5) are unchanged, sha256 equal
+   to T6S).  The exporter skips (2,0), already refuted at CNF scope, so it writes 11 files.
+   `cnfT6C_sound`, `no_sysT6_of_cnfC`, `conway_no_z3_fpf_t6_of_cnfC` PROVED (choice-free),
+   axioms [propext, Quot.sound] (`coverClauses_length`: [propext]); exporter
+   `lake exe z3t6ccnf`.  `Z3FpfT6CnfUnsat` takes the cnfT6C cases of a level as a fourth
+   alternative.  Refutations PENDING: proof-free 6 h triage of the five cover cases under
+   ~/conway_kit/t6c_triage_20261019 (started 2026-10-19 18:43; any verdict there is EXPLORED
+   until a DRAT rerun is `s VERIFIED`).
+   Conway/Z3FpfT6Links.lean (2026-10-19): `row_split_T`/`t_cov_mass` (mass 10 on Cov n for
+   every T-block orbit), `tn_link` (Σ_{Cov} B t j · B k j = 2 for a T-N pair), and
+   `tt_disjoint_link` (= 5 for two unpaired T-block orbits), PROVED (choice-free), axioms
+   [propext, Quot.sound].  No case has been excluded from them yet.
    The older Python-encoder campaign left no verifiable certificate.
 6. `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
    cnfS10) unsatisfiable; certified externally by CaDiCaL + drat-trim under
