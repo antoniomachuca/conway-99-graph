@@ -212,7 +212,19 @@ axioms [propext, Quot.sound]):
    started 2026-10-19 18:46): the first 300 all ended `s UNKNOWN`.  The same split on
    c2_s2 (z2cube_20261018: one tree1 cube and five positive tree2 cubes, 3 h each) also
    ended `s UNKNOWN`, so one or two partner-orbit splits have not made these CNFs easy
-   for CaDiCaL.
+   for CaDiCaL.  Final pass-2 state (worker_status_pos.json): 310 positive leaves timed out
+   at 600 s and 134 were unattempted when the worker pool was stopped (2026-10-20 00:00).
+   Conway/Z2CubesLevel3.lean (2026-10-20): `treeLevel3 c` = `tree2 (Uc c) y2 y3`, with
+   y3 = head of `freeReps (y2 :: Uc c)`; 1298 cubes per subcase, 15576 in all.
+   `treeLevel3_c*_wf`, `treeLevel3_wf`: PROVED (choice-free), axioms [propext].
+   `noInvolution_of_cubes_level3` (hZ2 from the 15576 cube refutations): PROVED
+   (choice-free) as an implication, axioms [propext, Quot.sound].  Exporter
+   `lake exe z2cubes3` (Z2Cubes3Txt.lean); scripts/export_z2_cubes_level3.py output is
+   byte-identical to it for all 12 subcases.  Cube 1297 of each subcase equals level-2
+   cube 37 (certified above).  The other 15564 cubes: PENDING, no solver run.  First batch
+   planned: the 432 cubes with cube_id = 36 j, j = 1..36 (partner of y2 fixed, every
+   candidate partner of y3 false).  `Z2_c0_s2` and `Z2_c1_s44` have identical cube files
+   but different base CNFs.
    Conway/Z2Cases3.lean, Conway/Z2Cases3Reuse.lean (2026-10-18): third-level normal form of
    c2_s2, c2_s6, c2_s45 (`level3`, 13 + 13 + 6 = 32 children, `subcases3_length`), seven
    reused-partner children excluded in the kernel (`subcases3r_length`: 25 remain),

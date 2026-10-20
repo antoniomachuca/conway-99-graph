@@ -30,6 +30,7 @@ import Conway.Z2TwinQuotient
 import Conway.Z2NoTwin
 import Conway.Z2Cube
 import Conway.Z2Cubes12
+import Conway.Z2CubesLevel3
 import Conway.Structural
 import Conway.Z7ExteriorFinite
 import Conway.Z7Row0Symmetry
