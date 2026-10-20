@@ -74,17 +74,21 @@
           proofs/z3_fixed3/ are INVALID.
   - hT6   (`Z3FpfT6CnfUnsat`): for every level n ≤ 5, `cnfT6 n`, the
           strengthened `cnfT6L n`, all σ-normalized cases `cnfT6S n b`, or all
-          T-T cover cases `cnfT6C n b` (b ≤ n, n - b even, (n, b) ≠ (2, 0)) are
+          T-T cover cases `cnfT6C n b`, or the N-row unit strengthening
+          `cnfT6N n b` (b ≤ n, n - b even, (n, b) ≠ (2, 0)) are
           unsatisfiable.  Lean side PROVED
           (choice-free): normal form and exhaustive split n ≤ 5 (Z3FpfT6),
           local structure around the triangle orbit 0 (Z3FpfT6Local),
           normal form of the shift-0 matching σ (Z3FpfT6Sigma), a T-T pair
           of σ forces n ≥ 3 (Z3FpfT6Pair) and covers every orbit of
-          [n+1, 5] ∪ [18-n, 32] exactly once (Z3FpfT6Cover), CNF
-          soundness (Z3FpfCNFT6, Z3FpfCNFT6L, Z3FpfCNFT6S, Z3FpfT6Cover).
-          Refutations PENDING: every cnfT6L, cnfT6S and cnfT6C run on omarchy
-          up to 2026-10-19 ended s UNKNOWN or is still running without DRAT.
-          An earlier Python-encoder campaign left no verifiable certificate.
+          [n+1, 5] ∪ [18-n, 32] exactly once (Z3FpfT6Cover). Every N-orbit
+          has the same mass 10 on that set (Z3FpfT6NRow); the identity is
+          compatible with the local count and excludes no σ-case. It does
+          force the negative units of `cnfT6N` (no shift-1 or shift-2 edge
+          between the T-block and the N-block, nor between two T-orbits).
+          CNF soundness (Z3FpfCNFT6, Z3FpfCNFT6L, Z3FpfCNFT6S, Z3FpfT6Cover,
+          Z3FpfT6NRow).
+          Refutations PENDING.
   - hT27  (`Z3FpfT27CnfUnsat`): exactly the six Lean-exported CNFs
           (cnfB 6/7/8/9/11, cnfS10) refuted by CaDiCaL + drat-trim
           (proofs/z3_fpf_t27/, all `s UNSATISFIABLE` / `s VERIFIED`).
@@ -105,6 +109,7 @@ import Conway.Z3FpfCNFT6
 import Conway.Z3FpfCNFT6L
 import Conway.Z3FpfCNFT6S
 import Conway.Z3FpfT6Cover
+import Conway.Z3FpfT6NRow
 import Conway.Z3Fixed3CNF
 import Conway.Z3Fixed3Mod3
 import Conway.Z3Fixed3CNFNF
@@ -316,7 +321,9 @@ theorem no_z3_fixed3_of_cnf_unsat (h : Z3Fixed3CnfUnsat) :
     (`lake exe z3t6lcnf`, local structure around the triangle orbit 0), or
     every σ-normalized case `cnfT6S n b` with b ≤ n, n - b even, other than
     (2, 0) (`lake exe z3t6scnf`; (2, 0) is excluded in Lean by
-    `T6P.no_case_2_0`) is unsatisfiable.  External; PENDING until
+    `T6P.no_case_2_0`), the T-T cover formulas `cnfT6C n b`
+    (`lake exe z3t6ccnf`), or the same formulas plus the N-row units
+    `cnfT6N n b` (`lake exe z3t6ncnf`) is unsatisfiable.  External; PENDING until
     certified. -/
 def Z3FpfT6CnfUnsat : Prop :=
   ∀ n, n ≤ 5 → ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 n).2 ∨
@@ -324,7 +331,9 @@ def Z3FpfT6CnfUnsat : Prop :=
     (∀ b, b ≤ n → (n - b) % 2 = 0 → ¬ (n = 2 ∧ b = 0) →
       ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6S.cnfT6S n b).2) ∨
     (∀ b, b ≤ n → (n - b) % 2 = 0 → ¬ (n = 2 ∧ b = 0) →
-      ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6C.cnfT6C n b).2)
+      ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6C.cnfT6C n b).2) ∨
+    (∀ b, b ≤ n → (n - b) % 2 = 0 → ¬ (n = 2 ∧ b = 0) →
+      ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6N.cnfT6N n b).2)
 
 /-- The t = 6 branch follows from the CNF refutations, level by level.
     Status: PROVED (choice-free) as an implication; soundness
@@ -337,8 +346,10 @@ theorem no_z3_fpf_t6_of_cnf_unsat (h : Z3FpfT6CnfUnsat) : NoZ3FpfT6 := by
     | Or.inr (Or.inl h2) => h2 (Z3FpfGroupRing.CnfT6L.cnfT6L_sound n G hG)
     | Or.inr (Or.inr (Or.inl h3)) =>
       Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS' n hn h3 ⟨G, hG⟩
-    | Or.inr (Or.inr (Or.inr h4)) =>
-      Z3FpfGroupRing.CnfT6C.no_sysT6_of_cnfC n hn h4 ⟨G, hG⟩)
+    | Or.inr (Or.inr (Or.inr (Or.inl h4))) =>
+      Z3FpfGroupRing.CnfT6C.no_sysT6_of_cnfC n hn h4 ⟨G, hG⟩
+    | Or.inr (Or.inr (Or.inr (Or.inr h5))) =>
+      Z3FpfGroupRing.CnfT6N.no_sysT6_of_cnfN n hn h5 ⟨G, hG⟩)
   exact hT
 
 /-- H_t27: exactly the six Lean-exported CNFs refuted by CaDiCaL + drat-trim

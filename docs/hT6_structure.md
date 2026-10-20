@@ -76,3 +76,18 @@ had a verdict. Any verdict of this run is EXPLORED; an UNSAT case needs a DRAT r
 drat-trim `s VERIFIED`. The six cases without a T-T pair are byte-identical to cnfT6S;
 (0,0), (1,1), (2,2), (3,3) ended `s UNKNOWN` after 48 h (t6s_lean_20261017); (4,4), (5,5)
 ended `s UNKNOWN` after 6 h (t6s_triage_20261018) and were stopped after 3 h of a 48 h run.
+
+## 5. N-row (PROVED, Lean; no case excluded)
+
+For every orbit `k` of the N-block, `T6N.n_cov_mass`: the row sum 14 leaves mass 10 on
+`Cov n`. The shift-1 and shift-2 out-neighbours of `k` lie in the N-block (`out1`, `out2`,
+`shift1_pred_N`), and `S_TN` / `S_TT` kill every nonzero shift between the T-block and the
+N-block and between two T-orbits. With `lemC`, twelve rows of mass 10 are twenty orbits of
+mass 6. The two counts agree. No case of `casesT6S` dies.
+
+`CnfT6N.cnfT6N n b` appends those negative units to `cnfT6C n b`. Added units, by
+`offUnits_length`: `(0,0)` none; `(1,1)` 22; `(2,0)` and `(2,2)` 42; `(3,1)` and `(3,3)` 60;
+`(4,0)`, `(4,2)`, `(4,4)` 76; `(5,1)`, `(5,3)`, `(5,5)` 90. Axioms of `n_cov_mass`,
+`cnfT6N_sound`, `no_sysT6_of_cnfN` and `conway_no_z3_fpf_t6_of_cnfN` are
+`[propext, Quot.sound]`; `offUnits_length` is `[propext]`. The refutations are PENDING.
+

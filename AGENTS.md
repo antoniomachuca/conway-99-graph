@@ -294,7 +294,11 @@ axioms [propext, Quot.sound]):
    `cnfT6C_sound`, `no_sysT6_of_cnfC`, `conway_no_z3_fpf_t6_of_cnfC` PROVED (choice-free),
    axioms [propext, Quot.sound] (`coverClauses_length`: [propext]); exporter
    `lake exe z3t6ccnf`.  `Z3FpfT6CnfUnsat` takes the cnfT6C cases of a level as a fourth
-   alternative.  Refutations PENDING: proof-free 6 h triage of the five cover cases under
+   alternative, and `cnfT6N` (Conway/Z3FpfT6NRow.lean, `lake exe z3t6ncnf`) as a fifth.
+   `n_cov_mass` is PROVED (choice-free): every N-orbit has mass 10 on Cov n, agreeing with
+   `lemC` by 12 · 10 = 20 · 6, so no σ-case is excluded. The new clauses are the negative
+   units that vanishing forces. `(0, 0)` gains none. Refutations of `cnfT6N` are PENDING.
+   Refutations PENDING: proof-free 6 h triage of the five cover cases under
    ~/conway_kit/t6c_triage_20261019 (started 2026-10-19 18:43; any verdict there is EXPLORED
    until a DRAT rerun is `s VERIFIED`).
    Conway/Z3FpfT6Links.lean (2026-10-19): `row_split_T`/`t_cov_mass` (mass 10 on Cov n for
