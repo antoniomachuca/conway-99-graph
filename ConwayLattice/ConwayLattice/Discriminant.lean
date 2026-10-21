@@ -53,9 +53,9 @@ lemma cancel_zsmul {m n : Type*} {k : ℤ} (hk : k ≠ 0) {X : Matrix m n ℤ} (
   exact this.resolve_left hk
 
 /-- Columns of `N` in the kernel of `A` are fixed by `B * C`. -/
-lemma cols_in_kernel' {R : Type*} [CommRing R] {n a : ℕ} {ι : Type*} [Fintype ι]
-    (A : Matrix (Fin n) (Fin n) R) (N : Matrix (Fin n) ι R)
-    (B : Matrix (Fin n) (Fin a) R) (C : Matrix (Fin a) (Fin n) R)
+lemma cols_in_kernel' {R : Type*} [CommRing R] {n : Type*} [Fintype n] {a : ℕ} {ι : Type*}
+    [Fintype ι] (A : Matrix n n R) (N : Matrix n ι R)
+    (B : Matrix n (Fin a) R) (C : Matrix (Fin a) n R)
     (hker : ∀ v, A *ᵥ v = 0 → B *ᵥ (C *ᵥ v) = v) (hAN : A * N = 0) :
     B * (C * N) = N := by
   ext i j

@@ -12,8 +12,10 @@
 
 % WHY: source of the discriminant obstruction. The manuscript "Le graphe de Conway
 % srg(99,14,1,2) n'a pas d'automorphisme d'ordre 3" in this record gives the argument
-% formalized in ConwayLattice/Discriminant.lean (`no_QMData`) and used by
-% `Matrix99.conway_no_z3_fpf`. Cite it for the mathematics. The Lean proof in this
+% formalized in ConwayLattice/Discriminant.lean (`no_QMData`, used by
+% `Matrix99.conway_no_z3_fpf`) and, in its section on three fixed points, the weighted
+% variant formalized in ConwayLattice/Fixed3Disc.lean (`Fx3.no_Fx3Data`, used by
+% `Matrix99.conway_no_z3_fixed3`). Cite it for the mathematics. The Lean proof in this
 % repository is independent: the record's archive contains no Lean files for it.
 % CAUTION: preprint, "awaiting independent review" according to the record.
 @misc{Djematene2026,
@@ -27,7 +29,7 @@
   note         = {Contains the manuscript ``Le graphe de Conway srg(99,14,1,2) n'a pas
                   d'automorphisme d'ordre 3''. Not refereed. License CC BY 4.0},
   annote       = {Source of the discriminant obstruction formalized in ConwayLattice/
-                  (no fixed-point-free automorphism of order 3).}
+                  (no automorphism of order 3, with or without fixed points).}
 }
 
 % ---------------------------------------------------------------------------
@@ -51,9 +53,10 @@
   annote  = {Orbit matrices; prime orders of automorphisms of a Conway 99-graph reduced to 2 and 3.}
 }
 
-% WHY: the thesis behind the paper above. Cited in the in-repository review for the
-% fixed points of an automorphism of order 3 (Theorem 4.14); in Lean that fact is
-% proved independently (`Order3Fixed.conway_order3_fixed`).
+% WHY: the thesis behind the paper above. Its Theorem 4.14 (computer search) states that an
+% automorphism of order 3 has no fixed points; ConwayLattice/Fixed3Bridge.lean
+% (`conway_no_z3_fixed3`) now proves the three-fixed-point case without a computer search,
+% and `Order3Fixed.conway_order3_fixed` bounds the number of fixed points.
 % CAUTION: only the title, institution, year and advisor were confirmed (Mathematics
 % Genealogy Project); the text and theorem numbering were not checked.
 @phdthesis{Behbahani2009,

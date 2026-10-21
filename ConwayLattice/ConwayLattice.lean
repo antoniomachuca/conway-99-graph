@@ -5,4 +5,6 @@ import ConwayLattice.SatKernel
 import ConwayLattice.Gram
 import ConwayLattice.Discriminant
 import ConwayLattice.Bridge
+import ConwayLattice.Fixed3Disc
+import ConwayLattice.Fixed3Bridge
 import ConwayLattice.GrandClassificationDisc
