@@ -198,6 +198,8 @@ python3 -m pytest tests/test_grand_classification_axioms.py -q
 
 ## 8. References
 
+BibTeX: [`docs/references.bib`](docs/references.bib). Each entry carries a comment that says why it is cited and which part of the repository depends on it.
+
 1. D. Djematene. *Strongly regular graphs: the automorphism group of a Conway 99-graph, new graphs with parameters (243,22,1,2), and a 2-adic feasibility condition.* Preprint, Zenodo, v1.0, 11 October 2026. doi:10.5281/zenodo.23305123. Contains the manuscript *Le graphe de Conway srg(99,14,1,2) n'a pas d'automorphisme d'ordre 3*. Not refereed.
 2. M. Behbahani, C. Lam. *Strongly regular graphs with non-trivial automorphisms.* Discrete Mathematics 311(2–3) (2011), 132–144. doi:10.1016/j.disc.2010.10.005.
 3. A. A. Makhnev, I. M. Minakova. *On automorphisms of strongly regular graphs with parameters λ = 1, μ = 2.* Discrete Mathematics and Applications 14(2) (2004), 201–210. doi:10.1515/156939204872374.
