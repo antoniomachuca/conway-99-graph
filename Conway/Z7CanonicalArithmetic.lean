@@ -341,7 +341,7 @@ theorem Z7RootedMatrix.canonicalPermutation_left (M : Z7RootedMatrix) (i : Fin 1
       simpa [z7OuterLeftCount, h6, h9] using (M.mem_outerType 1 _).mp hm |>.2
 
 theorem Z7RootedMatrix.canonicalPermutation_bijective (M : Z7RootedMatrix) :
-    Function.Bijective M.canonicalPermutation :=
+    Function.CBijective M.canonicalPermutation :=
   ⟨M.canonicalPermutation_injective, M.canonicalPermutation_surjective⟩
 
 theorem Z7RootedMatrix.canonicalPermutation_eq_iff (M : Z7RootedMatrix) (i j : Fin 15) :

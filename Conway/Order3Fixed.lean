@@ -563,7 +563,7 @@ end graph
 /-- Order 3: either no fixed point or exactly three fixed points.
     Status: PROVED (see `#print axioms` below). -/
 theorem conway_order3_fixed {A : Matrix99 Nat} (hA : ConwayAdj A) (h : Fin 99 → Fin 99)
-    (_hbij : Function.Bijective h) (hiso : ∀ i j, A (h i) (h j) = A i j)
+    (_hbij : Function.CBijective h) (hiso : ∀ i j, A (h i) (h j) = A i j)
     (h3 : h^[3] = id) (hnt : ∃ i, h i ≠ i) : (∀ i, h i ≠ i) ∨ HasExactlyThreeFixedPoints h := by
   cases hf : (List.finRange 99).find? (fun a => decide (h a = a)) with
   | none =>

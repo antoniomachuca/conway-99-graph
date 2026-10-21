@@ -47,7 +47,7 @@ namespace Matrix99
   - `s` preserves adjacency: A (s i) (s j) = A i j.
 -/
 def IsZ7Automorphism (A : Matrix99 Nat) (s : Fin 99 → Fin 99) : Prop :=
-  Function.Bijective s ∧
+  Function.CBijective s ∧
   s^[7] = id ∧
   (∃ i, s i ≠ i) ∧
   (∀ i j, A (s i) (s j) = A i j)
@@ -67,7 +67,7 @@ theorem hasZ7Symmetry_iff :
     HasZ7Symmetry ↔
     (∃ (A : Matrix99 Nat), ConwayAdj A ∧
       ∃ (s : Fin 99 → Fin 99),
-        (Function.Bijective s) ∧
+        (Function.CBijective s) ∧
         (s^[7] = id) ∧
         (∃ i, s i ≠ i) ∧
         (∀ i j, A (s i) (s j) = A i j)) := by

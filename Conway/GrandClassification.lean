@@ -139,7 +139,7 @@ def autEdgeCount (A : Matrix99 Nat) (g : Fin 99 → Fin 99) : Nat :=
 /-- H_Z2: open in the reviewed literature. -/
 def NoInvolutionOneFixed : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
   ∃ t : Fin 99 → Fin 99,
-    Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+    Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
     (∀ i j, A (t i) (t j) = A i j)
 
 /-- hZ2 split into three cases (Conway/Z2Cases.lean): after a matching-preserving
@@ -304,7 +304,7 @@ def Z3Fixed3CnfUnsat : Prop :=
 theorem no_z3_fixed3_of_cnf_unsat (h : Z3Fixed3CnfUnsat) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
       ∃ (g : Fin 99 → Fin 99),
-        (Function.Bijective g) ∧
+        (Function.CBijective g) ∧
         (g^[3] = id) ∧
         (∃ (f1 f2 f3 : Fin 99), f1 ≠ f2 ∧ f2 ≠ f3 ∧ f1 ≠ f3 ∧
           g f1 = f1 ∧ g f2 = f2 ∧ g f3 = f3 ∧
@@ -390,13 +390,13 @@ theorem conway_no_z3_fpf_of_hypotheses
 -/
 theorem conway_no_z7_deduction (A : Matrix99 Nat) (hA : ConwayAdj A)
     (g : Fin 99 → Fin 99)
-    (hbij : Function.Bijective g)
+    (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j)
     (hord : g^[7] = id)
     (hnt : ∃ i, g i ≠ i) : False := by
   have hex : ∃ (A' : Matrix99 Nat), ConwayAdj A' ∧
     ∃ (s : Fin 99 → Fin 99),
-      (Function.Bijective s) ∧
+      (Function.CBijective s) ∧
       (s^[7] = id) ∧
       (∃ i, s i ≠ i) ∧
       (∀ i j, A' (s i) (s j) = A' i j) :=
@@ -410,14 +410,14 @@ theorem conway_no_z7_deduction (A : Matrix99 Nat) (hA : ConwayAdj A)
 -/
 theorem conway_no_order_14_deduction (A : Matrix99 Nat) (hA : ConwayAdj A)
     (g : Fin 99 → Fin 99)
-    (hbij : Function.Bijective g)
+    (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j)
     (hord : g^[14] = id)
     (h2_nt : ∃ i, g^[2] i ≠ i)
     (h7_nt : ∃ i, g^[7] i ≠ i) : False := by
   have hex : ∃ (A' : Matrix99 Nat), ConwayAdj A' ∧
     ∃ (s : Fin 99 → Fin 99),
-      (Function.Bijective s) ∧
+      (Function.CBijective s) ∧
       (s^[14] = id) ∧
       (∃ i, s^[2] i ≠ i) ∧
       (∃ i, s^[7] i ≠ i) ∧
@@ -504,7 +504,7 @@ theorem conway_aut_trivial_of_hypotheses
     (hF3 : Z3Fixed3CnfUnsat)
     (hT6 : Z3FpfT6CnfUnsat) (hT27 : Z3FpfT27CnfUnsat)
     (A : Matrix99 Nat) (hA : ConwayAdj A) (g : Fin 99 → Fin 99)
-    (hbij : Function.Bijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
+    (hbij : Function.CBijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
     g = id := by
   have h_cauchy := conway_cauchy_prime_reduction A hA (conway_literature_bounds hA hP11)
   have h_fpf := conway_no_z3_fpf_of_hypotheses hT6 hT27

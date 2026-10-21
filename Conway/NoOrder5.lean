@@ -139,7 +139,7 @@ theorem common_ge3 {a b w1 w2 w3 : Fin 99} (h12 : w1 ≠ w2) (h13 : w1 ≠ w3) (
   exact hs
 
 /-- Step 1: a non-fixed vertex is adjacent to at most one fixed vertex. -/
-theorem nonfixed_one_fixed_nbr (hA : ConwayAdj A) (hbij : Function.Bijective g)
+theorem nonfixed_one_fixed_nbr (hA : ConwayAdj A) (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j) (h5 : g^[5] = id)
     {x : Fin 99} (hx : g x ≠ x) {a b : Fin 99} (ha : g a = a) (hb : g b = b) (hab : a ≠ b)
     (hxa : A a x = 1) (hxb : A x b = 1) : False := by
@@ -184,7 +184,7 @@ theorem nbrs_fixed_of_14 (hA : ConwayAdj A) {a : Fin 99} (h14 : fixedNbrs A g a 
     omega
 
 /-- Step 2: a fixed vertex with 14 fixed neighbours forces g = id. -/
-theorem nbrs14_identity (hA : ConwayAdj A) (hbij : Function.Bijective g)
+theorem nbrs14_identity (hA : ConwayAdj A) (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j) (h5 : g^[5] = id)
     {a : Fin 99} (ha : g a = a) (h14 : fixedNbrs A g a = 14) : ∀ y, g y = y := by
   have hnb := nbrs_fixed_of_14 hA h14
@@ -216,7 +216,7 @@ theorem nbrs14_identity (hA : ConwayAdj A) (hbij : Function.Bijective g)
     exact nonfixed_one_fixed_nbr hA hbij hiso h5 hgy f1 f2 hne q1.2 hyw2
 
 /-- Every fixed vertex has exactly 4 fixed neighbours (g nontrivial). -/
-theorem fixedNbrs_four (hA : ConwayAdj A) (hbij : Function.Bijective g)
+theorem fixedNbrs_four (hA : ConwayAdj A) (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j) (h5 : g^[5] = id) (hnt : ∃ i, g i ≠ i)
     {a : Fin 99} (ha : g a = a) : fixedNbrs A g a = 4 := by
   obtain ⟨K, hK⟩ := fixed_nbr_count_eq hA hiso isPrime_five h5 ha
@@ -244,7 +244,7 @@ theorem no_aut_edge (hA : ConwayAdj A) (hiso : ∀ i j, A (g i) (g j) = A i j)
 
 /-- No automorphism of order 5. -/
 theorem conway_no_order5 {A : Matrix99 Nat} (hA : ConwayAdj A) (h : Fin 99 → Fin 99)
-    (hbij : Function.Bijective h) (hiso : ∀ i j, A (h i) (h j) = A i j)
+    (hbij : Function.CBijective h) (hiso : ∀ i j, A (h i) (h j) = A i j)
     (h5 : h^[5] = id) (hnt : ∃ i, h i ≠ i) : False := by
   -- α₀ ≡ 4 (mod 5), so a fixed vertex exists
   obtain ⟨K, hK⟩ := fixed_count_eq (g := h) isPrime_five h5

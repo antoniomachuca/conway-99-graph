@@ -1154,7 +1154,7 @@ theorem relSigma_surj (hA : ConwayAdj A) (v : Fin 99) :
       Option.getD_some]
   exact hv
 
-theorem relSigma_bij (hA : ConwayAdj A) : Function.Bijective (relSigma A) :=
+theorem relSigma_bij (hA : ConwayAdj A) : Function.CBijective (relSigma A) :=
   ⟨relSigma_inj A hA, fun v => relSigma_surj A hA v⟩
 
 theorem bij_map_perm {σ : Fin 99 → Fin 99} (hinj : Function.Injective σ)
@@ -1179,7 +1179,7 @@ theorem relSigma_map_perm (hA : ConwayAdj A) :
 
 set_option maxRecDepth 10000
 /-- Reindexing a row-product through a bijection `σ`. -/
-theorem bij_mul {σ : Fin 99 → Fin 99} (hbij : Function.Bijective σ)
+theorem bij_mul {σ : Fin 99 → Fin 99} (hbij : Function.CBijective σ)
     (hA : ConwayAdj A) (i j : Fin 99) :
     (List.finRange 99).foldl
       (fun acc k => acc + A (σ i) (σ k) * A (σ k) (σ j)) 0
@@ -1283,7 +1283,7 @@ theorem relMat_eq_block (hA : ConwayAdj A) :
       rfl
 
 /-- Any relabelling by a bijection preserves `ConwayAdj`. -/
-theorem conwayAdj_relabel {σ : Fin 99 → Fin 99} (hbij : Function.Bijective σ)
+theorem conwayAdj_relabel {σ : Fin 99 → Fin 99} (hbij : Function.CBijective σ)
     (hA : ConwayAdj A) :
     ConwayAdj (fun i j => A (σ i) (σ j)) := by
   have hA' := hA
@@ -1308,7 +1308,7 @@ theorem conwayAdj_relabel {σ : Fin 99 → Fin 99} (hbij : Function.Bijective σ
 /-- The three target theorems. -/
 theorem conway_relabel_block (A : Matrix99 Nat) (hA : ConwayAdj A) :
     ∃ (σ : Fin 99 → Fin 99) (X : Matrix 84 84),
-      Function.Bijective σ ∧ ∀ i j, A (σ i) (σ j) = block_A X i j := by
+      Function.CBijective σ ∧ ∀ i j, A (σ i) (σ j) = block_A X i j := by
   exact ⟨relSigma A, relX A, relSigma_bij A hA,
     fun i j => congrFun (congrFun (relMat_eq_block A hA) i) j⟩
 

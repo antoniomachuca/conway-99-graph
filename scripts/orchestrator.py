@@ -224,7 +224,7 @@ namespace Matrix99
 theorem conway_no_z3_fixed3_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (g : Fin 99 → Fin 99),
-      (Function.Bijective g) ∧
+      (Function.CBijective g) ∧
       (g^[3] = id) ∧
       (∃ (f1 f2 f3 : Fin 99), f1 ≠ f2 ∧ f2 ≠ f3 ∧ f1 ≠ f3 ∧
         g f1 = f1 ∧ g f2 = f2 ∧ g f3 = f3 ∧
@@ -280,7 +280,7 @@ namespace Matrix99
 theorem conway_no_z3_fpf_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (g : Fin 99 → Fin 99),
-      (Function.Bijective g) ∧
+      (Function.CBijective g) ∧
       (g^[3] = id) ∧
       (∀ i, g i ≠ i) ∧
       (∀ i j, A (g i) (g j) = A i j) := by
@@ -334,7 +334,7 @@ def fixedPoints (t : Fin 99 → Fin 99) : List (Fin 99) :=
 theorem conway_z2_involution_fixed_points_odd :
   ∀ (A : Matrix99 Nat), ConwayAdj A →
     ∀ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧ (t^[2] = id) ∧ (∃ i, t i ≠ i) ∧
+      (Function.CBijective t) ∧ (t^[2] = id) ∧ (∃ i, t i ≠ i) ∧
       (∀ i j, A (t i) (t j) = A i j) →
       (fixedPoints t).length % 2 = 1 ∧ (fixedPoints t).length ≤ 15 := by
   sorry
@@ -346,7 +346,7 @@ theorem conway_z2_involution_fixed_points_odd :
 theorem conway_no_order_14_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (g : Fin 99 → Fin 99),
-      (Function.Bijective g) ∧
+      (Function.CBijective g) ∧
       (g^[14] = id) ∧
       (∃ i, g^[2] i ≠ i) ∧
       (∃ i, g^[7] i ≠ i) ∧
@@ -391,7 +391,7 @@ namespace Matrix99
 -/
 theorem conway_automorphism_group_restricted :
   ∀ (A : Matrix99 Nat), ConwayAdj A →
-    (∀ (g : Fin 99 → Fin 99), (Function.Bijective g) ∧ (∀ i j, A (g i) (g j) = A i j) →
+    (∀ (g : Fin 99 → Fin 99), (Function.CBijective g) ∧ (∀ i j, A (g i) (g j) = A i j) →
       -- The order of g cannot be 7
       (g^[7] = id ∧ (∃ i, g i ≠ i) → False) ∧
       -- The order of g cannot be 3

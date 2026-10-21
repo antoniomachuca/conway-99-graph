@@ -198,7 +198,7 @@ theorem noInvolution_of_subcase_exclusions
     (h : ∀ c ∈ subcases,
       ¬ ∃ X : Matrix 84 84, FlipConway X ∧ PartnerAt X c.1 ∧ PairAt X c.2.1 c.2.2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) := by
   apply noInvolution_iff_three_cases.mpr
   refine ⟨fun ⟨X, hC, hp⟩ => ?_, fun ⟨X, hC, hp⟩ => ?_, fun ⟨X, hC, hp⟩ => ?_⟩
@@ -223,7 +223,7 @@ unsatisfiability is still PENDING and is an explicit hypothesis here. -/
 theorem noInvolution_of_cnf17
     (h : ∀ c ∈ remainingSubcases, ¬ ConwayCNF.Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) :=
   noInvolution_of_subcase_exclusions (subcase_excluded_of_remaining_cnf h)
 

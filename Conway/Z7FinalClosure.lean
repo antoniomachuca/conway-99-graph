@@ -16,7 +16,7 @@ theorem no_conway_z7_symmetry : ¬ HasZ7Symmetry := by
 theorem conway_no_z7_automorphism_kernel :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
       ∃ (s : Fin 99 → Fin 99),
-        (Function.Bijective s) ∧
+        (Function.CBijective s) ∧
         (s^[7] = id) ∧
         (∃ i, s i ≠ i) ∧
         (∀ i j, A (s i) (s j) = A i j) :=

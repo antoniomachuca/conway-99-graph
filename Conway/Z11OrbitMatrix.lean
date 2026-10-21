@@ -267,7 +267,7 @@ structure Z11OrbitMatrix where
 
 /-- A fixed-point-free automorphism of order 11 induces a `Z11OrbitMatrix`. -/
 theorem order11_fpf_induces_orbit_matrix {A : Matrix99 Nat} (hA : ConwayAdj A)
-    (g : Fin 99 → Fin 99) (_hbij : Function.Bijective g)
+    (g : Fin 99 → Fin 99) (_hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j) (h11 : g^[11] = id) (hfpf : ∀ x, g x ≠ x) :
     Nonempty Z11OrbitMatrix := by
   let r := z11FpfOrbitIndexing A g h11 hiso hfpf

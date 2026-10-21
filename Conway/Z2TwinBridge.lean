@@ -80,7 +80,7 @@ theorem noInvolution_of_cnf13
       ¬ ConwayCNF.Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2)
     (hT : ¬ ConwayCNF.Satisfiable cnfZ2T.2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) := by
   have h10 := cases10_empty_of_remaining_cnf h2
   exact noInvolution_iff_twin_split.mpr
@@ -95,7 +95,7 @@ theorem noInvolution_of_cnf12
     (h2 : ∀ c ∈ remainingSubcases10,
       ¬ ConwayCNF.Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) :=
   Z2NoTwin.noInvolution_iff_case10.mpr (cases10_empty_of_remaining_cnf h2)
 

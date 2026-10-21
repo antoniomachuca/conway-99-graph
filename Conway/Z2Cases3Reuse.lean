@@ -132,7 +132,7 @@ theorem noInvolution_of_cnf14_25
     (h3 : ∀ d ∈ subcases3r,
       ¬ Satisfiable (cnfZ2c d.1 d.2.1 d.2.2.1 d.2.2.2.1 d.2.2.2.2).2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) := by
   have k2 := no_c2_s2_of_cnf3r fun r hr => h3 (cn2, y1c2, sv2, y2s2, r) (by
     unfold subcases3r

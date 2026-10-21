@@ -48,7 +48,7 @@ theorem z7_orbit_matrix_nonexistence : ¬ HasZ7OrbitMatrix :=
 theorem conway_no_z7_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (s : Fin 99 → Fin 99),
-      (Function.Bijective s) ∧
+      (Function.CBijective s) ∧
       (s^[7] = id) ∧
       (∃ i, s i ≠ i) ∧
       (∀ i j, A (s i) (s j) = A i j) :=

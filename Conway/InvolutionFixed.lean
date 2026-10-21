@@ -1226,7 +1226,7 @@ theorem one_fixed_of_alpha0 (h1 : alpha0 t = 1) : HasExactlyOneFixedPoint t := b
     omega
 
 /-- A nontrivial involutory automorphism has exactly one fixed vertex: α₀ = 1. -/
-theorem alpha0_eq_one (hA : ConwayAdj A) (hbij : Function.Bijective t)
+theorem alpha0_eq_one (hA : ConwayAdj A) (hbij : Function.CBijective t)
     (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^[2] = id) (hnt : ∃ i, t i ≠ i) :
     alpha0 t = 1 := by
   obtain ⟨K, hK⟩ := fixed_count_eq (g := t) isPrime_two h2
@@ -1315,7 +1315,7 @@ end assemble
 /-- **Involution clause of hLit** (Makhnev–Minakova 2004, Thm 1(1)): a nontrivial involutory
 automorphism of a Conway 99-graph has exactly one fixed vertex. -/
 theorem conway_involution_fixed {A : Matrix99 Nat} (hA : ConwayAdj A) (t : Fin 99 → Fin 99)
-    (hbij : Function.Bijective t) (hiso : ∀ i j, A (t i) (t j) = A i j)
+    (hbij : Function.CBijective t) (hiso : ∀ i j, A (t i) (t j) = A i j)
     (h2 : t^[2] = id) (hnt : ∃ i, t i ≠ i) : HasExactlyOneFixedPoint t :=
   one_fixed_of_alpha0 (alpha0_eq_one hA hbij hiso h2 hnt)
 

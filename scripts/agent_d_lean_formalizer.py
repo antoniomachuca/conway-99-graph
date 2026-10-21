@@ -34,7 +34,7 @@ namespace Matrix99
 theorem conway_no_z7_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (s : Fin 99 → Fin 99),
-      (Function.Bijective s) ∧
+      (Function.CBijective s) ∧
       (s^[7] = id) ∧
       (∃ i, s i ≠ i) ∧ -- non-trivial
       (∀ i j, A (s i) (s j) = A i j) := by

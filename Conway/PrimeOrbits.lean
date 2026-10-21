@@ -665,7 +665,7 @@ theorem prime_ge11_eq_11 (hA : ConwayAdj A) (hiso : ∀ i j, A (g i) (g j) = A i
   rcases hc with h | h | h | h | h | h | h | h | h | h <;> subst h <;> omega
 
 /-- A nontrivial automorphism of prime order has p ∈ {2, 3, 5, 7, 11}. -/
-theorem prime_order_cases (hA : ConwayAdj A) (_hbij : Function.Bijective g)
+theorem prime_order_cases (hA : ConwayAdj A) (_hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j)
     (hpr : IsPrimeNat p) (hp : g^[p] = id) (hnt : ∃ i, g i ≠ i) :
     p = 2 ∨ p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 := by
