@@ -66,6 +66,7 @@ far vertices (AND variables a(y, k, flip84 y)); bridges `z2_c2_s2_of_cubes1/2` P
 - Z7 closure: `Conway/Z7FinalClosure.lean` proves `conway_no_z7_automorphism_kernel` from the 33 root exclusions. `Z7Main.conway_no_z7_automorphism` is now the kernel theorem derived from it. Audit with `lake build Conway.Z7FinalClosure` and `#print axioms Matrix99.conway_no_z7_automorphism_kernel`.
 - Kernel memory: measure physical footprint (`proc_pid_rusage` `ri_phys_footprint`, as in `scratch/lead_bounded_long_20261011.py`), not `ps` RSS; RSS hid 20 GB of compressed and swapped memory. Kernel caches are per declaration, so split large `decide +kernel` checks into many theorems: `z7UnaryRows_cached_i` (depth-4 generator split), the chunked per-root Search template (`scripts/z7_search_template.py`), and the five `cauchyCheck_ok_a` lemmas. Avoid `DecidableEq`/`BEq` instances on large `List (List Nat)`; use explicit Bool comparators with soundness lemmas. Long `rw` chains over goals containing large literals grow quadratically; assemble in groups of at most 16.
 - Build heavy modules one target per `lake build`; multi-target builds run several Lean processes in parallel and exceed the memory cap.
+- Mathlib coexists with `Conway.*` only since 2026-10-21: `Conway/Matrix.lean` used to declare `Function.Bijective` and a root `f^[n]` notation, both of which clash with Mathlib. They are now `Function.CBijective` and the notation named `conwayIterNotation`. Mathlib-based modules live in the `ConwayLattice/` subproject (it requires `conway` at `..`). Inside a file that imports both, `f^[n]` is ambiguous with Mathlib's `Nat.iterate` notation; avoid writing it there.
 - `scripts/run_lean_root_closer.py` exits immediately while `scratch/closer.pause` exists. Another agent on this machine has restarted the closer before.
 
 ---
@@ -116,6 +117,15 @@ on `Classical.choice`; the module uses its own choice-free replacements.
 adjacency matrix is the identity — conditional on five explicitly named
 hypotheses hZ2, hP11, hF3, hT6, hT27 (status: COMPILED, conditional reduction;
 axioms [propext, Quot.sound]):
+
+(2026-10-21) The fixed-point-free order-3 branch no longer needs hT6 or hT27.
+`Matrix99.conway_no_z3_fpf` (ConwayLattice/Bridge.lean, Mathlib subproject) is PROVED
+(classical), axioms [propext, Classical.choice, Quot.sound]. It formalizes the discriminant
+obstruction (Djematene, Zenodo 10.5281/zenodo.23305123, not refereed): ConwayLattice/Discriminant.lean
+`no_QMData`, via ℤ[ω] (ConwayLattice/Eisenstein.lean) and saturated kernel bases over a PID
+(ConwayLattice/SatKernel.lean). `conway_aut_trivial_of_hypotheses_disc` and `noZ3FpfT6_holds`
+(ConwayLattice/GrandClassificationDisc.lean) state the classification with hZ2, hP11, hF3 only.
+Plan and verification commands: docs/hT6_discriminant_route.md. Items 5 and 6 below are history.
 
 1. (removed 2026-10-16) `hLit`.  Every clause of `ConwayLiteratureBounds` is
    now the theorem `conway_literature_bounds` (given hP11), PROVED
@@ -251,7 +261,7 @@ axioms [propext, Quot.sound]):
    introduced `Classical.choice`; nested `if` on atomic tests avoids it.
    `rw [...] at h` on a `tsum` over 323433 tuples tried to unfold it
    (> 10 min); use typed `have` + `generalize` before `omega`.
-5. `hT6 : Z3FpfT6CnfUnsat` — for every level n ≤ 5, the Lean-exported t = 6 CNF
+5. (superseded 2026-10-21 by `conway_no_z3_fpf`; history) `hT6 : Z3FpfT6CnfUnsat` — for every level n ≤ 5, the Lean-exported t = 6 CNF
    `cnfT6 n` (`lake exe z3t6cnf`) OR its strengthened version `cnfT6L n`
    (`lake exe z3t6lcnf`) OR every σ case `cnfT6S n b` (b ≤ n, n - b even,
    (n, b) ≠ (2, 0); `lake exe z3t6scnf` writes all 12 files) is unsatisfiable.
@@ -306,7 +316,7 @@ axioms [propext, Quot.sound]):
    `tt_disjoint_link` (= 5 for two unpaired T-block orbits), PROVED (choice-free), axioms
    [propext, Quot.sound].  No case has been excluded from them yet.
    The older Python-encoder campaign left no verifiable certificate.
-6. `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
+6. (superseded 2026-10-21 by `conway_no_z3_fpf`; history) `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
    cnfS10) unsatisfiable; certified externally by CaDiCaL + drat-trim under
    proofs/z3_fpf_t27/ (`s UNSATISFIABLE` + `s VERIFIED`).  PROVED at CNF
    scope only.
