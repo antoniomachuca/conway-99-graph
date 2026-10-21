@@ -979,7 +979,7 @@ theorem conway_no_z3_fixed3_of_cnf4
     (h4 : ¬ ConwayCNF.Satisfiable (Z3Fixed3OrbitMatrix.Cnf.cnfFixed3 4).2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
       ∃ (g : Fin 99 → Fin 99),
-        (Function.Bijective g) ∧
+        (Function.CBijective g) ∧
         (g^[3] = id) ∧
         (∃ (f1 f2 f3 : Fin 99), f1 ≠ f2 ∧ f2 ≠ f3 ∧ f1 ≠ f3 ∧
           g f1 = f1 ∧ g f2 = f2 ∧ g f3 = f3 ∧

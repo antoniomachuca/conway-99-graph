@@ -71,8 +71,8 @@ theorem iterate_surjective {α : Sort _} (g : α → α) (hsurj : Function.Surje
     change g (g^[k] x) = y
     rw [hx, hy']
 
-theorem iterate_bijective {α : Sort _} (g : α → α) (hbij : Function.Bijective g) (k : Nat) :
-    Function.Bijective (g^[k]) :=
+theorem iterate_bijective {α : Sort _} (g : α → α) (hbij : Function.CBijective g) (k : Nat) :
+    Function.CBijective (g^[k]) :=
   ⟨iterate_injective g hbij.1 k, iterate_surjective g hbij.2 k⟩
 
 theorem iterate_fixed_pow {α : Sort _} (f : α → α) (x : α) (hfix : f x = x) (k : Nat) :
@@ -464,11 +464,11 @@ theorem isPrimeNat_of_minimal_divisor (m p : Nat) (hp_ge_2 : 2 ≤ p) (hdvd : p 
     p = 7 is admitted because Z7FinalClosure refutes it in the kernel.  involution_fixed: Makhnev–Minakova 2004.
     order3_fixed: Behbahani–Lam Thm 4.14 (fixed-point-free), weakened to "0 or 3 fixed points". -/
 structure ConwayLiteratureBounds (A : Matrix99 Nat) : Prop where
-  prime_order : ∀ (h : Fin 99 → Fin 99) (p : Nat), IsPrimeNat p → Function.Bijective h →
+  prime_order : ∀ (h : Fin 99 → Fin 99) (p : Nat), IsPrimeNat p → Function.CBijective h →
     (∀ i j, A (h i) (h j) = A i j) → h^[p] = id → (∃ i, h i ≠ i) → p = 2 ∨ p = 3 ∨ p = 7
-  involution_fixed : ∀ (h : Fin 99 → Fin 99), Function.Bijective h → (∀ i j, A (h i) (h j) = A i j) →
+  involution_fixed : ∀ (h : Fin 99 → Fin 99), Function.CBijective h → (∀ i j, A (h i) (h j) = A i j) →
     h^[2] = id → (∃ i, h i ≠ i) → HasExactlyOneFixedPoint h
-  order3_fixed : ∀ (h : Fin 99 → Fin 99), Function.Bijective h → (∀ i j, A (h i) (h j) = A i j) →
+  order3_fixed : ∀ (h : Fin 99 → Fin 99), Function.CBijective h → (∀ i j, A (h i) (h j) = A i j) →
     h^[3] = id → (∃ i, h i ≠ i) → (∀ i, h i ≠ i) ∨ HasExactlyThreeFixedPoints h
 
 /--
@@ -477,10 +477,10 @@ structure ConwayLiteratureBounds (A : Matrix99 Nat) : Prop where
   of prime order p ∈ {2, 7} or order 3 (with 0 or 3 fixed points).
 -/
 def ConwayCauchyPrimeReduction (A : Matrix99 Nat) : Prop :=
-  ∀ (g : Fin 99 → Fin 99), Function.Bijective g → (∀ i j, A (g i) (g j) = A i j) →
+  ∀ (g : Fin 99 → Fin 99), Function.CBijective g → (∀ i j, A (g i) (g j) = A i j) →
     (∃ i, g i ≠ i) →
     ∃ (h : Fin 99 → Fin 99),
-      (Function.Bijective h) ∧ (∀ i j, A (h i) (h j) = A i j) ∧ (∃ i, h i ≠ i) ∧
+      (Function.CBijective h) ∧ (∀ i j, A (h i) (h j) = A i j) ∧ (∃ i, h i ≠ i) ∧
       ((h^[2] = id ∧ HasExactlyOneFixedPoint h) ∨
        (h^[7] = id) ∨
        (h^[3] = id ∧ ((∀ i, h i ≠ i) ∨ HasExactlyThreeFixedPoints h)))
@@ -558,7 +558,7 @@ theorem conway_cauchy_prime_reduction
     intro x
     change (g^[q])^[p] x = id x
     rw [iterate_mul_apply, hq_mul_p, hm_id]
-  have hh_bij : Function.Bijective h := iterate_bijective g hbij q
+  have hh_bij : Function.CBijective h := iterate_bijective g hbij q
   have hh_iso : ∀ i j, A (h i) (h j) = A i j := iterate_preserves_iso A g hiso q
   have hh_not_id : isIdentityOn99 h = false := hm_min q hq_pos hq_lt_m
   obtain ⟨i, h_hne⟩ := (not_isIdentityOn99_iff h).mp hh_not_id

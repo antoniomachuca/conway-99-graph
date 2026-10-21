@@ -272,7 +272,7 @@ theorem sigma99_far (π : Fin 14 → Fin 14) (ρ : Fin 84 → Fin 84) (y : Fin 8
   congr 1
 
 theorem sigma99_bij {π : Fin 14 → Fin 14} (hπ : isNbrAut π = true) :
-    Function.Bijective (sigma99 π (liftPerm84 π)) := by
+    Function.CBijective (sigma99 π (liftPerm84 π)) := by
   have hleft : ∀ i : Fin 99,
       sigma99 (inv14 π) (liftPerm84 (inv14 π)) (sigma99 π (liftPerm84 π) i) = i := by
     intro i

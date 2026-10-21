@@ -255,7 +255,7 @@ variable (π : Fin 14 → Fin 14) (hinj : ∀ a b, π a = π b → a = b)
   (hsurj : ∀ b, ∃ a, π a = b) (htw : ∀ a, π (tw14 a) = tw14 (π a))
 
 include hinj hsurj htw in
-theorem liftP_bij : Function.Bijective (liftP π) := by
+theorem liftP_bij : Function.CBijective (liftP π) := by
   constructor
   · intro i j e
     rcases fin99_cases i with hi | ⟨a, hi⟩ | ⟨y, hi⟩ <;>
@@ -522,7 +522,7 @@ theorem three_cases {X : Matrix 84 84} (hC : FlipConway X) :
     normalized partner configurations admits a flip-invariant Conway residual. -/
 theorem noInvolution_iff_three_cases :
     (¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j)) ↔
     ((¬ ∃ X, FlipConway X ∧ PartnerAt X cn2) ∧ (¬ ∃ X, FlipConway X ∧ PartnerAt X cn1) ∧
       (¬ ∃ X, FlipConway X ∧ PartnerAt X cn0)) := by

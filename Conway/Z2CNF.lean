@@ -374,7 +374,7 @@ theorem noInvolution_of_cnf
     (h2 : ¬ Satisfiable (Cnf.cnfZ2 cn2).2) (h1 : ¬ Satisfiable (Cnf.cnfZ2 cn1).2)
     (h0 : ¬ Satisfiable (Cnf.cnfZ2 cn0).2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) :=
   noInvolution_iff_three_cases.mpr
     ⟨fun ⟨X, hC, hP⟩ => h2 (Cnf.cnfZ2_sound cn2 X hC hP),

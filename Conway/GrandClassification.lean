@@ -73,16 +73,22 @@
           Refutations PENDING.  The older Python-encoder DRAT certificates under
           proofs/z3_fixed3/ are INVALID.
   - hT6   (`Z3FpfT6CnfUnsat`): for every level n ≤ 5, `cnfT6 n`, the
-          strengthened `cnfT6L n`, or all σ-normalized cases `cnfT6S n b`
-          (b ≤ n, n - b even, (n, b) ≠ (2, 0)) are unsatisfiable.  Lean side PROVED
+          strengthened `cnfT6L n`, all σ-normalized cases `cnfT6S n b`, or all
+          T-T cover cases `cnfT6C n b`, or the N-row unit strengthening
+          `cnfT6N n b` (b ≤ n, n - b even, (n, b) ≠ (2, 0)) are
+          unsatisfiable.  Lean side PROVED
           (choice-free): normal form and exhaustive split n ≤ 5 (Z3FpfT6),
           local structure around the triangle orbit 0 (Z3FpfT6Local),
           normal form of the shift-0 matching σ (Z3FpfT6Sigma), a T-T pair
-          of σ forces n ≥ 3 (Z3FpfT6Pair), CNF
-          soundness (Z3FpfCNFT6, Z3FpfCNFT6L, Z3FpfCNFT6S).  Refutations
-          PENDING (cnfT6L runs started 2026-10-17 on omarchy,
-          ~/conway_kit/t6l_lean_20261017).
-          An earlier Python-encoder campaign left no verifiable certificate.
+          of σ forces n ≥ 3 (Z3FpfT6Pair) and covers every orbit of
+          [n+1, 5] ∪ [18-n, 32] exactly once (Z3FpfT6Cover). Every N-orbit
+          has the same mass 10 on that set (Z3FpfT6NRow); the identity is
+          compatible with the local count and excludes no σ-case. It does
+          force the negative units of `cnfT6N` (no shift-1 or shift-2 edge
+          between the T-block and the N-block, nor between two T-orbits).
+          CNF soundness (Z3FpfCNFT6, Z3FpfCNFT6L, Z3FpfCNFT6S, Z3FpfT6Cover,
+          Z3FpfT6NRow).
+          Refutations PENDING.
   - hT27  (`Z3FpfT27CnfUnsat`): exactly the six Lean-exported CNFs
           (cnfB 6/7/8/9/11, cnfS10) refuted by CaDiCaL + drat-trim
           (proofs/z3_fpf_t27/, all `s UNSATISFIABLE` / `s VERIFIED`).
@@ -102,6 +108,8 @@ import Conway.Z3FpfTraceDichotomy
 import Conway.Z3FpfCNFT6
 import Conway.Z3FpfCNFT6L
 import Conway.Z3FpfCNFT6S
+import Conway.Z3FpfT6Cover
+import Conway.Z3FpfT6NRow
 import Conway.Z3Fixed3CNF
 import Conway.Z3Fixed3Mod3
 import Conway.Z3Fixed3CNFNF
@@ -131,7 +139,7 @@ def autEdgeCount (A : Matrix99 Nat) (g : Fin 99 → Fin 99) : Nat :=
 /-- H_Z2: open in the reviewed literature. -/
 def NoInvolutionOneFixed : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
   ∃ t : Fin 99 → Fin 99,
-    Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+    Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
     (∀ i j, A (t i) (t j) = A i j)
 
 /-- hZ2 split into three cases (Conway/Z2Cases.lean): after a matching-preserving
@@ -296,7 +304,7 @@ def Z3Fixed3CnfUnsat : Prop :=
 theorem no_z3_fixed3_of_cnf_unsat (h : Z3Fixed3CnfUnsat) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
       ∃ (g : Fin 99 → Fin 99),
-        (Function.Bijective g) ∧
+        (Function.CBijective g) ∧
         (g^[3] = id) ∧
         (∃ (f1 f2 f3 : Fin 99), f1 ≠ f2 ∧ f2 ≠ f3 ∧ f1 ≠ f3 ∧
           g f1 = f1 ∧ g f2 = f2 ∧ g f3 = f3 ∧
@@ -313,23 +321,35 @@ theorem no_z3_fixed3_of_cnf_unsat (h : Z3Fixed3CnfUnsat) :
     (`lake exe z3t6lcnf`, local structure around the triangle orbit 0), or
     every σ-normalized case `cnfT6S n b` with b ≤ n, n - b even, other than
     (2, 0) (`lake exe z3t6scnf`; (2, 0) is excluded in Lean by
-    `T6P.no_case_2_0`) is unsatisfiable.  External; PENDING until
+    `T6P.no_case_2_0`), the T-T cover formulas `cnfT6C n b`
+    (`lake exe z3t6ccnf`), or the same formulas plus the N-row units
+    `cnfT6N n b` (`lake exe z3t6ncnf`) is unsatisfiable.  External; PENDING until
     certified. -/
 def Z3FpfT6CnfUnsat : Prop :=
   ∀ n, n ≤ 5 → ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6.cnfT6 n).2 ∨
     ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6L.cnfT6L n).2 ∨
     (∀ b, b ≤ n → (n - b) % 2 = 0 → ¬ (n = 2 ∧ b = 0) →
-      ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6S.cnfT6S n b).2)
+      ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6S.cnfT6S n b).2) ∨
+    (∀ b, b ≤ n → (n - b) % 2 = 0 → ¬ (n = 2 ∧ b = 0) →
+      ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6C.cnfT6C n b).2) ∨
+    (∀ b, b ≤ n → (n - b) % 2 = 0 → ¬ (n = 2 ∧ b = 0) →
+      ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6N.cnfT6N n b).2)
 
 /-- The t = 6 branch follows from the CNF refutations, level by level.
     Status: PROVED (choice-free) as an implication; soundness
-    `CnfT6.cnfT6_sound`, `CnfT6L.cnfT6L_sound` and `CnfT6S.no_sysT6_of_cnfS'`. -/
+    `CnfT6.cnfT6_sound`, `CnfT6L.cnfT6L_sound`, `CnfT6S.no_sysT6_of_cnfS'` and
+    `CnfT6C.no_sysT6_of_cnfC`. -/
 theorem no_z3_fpf_t6_of_cnf_unsat (h : Z3FpfT6CnfUnsat) : NoZ3FpfT6 := by
   have hT := Z3FpfGroupRing.T6.conway_no_z3_fpf_t6 (fun n hn ⟨G, hG⟩ =>
     match h n hn with
     | Or.inl h1 => h1 (Z3FpfGroupRing.CnfT6.cnfT6_sound n G hG)
     | Or.inr (Or.inl h2) => h2 (Z3FpfGroupRing.CnfT6L.cnfT6L_sound n G hG)
-    | Or.inr (Or.inr h3) => Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS' n hn h3 ⟨G, hG⟩)
+    | Or.inr (Or.inr (Or.inl h3)) =>
+      Z3FpfGroupRing.CnfT6S.no_sysT6_of_cnfS' n hn h3 ⟨G, hG⟩
+    | Or.inr (Or.inr (Or.inr (Or.inl h4))) =>
+      Z3FpfGroupRing.CnfT6C.no_sysT6_of_cnfC n hn h4 ⟨G, hG⟩
+    | Or.inr (Or.inr (Or.inr (Or.inr h5))) =>
+      Z3FpfGroupRing.CnfT6N.no_sysT6_of_cnfN n hn h5 ⟨G, hG⟩)
   exact hT
 
 /-- H_t27: exactly the six Lean-exported CNFs refuted by CaDiCaL + drat-trim
@@ -370,13 +390,13 @@ theorem conway_no_z3_fpf_of_hypotheses
 -/
 theorem conway_no_z7_deduction (A : Matrix99 Nat) (hA : ConwayAdj A)
     (g : Fin 99 → Fin 99)
-    (hbij : Function.Bijective g)
+    (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j)
     (hord : g^[7] = id)
     (hnt : ∃ i, g i ≠ i) : False := by
   have hex : ∃ (A' : Matrix99 Nat), ConwayAdj A' ∧
     ∃ (s : Fin 99 → Fin 99),
-      (Function.Bijective s) ∧
+      (Function.CBijective s) ∧
       (s^[7] = id) ∧
       (∃ i, s i ≠ i) ∧
       (∀ i j, A' (s i) (s j) = A' i j) :=
@@ -390,14 +410,14 @@ theorem conway_no_z7_deduction (A : Matrix99 Nat) (hA : ConwayAdj A)
 -/
 theorem conway_no_order_14_deduction (A : Matrix99 Nat) (hA : ConwayAdj A)
     (g : Fin 99 → Fin 99)
-    (hbij : Function.Bijective g)
+    (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j)
     (hord : g^[14] = id)
     (h2_nt : ∃ i, g^[2] i ≠ i)
     (h7_nt : ∃ i, g^[7] i ≠ i) : False := by
   have hex : ∃ (A' : Matrix99 Nat), ConwayAdj A' ∧
     ∃ (s : Fin 99 → Fin 99),
-      (Function.Bijective s) ∧
+      (Function.CBijective s) ∧
       (s^[14] = id) ∧
       (∃ i, s^[2] i ≠ i) ∧
       (∃ i, s^[7] i ≠ i) ∧
@@ -484,7 +504,7 @@ theorem conway_aut_trivial_of_hypotheses
     (hF3 : Z3Fixed3CnfUnsat)
     (hT6 : Z3FpfT6CnfUnsat) (hT27 : Z3FpfT27CnfUnsat)
     (A : Matrix99 Nat) (hA : ConwayAdj A) (g : Fin 99 → Fin 99)
-    (hbij : Function.Bijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
+    (hbij : Function.CBijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
     g = id := by
   have h_cauchy := conway_cauchy_prime_reduction A hA (conway_literature_bounds hA hP11)
   have h_fpf := conway_no_z3_fpf_of_hypotheses hT6 hT27

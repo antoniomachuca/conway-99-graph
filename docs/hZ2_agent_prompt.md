@@ -24,7 +24,7 @@ five named hypotheses. hZ2 is:
 ```lean
 def NoInvolutionOneFixed : Prop := ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
   ∃ t : Fin 99 → Fin 99,
-    Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+    Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
     (∀ i j, A (t i) (t j) = A i j)
 ```
 

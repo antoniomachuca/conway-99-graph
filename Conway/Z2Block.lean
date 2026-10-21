@@ -278,13 +278,13 @@ theorem swapV_root (a : Fin 99) : swapV a rootV = a := by
   unfold swapV
   if h : rootV = a then rw [if_pos h, h] else rw [if_neg h, if_pos rfl]
 
-theorem swapV_bij (a : Fin 99) : Function.Bijective (swapV a) :=
+theorem swapV_bij (a : Fin 99) : Function.CBijective (swapV a) :=
   ⟨fun i j e => by rw [← swapV_invol a i, e, swapV_invol],
    fun y => ⟨swapV a y, swapV_invol a y⟩⟩
 
 /-- Every Conway matrix has a block labelling sending the root to any given vertex. -/
 theorem block_at (A : Matrix99 Nat) (hA : ConwayAdj A) (a : Fin 99) :
-    ∃ (σ : Fin 99 → Fin 99) (X : Matrix 84 84), Function.Bijective σ ∧ σ rootV = a ∧
+    ∃ (σ : Fin 99 → Fin 99) (X : Matrix 84 84), Function.CBijective σ ∧ σ rootV = a ∧
       ∀ i j, A (σ i) (σ j) = block_A X i j := by
   let A1 : Matrix99 Nat := fun i j => A (swapV a i) (swapV a j)
   have hA1 : ConwayAdj A1 := conwayAdj_relabel A (swapV_bij a) hA
@@ -301,9 +301,9 @@ theorem block_at (A : Matrix99 Nat) (hA : ConwayAdj A) (a : Fin 99) :
 /-- Every Conway matrix with a nontrivial involution is a relabelling of a block matrix
     whose residual is `flip84`-invariant, with the involution acting as `tau0`. -/
 theorem involution_block (A : Matrix99 Nat) (hA : ConwayAdj A) (t : Fin 99 → Fin 99)
-    (hbij : Function.Bijective t) (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^[2] = id)
+    (hbij : Function.CBijective t) (hiso : ∀ i j, A (t i) (t j) = A i j) (h2 : t^[2] = id)
     (hnt : ∃ i, t i ≠ i) :
-    ∃ (σ : Fin 99 → Fin 99) (X : Matrix 84 84), Function.Bijective σ ∧
+    ∃ (σ : Fin 99 → Fin 99) (X : Matrix 84 84), Function.CBijective σ ∧
       (∀ i j, A (σ i) (σ j) = block_A X i j) ∧ (∀ i, t (σ i) = σ (tau0 i)) ∧
       ∀ y z, X (flip84 y) (flip84 z) = X y z := by
   obtain ⟨a, ha, hu⟩ := InvolutionFixed.conway_involution_fixed hA t hbij hiso h2 hnt
@@ -343,7 +343,7 @@ theorem tau0_aut (X : Matrix 84 84) (hX : ∀ y z, X (flip84 y) (flip84 z) = X y
     vertex iff no flip-invariant residual gives a Conway block matrix. -/
 theorem noInvolution_iff_noFlipResidual :
     (¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j)) ↔
     ¬ ∃ X : Matrix 84 84, ConwayAdj (block_A X) ∧ ∀ y z, X (flip84 y) (flip84 z) = X y z := by
   constructor

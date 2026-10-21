@@ -29,6 +29,9 @@ import Conway.Z2Quotient
 import Conway.Z2TwinQuotient
 import Conway.Z2NoTwin
 import Conway.Z2Cube
+import Conway.Z3FpfT6Cover
+import Conway.Z3FpfT6Links
+import Conway.Z3FpfT6NRow
 import Conway.Structural
 import Conway.Z7ExteriorFinite
 import Conway.Z7Row0Symmetry

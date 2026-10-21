@@ -2,8 +2,8 @@
 
 **Author:** Antonio Machuca — Universidad Rey Juan Carlos, Madrid, Spain  
 **Contact:** [am.machuca.2023@alumnos.urjc.es](mailto:am.machuca.2023@alumnos.urjc.es) / [contactoantoniomachuca@gmail.com](mailto:contactoantoniomachuca@gmail.com)  
-**Repository HEAD:** `dbd68b6` (branch `feat/aut-trivial-reduction`)  
-**Documentation Date:** 18 October 2026  
+**Branch:** `feat/aut-trivial-reduction`  
+**Documentation Date:** 21 October 2026  
 
 ---
 
@@ -17,11 +17,15 @@ The primary formal reduction is `Matrix99.conway_aut_trivial_of_hypotheses` in `
 
 > Every automorphism of a graph matrix $A$ that satisfies `ConwayAdj A` is the identity ($\mathrm{Aut}(G) = \{1\}$).
 
-This theorem is **COMPILED** as a conditional deduction in Lean 4. It depends on five specific hypotheses:
+This theorem is **COMPILED** as a conditional deduction in Lean 4. It depends on five hypotheses (hLit was removed on 16 October 2026; it is now the theorem `conway_literature_bounds`):
 
-$$\mathrm{hLit} \land \mathrm{hP11} \land \mathrm{hT27} \land \mathrm{hZ2} \land \mathrm{hF3} \land \mathrm{hT6} \implies \mathrm{Aut}(G) = \{1\}$$
+$$\mathrm{hZ2} \land \mathrm{hP11} \land \mathrm{hF3} \land \mathrm{hT6} \land \mathrm{hT27} \implies \mathrm{Aut}(G) = \{1\}$$
 
-All proofs in `Conway/GrandClassification.lean` and its imported modules contain **0 `sorry`** and **0 `sorryAx`**. The kernel verification uses exclusively the foundational axioms `[propext, Quot.sound]`.
+Since 21 October 2026, the fixed-point-free order-3 case is a theorem (`Matrix99.conway_no_z3_fpf`, Section 2). The variant `Matrix99.conway_aut_trivial_of_hypotheses_disc` (`ConwayLattice/GrandClassificationDisc.lean`) depends on three hypotheses only:
+
+$$\mathrm{hZ2} \land \mathrm{hP11} \land \mathrm{hF3} \implies \mathrm{Aut}(G) = \{1\}$$
+
+All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` use only the axioms `[propext, Quot.sound]` (choice-free). The modules in `ConwayLattice/` use Mathlib and the axioms `[propext, Classical.choice, Quot.sound]` (classical).
 
 ### Operational Status of the Hypotheses
 
@@ -29,16 +33,30 @@ All proofs in `Conway/GrandClassification.lean` and its imported modules contain
 |---|---|---|---|
 | **hLit** | Literature restrictions on prime orders $p \notin \{2, 3\}$ and fixed points | **PROVED** (choice-free) | Fully formalized in Lean 4 kernel (`conway_literature_bounds`). Axioms: `[propext, Quot.sound]`. |
 | **hP11** | No fixed-point-free automorphism of order 11 | **PROVED** (CNF scope) | Lean-exported $9 \times 9$ orbit matrix CNF (`cnfZ11`). Verified `s UNSATISFIABLE` by CaDiCaL and Kissat; DRAT proof verified by `drat-trim`. |
-| **hT27** | No fixed-point-free automorphism of order 3 with trace $T = 27$ | **PROVED** (CNF scope) | Six Lean-exported CNFs (`cnfB 6/7/8/9/11`, `cnfS10`). Verified `s UNSATISFIABLE` by CaDiCaL; DRAT proof verified by `drat-trim`. |
+| **hT27** | No fixed-point-free automorphism of order 3 with trace $T = 27$ | **Not needed** (superseded) | Covered by `conway_no_z3_fpf`, **PROVED** (classical). The older route is also **PROVED** at CNF scope: six Lean-exported CNFs (`cnfB 6/7/8/9/11`, `cnfS10`), `s UNSATISFIABLE` by CaDiCaL, DRAT proofs `s VERIFIED` by `drat-trim`. |
 | **hZ2** | No involution with one fixed point | **PENDING** | Reduced to 12 CNF instances on 18 October 2026 (`noInvolution_of_cnf12`). Case 2 is eliminated in the kernel by `noTwin`. |
 | **hF3** | No automorphism of order 3 with three fixed points | **PENDING** | 24 representative CNFs (`cnfCase r`) and normal-form CNF (`cnfFixed3NF`). Active solver runs on cluster. |
-| **hT6** | No fixed-point-free automorphism of order 3 with trace $T = 6$ | **PENDING** | 11 remaining $\sigma$ cases of `cnfT6S n b`. Case $(2, 0)$ is **PROVED** in kernel (`T6P.no_case_2_0`) and at CNF scope. |
+| **hT6** | No fixed-point-free automorphism of order 3 with trace $T = 6$ | **Not needed** (superseded) | Covered by `conway_no_z3_fpf` and `noZ3FpfT6_holds`, **PROVED** (classical). The SAT route (11 open $\sigma$ cases of `cnfT6S n b`) never reached a verdict. |
 
 ---
 
-## 2. Results Added on 18 October 2026
+## 2. Results Added on 21 October 2026: No Fixed-Point-Free Automorphism of Order 3
 
-### 2.1 The Twin Obstruction (`Conway/Z2NoTwin.lean`)
+* **Theorem `Matrix99.conway_no_z3_fpf` (`ConwayLattice/Bridge.lean`):** No Conway adjacency matrix has a fixed-point-free automorphism of order 3:
+  $$\neg \exists A, g, \quad \mathrm{ConwayAdj}(A) \land \mathrm{IsZ3FpfAutomorphism}(A, g)$$
+  * **Status:** **PROVED** (classical). Axioms: `[propext, Classical.choice, Quot.sound]`.
+  * **Mathematical basis:** the discriminant obstruction of Djematene [1]. Let $Q$ be the $33 \times 33$ orbit matrix and $M = \sum_s \omega^s A_s$ its Eisenstein twist. Let $L = \ker_{\mathbb{Z}}(Q - 3I)$ and $L' = \ker_{\mathbb{Z}[\omega]}(M - 3I)$. The discriminant of $L$ is $\equiv 2 \pmod 3$ (11 divides it to an odd power). The discriminant of $L'$ is a power of 7, so it is $\equiv 1 \pmod 3$. Reduction modulo $1 - \omega$ forces the two discriminants to agree modulo 3. Contradiction. No SAT solver is used.
+* **Theorem `ConwayLattice.no_QMData` (`ConwayLattice/Discriminant.lean`):** the matrix form of the obstruction. **PROVED** (classical).
+* **Theorem `Matrix99.noZ3FpfT6_holds`:** the $t = 6$ branch (`NoZ3FpfT6`). **PROVED** (classical). hT6 and hT27 are no longer needed.
+* **Supporting modules:** `ConwayLattice/Eisenstein.lean` ($\mathbb{Z}[\omega]$ as a Euclidean domain, reduction $\rho : \mathbb{Z}[\omega] \to \mathbb{F}_3$), `ConwayLattice/SatKernel.lean` (kernel bases with integral left inverses over a principal ideal domain), `ConwayLattice/Gram.lean` (Gram determinant lemmas).
+* **Prerequisite:** `Conway/Matrix.lean` declared `Function.Bijective` and a root `f^[n]` notation that clash with Mathlib. They are now `Function.CBijective` and the notation `conwayIterNotation`. All 539 `Conway` modules were rebuilt; their axiom sets did not change.
+* **Caution:** the argument in [1] is a preprint that has not been refereed. The Lean kernel checks every step of the formalization. Details: `docs/hT6_discriminant_route.md`.
+
+---
+
+## 3. Results Added on 18 October 2026
+
+### 3.1 The Twin Obstruction (`Conway/Z2NoTwin.lean`)
 * **Theorem `noTwin`:** No flip-invariant Conway residual matrix has the twin property:
   $$\neg \exists X \in \{0, 1\}^{84 \times 84}, \quad \mathrm{FlipConway}(X) \land \mathrm{Twin}(X)$$
   * **Status:** **PROVED** (choice-free). Axioms: `[propext, Quot.sound]`.
@@ -51,7 +69,7 @@ All proofs in `Conway/GrandClassification.lean` and its imported modules contain
   - Case 0: `Z2_c0_s{2, 6, 45, 46, 72}` (5 instances).
   - Four instances are excluded directly in the kernel by partner-orbit uniqueness (`Z2PartnerStructure.lean`).
 
-### 2.2 42-Orbit Quotient Algebra (`Conway/Z2Quotient.lean`)
+### 3.2 42-Orbit Quotient Algebra (`Conway/Z2Quotient.lean`)
 * Formalizes the 42-orbit quotient system under an involution:
   - Even quotient equation: $(U) \;\; Q^2 + Q + M_q = 12I + 4J$.
   - Row degree equation: $(Ue) \;\; \sum_{O': i \in e(O')} Q[O, O'] = 4 - 2[i \in e(O)]$.
@@ -59,14 +77,14 @@ All proofs in `Conway/GrandClassification.lean` and its imported modules contain
   - Odd sum equation: $(So) \;\; \sum g_i = 0$.
 * Proves 53 kernel-audited theorems (`QuotientSystem`) with axioms `[propext, Quot.sound]`.
 
-### 2.3 Cube-and-Conquer Soundness (`Conway/CnfCube.lean`)
+### 3.3 Cube-and-Conquer Soundness (`Conway/CnfCube.lean`)
 * Proves `ConwayCNF.unsat_of_cubes`: a decision tree with valid split variables refutes a CNF formula if and only if each leaf formula (base CNF + cube units) is refuted.
 * **Status:** **PROVED** (choice-free). Axioms: `[propext, Quot.sound]`.
 * Provides formal verification for tree-based SAT decomposition in Lean 4.
 
 ---
 
-## 3. Strict Four-State Taxonomy
+## 4. Strict Four-State Taxonomy
 
 Every result in this project conforms to the four-state taxonomy defined in `AGENTS.md`:
 
@@ -80,13 +98,15 @@ Every result in this project conforms to the four-state taxonomy defined in `AGE
    - SAT searches interrupted by timeout/SIGTERM or currently running.
    - `#eval` checks in Lean and exploratory Python/SMT scripts without certified resolution proofs.
 4. **PENDING:**
-   - Open mathematical hypotheses or unrefuted instances ($hZ2$, $hF3$, $hT6$).
+   - Open mathematical hypotheses or unrefuted instances ($hZ2$, $hF3$).
 
 ---
 
-## 4. High-Performance Computing Status (Remote Compute Cluster)
+## 5. High-Performance Computing Status (Remote Compute Cluster)
 
 Hardware: 16 physical cores, 32 GB RAM, NVIDIA GPU.
+
+Since 21 October 2026, no hT6 or hT27 search is needed for the classification (Section 2). The list below is the state of 18 October 2026, kept as a record.
 
 ### Active Searches (as of 18 October 2026, 14:15 CEST)
 * **`fixed3_nf_lean_20261017` (hF3):** Kissat, ParaFROST GPU, and CaDiCaL running on `fixed3_nf.cnf` (48 h budget, running 26+ h). Status: **EXPLORED**.
@@ -99,7 +119,7 @@ Hardware: 16 physical cores, 32 GB RAM, NVIDIA GPU.
 
 ---
 
-## 5. Verification Commands
+## 6. Verification Commands
 
 All Lean commands execute with Lean 4 toolchain `leanprover/lean4:v4.33.1`.
 
@@ -121,6 +141,16 @@ lake build Conway.Z2Cases3
 lake build Conway.CnfCube
 ```
 
+### Mathlib Subproject (`ConwayLattice/`)
+Build the `Conway` library first, then:
+
+```bash
+cd ConwayLattice
+lake build                                            # all ConwayLattice modules
+lake env lean ConwayLattice/Discriminant.lean         # prints the axioms of no_QMData
+lake env lean ConwayLattice/GrandClassificationDisc.lean
+```
+
 ### Deterministic Test Suites
 Execute the Python verification tests:
 
@@ -136,7 +166,7 @@ python3 -m pytest tests/test_grand_classification_axioms.py -q
 
 ---
 
-## 6. Repository Layout
+## 7. Repository Layout
 
 * `Conway/`: Core Lean 4 formalization.
   * `GrandClassification.lean`: Master conditional classification theorem.
@@ -147,20 +177,41 @@ python3 -m pytest tests/test_grand_classification_axioms.py -q
   * `CnfCube.lean`: Soundness of Cube-and-Conquer in Lean 4.
   * `Z7FinalClosure.lean`: Kernel proof of order-7 automorphism nonexistence.
   * `InvolutionFixed.lean`: Formal proof that involutions have exactly one fixed point.
+* `ConwayLattice/`: Mathlib subproject (requires `conway` at `..`).
+  * `Discriminant.lean`: The discriminant obstruction (`no_QMData`).
+  * `Bridge.lean`: From the group-ring frame to $(Q, M)$; `conway_no_z3_fpf`.
+  * `GrandClassificationDisc.lean`: Classification with hZ2, hP11, hF3 only.
+  * `Eisenstein.lean`, `SatKernel.lean`, `Gram.lean`: Supporting algebra.
 * `proofs/`: Verified SAT certificates, logs, and core decoders.
   * `z11_order11/`: DRAT certificate for $hP11$.
   * `z3_fpf_t27/`: DRAT certificates for $hT27$.
-  * `z3_fpf_t6s/`: DRAT certificate for $hT6$ case $(2, 0)$.
+  * `z3_fpf_t6s/`: DRAT certificate for $hT6$ case $(2, 0)$ (historical).
   * `z2_cubes/`: Cube manifests and certificate logs for $Z_2$.
 * `scripts/`: Verification scripts, DIMACS exporters, and cluster monitors.
 * `docs/`: Technical reports, mathematical proofs, and literature audits.
+  * `docs/hT6_discriminant_route.md`: The discriminant route and its formalization.
   * `docs/audit_directive_20261018.md`: Integration directive for October 18 work.
   * `docs/hZ2_literature.md`: Exhaustive audit of published literature on involutions.
   * `docs/hZ2_verification.md`: Independent verification log by Track F.
 
 ---
 
-## 7. License and Attribution
+## 8. References
+
+BibTeX: [`docs/references.bib`](docs/references.bib). Each entry carries a comment that says why it is cited and which part of the repository depends on it.
+
+1. D. Djematene. *Strongly regular graphs: the automorphism group of a Conway 99-graph, new graphs with parameters (243,22,1,2), and a 2-adic feasibility condition.* Preprint, Zenodo, v1.0, 11 October 2026. doi:10.5281/zenodo.23305123. Contains the manuscript *Le graphe de Conway srg(99,14,1,2) n'a pas d'automorphisme d'ordre 3*. Not refereed.
+2. M. Behbahani, C. Lam. *Strongly regular graphs with non-trivial automorphisms.* Discrete Mathematics 311(2–3) (2011), 132–144. doi:10.1016/j.disc.2010.10.005.
+3. A. A. Makhnev, I. M. Minakova. *On automorphisms of strongly regular graphs with parameters λ = 1, μ = 2.* Discrete Mathematics and Applications 14(2) (2004), 201–210. doi:10.1515/156939204872374.
+4. P. G. Cesarz, A. J. Woldar. *On the automorphism group of a putative Conway 99-graph.* Algebraic Combinatorics 8(2) (2025), 379–398. doi:10.5802/alco.418. arXiv:2308.02978.
+5. Y. Ishida. *No involutions in the missing Moore graph.* arXiv:2606.29183 (v2, 2026). Proposition 8.7 (Section 8.4) treats automorphisms of order 3 of a Conway 99-graph.
+6. A. Thakkar, S. Severini. *A Forced-Structure Reduction and Verifiable Bounds for Conway's 99-Graph.* arXiv:2608.11211 (v2, 2026).
+7. The mathlib Community. *The Lean mathematical library.* Proceedings of CPP 2020, 367–381. doi:10.1145/3372885.3373824.
+8. L. de Moura, S. Ullrich. *The Lean 4 Theorem Prover and Programming Language.* CADE-28, LNCS (2021), 625–635. doi:10.1007/978-3-030-79876-5_37.
+
+---
+
+## 9. License and Attribution
 
 * This repository is licensed under the [Apache License 2.0](LICENSE).
 * Mathematical and formal results conform strictly to the epistemological directives of `AGENTS.md`.
