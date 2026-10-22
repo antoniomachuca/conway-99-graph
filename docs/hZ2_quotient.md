@@ -70,7 +70,48 @@ every other helper [propext, Quot.sound].  The finite identities `kq` (K(y,z) + 
   satisfying (U), (Ue), (S), (So) rebuilds a residual.  That reconstruction is not proved in
   Lean.  `noInvolution_of_noQuotient` is one-directional: refuting `QuotientSystem` would
   imply hZ2, but a satisfiable `QuotientSystem` would not by itself give a residual.
-- **Spectra (PENDING in Lean).**  The forced spectra of §4 are hand-derived only.
+- **Spectra (partially in Lean, multiplicities PENDING).**  `Conway/Z2QuotientSpectrum.lean`
+  proves, for an arbitrary `QuotientSystem`, `(S-3I)(S+4I)=-G` (`S_factor`), `S g_i = 0` on the
+  integer span (`span_in_kernel`), the Gram identity `Σ_o g i o · g j o = 12 δ_ij` (`gram`),
+  `G g_j = 12 g_j` (`G_on_g`), integer independence of the `g_i` (`g_independent`), `tr S = 0`,
+  `tr G = 84`, `tr(S²) = 420`, eigenvalue `0` on that span (`eigen_on_span`) and eigenvalue
+  `3` or `-4` on an eigenvector in `ker G` (`eigen_kerG`).  `count_b` and `count_c` are the
+  unique natural numbers `b = 20`, `c = 15` solving `7+b+c = 42` and `3b = 4c`.  They are not
+  geometric multiplicities: the direct-sum decomposition is not proved.  For `Q`, the all-ones
+  vector is a `12`-eigenvector (`q_on_ones`) and the six vectors `e_i - e_6` are independent
+  `-2`-eigenvectors (`q_on_diff`, `diff_independent`).  That these six exhaust the `-2`-space,
+  and the multiplicities `20` and `15` of eigenvalues `3` and `-4` for both `S` and `Q`, are
+  not proved.  The hand spectra of §4 stay short of a theorem.  Axiom lines from the worker
+  compile `lake env lean -M2048 -j1 Conway/Z2QuotientSpectrum.lean` (reported exit 0,
+  `/tmp/hz2_spectrum_axioms.txt`): every printed line is a subset of `[propext, Quot.sound]`.
+  `system_S` is `[propext]`; `S_factor`, `gram`, `count_b` and `q_on_diff` are
+  `[propext, Quot.sound]`.  Re-checked 2026-10-23: `lake build Conway.Z2QuotientSpectrum` exits 0,
+  no `sorry`, and every printed axiom line is inside `[propext, Quot.sound]`.
+- **Even matrix `Mq` (eigenvectors checked, multiplicities PENDING).**
+  `Conway/Z2QuotientEven.lean` checks explicit eigenvectors: the all-ones vector has eigenvalue
+  `24` (`eigen_ones`), each `h i` has eigenvalue `10` (`eigen_h`), fourteen symmetric vectors
+  and twenty-one alternating mate vectors have eigenvalue `0` (`eigen_ker`, `eigen_alt`).
+  `trace_split_unique` is the unique in-range solution `a = 0`, `b = 20` of `3a + 7b = 140`.
+  `hand_split_not_proved` records that this arithmetic is not the hand spectrum: the mod-11
+  inverse of the 21 symmetric columns is not upgraded to an eigenbasis, and the trace identity
+  that would feed `trace_split_unique` is not proved.  The counts `24¹`, `10⁶`, `0³⁵` for `Mq`
+  and `12¹`, `(-2)⁶`, `3²⁰`, `(-4)¹⁵` for `Q` stay missing.  No equation in the file is a
+  contradiction.  The worker compile reported exit 0 and axiom lines inside
+  `[propext, Quot.sound]`.  Re-checked 2026-10-23: `lake build Conway.Z2QuotientEven` exits 0,
+  no `sorry`, and every printed axiom line is inside `[propext, Quot.sound]`.
+- **Mod-7 rank (does not refute `QuotientSystem`).**  `Conway/Z2QuotientMod7.lean` proves
+  `(S-3I)(S+4I) = -G` over `Int` (`prod_eq_negG`) and `(S-3I)² ≡ -G` (mod 7)
+  (`square_cong_negG`).  `sevenInImage_Sm` puts seven independent rows of `G` in the image of
+  `S-3I`.  `subcase10_not_refuted` says the same bound holds for every residual in
+  `remainingSubcases10` (the twelve subcases `Z2_c1_s{3,4,24,25,26,44,60}` and
+  `Z2_c0_s{2,6,45,46,72}`).  The bound does not exclude those subcases and does not exclude a
+  quotient system.  The auditor's recompile of the quiet file reported exit 0 and axiom lines
+  inside `[propext, Quot.sound]`, with no `sorryAx` and no `Classical.choice`.
+- **Mate not forced.**  `Conway/Z2QuotientMate.lean`, `partner_kind`: each row is type 1
+  (partner shares one edge and `Q o (mate o) = 0`, `type1_mate_zero`), type 0 (disjoint
+  partner, mate entry in `{0,1}`, `type0_mate`), or the mate.  The first two disjuncts are
+  not refuted.  The parity in `Z2NoTwin.G_pair` still uses the twin hypothesis.  The worker
+  compile reported exit 0 and axiom lines inside `[propext, Quot.sound]`.
 - **Nonexistence of a quotient system (PENDING).**  Nothing in this file refutes it.  The
   positive controls of §5 (Paley(9), BvLS(243)) satisfy the analogous equations with k in
   place of 14, so a refutation must use k = 14 arithmetic or a finite search.
