@@ -254,6 +254,21 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
    contains `List.filter … (List.finRange 84)` with `B_val` (the unifier unfolds L before
    reducing the projection); prove such lemmas by `unfold f; dsimp only`.
+   Conway/Z2TwoTwin.lean, Conway/Z2NoTwinEdge.lean (2026-10-22/23): `Z2TwoTwin.noTwoTwin`
+   (no two quotient-twin edges) and Theorem P, `Z2NoTwinEdge.noTwinEdge` (no edge i with all
+   six edge-pairs through i of kind 2; docs/hz2_paths/11_sparse_cubes.md §1, formalization
+   notes in docs/hz2_paths/12_theoremP_lean.md), PROVED (choice-free), axioms
+   [propext, Quot.sound].  The only k = 14 input is `Z2TwoTwin.sB_oneG` (Step 4); Step 7 is
+   the kernel table `par_data`.  `noInvolution_iff_q0` (hZ2 iff no residual has all seven
+   edges non-twin), same axioms, is a reduction: case q0 is PENDING.  Theorem P refutes no
+   CNF; the even-quotient cube CNFs of docs/hz2_paths/10_twin_count.md are Python encodings
+   (EXPLORED).  Conway/Z2Quotient{Even,Mate,Mod7,Spectrum}.lean: eigenvectors of Mq, partner
+   types, (S-3I)(S+4I) = -G and its mod-7 form, S g_i = 0, tr S² = 420; PROVED (choice-free),
+   none refutes a `QuotientSystem` (docs/hZ2_quotient.md).  Level-3 semi-negative cubes:
+   docs/hZ2_plan.md (2026-10-21) records the 432 as PROVED at CNF scope on omarchy
+   (z2_l3_20261021, drat-trim `s VERIFIED`, DRAT kept); the integration of 2026-10-23 did not
+   re-inspect those logs, and the earlier Mac batch of 2026-10-20 kept none (EXPLORED).  The
+   15132 positive level-3 leaves: PENDING.  Research log: docs/hz2_paths/01-12.
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

@@ -3,7 +3,7 @@
 **Author:** Antonio Machuca — Universidad Rey Juan Carlos, Madrid, Spain  
 **Contact:** [am.machuca.2023@alumnos.urjc.es](mailto:am.machuca.2023@alumnos.urjc.es) / [contactoantoniomachuca@gmail.com](mailto:contactoantoniomachuca@gmail.com)  
 **Branch:** `feat/aut-trivial-reduction`  
-**Documentation Date:** 21 October 2026  
+**Documentation Date:** 23 October 2026  
 
 ---
 
@@ -21,7 +21,7 @@ This theorem is **COMPILED** as a conditional deduction in Lean 4. It depends on
 
 $$\mathrm{hZ2} \land \mathrm{hP11} \land \mathrm{hF3} \land \mathrm{hT6} \land \mathrm{hT27} \implies \mathrm{Aut}(G) = \{1\}$$
 
-Since 21 October 2026, every automorphism of order 3 is excluded by theorems (`Matrix99.conway_no_z3_fpf` and `Matrix99.conway_no_z3_fixed3`, Section 2). The variant `Matrix99.conway_aut_trivial_of_hZ2_hP11` (`ConwayLattice/GrandClassificationDisc.lean`) depends on two hypotheses only:
+Since 21 October 2026, every automorphism of order 3 is excluded by theorems (`Matrix99.conway_no_z3_fpf` and `Matrix99.conway_no_z3_fixed3`, Section 3). The variant `Matrix99.conway_aut_trivial_of_hZ2_hP11` (`ConwayLattice/GrandClassificationDisc.lean`) depends on two hypotheses only:
 
 $$\mathrm{hZ2} \land \mathrm{hP11} \implies \mathrm{Aut}(G) = \{1\}$$
 
@@ -35,14 +35,38 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
 |---|---|---|---|
 | **hLit** | Literature restrictions on prime orders $p \notin \{2, 3\}$ and fixed points | **PROVED** (choice-free) | Fully formalized in Lean 4 kernel (`conway_literature_bounds`). Axioms: `[propext, Quot.sound]`. |
 | **hP11** | No fixed-point-free automorphism of order 11 | **PROVED** (CNF scope) | Lean-exported $9 \times 9$ orbit matrix CNF (`cnfZ11`). Verified `s UNSATISFIABLE` by CaDiCaL and Kissat; DRAT proof verified by `drat-trim`. |
-| **hT27** | No fixed-point-free automorphism of order 3 with trace $T = 27$ | **Not needed** (superseded) | Covered by `conway_no_z3_fpf`, **PROVED** (classical). The older route is also **PROVED** at CNF scope: six Lean-exported CNFs (`cnfB 6/7/8/9/11`, `cnfS10`), `s UNSATISFIABLE` by CaDiCaL, DRAT proofs `s VERIFIED` by `drat-trim`. |
-| **hZ2** | No involution with one fixed point | **PENDING** | Reduced to 12 CNF instances on 18 October 2026 (`noInvolution_of_cnf12`). Case 2 is eliminated in the kernel by `noTwin`. |
+| **hT27** | No fixed-point-free automorphism of order 3 with trace $T = 27$ | **PROVED** (CNF scope) | Six Lean-exported CNFs (`cnfB 6/7/8/9/11`, `cnfS10`): `s UNSATISFIABLE` by CaDiCaL 1.9.5, DRAT proofs `s VERIFIED` by `drat-trim` (`proofs/z3_fpf_t27/audit_manifest.json`). Also covered by `conway_no_z3_fpf`, **PROVED** (classical). |
+| **hZ2** | No involution with one fixed point | **PENDING** | No twin matching edge: **PROVED** (choice-free) on 23 October 2026 (`noTwinEdge`, Theorem P, Section 2). hZ2 is equivalent to case q0, no residual with all seven edges non-twin (`noInvolution_iff_q0`). Case q0 is open. The reduction to 12 CNF instances (`noInvolution_of_cnf12`) still holds. |
 | **hF3** | No automorphism of order 3 with three fixed points | **Not needed** (superseded) | Covered by `conway_no_z3_fixed3`, **PROVED** (classical). The SAT route (24 case CNFs, normal-form CNF) never reached a verdict. |
 | **hT6** | No fixed-point-free automorphism of order 3 with trace $T = 6$ | **Not needed** (superseded) | Covered by `conway_no_z3_fpf` and `noZ3FpfT6_holds`, **PROVED** (classical). The SAT route (11 open $\sigma$ cases of `cnfT6S n b`) never reached a verdict. |
 
 ---
 
-## 2. Results Added on 21 October 2026: No Fixed-Point-Free Automorphism of Order 3
+## 2. Results Added on 22–23 October 2026: hZ2
+
+### 2.1 No Twin Matching Edge (`Conway/Z2NoTwinEdge.lean`)
+* **Theorem `Matrix99.Z2NoTwinEdge.noTwinEdge` (Theorem P):** No flip-invariant Conway residual has a matching edge whose six edge-pairs are all of kind 2:
+  $$\neg \exists X, i, \quad \mathrm{FlipConway}(X) \land \forall c \ni i,\ \mathrm{K2}(X, c)$$
+  * **Status:** **PROVED** (choice-free). Axioms: `[propext, Quot.sound]`.
+  * **Mathematical basis:** a parity count at a twin edge. A sum $S$ over the 30 orbits that avoid the twin edge equals $63$, and every orbit term is even (`docs/hz2_paths/11_sparse_cubes.md` §1). The only input that needs $k = 14$ is the saturation step `Z2TwoTwin.sB_oneG`. Formalization notes: `docs/hz2_paths/12_theoremP_lean.md`.
+* **Theorem `noInvolution_iff_q0`:** $hZ2 \iff$ no flip-invariant Conway residual has all seven matching edges non-twin (case q0). This is a reduction. hZ2 stays **PENDING**.
+* **Theorem `Z2TwoTwin.noTwoTwin` (`Conway/Z2TwoTwin.lean`):** No residual has two quotient-twin edges. **PROVED** (choice-free). Theorem P gives it again (`noTwoTwin'`) and gives `noTwin` again (`noTwin'`).
+* **Scope:** Theorem P refutes no CNF. The cube runs of `docs/hz2_paths/10_twin_count.md` use a Python-encoded even-quotient CNF, so their verdicts are **EXPLORED**. Case q0 is open.
+
+### 2.2 Identities of the 42-Orbit Quotient
+* `Conway/Z2QuotientEven.lean`, `Z2QuotientMate.lean`, `Z2QuotientMod7.lean`, `Z2QuotientSpectrum.lean`: eigenvectors of $M_q$, the partner types of a row, $(S - 3I)(S + 4I) = -G$ and its form modulo 7, $S g_i = 0$, $\mathrm{tr}\, S^2 = 420$.
+  * **Status:** **PROVED** (choice-free). None of them refutes a `QuotientSystem`. The multiplicities of the hand spectra are not proved (`docs/hZ2_quotient.md`).
+
+### 2.3 Cube Trees for the 12 Remaining Subcases (`Conway/Z2Cubes12.lean`, `Conway/Z2CubesLevel3.lean`)
+* `noInvolution_of_cubes12` (456 cubes) and `noInvolution_of_cubes_level3` (15,576 cubes): hZ2 follows from the refutation of every cube. **PROVED** (choice-free) as implications.
+* The cube refutations are not complete. `AGENTS.md` §7 and `docs/hZ2_plan.md` record which cubes have a `drat-trim` `s VERIFIED` certificate. The 15,132 positive level-3 leaves are **PENDING**.
+
+### 2.4 Research Log
+* `docs/hz2_paths/01`–`12`: the hZ2 notes of 20–23 October 2026 (twin property, local census, spectra, literature, twin-edge count split, sparse cubes, Theorem P). Probes: `scripts/z2_*.py`; control graphs: `data/controls/`. Their solver results are **EXPLORED**.
+
+---
+
+## 3. Results Added on 21 October 2026: No Fixed-Point-Free Automorphism of Order 3
 
 * **Theorem `Matrix99.conway_no_z3_fpf` (`ConwayLattice/Bridge.lean`):** No Conway adjacency matrix has a fixed-point-free automorphism of order 3:
   $$\neg \exists A, g, \quad \mathrm{ConwayAdj}(A) \land \mathrm{IsZ3FpfAutomorphism}(A, g)$$
@@ -60,9 +84,9 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
 
 ---
 
-## 3. Results Added on 18 October 2026
+## 4. Results Added on 18 October 2026
 
-### 3.1 The Twin Obstruction (`Conway/Z2NoTwin.lean`)
+### 4.1 The Twin Obstruction (`Conway/Z2NoTwin.lean`)
 * **Theorem `noTwin`:** No flip-invariant Conway residual matrix has the twin property:
   $$\neg \exists X \in \{0, 1\}^{84 \times 84}, \quad \mathrm{FlipConway}(X) \land \mathrm{Twin}(X)$$
   * **Status:** **PROVED** (choice-free). Axioms: `[propext, Quot.sound]`.
@@ -75,7 +99,7 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
   - Case 0: `Z2_c0_s{2, 6, 45, 46, 72}` (5 instances).
   - Four instances are excluded directly in the kernel by partner-orbit uniqueness (`Z2PartnerStructure.lean`).
 
-### 3.2 42-Orbit Quotient Algebra (`Conway/Z2Quotient.lean`)
+### 4.2 42-Orbit Quotient Algebra (`Conway/Z2Quotient.lean`)
 * Formalizes the 42-orbit quotient system under an involution:
   - Even quotient equation: $(U) \;\; Q^2 + Q + M_q = 12I + 4J$.
   - Row degree equation: $(Ue) \;\; \sum_{O': i \in e(O')} Q[O, O'] = 4 - 2[i \in e(O)]$.
@@ -83,14 +107,14 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
   - Odd sum equation: $(So) \;\; \sum g_i = 0$.
 * Proves 53 kernel-audited theorems (`QuotientSystem`) with axioms `[propext, Quot.sound]`.
 
-### 3.3 Cube-and-Conquer Soundness (`Conway/CnfCube.lean`)
+### 4.3 Cube-and-Conquer Soundness (`Conway/CnfCube.lean`)
 * Proves `ConwayCNF.unsat_of_cubes`: a decision tree with valid split variables refutes a CNF formula if and only if each leaf formula (base CNF + cube units) is refuted.
 * **Status:** **PROVED** (choice-free). Axioms: `[propext, Quot.sound]`.
 * Provides formal verification for tree-based SAT decomposition in Lean 4.
 
 ---
 
-## 4. Strict Four-State Taxonomy
+## 5. Strict Four-State Taxonomy
 
 Every result in this project conforms to the four-state taxonomy defined in `AGENTS.md`:
 
@@ -108,11 +132,11 @@ Every result in this project conforms to the four-state taxonomy defined in `AGE
 
 ---
 
-## 5. High-Performance Computing Status (Remote Compute Cluster)
+## 6. High-Performance Computing Status (Remote Compute Cluster)
 
 Hardware: 16 physical cores, 32 GB RAM, NVIDIA GPU.
 
-Since 21 October 2026, no hT6, hT27 or hF3 search is needed for the classification (Section 2). The list below is the state of 18 October 2026, kept as a record.
+Since 21 October 2026, no hT6, hT27 or hF3 search is needed for the classification (Section 3). The list below is the state of 18 October 2026, kept as a record.
 
 ### Active Searches (as of 18 October 2026, 14:15 CEST)
 * **`fixed3_nf_lean_20261017` (hF3):** Kissat, ParaFROST GPU, and CaDiCaL running on `fixed3_nf.cnf` (48 h budget, running 26+ h). Status: **EXPLORED**.
@@ -125,7 +149,7 @@ Since 21 October 2026, no hT6, hT27 or hF3 search is needed for the classificati
 
 ---
 
-## 6. Verification Commands
+## 7. Verification Commands
 
 All Lean commands execute with Lean 4 toolchain `leanprover/lean4:v4.33.1`.
 
@@ -145,6 +169,9 @@ lake build Conway.Z2Quotient
 lake build Conway.Z2TwinBridge
 lake build Conway.Z2Cases3
 lake build Conway.CnfCube
+lake build Conway.Z2TwoTwin
+lake build Conway.Z2NoTwinEdge       # Theorem P; prints the axioms of noTwinEdge
+lake build Conway.TestZ2NoTwinEdge
 ```
 
 ### Mathlib Subproject (`ConwayLattice/`)
@@ -166,13 +193,16 @@ python3 -m pytest tests/test_z84_constants.py -q
 
 # Grand classification axiom regression test
 python3 -m pytest tests/test_grand_classification_axioms.py -q
+
+# Level-3 cube exporter for hZ2
+python3 -m pytest tests/test_z2_cubes_level3.py -q
 ```
 
 *Note: SAT solver execution on local macOS hardware is strictly forbidden by repository directives. All SAT runs occur on the remote compute cluster.*
 
 ---
 
-## 7. Repository Layout
+## 8. Repository Layout
 
 * `Conway/`: Core Lean 4 formalization.
   * `GrandClassification.lean`: Master conditional classification theorem.
@@ -180,6 +210,10 @@ python3 -m pytest tests/test_grand_classification_axioms.py -q
   * `Z2Quotient.lean`: 42-orbit signed quotient system.
   * `Z2TwinBridge.lean`: 12-CNF and 13-CNF master reduction bridges.
   * `Z2Cases3.lean`: Third-level normal-form decomposition.
+  * `Z2TwoTwin.lean`: No two quotient-twin edges (`noTwoTwin`).
+  * `Z2NoTwinEdge.lean`: No twin matching edge (Theorem P, `noTwinEdge`) and the reduction of hZ2 to case q0.
+  * `Z2Cubes12.lean`, `Z2CubesLevel3.lean`: Cube trees for the 12 remaining hZ2 subcases.
+  * `Z2QuotientEven.lean`, `Z2QuotientMate.lean`, `Z2QuotientMod7.lean`, `Z2QuotientSpectrum.lean`: Identities of the 42-orbit quotient.
   * `CnfCube.lean`: Soundness of Cube-and-Conquer in Lean 4.
   * `Z7FinalClosure.lean`: Kernel proof of order-7 automorphism nonexistence.
   * `InvolutionFixed.lean`: Formal proof that involutions have exactly one fixed point.
@@ -195,15 +229,18 @@ python3 -m pytest tests/test_grand_classification_axioms.py -q
   * `z3_fpf_t6s/`: DRAT certificate for $hT6$ case $(2, 0)$ (historical).
   * `z2_cubes/`: Cube manifests and certificate logs for $Z_2$.
 * `scripts/`: Verification scripts, DIMACS exporters, and cluster monitors.
+* `data/controls/`: srg(243, 22, 1, 2) control graphs for the hZ2 screens (third-party copies; see `PROVENANCE.md`).
 * `docs/`: Technical reports, mathematical proofs, and literature audits.
   * `docs/hT6_discriminant_route.md`: The discriminant route and its formalization.
+  * `docs/hz2_paths/`: hZ2 research log of 20–23 October 2026 (notes 01–12).
+  * `docs/hZ2_plan.md`: Plan to close hZ2 (21 October 2026).
   * `docs/audit_directive_20261018.md`: Integration directive for October 18 work.
   * `docs/hZ2_literature.md`: Exhaustive audit of published literature on involutions.
   * `docs/hZ2_verification.md`: Independent verification log by Track F.
 
 ---
 
-## 8. References
+## 9. References
 
 BibTeX: [`docs/references.bib`](docs/references.bib). Each entry carries a comment that says why it is cited and which part of the repository depends on it.
 
@@ -218,7 +255,7 @@ BibTeX: [`docs/references.bib`](docs/references.bib). Each entry carries a comme
 
 ---
 
-## 9. License and Attribution
+## 10. License and Attribution
 
 * This repository is licensed under the [Apache License 2.0](LICENSE).
 * Mathematical and formal results conform strictly to the epistemological directives of `AGENTS.md`.

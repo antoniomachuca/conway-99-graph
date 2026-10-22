@@ -93,6 +93,8 @@ Lake replayed the dependencies and compiled only the two new modules. Each theor
 
 No theorem depends on `Classical.choice` or `sorryAx`.
 
+After the merge with `feat/aut-trivial-reduction` (e564d76, 2026-10-23), the statement of `noInvolution_iff_q0` and its pin in the test use `Function.CBijective`, because the refactor bf13c1c renamed `Function.Bijective`. On top of a build of that branch, `lake build Conway.Z2NoTwinEdge` (15 s, 681 MiB) and `lake build Conway.TestZ2NoTwinEdge` (3.7 s) exit 0, and the axiom sets above are unchanged. The local build of the root module stopped at `Conway.Z84Symmetry`, which the merge does not change and which needs more than 3 GiB. The Lean Action CI of the pull request builds the full library.
+
 ## Status and open points
 
 - Theorem P is PROVED (choice-free) for flip84-invariant Conway residuals, for every edge.
