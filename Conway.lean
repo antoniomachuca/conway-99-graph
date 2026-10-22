@@ -28,6 +28,12 @@ import Conway.Z2TwinBridge
 import Conway.Z2Quotient
 import Conway.Z2TwinQuotient
 import Conway.Z2NoTwin
+import Conway.Z2TwoTwin
+import Conway.Z2NoTwinEdge
+import Conway.Z2QuotientEven
+import Conway.Z2QuotientMate
+import Conway.Z2QuotientMod7
+import Conway.Z2QuotientSpectrum
 import Conway.Z2Cube
 import Conway.Z2Cubes12
 import Conway.Z2CubesLevel3
@@ -53,3 +59,4 @@ import Conway.Z84Relabel
 import Conway.TestZ84Subconstituent
 import Conway.Z84Symmetry
 import Conway.TestZ84Symmetry
+import Conway.TestZ2NoTwinEdge
