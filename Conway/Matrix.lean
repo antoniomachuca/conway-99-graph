@@ -7,7 +7,7 @@
 namespace Function
 
 /-- Bijectivity definition for self-contained usage without Mathlib. -/
-def Bijective {α β : Sort _} (f : α → β) : Prop :=
+def CBijective {α β : Sort _} (f : α → β) : Prop :=
   Injective f ∧ Surjective f
 
 /-- Function iteration f^[n] defined self-sufficiently for Lean 4 core. -/
@@ -17,7 +17,7 @@ def iterate {α : Sort _} (f : α → α) : Nat → (α → α)
 
 end Function
 
-notation:max f "^[" n "]" => Function.iterate f n
+notation:max (name := conwayIterNotation) f "^[" n "]" => Function.iterate f n
 
 abbrev Fin99 := Fin 99
 

@@ -672,7 +672,7 @@ theorem twin_iff_noResidual :
     PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem noInvolution_iff_case10 :
     (¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j)) ↔
     ((¬ ∃ X, FlipConway X ∧ PartnerAt X cn1) ∧ (¬ ∃ X, FlipConway X ∧ PartnerAt X cn0)) := by
   rw [noInvolution_iff_twin_split]
@@ -684,7 +684,7 @@ theorem noInvolution_iff_case10 :
 theorem noInvolution_of_cnf10
     (h : ∀ c ∈ subcases10, ¬ Satisfiable (cnfZ2b c.1 c.2.1 c.2.2).2) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) := by
   apply noInvolution_iff_case10.mpr
   refine ⟨fun ⟨X, hC, hP⟩ => ?_, fun ⟨X, hC, hP⟩ => ?_⟩

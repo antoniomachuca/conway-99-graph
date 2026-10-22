@@ -1,0 +1,182 @@
+% docs/references.bib
+%
+% Bibliography of the Conway 99-graph formalization (branch feat/aut-trivial-reduction).
+% Every entry was checked against its primary source on 2026-10-21 (Zenodo record, journal
+% page, arXiv abstract/full text, or Crossref), except where a comment says otherwise.
+% The comment above each entry says why the work is cited and which part of the
+% repository depends on it. The same text is in the `annote` field for annotated styles.
+
+% ---------------------------------------------------------------------------
+% The argument formalized in ConwayLattice/ (closes hT6 and hT27).
+% ---------------------------------------------------------------------------
+
+% WHY: source of the discriminant obstruction. The manuscript "Le graphe de Conway
+% srg(99,14,1,2) n'a pas d'automorphisme d'ordre 3" in this record gives the argument
+% formalized in ConwayLattice/Discriminant.lean (`no_QMData`, used by
+% `Matrix99.conway_no_z3_fpf`) and, in its section on three fixed points, the weighted
+% variant formalized in ConwayLattice/Fixed3Disc.lean (`Fx3.no_Fx3Data`, used by
+% `Matrix99.conway_no_z3_fixed3`). Cite it for the mathematics. The Lean proof in this
+% repository is independent: the record's archive contains no Lean files for it.
+% CAUTION: preprint, "awaiting independent review" according to the record.
+@misc{Djematene2026,
+  author       = {Djematene, Dilan},
+  title        = {Strongly regular graphs: the automorphism group of a {C}onway 99-graph,
+                  new graphs with parameters (243,22,1,2), and a 2-adic feasibility condition},
+  year         = {2026},
+  month        = oct,
+  howpublished = {Preprint, Zenodo, version v1.0},
+  doi          = {10.5281/zenodo.23305123},
+  note         = {Contains the manuscript ``Le graphe de Conway srg(99,14,1,2) n'a pas
+                  d'automorphisme d'ordre 3''. Not refereed. License CC BY 4.0},
+  annote       = {Source of the discriminant obstruction formalized in ConwayLattice/
+                  (no automorphism of order 3, with or without fixed points).}
+}
+
+% ---------------------------------------------------------------------------
+% Literature on automorphisms of a putative Conway 99-graph.
+% ---------------------------------------------------------------------------
+
+% WHY: introduced orbit matrices for strongly regular graphs with a prescribed
+% automorphism of prime order and reduced the possible prime orders of an automorphism
+% of a Conway 99-graph to 2 and 3 by computer search. Background for the orbit-matrix
+% (group-ring) frames Z3FpfOrbitMatrix / Z3FpfGroupRing, for the order-11 hypothesis hP11,
+% and for the statement that order 3 was left open.
+@article{BehbahaniLam2011,
+  author  = {Behbahani, Majid and Lam, Clement},
+  title   = {Strongly regular graphs with non-trivial automorphisms},
+  journal = {Discrete Mathematics},
+  volume  = {311},
+  number  = {2--3},
+  pages   = {132--144},
+  year    = {2011},
+  doi     = {10.1016/j.disc.2010.10.005},
+  annote  = {Orbit matrices; prime orders of automorphisms of a Conway 99-graph reduced to 2 and 3.}
+}
+
+% WHY: the thesis behind the paper above. Its Theorem 4.14 (computer search) states that an
+% automorphism of order 3 has no fixed points; ConwayLattice/Fixed3Bridge.lean
+% (`conway_no_z3_fixed3`) now proves the three-fixed-point case without a computer search,
+% and `Order3Fixed.conway_order3_fixed` bounds the number of fixed points.
+% CAUTION: only the title, institution, year and advisor were confirmed (Mathematics
+% Genealogy Project); the text and theorem numbering were not checked.
+@phdthesis{Behbahani2009,
+  author = {Behbahani, Majid},
+  title  = {On strongly regular graphs},
+  school = {Concordia University},
+  year   = {2009},
+  note   = {Advisor: Clement W. H. Lam},
+  annote = {Thesis version of the orbit-matrix work; fixed points of order-3 automorphisms.}
+}
+
+% WHY: determines the possible orders and fixed-point subgraphs of automorphisms of a
+% strongly regular graph with lambda = 1, mu = 2 by character theory. Source of the
+% literature bounds formalized in `conway_literature_bounds` (formerly hypothesis hLit),
+% in particular Theorem 1(1) for involutions (`InvolutionFixed.conway_involution_fixed`).
+@article{MakhnevMinakova2004,
+  author  = {Makhnev, A. A. and Minakova, I. M.},
+  title   = {On automorphisms of strongly regular graphs with parameters $\lambda = 1$, $\mu = 2$},
+  journal = {Discrete Mathematics and Applications},
+  volume  = {14},
+  number  = {2},
+  pages   = {201--210},
+  year    = {2004},
+  doi     = {10.1515/156939204872374},
+  note    = {Russian original: Diskretnaya Matematika 16(1) (2004), 95--104},
+  annote  = {Orders and fixed subgraphs of automorphisms; formalized as conway_literature_bounds.}
+}
+
+% WHY: most recent refereed result on Aut of a Conway 99-graph: |G| even implies |G|
+% divides 6, and 7 | |G| implies G = Z_7, with computer-free proofs. Cited to state the
+% published state of the art and that order 3 is not excluded in refereed literature.
+@article{CesarzWoldar2025,
+  author        = {Cesarz, Patrick G. and Woldar, Andrew J.},
+  title         = {On the automorphism group of a putative {C}onway 99-graph},
+  journal       = {Algebraic Combinatorics},
+  volume        = {8},
+  number        = {2},
+  pages         = {379--398},
+  year          = {2025},
+  doi           = {10.5802/alco.418},
+  eprint        = {2308.02978},
+  archiveprefix = {arXiv},
+  annote        = {Refereed state of the art on Aut of a Conway 99-graph; order 3 still open there.}
+}
+
+% WHY: Proposition 8.7 (Section 8.4): an automorphism x of order 3 of a Conway 99-graph
+% either has no fixed points and a_1(x) = 18, or has fixed subgraph K_3 and a_1(x) = 6.
+% Independent confirmation of the trace value t = 6 used in the fixed-point-free branch
+% (compare `conway_z3_fpf_trace_dichotomy_holds`, which allows 18 or 81), and of the
+% remark in the reviews that t = 27 cannot occur. The paper's main topic is the Moore
+% graph of degree 57; the 99-graph appears only in Section 8.4.
+% CAUTION: arXiv preprint.
+@misc{Ishida2026,
+  author        = {Ishida, Yawara},
+  title         = {No involutions in the missing {M}oore graph},
+  year          = {2026},
+  eprint        = {2606.29183},
+  archiveprefix = {arXiv},
+  primaryclass  = {math.CO},
+  note          = {Version 2. Proposition 8.7 treats automorphisms of order 3 of a Conway 99-graph},
+  annote        = {a_1(x) = 18 for a fixed-point-free automorphism of order 3 (t = 6).}
+}
+
+% WHY: reports that a general-purpose CP-SAT model of the fixed-point-free Z_3 case
+% (33 orbits) returned "unknown" after 1800 s. Cited as evidence that the search route
+% for hT6 is hard, which motivated replacing it by the algebraic argument.
+% CAUTION: arXiv preprint.
+@misc{ThakkarSeverini2026,
+  author        = {Thakkar, Aalok and Severini, Simone},
+  title         = {A Forced-Structure Reduction and Verifiable Bounds for {C}onway's 99-Graph},
+  year          = {2026},
+  eprint        = {2608.11211},
+  archiveprefix = {arXiv},
+  primaryclass  = {math.CO},
+  note          = {Version 2},
+  annote        = {CP-SAT gives no verdict on the fixed-point-free Z_3 model; motivates the algebraic route.}
+}
+
+% WHY: statement of the open problem and of the prize. Problem 2 of the list asks whether
+% a graph with parameters (99,14,1,2) exists.
+% CAUTION: checked only through papers that cite it; download the PDF from OEIS A248380
+% before citing a page or wording.
+@misc{Conway2017,
+  author       = {Conway, John H.},
+  title        = {Five \$1,000 Problems (Update 2017)},
+  year         = {2017},
+  howpublished = {On-Line Encyclopedia of Integer Sequences, attached to sequence A248380},
+  url          = {https://oeis.org/A248380},
+  annote       = {Statement of the 99-graph problem.}
+}
+
+% ---------------------------------------------------------------------------
+% Tools.
+% ---------------------------------------------------------------------------
+
+% WHY: the ConwayLattice/ subproject uses Mathlib (matrices, determinants, ranks,
+% modules over a principal ideal domain, positive semidefinite matrices, ZMod 3, C).
+% Classical.choice in the axiom list of conway_no_z3_fpf comes from Mathlib.
+@inproceedings{mathlib2020,
+  author    = {{The mathlib Community}},
+  title     = {The {L}ean mathematical library},
+  booktitle = {Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)},
+  pages     = {367--381},
+  year      = {2020},
+  publisher = {ACM},
+  doi       = {10.1145/3372885.3373824},
+  annote    = {Library used by ConwayLattice/.}
+}
+
+% WHY: every formal result in the repository is checked by the Lean 4 kernel
+% (toolchain leanprover/lean4:v4.33.1).
+@inproceedings{deMouraUllrich2021,
+  author    = {de Moura, Leonardo and Ullrich, Sebastian},
+  title     = {The {L}ean 4 Theorem Prover and Programming Language},
+  booktitle = {Automated Deduction -- CADE 28},
+  series    = {Lecture Notes in Computer Science},
+  isbn      = {978-3-030-79876-5},
+  pages     = {625--635},
+  year      = {2021},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-030-79876-5_37},
+  annote    = {Proof assistant and kernel used for all formal results.}
+}

@@ -751,7 +751,7 @@ theorem noTwinEdge :
     PROVED (choice-free), axioms [propext, Quot.sound]. -/
 theorem noInvolution_iff_q0 :
     (¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j)) ↔
     ¬ ∃ X : Matrix 84 84, FlipConway X ∧
       ∀ i : Fin 7, ¬ ∀ c : Fin 21, inB i c = true → K2 X c := by

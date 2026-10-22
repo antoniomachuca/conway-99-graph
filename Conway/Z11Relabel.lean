@@ -318,7 +318,7 @@ end Z11OrbitMatrix
     row-0-sorted orbit matrices are excluded.  Same shape as `no_order11_fpf`. -/
 theorem conway_no_order11_fpf_of_no_sorted
     (h : ∀ M : Z11OrbitMatrix, ¬ Z11OrbitMatrix.RowZeroSorted M)
-    {A : Matrix99 Nat} (hA : ConwayAdj A) (g : Fin 99 → Fin 99) (hbij : Function.Bijective g)
+    {A : Matrix99 Nat} (hA : ConwayAdj A) (g : Fin 99 → Fin 99) (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j) (h11 : g^[11] = id) (hfpf : ∀ i, g i ≠ i) : False :=
   Z11OrbitMatrix.no_z11_of_no_sorted h (order11_fpf_induces_orbit_matrix hA g hbij hiso h11 hfpf)
 

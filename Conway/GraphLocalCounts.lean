@@ -200,7 +200,7 @@ theorem conway_outer_coordinates_injective (A : Matrix99 Nat) (hA : ConwayAdj A)
       ⟨(hA.2.1 _ _).trans hwa, (hA.2.1 _ _).trans hwb⟩)
 
 theorem conway_fix_neighborhood_faithful (A : Matrix99 Nat) (hA : ConwayAdj A)
-    (s : Fin 99 → Fin 99) (hbij : Function.Bijective s)
+    (s : Fin 99 → Fin 99) (hbij : Function.CBijective s)
     (hpres : ∀ a b, A (s a) (s b) = A a b)
     (x : Fin 99) (hx : s x = x) (hN : ∀ u, A x u = 1 → s u = u) :
     ∀ v, s v = v := by

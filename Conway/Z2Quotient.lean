@@ -703,7 +703,7 @@ theorem quotient_forward {X : Matrix 84 84} (hX : ConwayAdj (block_A X))
     PROVED (choice-free): axioms [propext, Quot.sound]. -/
 theorem noInvolution_of_noQuotient (hno : ¬ ∃ Q S, QuotientSystem Q S) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) := by
   rw [noInvolution_iff_noFlipResidual]
   intro ⟨X, hX, hinv⟩

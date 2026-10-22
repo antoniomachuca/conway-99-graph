@@ -437,7 +437,7 @@ theorem orbitLabel_succ {n p : Nat} (hp : 0 < p) (s : Fin n → Fin n)
   exact sameOrbit_symm hp hperiod (sameOrbit_succ hp s hperiod u)
 
 theorem iterate_bijective {n p : Nat} (hp : 0 < p) (s : Fin n → Fin n)
-    (hperiod : s^[p] = id) : Function.Bijective s := by
+    (hperiod : s^[p] = id) : Function.CBijective s := by
   let inv := s^[p - 1]
   have hleft : ∀ x, inv (s x) = x := by
     intro x
@@ -488,7 +488,7 @@ def cyclicEquitableData {n : Nat} (p : Nat) (hp : 0 < p)
     (hperiod : s^[p] = id)
     (hpres : ∀ u v, A (s u) (s v) = A u v) : EquitableData A := by
   let label := orbitLabel p s
-  have hbij : Function.Bijective s := iterate_bijective hp s hperiod
+  have hbij : Function.CBijective s := iterate_bijective hp s hperiod
   refine { label := label, idempotent := ?_, invariant_counts := ?_ }
   · intro u
     exact orbitLabel_idempotent hp s hperiod u

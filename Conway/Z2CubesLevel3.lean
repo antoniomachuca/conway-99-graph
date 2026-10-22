@@ -130,7 +130,7 @@ theorem noInvolution_of_cubes_level3
     (h : ∀ c ∈ remainingSubcases10, ∀ p ∈ (treeLevel3 c).cubes,
       ¬ ConwayCNF.Satisfiable ((cnfZ2b c.1 c.2.1 c.2.2).2 ++ ConwayCNF.units p)) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
-      Function.Bijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
       (∀ i j, A (t i) (t j) = A i j) := by
   apply noInvolution_of_cnf12
   intro c hc

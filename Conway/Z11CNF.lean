@@ -603,7 +603,7 @@ end Z11OrbitMatrix
     no Conway adjacency matrix has a fixed-point-free automorphism of order 11.
     Status: PROVED (choice-free) as an implication. -/
 theorem no_order11_fpf_of_cnf (h : ¬ ConwayCNF.Satisfiable Z11OrbitMatrix.Cnf.cnfZ11.2)
-    {A : Matrix99 Nat} (hA : ConwayAdj A) (g : Fin 99 → Fin 99) (hbij : Function.Bijective g)
+    {A : Matrix99 Nat} (hA : ConwayAdj A) (g : Fin 99 → Fin 99) (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j) (h11 : g^[11] = id) (hfpf : ∀ i, g i ≠ i) : False :=
   conway_no_order11_fpf_of_no_sorted (fun M hs => h (Z11OrbitMatrix.Cnf.cnfZ11_sound M hs))
     hA g hbij hiso h11 hfpf

@@ -1,6 +1,6 @@
 name = "conwaylattice"
 version = "0.1.0"
-defaultTargets = ["conwaylattice"]
+defaultTargets = ["ConwayLattice"]
 
 [[require]]
 name = "mathlib"

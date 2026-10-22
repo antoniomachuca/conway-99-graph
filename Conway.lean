@@ -37,6 +37,9 @@ import Conway.Z2QuotientSpectrum
 import Conway.Z2Cube
 import Conway.Z2Cubes12
 import Conway.Z2CubesLevel3
+import Conway.Z3FpfT6Cover
+import Conway.Z3FpfT6Links
+import Conway.Z3FpfT6NRow
 import Conway.Structural
 import Conway.Z7ExteriorFinite
 import Conway.Z7Row0Symmetry

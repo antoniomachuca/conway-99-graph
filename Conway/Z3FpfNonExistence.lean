@@ -29,7 +29,7 @@ namespace Matrix99
 open ConwayOrbit
 
 def IsZ3FpfAutomorphism (A : Matrix99 Nat) (g : Fin 99 → Fin 99) : Prop :=
-  Function.Bijective g ∧
+  Function.CBijective g ∧
   g^[3] = id ∧
   (∀ i, g i ≠ i) ∧
   (∀ i j, A (g i) (g j) = A i j)
@@ -42,7 +42,7 @@ theorem hasZ3FpfSymmetry_iff :
     HasZ3FpfSymmetry ↔
     (∃ (A : Matrix99 Nat), ConwayAdj A ∧
       ∃ (g : Fin 99 → Fin 99),
-        (Function.Bijective g) ∧
+        (Function.CBijective g) ∧
         (g^[3] = id) ∧
         (∀ i, g i ≠ i) ∧
         (∀ i j, A (g i) (g j) = A i j)) := by
@@ -132,7 +132,7 @@ theorem conway_no_z3_fpf_automorphism_of_orbit_matrix_nonexistence
     (h_no_mat : ¬ HasZ3FpfOrbitMatrix) :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (g : Fin 99 → Fin 99),
-      (Function.Bijective g) ∧
+      (Function.CBijective g) ∧
       (g^[3] = id) ∧
       (∀ i, g i ≠ i) ∧
       (∀ i j, A (g i) (g j) = A i j) := by

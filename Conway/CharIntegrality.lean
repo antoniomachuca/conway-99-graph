@@ -127,7 +127,7 @@ theorem H_inv {g : Fin 99 → Fin 99} (hinj : ∀ a b, g a = g b → a = b)
   rw [hiso, dl_inv hinj]
 
 /-- `X = H P`: X i k = H i (g k). Its square is ≡ 0 (mod 7). -/
-theorem X_sq (hA : ConwayAdj A) {g : Fin 99 → Fin 99} (hbij : Function.Bijective g)
+theorem X_sq (hA : ConwayAdj A) {g : Fin 99 → Fin 99} (hbij : Function.CBijective g)
     (hiso : ∀ i j, A (g i) (g j) = A i j) (i k : Fin 99) :
     sumFin (fun l => H A i (g l) * H A l (g k)) =
       7 * (121 * A i (g (g k)) + 484 * dl i (g (g k)) + 671) := by
@@ -164,7 +164,7 @@ end intcast
 
 /-- Character integrality (Makhnev–Minakova χ₂ ∈ ℤ): α₁ + 4 α₀ ≡ 4 (mod 7). -/
 theorem char_integrality (hA : ConwayAdj A) (g : Fin 99 → Fin 99)
-    (hbij : Function.Bijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
+    (hbij : Function.CBijective g) (hiso : ∀ i j, A (g i) (g j) = A i j) :
     (sumFin (fun x => A x (g x)) + 4 * sumFin (fun x => if g x = x then 1 else 0)) % 7 = 4 := by
   let X : Fin 99 → Fin 99 → Int := fun i k => ((H A i (g k) : Nat) : Int)
   have hsq : SquareZero.SqZero allMask99 X := by

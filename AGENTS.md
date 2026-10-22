@@ -66,6 +66,7 @@ far vertices (AND variables a(y, k, flip84 y)); bridges `z2_c2_s2_of_cubes1/2` P
 - Z7 closure: `Conway/Z7FinalClosure.lean` proves `conway_no_z7_automorphism_kernel` from the 33 root exclusions. `Z7Main.conway_no_z7_automorphism` is now the kernel theorem derived from it. Audit with `lake build Conway.Z7FinalClosure` and `#print axioms Matrix99.conway_no_z7_automorphism_kernel`.
 - Kernel memory: measure physical footprint (`proc_pid_rusage` `ri_phys_footprint`, as in `scratch/lead_bounded_long_20261011.py`), not `ps` RSS; RSS hid 20 GB of compressed and swapped memory. Kernel caches are per declaration, so split large `decide +kernel` checks into many theorems: `z7UnaryRows_cached_i` (depth-4 generator split), the chunked per-root Search template (`scripts/z7_search_template.py`), and the five `cauchyCheck_ok_a` lemmas. Avoid `DecidableEq`/`BEq` instances on large `List (List Nat)`; use explicit Bool comparators with soundness lemmas. Long `rw` chains over goals containing large literals grow quadratically; assemble in groups of at most 16.
 - Build heavy modules one target per `lake build`; multi-target builds run several Lean processes in parallel and exceed the memory cap.
+- Mathlib coexists with `Conway.*` only since 2026-10-21: `Conway/Matrix.lean` used to declare `Function.Bijective` and a root `f^[n]` notation, both of which clash with Mathlib. They are now `Function.CBijective` and the notation named `conwayIterNotation`. Mathlib-based modules live in the `ConwayLattice/` subproject (it requires `conway` at `..`). Inside a file that imports both, `f^[n]` is ambiguous with Mathlib's `Nat.iterate` notation; avoid writing it there.
 - `scripts/run_lean_root_closer.py` exits immediately while `scratch/closer.pause` exists. Another agent on this machine has restarted the closer before.
 
 ---
@@ -116,6 +117,25 @@ on `Classical.choice`; the module uses its own choice-free replacements.
 adjacency matrix is the identity — conditional on five explicitly named
 hypotheses hZ2, hP11, hF3, hT6, hT27 (status: COMPILED, conditional reduction;
 axioms [propext, Quot.sound]):
+
+(2026-10-21) The fixed-point-free order-3 branch no longer needs hT6 or hT27.
+`Matrix99.conway_no_z3_fpf` (ConwayLattice/Bridge.lean, Mathlib subproject) is PROVED
+(classical), axioms [propext, Classical.choice, Quot.sound]. It formalizes the discriminant
+obstruction (Djematene, Zenodo 10.5281/zenodo.23305123, not refereed): ConwayLattice/Discriminant.lean
+`no_QMData`, via ℤ[ω] (ConwayLattice/Eisenstein.lean) and saturated kernel bases over a PID
+(ConwayLattice/SatKernel.lean). `conway_aut_trivial_of_hypotheses_disc` and `noZ3FpfT6_holds`
+(ConwayLattice/GrandClassificationDisc.lean) state the classification with hZ2, hP11, hF3 only.
+Plan and verification commands: docs/hT6_discriminant_route.md. Items 5 and 6 below are history.
+
+(2026-10-21) hF3 is no longer needed either. `Matrix99.conway_no_z3_fixed3`
+(ConwayLattice/Fixed3Bridge.lean) is PROVED (classical), axioms [propext, Classical.choice,
+Quot.sound]: no automorphism of order 3 with exactly three fixed points. It formalizes the
+weighted discriminant obstruction of the same preprint (section on three fixed points):
+ConwayLattice/Fixed3Disc.lean `Fx3.no_Fx3Data` (index Fin 32 ⊕ Fin 3, weights 3 and 1), with the
+bridge from `enumerateZ3Fixed3Orbits` through the bijection Fin 3 ⊕ (Fin 32 × Fin 3) ≃ Fin 99
+(`F3Ctx.Φ_bij`). That the fixed points form a triangle is derived from the equations (`F3Ctx.Fm_eq`).
+`conway_aut_trivial_of_hZ2_hP11` (ConwayLattice/GrandClassificationDisc.lean) states the
+classification with hZ2 and hP11 only. Item 3 below is history.
 
 1. (removed 2026-10-16) `hLit`.  Every clause of `ConwayLiteratureBounds` is
    now the theorem `conway_literature_bounds` (given hP11), PROVED
@@ -234,7 +254,7 @@ axioms [propext, Quot.sound]):
    Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
    contains `List.filter … (List.finRange 84)` with `B_val` (the unifier unfolds L before
    reducing the projection); prove such lemmas by `unfold f; dsimp only`.
-3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
+3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);
    (3) all 24 case CNFs `cnfCase r`, r ∈ `Cases.reps` (`lake exe z3fixed3cases`).
@@ -278,7 +298,7 @@ axioms [propext, Quot.sound]):
    introduced `Classical.choice`; nested `if` on atomic tests avoids it.
    `rw [...] at h` on a `tsum` over 323433 tuples tried to unfold it
    (> 10 min); use typed `have` + `generalize` before `omega`.
-5. `hT6 : Z3FpfT6CnfUnsat` — for every level n ≤ 5, the Lean-exported t = 6 CNF
+5. (superseded 2026-10-21 by `conway_no_z3_fpf`; history) `hT6 : Z3FpfT6CnfUnsat` — for every level n ≤ 5, the Lean-exported t = 6 CNF
    `cnfT6 n` (`lake exe z3t6cnf`) OR its strengthened version `cnfT6L n`
    (`lake exe z3t6lcnf`) OR every σ case `cnfT6S n b` (b ≤ n, n - b even,
    (n, b) ≠ (2, 0); `lake exe z3t6scnf` writes all 12 files) is unsatisfiable.
@@ -311,8 +331,29 @@ axioms [propext, Quot.sound]):
    most one edge to {t1, t2}, by the equations (t, t, u) and (t1, t2, u); the
    masses give 2(12 - n) ≤ 15 + n), so `T6P.no_case_2_0`.  For n = 3 the bound
    is tight (18 ≤ 18); for n = 4, 5 it has slack.  The other 11 cases are PENDING.
+   Conway/Z3FpfT6Cover.lean (2026-10-19, docs/hT6_structure.md): `T6C.tt_cover`: for a
+   T-T pair, every orbit of Cov n = [n+1, 5] ∪ [18-n, 32] meets the pair exactly once
+   (row mass 10 + 10 on the 20 orbits of Cov n, each at most 1), for every n ≤ 5, without
+   `CountT6`.  `CnfT6C.cnfT6C n b` = `cnfT6S n b` + 20 six-literal at-least-one clauses
+   per T-T pair (`coverClauses_length`: (2,0), (3,1), (4,2), (5,3): +20; (4,0), (5,1): +40;
+   the other six cases (0,0), (1,1), (2,2), (3,3), (4,4), (5,5) are unchanged, sha256 equal
+   to T6S).  The exporter skips (2,0), already refuted at CNF scope, so it writes 11 files.
+   `cnfT6C_sound`, `no_sysT6_of_cnfC`, `conway_no_z3_fpf_t6_of_cnfC` PROVED (choice-free),
+   axioms [propext, Quot.sound] (`coverClauses_length`: [propext]); exporter
+   `lake exe z3t6ccnf`.  `Z3FpfT6CnfUnsat` takes the cnfT6C cases of a level as a fourth
+   alternative, and `cnfT6N` (Conway/Z3FpfT6NRow.lean, `lake exe z3t6ncnf`) as a fifth.
+   `n_cov_mass` is PROVED (choice-free): every N-orbit has mass 10 on Cov n, agreeing with
+   `lemC` by 12 · 10 = 20 · 6, so no σ-case is excluded. The new clauses are the negative
+   units that vanishing forces. `(0, 0)` gains none. Refutations of `cnfT6N` are PENDING.
+   Refutations PENDING: proof-free 6 h triage of the five cover cases under
+   ~/conway_kit/t6c_triage_20261019 (started 2026-10-19 18:43; any verdict there is EXPLORED
+   until a DRAT rerun is `s VERIFIED`).
+   Conway/Z3FpfT6Links.lean (2026-10-19): `row_split_T`/`t_cov_mass` (mass 10 on Cov n for
+   every T-block orbit), `tn_link` (Σ_{Cov} B t j · B k j = 2 for a T-N pair), and
+   `tt_disjoint_link` (= 5 for two unpaired T-block orbits), PROVED (choice-free), axioms
+   [propext, Quot.sound].  No case has been excluded from them yet.
    The older Python-encoder campaign left no verifiable certificate.
-6. `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
+6. (superseded 2026-10-21 by `conway_no_z3_fpf`; history) `hT27 : Z3FpfT27CnfUnsat` — the six Lean-exported CNFs (cnfB 6/7/8/9/11,
    cnfS10) unsatisfiable; certified externally by CaDiCaL + drat-trim under
    proofs/z3_fpf_t27/ (`s UNSATISFIABLE` + `s VERIFIED`).  PROVED at CNF
    scope only.

@@ -197,7 +197,7 @@ theorem conway_z2_involution_fixed_points_parity
 theorem conway_z2_involution_fixed_points_odd :
   ∀ (A : Matrix99 Nat), ConwayAdj A →
     ∀ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧ (t^[2] = id) ∧ (∃ i, t i ≠ i) ∧
+      (Function.CBijective t) ∧ (t^[2] = id) ∧ (∃ i, t i ≠ i) ∧
       (∀ i j, A (t i) (t j) = A i j) →
       (fixedPoints t).length % 2 = 1 := by
   intro A _hA t ht
@@ -212,7 +212,7 @@ theorem conway_z2_involution_fixed_points_odd :
 theorem conway_no_order_14_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (g : Fin 99 → Fin 99),
-      (Function.Bijective g) ∧
+      (Function.CBijective g) ∧
       (g^[14] = id) ∧
       (∃ i, g^[2] i ≠ i) ∧
       (∃ i, g^[7] i ≠ i) ∧
@@ -244,7 +244,7 @@ theorem conway_no_order_14_automorphism :
     have : s (s^[6] y) = s^[7] y := rfl
     rw [this, hs_7]
     rfl
-  have hs_bij : Function.Bijective s := ⟨hs_inj, hs_surj⟩
+  have hs_bij : Function.CBijective s := ⟨hs_inj, hs_surj⟩
   have hs_nt : ∃ i, s i ≠ i := h2_nt
   have hs_iso : ∀ i j, A (s i) (s j) = A i j := by
     intro i j
@@ -252,7 +252,7 @@ theorem conway_no_order_14_automorphism :
     rw [hiso (g i) (g j), hiso i j]
   have hex : ∃ (A' : Matrix99 Nat), ConwayAdj A' ∧
     ∃ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧
+      (Function.CBijective t) ∧
       (t^[7] = id) ∧
       (∃ i, t i ≠ i) ∧
       (∀ i j, A' (t i) (t j) = A' i j) :=
@@ -2020,7 +2020,7 @@ theorem conway_z2_f5_case_b_refutation
 theorem conway_no_z2_f5_case_a_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧
+      (Function.CBijective t) ∧
       (t^[2] = id) ∧
       (∃ (x₀ x₁ x₂ x₃ x₄ : Fin 99), IsFixedPoints5 t x₀ x₁ x₂ x₃ x₄ ∧
         A x₀ x₁ = 1 ∧ A x₀ x₂ = 1 ∧ A x₁ x₂ = 1) ∧
@@ -2039,7 +2039,7 @@ theorem conway_no_z2_f5_case_a_automorphism :
 theorem conway_no_z2_f5_case_b_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧
+      (Function.CBijective t) ∧
       (t^[2] = id) ∧
       (∃ (x₀ x₁ x₂ x₃ x₄ : Fin 99), IsFixedPoints5 t x₀ x₁ x₂ x₃ x₄) ∧
       (∀ i j, A (t i) (t j) = A i j) ∧
@@ -2059,7 +2059,7 @@ theorem conway_no_z2_f5_case_b_automorphism :
 theorem conway_no_z2_f5_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧
+      (Function.CBijective t) ∧
       (t^[2] = id) ∧
       (∃ (x₀ x₁ x₂ x₃ x₄ : Fin 99), IsFixedPoints5 t x₀ x₁ x₂ x₃ x₄) ∧
       (∀ i j, A (t i) (t j) = A i j) ∧
@@ -2078,7 +2078,7 @@ theorem conway_no_z2_f5_automorphism :
 theorem conway_no_z2_f5_formula_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧
+      (Function.CBijective t) ∧
       (t^[2] = id) ∧
       (∃ (x₀ x₁ x₂ x₃ x₄ : Fin 99), IsFixedPoints5 t x₀ x₁ x₂ x₃ x₄) ∧
       (∀ i j, A (t i) (t j) = A i j) ∧
@@ -2526,7 +2526,7 @@ theorem conway_z2_f7_spectral_formula_contradiction
 theorem conway_no_z2_f7_automorphism_full :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧
+      (Function.CBijective t) ∧
       (t^[2] = id) ∧
       (∃ (x₀ x₁ x₂ x₃ x₄ x₅ x₆ : Fin 99), IsFixedPoints7 t x₀ x₁ x₂ x₃ x₄ x₅ x₆) ∧
       (∀ i j, A (t i) (t j) = A i j) ∧
@@ -2575,7 +2575,7 @@ theorem conway_z2_f7_eps1_candidates
 theorem conway_no_z2_f7_formula_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧
+      (Function.CBijective t) ∧
       (t^[2] = id) ∧
       (∃ (x₀ x₁ x₂ x₃ x₄ x₅ x₆ : Fin 99), IsFixedPoints7 t x₀ x₁ x₂ x₃ x₄ x₅ x₆) ∧
       (∀ i j, A (t i) (t j) = A i j) ∧
@@ -2591,7 +2591,7 @@ theorem conway_no_z2_f7_formula_automorphism :
 theorem conway_no_z2_f7_automorphism :
   ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
     ∃ (t : Fin 99 → Fin 99),
-      (Function.Bijective t) ∧
+      (Function.CBijective t) ∧
       (t^[2] = id) ∧
       (∃ (x₀ x₁ x₂ x₃ x₄ x₅ x₆ : Fin 99), IsFixedPoints7 t x₀ x₁ x₂ x₃ x₄ x₅ x₆) ∧
       (∀ i j, A (t i) (t j) = A i j) ∧
@@ -2623,9 +2623,9 @@ theorem conway_no_z2_f7_automorphism :
 -/
 theorem conway_no_z2_automorphism_of_certificates
     (A : Matrix99 Nat) (_hA : ConwayAdj A)
-    (h_sat : ∀ (t : Fin 99 → Fin 99), Function.Bijective t → (∀ i j, A (t i) (t j) = A i j) →
+    (h_sat : ∀ (t : Fin 99 → Fin 99), Function.CBijective t → (∀ i j, A (t i) (t j) = A i j) →
       t^[2] = id → (∃ i, t i ≠ i) → False) :
-    ¬ ∃ (t : Fin 99 → Fin 99), Function.Bijective t ∧ t^[2] = id ∧ (∃ i, t i ≠ i) ∧ (∀ i j, A (t i) (t j) = A i j) := by
+    ¬ ∃ (t : Fin 99 → Fin 99), Function.CBijective t ∧ t^[2] = id ∧ (∃ i, t i ≠ i) ∧ (∀ i j, A (t i) (t j) = A i j) := by
   intro ⟨t, hbij, hord, hnt, hiso⟩
   exact h_sat t hbij hiso hord hnt
 
@@ -2637,11 +2637,11 @@ theorem conway_no_z2_automorphism_of_certificates
 -/
 theorem conway_no_z2_automorphism
     (h_sat : ∀ (A : Matrix99 Nat), ConwayAdj A →
-      ∀ (t : Fin 99 → Fin 99), Function.Bijective t → (∀ i j, A (t i) (t j) = A i j) →
+      ∀ (t : Fin 99 → Fin 99), Function.CBijective t → (∀ i j, A (t i) (t j) = A i j) →
         t^[2] = id → (∃ i, t i ≠ i) → False) :
     ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧
       ∃ (t : Fin 99 → Fin 99),
-        (Function.Bijective t) ∧
+        (Function.CBijective t) ∧
         (t^[2] = id) ∧
         (∃ i, t i ≠ i) ∧
         (∀ i j, A (t i) (t j) = A i j) := by
