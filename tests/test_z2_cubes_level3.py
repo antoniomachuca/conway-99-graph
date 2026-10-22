@@ -21,11 +21,16 @@ from scripts.export_z2_cubes12 import (
 )
 from scripts.export_z2_cubes_level3 import (
     CUBES_PER_SUBCASE,
+    OUTER_ALLNEG_CUBE_ID,
+    SEMI_NEGATIVE_CUBE_IDS,
     TOTAL_CUBES,
     chain_cubes,
     compute_level3_info,
     export_level3,
     iter_level3_cubes,
+    iter_level4_allneg_probe,
+    level3_cube_is_closed,
+    level4_allneg_child,
     main,
     same_orbit,
     units_cnf_text,
@@ -230,6 +235,51 @@ def test_chunked_export_manifest_and_unit_files(tmp_path):
 def test_standalone_export_requires_a_chunk():
     with pytest.raises(SystemExit):
         main(["--format", "standalone"])
+
+
+def test_level4_allneg_skips_closed_cubes_and_extends_open_ones():
+    assert len(SEMI_NEGATIVE_CUBE_IDS) == 36
+    assert OUTER_ALLNEG_CUBE_ID == 1297
+    assert 0 not in SEMI_NEGATIVE_CUBE_IDS
+    assert 1 not in SEMI_NEGATIVE_CUBE_IDS
+    probe = iter_level4_allneg_probe()
+    assert len(probe) == 24
+    assert {(row["case_id"], row["parent_cube_id"]) for row in probe} == {
+        (subcase_name, cube_id)
+        for subcase_name in (
+            "Z2_c1_s3", "Z2_c1_s4", "Z2_c1_s24", "Z2_c1_s25", "Z2_c1_s26",
+            "Z2_c1_s44", "Z2_c1_s60", "Z2_c0_s2", "Z2_c0_s6", "Z2_c0_s45",
+            "Z2_c0_s46", "Z2_c0_s72",
+        )
+        for cube_id in (0, 1)
+    }
+    for subcase in REMAINING_SUBCASE_TUPLES:
+        info = compute_level3_info(subcase)
+        for closed in list(SEMI_NEGATIVE_CUBE_IDS) + [OUTER_ALLNEG_CUBE_ID]:
+            assert level3_cube_is_closed(closed)
+            with pytest.raises(ValueError):
+                level4_allneg_child(info, closed)
+        for cube_id in (0, 1):
+            child = level4_allneg_child(info, cube_id)
+            parent = info["cubes"][cube_id]
+            assert child["unit_literals"][: len(parent)] == parent
+            extra = child["unit_literals"][len(parent) :]
+            assert extra
+            assert all(lit < 0 for lit in extra)
+            y4 = child["y4"]
+            assert y4 < FLIP[y4]
+            assert {abs(lit) for lit in extra} == {pv(y4, k) for k in child["partner_candidates"]}
+            used_orbits = set()
+            for vertex in info["U"] + [info["y2"], child["partner_of_y2"]]:
+                used_orbits.add(vertex)
+                used_orbits.add(FLIP[vertex])
+            if child["partner_of_y3"] is not None:
+                used_orbits.add(info["y3"])
+                used_orbits.add(FLIP[info["y3"]])
+                used_orbits.add(child["partner_of_y3"])
+                used_orbits.add(FLIP[child["partner_of_y3"]])
+            assert y4 not in used_orbits
+            assert FLIP[y4] not in used_orbits
 
 
 def test_pilot_sample_is_the_first_fifty_cubes():

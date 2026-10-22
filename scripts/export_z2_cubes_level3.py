@@ -49,6 +49,12 @@ from scripts.export_z2_cubes12 import (
 DEFAULT_OUT_DIR = REPO_ROOT / "instances" / "z2_cubes_level3"
 CUBES_PER_SUBCASE = 1298
 TOTAL_CUBES = 12 * CUBES_PER_SUBCASE
+# Inner all-negative leaves of tree2: one per non-y3 partner of y2.
+# These 36 indices, across 12 subcases, are the 432 cubes already verified.
+SEMI_NEGATIVE_CUBE_IDS = frozenset(36 * j for j in range(1, 37))
+# Final leaf of tree2: every partner candidate of y2 is false.
+# Same units as level-2 cube 37, already verified.
+OUTER_ALLNEG_CUBE_ID = CUBES_PER_SUBCASE - 1
 
 Subcase = Tuple[int, int, int]
 
@@ -119,6 +125,76 @@ def compute_level3_info(c: Subcase) -> Dict[str, Any]:
         "candidates": candidates,
         "cubes": cubes,
     }
+
+
+def level3_cube_is_closed(cube_id: int) -> bool:
+    """True for a level-3 leaf that already has a recorded CNF refutation.
+
+    The 36 semi-negative ids are the 432-cube batch.  Index 1297 is the
+    outer all-negative leaf, already certified as level-2 cube 37.
+    """
+    return cube_id == OUTER_ALLNEG_CUBE_ID or cube_id in SEMI_NEGATIVE_CUBE_IDS
+
+
+def _positive_partner(vertex: int, candidates: Sequence[int], cube: Sequence[int]) -> int:
+    hits = [k for k in candidates if pv(vertex, k) in cube]
+    if len(hits) != 1:
+        raise RuntimeError(f"expected one positive partner of {vertex}, found {hits}")
+    return hits[0]
+
+
+def level4_allneg_child(info: Dict[str, Any], cube_id: int) -> Dict[str, Any]:
+    """All-negative partner leaf of a new vertex y4 under one open level-3 cube.
+
+    The returned units are the level-3 cube plus one negative literal for every
+    remaining partner candidate of y4.  Refuting this child does not refute the
+    positive y4 siblings.  Closed level-3 leaves are rejected, so the 432
+    semi-negative cubes and the 12 outer all-negative cubes are not rebuilt.
+    """
+    if level3_cube_is_closed(cube_id):
+        raise ValueError(f"{info['case_id']} cube {cube_id} is already closed")
+    parent = list(info["cubes"][cube_id])
+    used = list(info["U"])
+    y2 = info["y2"]
+    y3 = info["y3"]
+    partner_y2 = _positive_partner(y2, info["candidates"], parent)
+    used.extend([y2, partner_y2])
+    partner_y3 = None
+    if not same_orbit(partner_y2, y3):
+        inner = free_reps([y3, partner_y2, y2, *info["U"]])
+        partner_y3 = _positive_partner(y3, inner, parent)
+        used.extend([y3, partner_y3])
+    free = free_reps(used)
+    if not free:
+        raise RuntimeError(f"{info['case_id']} cube {cube_id}: no vertex left for y4")
+    y4 = free[0]
+    partners = free_reps([y4, *used])
+    if not partners:
+        raise RuntimeError(f"{info['case_id']} cube {cube_id}: y4 has no partner candidates")
+    extra = [-pv(y4, k) for k in partners]
+    return {
+        "case_id": info["case_id"],
+        "tuple": info["tuple"],
+        "parent_cube_id": cube_id,
+        "y2": y2,
+        "y3": y3,
+        "y4": y4,
+        "partner_of_y2": partner_y2,
+        "partner_of_y3": partner_y3,
+        "partner_candidates": partners,
+        "parent_literals": parent,
+        "unit_literals": parent + extra,
+    }
+
+
+def iter_level4_allneg_probe() -> List[Dict[str, Any]]:
+    """One y4 all-negative child under level-3 cube 0 and cube 1 of each subcase."""
+    rows: List[Dict[str, Any]] = []
+    for subcase in REMAINING_SUBCASE_TUPLES:
+        info = compute_level3_info(subcase)
+        for cube_id in (0, 1):
+            rows.append(level4_allneg_child(info, cube_id))
+    return rows
 
 
 def iter_level3_cubes(
