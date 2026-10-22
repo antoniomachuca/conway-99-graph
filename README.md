@@ -21,9 +21,11 @@ This theorem is **COMPILED** as a conditional deduction in Lean 4. It depends on
 
 $$\mathrm{hZ2} \land \mathrm{hP11} \land \mathrm{hF3} \land \mathrm{hT6} \land \mathrm{hT27} \implies \mathrm{Aut}(G) = \{1\}$$
 
-Since 21 October 2026, the fixed-point-free order-3 case is a theorem (`Matrix99.conway_no_z3_fpf`, Section 2). The variant `Matrix99.conway_aut_trivial_of_hypotheses_disc` (`ConwayLattice/GrandClassificationDisc.lean`) depends on three hypotheses only:
+Since 21 October 2026, every automorphism of order 3 is excluded by theorems (`Matrix99.conway_no_z3_fpf` and `Matrix99.conway_no_z3_fixed3`, Section 2). The variant `Matrix99.conway_aut_trivial_of_hZ2_hP11` (`ConwayLattice/GrandClassificationDisc.lean`) depends on two hypotheses only:
 
-$$\mathrm{hZ2} \land \mathrm{hP11} \land \mathrm{hF3} \implies \mathrm{Aut}(G) = \{1\}$$
+$$\mathrm{hZ2} \land \mathrm{hP11} \implies \mathrm{Aut}(G) = \{1\}$$
+
+hP11 is **PROVED** at CNF scope (DRAT certificates). hZ2 is **PENDING**.
 
 All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` use only the axioms `[propext, Quot.sound]` (choice-free). The modules in `ConwayLattice/` use Mathlib and the axioms `[propext, Classical.choice, Quot.sound]` (classical).
 
@@ -35,7 +37,7 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
 | **hP11** | No fixed-point-free automorphism of order 11 | **PROVED** (CNF scope) | Lean-exported $9 \times 9$ orbit matrix CNF (`cnfZ11`). Verified `s UNSATISFIABLE` by CaDiCaL and Kissat; DRAT proof verified by `drat-trim`. |
 | **hT27** | No fixed-point-free automorphism of order 3 with trace $T = 27$ | **Not needed** (superseded) | Covered by `conway_no_z3_fpf`, **PROVED** (classical). The older route is also **PROVED** at CNF scope: six Lean-exported CNFs (`cnfB 6/7/8/9/11`, `cnfS10`), `s UNSATISFIABLE` by CaDiCaL, DRAT proofs `s VERIFIED` by `drat-trim`. |
 | **hZ2** | No involution with one fixed point | **PENDING** | Reduced to 12 CNF instances on 18 October 2026 (`noInvolution_of_cnf12`). Case 2 is eliminated in the kernel by `noTwin`. |
-| **hF3** | No automorphism of order 3 with three fixed points | **PENDING** | 24 representative CNFs (`cnfCase r`) and normal-form CNF (`cnfFixed3NF`). Active solver runs on cluster. |
+| **hF3** | No automorphism of order 3 with three fixed points | **Not needed** (superseded) | Covered by `conway_no_z3_fixed3`, **PROVED** (classical). The SAT route (24 case CNFs, normal-form CNF) never reached a verdict. |
 | **hT6** | No fixed-point-free automorphism of order 3 with trace $T = 6$ | **Not needed** (superseded) | Covered by `conway_no_z3_fpf` and `noZ3FpfT6_holds`, **PROVED** (classical). The SAT route (11 open $\sigma$ cases of `cnfT6S n b`) never reached a verdict. |
 
 ---
@@ -50,6 +52,10 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
 * **Theorem `Matrix99.noZ3FpfT6_holds`:** the $t = 6$ branch (`NoZ3FpfT6`). **PROVED** (classical). hT6 and hT27 are no longer needed.
 * **Supporting modules:** `ConwayLattice/Eisenstein.lean` ($\mathbb{Z}[\omega]$ as a Euclidean domain, reduction $\rho : \mathbb{Z}[\omega] \to \mathbb{F}_3$), `ConwayLattice/SatKernel.lean` (kernel bases with integral left inverses over a principal ideal domain), `ConwayLattice/Gram.lean` (Gram determinant lemmas).
 * **Prerequisite:** `Conway/Matrix.lean` declared `Function.Bijective` and a root `f^[n]` notation that clash with Mathlib. They are now `Function.CBijective` and the notation `conwayIterNotation`. All 539 `Conway` modules were rebuilt; their axiom sets did not change.
+* **Theorem `Matrix99.conway_no_z3_fixed3` (`ConwayLattice/Fixed3Bridge.lean`):** No Conway adjacency matrix has an automorphism of order 3 with exactly three fixed points. **PROVED** (classical). Axioms: `[propext, Classical.choice, Quot.sound]`.
+  * **Mathematical basis:** the weighted form of the same obstruction [1]. The $35 \times 35$ quotient $\tilde A = \begin{pmatrix} Q & a \\ 3a^{\mathsf T} & J_3 - I_3 \end{pmatrix}$ is self-adjoint for the weights $(3, \dots, 3, 1, 1, 1)$. The fixed coordinates of $\ker_{\mathbb{Z}}(\tilde A - 3I)$ are divisible by 3, the weighted discriminant is $\equiv 2 \pmod 3$ by the 11-adic gluing, and $\equiv 1 \pmod 3$ by comparison with the Eisenstein lattice of the 32 free orbits.
+  * **Modules:** `ConwayLattice/Fixed3Disc.lean` (`Fx3.no_Fx3Data`), `ConwayLattice/Fixed3Bridge.lean` (orbit bijection $\mathrm{Fin}\,3 \oplus (\mathrm{Fin}\,32 \times \mathrm{Fin}\,3) \simeq \mathrm{Fin}\,99$, equations, triangle of fixed points).
+* **Theorem `Matrix99.conway_aut_trivial_of_hZ2_hP11`:** $\mathrm{Aut}(G) = \{1\}$ given hZ2 and hP11. hF3, hT6 and hT27 are no longer needed.
 * **Caution:** the argument in [1] is a preprint that has not been refereed. The Lean kernel checks every step of the formalization. Details: `docs/hT6_discriminant_route.md`.
 
 ---
@@ -98,7 +104,7 @@ Every result in this project conforms to the four-state taxonomy defined in `AGE
    - SAT searches interrupted by timeout/SIGTERM or currently running.
    - `#eval` checks in Lean and exploratory Python/SMT scripts without certified resolution proofs.
 4. **PENDING:**
-   - Open mathematical hypotheses or unrefuted instances ($hZ2$, $hF3$).
+   - Open mathematical hypotheses or unrefuted instances ($hZ2$).
 
 ---
 
@@ -106,7 +112,7 @@ Every result in this project conforms to the four-state taxonomy defined in `AGE
 
 Hardware: 16 physical cores, 32 GB RAM, NVIDIA GPU.
 
-Since 21 October 2026, no hT6 or hT27 search is needed for the classification (Section 2). The list below is the state of 18 October 2026, kept as a record.
+Since 21 October 2026, no hT6, hT27 or hF3 search is needed for the classification (Section 2). The list below is the state of 18 October 2026, kept as a record.
 
 ### Active Searches (as of 18 October 2026, 14:15 CEST)
 * **`fixed3_nf_lean_20261017` (hF3):** Kissat, ParaFROST GPU, and CaDiCaL running on `fixed3_nf.cnf` (48 h budget, running 26+ h). Status: **EXPLORED**.
@@ -180,7 +186,8 @@ python3 -m pytest tests/test_grand_classification_axioms.py -q
 * `ConwayLattice/`: Mathlib subproject (requires `conway` at `..`).
   * `Discriminant.lean`: The discriminant obstruction (`no_QMData`).
   * `Bridge.lean`: From the group-ring frame to $(Q, M)$; `conway_no_z3_fpf`.
-  * `GrandClassificationDisc.lean`: Classification with hZ2, hP11, hF3 only.
+  * `Fixed3Disc.lean`, `Fixed3Bridge.lean`: Three fixed points (`conway_no_z3_fixed3`).
+  * `GrandClassificationDisc.lean`: Classification with hZ2 and hP11 only.
   * `Eisenstein.lean`, `SatKernel.lean`, `Gram.lean`: Supporting algebra.
 * `proofs/`: Verified SAT certificates, logs, and core decoders.
   * `z11_order11/`: DRAT certificate for $hP11$.

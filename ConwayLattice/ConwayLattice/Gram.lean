@@ -19,15 +19,16 @@ namespace ConwayLattice
 
 open Matrix ComplexOrder
 
-lemma mat_ext_of_mulVec {R : Type*} [CommRing R] {m n : ℕ} {X Y : Matrix (Fin m) (Fin n) R}
+lemma mat_ext_of_mulVec {R : Type*} [CommRing R] {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq n] {X Y : Matrix m n R}
     (h : ∀ v, X *ᵥ v = Y *ᵥ v) : X = Y := by
   apply Matrix.toLin'.injective
   ext v i
   simp [Matrix.toLin'_apply, h]
 
 /-- If `A * N = 0` and `B * (C * v) = v` on the kernel of `A`, then `B * (C * N) = N`. -/
-lemma cols_in_kernel {R : Type*} [CommRing R] {n a : ℕ} (A N : Matrix (Fin n) (Fin n) R)
-    (B : Matrix (Fin n) (Fin a) R) (C : Matrix (Fin a) (Fin n) R)
+lemma cols_in_kernel {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n] {a : ℕ}
+    (A N : Matrix n n R) (B : Matrix n (Fin a) R) (C : Matrix (Fin a) n R)
     (hker : ∀ v, A *ᵥ v = 0 → B *ᵥ (C *ᵥ v) = v) (hAN : A * N = 0) :
     B * (C * N) = N := by
   apply mat_ext_of_mulVec
@@ -36,9 +37,9 @@ lemma cols_in_kernel {R : Type*} [CommRing R] {n a : ℕ} (A N : Matrix (Fin n) 
   apply hker
   rw [Matrix.mulVec_mulVec, hAN, Matrix.zero_mulVec]
 
-lemma gram_lemma {R : Type*} [CommRing R] [StarRing R] {n a : ℕ}
-    (N : Matrix (Fin n) (Fin n) R) (B : Matrix (Fin n) (Fin a) R)
-    (C : Matrix (Fin a) (Fin n) R) (c : R)
+lemma gram_lemma {R : Type*} [CommRing R] [StarRing R] {n : Type*} [Fintype n] {a : ℕ}
+    (N : Matrix n n R) (B : Matrix n (Fin a) R)
+    (C : Matrix (Fin a) n R) (c : R)
     (hN : Nᴴ = N) (hCB : C * B = 1) (hcol : B * (C * N) = N) (hNB : N * B = c • B) :
     N = B * (C * N * Cᴴ) * Bᴴ ∧ (C * N * Cᴴ) * (Bᴴ * B) = c • 1 := by
   have hright : N * Cᴴ * Bᴴ = N := by
@@ -60,7 +61,7 @@ lemma gram_det {R : Type*} [CommRing R] [StarRing R] {a : ℕ}
   rw [← Matrix.det_mul, h, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin]
 
 lemma gram_det_nonneg {R : Type*} [CommRing R] [StarRing R] (φ : R →+* ℂ)
-    (hφ : ∀ x, φ (star x) = star (φ x)) {n a : ℕ} (B : Matrix (Fin n) (Fin a) R) :
+    (hφ : ∀ x, φ (star x) = star (φ x)) {n : Type*} [Fintype n] {a : ℕ} (B : Matrix n (Fin a) R) :
     0 ≤ φ (Bᴴ * B).det := by
   rw [RingHom.map_det]
   have hmap : φ.mapMatrix (Bᴴ * B) = (B.map φ)ᴴ * B.map φ := by

@@ -16,6 +16,9 @@ axioms `[propext, Classical.choice, Quot.sound]`. hT6 and hT27 are no longer nee
 | `ConwayLattice/Discriminant.lean` | `QMData` (Q, M and their equations), steps 1–5, `no_QMData : QMData → False` | same |
 | `ConwayLattice/Bridge.lean` | `toQM : Z3FpfGroupRing → QMData`, `no_groupRing`, `Matrix99.conway_no_z3_fpf` | same |
 | `ConwayLattice/GrandClassificationDisc.lean` | `noZ3FpfT6_holds : NoZ3FpfT6`, `conway_aut_trivial_of_hypotheses_disc` (hZ2, hP11, hF3 only) | see its `#print axioms` lines |
+| `ConwayLattice/Fixed3Disc.lean` | weighted obstruction for three fixed points, `Fx3.no_Fx3Data` | [propext, Classical.choice, Quot.sound] |
+| `ConwayLattice/Fixed3Bridge.lean` | orbit bijection, equations, triangle; `Matrix99.conway_no_z3_fixed3` | same |
+| `ConwayLattice/GrandClassificationDisc.lean` (2) | `conway_aut_trivial_of_hZ2_hP11` (hZ2, hP11 only) | same |
 
 Prerequisite in the main library: `Conway/Matrix.lean` declared `Function.Bijective` and a root
 `f^[n]` notation, which clash with Mathlib. They were renamed to `Function.CBijective` and given

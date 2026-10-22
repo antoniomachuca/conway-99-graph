@@ -14,24 +14,23 @@ namespace ConwayLattice
 
 open Matrix
 
-lemma toMatrix'_mulVec' {R : Type*} [CommRing R] {m n : ℕ}
-    (f : (Fin n → R) →ₗ[R] (Fin m → R)) (v : Fin n → R) :
+lemma toMatrix'_mulVec' {R : Type*} [CommRing R] {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq n] (f : (n → R) →ₗ[R] (m → R)) (v : n → R) :
     LinearMap.toMatrix' f *ᵥ v = f v := by
   rw [← Matrix.toLin'_apply, Matrix.toLin'_toMatrix']
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
 
-theorem exists_kernel_basis {n : ℕ} (A : Matrix (Fin n) (Fin n) R) :
-    ∃ (a : ℕ) (B : Matrix (Fin n) (Fin a) R) (C : Matrix (Fin a) (Fin n) R),
-      C * B = 1 ∧ A * B = 0 ∧ ∀ v : Fin n → R, A *ᵥ v = 0 → B *ᵥ (C *ᵥ v) = v := by
-  classical
-  let f : (Fin n → R) →ₗ[R] (Fin n → R) := Matrix.toLin' A
+theorem exists_kernel_basis {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι R) :
+    ∃ (a : ℕ) (B : Matrix ι (Fin a) R) (C : Matrix (Fin a) ι R),
+      C * B = 1 ∧ A * B = 0 ∧ ∀ v : ι → R, A *ᵥ v = 0 → B *ᵥ (C *ᵥ v) = v := by
+  let f : (ι → R) →ₗ[R] (ι → R) := Matrix.toLin' A
   let K := LinearMap.ker f
   have : Module.Free R (LinearMap.range f) := Module.free_of_finite_type_torsion_free'
-  have : Module.Free R ((Fin n → R) ⧸ K) := Module.Free.of_equiv f.quotKerEquivRange.symm
+  have : Module.Free R ((ι → R) ⧸ K) := Module.Free.of_equiv f.quotKerEquivRange.symm
   obtain ⟨s, hs⟩ := Module.projective_lifting_property K.mkQ LinearMap.id
     (Submodule.mkQ_surjective K)
-  let p : (Fin n → R) →ₗ[R] (Fin n → R) := LinearMap.id - s ∘ₗ K.mkQ
+  let p : (ι → R) →ₗ[R] (ι → R) := LinearMap.id - s ∘ₗ K.mkQ
   have hpK : ∀ v, p v ∈ K := by
     intro v
     rw [← Submodule.Quotient.mk_eq_zero]
@@ -45,9 +44,9 @@ theorem exists_kernel_basis {n : ℕ} (A : Matrix (Fin n) (Fin n) R) :
     have h0 : K.mkQ v = 0 := (Submodule.Quotient.mk_eq_zero K).mpr hv
     change v - s (K.mkQ v) = v
     rw [h0, map_zero, sub_zero]
-  obtain ⟨a, b⟩ := Submodule.basisOfPid (Pi.basisFun R (Fin n)) K
-  let L : (Fin n → R) →ₗ[R] (Fin a → R) := b.equivFun.toLinearMap ∘ₗ p.codRestrict K hpK
-  let Bm : (Fin a → R) →ₗ[R] (Fin n → R) := K.subtype ∘ₗ b.equivFun.symm.toLinearMap
+  obtain ⟨a, b⟩ := Submodule.basisOfPid (Pi.basisFun R ι) K
+  let L : (ι → R) →ₗ[R] (Fin a → R) := b.equivFun.toLinearMap ∘ₗ p.codRestrict K hpK
+  let Bm : (Fin a → R) →ₗ[R] (ι → R) := K.subtype ∘ₗ b.equivFun.symm.toLinearMap
   have hBK : ∀ c, Bm c ∈ K := fun c => (b.equivFun.symm c).2
   have hLB : ∀ c, L (Bm c) = c := by
     intro c

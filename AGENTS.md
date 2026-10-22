@@ -127,6 +127,16 @@ obstruction (Djematene, Zenodo 10.5281/zenodo.23305123, not refereed): ConwayLat
 (ConwayLattice/GrandClassificationDisc.lean) state the classification with hZ2, hP11, hF3 only.
 Plan and verification commands: docs/hT6_discriminant_route.md. Items 5 and 6 below are history.
 
+(2026-10-21) hF3 is no longer needed either. `Matrix99.conway_no_z3_fixed3`
+(ConwayLattice/Fixed3Bridge.lean) is PROVED (classical), axioms [propext, Classical.choice,
+Quot.sound]: no automorphism of order 3 with exactly three fixed points. It formalizes the
+weighted discriminant obstruction of the same preprint (section on three fixed points):
+ConwayLattice/Fixed3Disc.lean `Fx3.no_Fx3Data` (index Fin 32 ⊕ Fin 3, weights 3 and 1), with the
+bridge from `enumerateZ3Fixed3Orbits` through the bijection Fin 3 ⊕ (Fin 32 × Fin 3) ≃ Fin 99
+(`F3Ctx.Φ_bij`). That the fixed points form a triangle is derived from the equations (`F3Ctx.Fm_eq`).
+`conway_aut_trivial_of_hZ2_hP11` (ConwayLattice/GrandClassificationDisc.lean) states the
+classification with hZ2 and hP11 only. Item 3 below is history.
+
 1. (removed 2026-10-16) `hLit`.  Every clause of `ConwayLiteratureBounds` is
    now the theorem `conway_literature_bounds` (given hP11), PROVED
    (choice-free): `involution_fixed` by `InvolutionFixed.conway_involution_fixed`
@@ -217,7 +227,7 @@ Plan and verification commands: docs/hT6_discriminant_route.md. Items 5 and 6 be
    Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
    contains `List.filter … (List.finRange 84)` with `B_val` (the unifier unfolds L before
    reducing the projection); prove such lemmas by `unfold f; dsimp only`.
-3. `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
+3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);
    (3) all 24 case CNFs `cnfCase r`, r ∈ `Cases.reps` (`lake exe z3fixed3cases`).
