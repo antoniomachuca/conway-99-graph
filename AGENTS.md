@@ -68,6 +68,8 @@ far vertices (AND variables a(y, k, flip84 y)); bridges `z2_c2_s2_of_cubes1/2` P
 - Build heavy modules one target per `lake build`; multi-target builds run several Lean processes in parallel and exceed the memory cap.
 - Mathlib coexists with `Conway.*` only since 2026-10-21: `Conway/Matrix.lean` used to declare `Function.Bijective` and a root `f^[n]` notation, both of which clash with Mathlib. They are now `Function.CBijective` and the notation named `conwayIterNotation`. Mathlib-based modules live in the `ConwayLattice/` subproject (it requires `conway` at `..`). Inside a file that imports both, `f^[n]` is ambiguous with Mathlib's `Nat.iterate` notation; avoid writing it there.
 - `scripts/run_lean_root_closer.py` exits immediately while `scratch/closer.pause` exists. Another agent on this machine has restarted the closer before.
+- A single `decide +kernel` over `∀ i s1 s2 s3 : Fin 7` with `List.find?`-based maps exceeded 2 GiB (killed at 2,053 MiB after 22.5 s; Conway/Z2Q0Deg3.lean, docs/hz2_paths/14_q0_kind2_saturation.md §3). One edge at a time costs about 215 MiB above the import baseline. Within one file the footprint grows with the number of such declarations: two of them peaked at 704 MiB. The two-stage relabelling (`swapE`, then `pperm`) needs one check over 216 tuples, and the whole file peaks near 0.5 GiB.
+- `etr 0 i i = 0` for a variable `i` is not closed by `unfold etr; split <;> rfl`. The kernel-checked `etr_snd : ∀ x y, etr x y y = x` closes it.
 
 ---
 
@@ -262,13 +264,22 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    the kernel table `par_data`.  `noInvolution_iff_q0` (hZ2 iff no residual has all seven
    edges non-twin), same axioms, is a reduction: case q0 is PENDING.  Theorem P refutes no
    CNF; the even-quotient cube CNFs of docs/hz2_paths/10_twin_count.md are Python encodings
-   (EXPLORED).  Conway/Z2Quotient{Even,Mate,Mod7,Spectrum}.lean: eigenvectors of Mq, partner
+   (EXPLORED).  Conway/Z2Q0Deg3.lean (2026-10-23): S1, `Z2Q0Deg3.sB_oneK` (a single kind-2
+   edge-pair c gives every orbit over an edge-pair disjoint from c exactly one neighbour orbit
+   over c; row sums 2·(12−2) = 20 = 2·C(5,2), the only k = 14 input), Theorem P′,
+   `Z2Q0Deg3.noKDeg3` (no edge with three distinct kind-2 edge-pairs), and
+   `noInvolution_iff_kdeg2` (hZ2 iff no residual whose kind-2 graph has maximum degree ≤ 2),
+   PROVED (choice-free), axioms [propext, Quot.sound]; docs/hz2_paths/14_q0_kind2_saturation.md.
+   Of the 20 open q0 cubes, 901, 958, 993, 994, 998, 999, 1005 and 1006 are no longer needed
+   for hZ2 (their CNFs are not refuted); 29 types of K remain, 12 of them open cubes (0, 278,
+   897, 899, 951, 985, 989, 1002, 1004, 1007, 1008, 1009). That case is PENDING.
+   Conway/Z2Quotient{Even,Mate,Mod7,Spectrum}.lean: eigenvectors of Mq, partner
    types, (S-3I)(S+4I) = -G and its mod-7 form, S g_i = 0, tr S² = 420; PROVED (choice-free),
    none refutes a `QuotientSystem` (docs/hZ2_quotient.md).  Level-3 semi-negative cubes:
    docs/hZ2_plan.md (2026-10-21) records the 432 as PROVED at CNF scope on omarchy
    (z2_l3_20261021, drat-trim `s VERIFIED`, DRAT kept); the integration of 2026-10-23 did not
    re-inspect those logs, and the earlier Mac batch of 2026-10-20 kept none (EXPLORED).  The
-   15132 positive level-3 leaves: PENDING.  Research log: docs/hz2_paths/01-12.
+   15132 positive level-3 leaves: PENDING.  Research log: docs/hz2_paths/01-14.
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);
