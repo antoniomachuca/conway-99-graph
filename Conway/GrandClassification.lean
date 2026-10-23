@@ -62,6 +62,11 @@
           Conway/Z2Quotient.lean proves the 42-orbit quotient equations (U),
           (Ue), (S), (So), axioms [propext, Quot.sound]. Refuting its necessary
           `QuotientSystem` would also imply hZ2. No such refutation is provided.
+          Conway/Z2Q0Deg3.lean (2026-10-23): Theorem P′, `Z2Q0Deg3.noKDeg3`
+          (no matching edge carries three distinct kind-2 edge-pairs) and
+          `noInvolutionOneFixed_iff_kdeg2` (hZ2 iff no residual whose kind-2
+          graph has maximum degree ≤ 2). PROVED (choice-free), axioms
+          [propext, Quot.sound]. A reduction; hZ2 stays PENDING.
   - hF3   (`Z3Fixed3CnfUnsat`): one of three Lean-exported routes is refuted:
           `cnfFixed3 4`, the normal-form CNF `cnfFixed3NF`, or all 24 case CNFs
           `cnfCase r`.  Lean side PROVED (choice-free): Conway/Z3Fixed3Trace.lean
@@ -123,6 +128,7 @@ import Conway.InvolutionFixed
 import Conway.Z2CNF
 import Conway.Z2PartnerStructure
 import Conway.Z2TwinBridge
+import Conway.Z2Q0Deg3
 import Conway.Z2Cases3Reuse
 import Conway.Z2Quotient
 
@@ -191,6 +197,20 @@ theorem noInvolutionOneFixed_of_cnf12 (h : Z2Cnf12Unsat) : NoInvolutionOneFixed 
   Z2Block.noInvolution_of_cnf12 h
 
 #print axioms noInvolutionOneFixed_of_cnf12
+
+/-- hZ2 iff no flip84-invariant Conway residual has every matching edge with at most two
+    kind-2 edge-pairs through it (Theorem P′, Conway/Z2Q0Deg3.lean). A reduction, not a proof
+    of hZ2.
+    PROVED (choice-free), axioms [propext, Quot.sound]. -/
+theorem noInvolutionOneFixed_iff_kdeg2 :
+    NoInvolutionOneFixed ↔
+    ¬ ∃ X : Matrix 84 84, Z2Block.FlipConway X ∧
+      ∀ (i : Fin 7) (c1 c2 c3 : Fin 21), Z2NoTwin.inB i c1 = true →
+        Z2NoTwin.inB i c2 = true → Z2NoTwin.inB i c3 = true → c1 ≠ c2 → c1 ≠ c3 →
+        c2 ≠ c3 → ¬ (Z2TwoTwin.K2 X c1 ∧ Z2TwoTwin.K2 X c2 ∧ Z2TwoTwin.K2 X c3) :=
+  Z2Q0Deg3.noInvolution_iff_kdeg2
+
+#print axioms noInvolutionOneFixed_iff_kdeg2
 
 /-- The twelve case-1/case-0 refutations and the all-twin refutation.
     These thirteen CNF obligations are PENDING. -/

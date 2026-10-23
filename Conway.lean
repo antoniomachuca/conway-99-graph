@@ -30,6 +30,7 @@ import Conway.Z2TwinQuotient
 import Conway.Z2NoTwin
 import Conway.Z2TwoTwin
 import Conway.Z2NoTwinEdge
+import Conway.Z2Q0Deg3
 import Conway.Z2QuotientEven
 import Conway.Z2QuotientMate
 import Conway.Z2QuotientMod7
@@ -63,3 +64,4 @@ import Conway.TestZ84Subconstituent
 import Conway.Z84Symmetry
 import Conway.TestZ84Symmetry
 import Conway.TestZ2NoTwinEdge
+import Conway.TestZ2Q0Deg3
