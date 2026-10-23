@@ -54,6 +54,14 @@ name = "z2cnf3"
 root = "Z2Cnf3"
 
 [[lean_exe]]
+name = "z2cubes12"
+root = "Z2Cubes12Txt"
+
+[[lean_exe]]
+name = "z2cubes3"
+root = "Z2Cubes3Txt"
+
+[[lean_exe]]
 name = "z3t6ccnf"
 root = "Z3T6CCnf"
 

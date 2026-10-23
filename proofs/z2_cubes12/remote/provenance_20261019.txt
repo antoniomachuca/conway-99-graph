@@ -1,0 +1,11 @@
+2026-10-19 z2_cubes12 run (Claude session, user request). Repo HEAD f719f2f, branch feat/hz2-cube-and-conquer, plus uncommitted
+working tree (scripts/dispatch_z2_cubes_omarchy.py: base CNF sha256 check against ../z2b_lean_20261017/sha256.txt, optional
+--no-drat, .drat of non-UNSAT cubes deleted, --stop limited to z2_cubes12 processes).
+Cubes: Matrix99.Z2Block.Cube.treeFor c for the 12 subcases of remainingSubcases10; Python task literals checked line by line
+against lake exe z2cubes12 (Z2Cubes12Txt.lean) output: 456/456 identical. Cube CNF = base Z2_c*_s*.cnf + unit clauses.
+Lean bridge: Matrix99.Z2Block.Cube.noInvolution_of_cubes12, PROVED (choice-free) as an implication, axioms [propext, Quot.sound].
+Pass 1 (tasks_leaf37.json, status worker_status_leaf37.json): 12 all-negative cubes, CaDiCaL 1.9.5 + DRAT + drat-trim -c,
+  re-verification on omarchy of the 2026-10-19 Mac triage (proofs/z2_cubes12/triage).
+Pass 2 (tasks_pos.json, status worker_status_pos.json): 444 positive cubes, CaDiCaL without DRAT, 600 s each.
+10 workers, nice 10. Pass 2 verdicts are EXPLORED; an UNSAT cube needs a DRAT rerun and drat-trim s VERIFIED.
+hZ2 stays PENDING until all 456 cubes have s UNSATISFIABLE and drat-trim s VERIFIED.

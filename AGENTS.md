@@ -218,6 +218,33 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    are PROVED (choice-free) as implications, axioms [propext, Quot.sound].  The 12
    refutations are PENDING: Z2_c1_s{3,4,24,25,26,44,60} and Z2_c0_s{2,6,45,46,72}.  None
    has a certificate; the six certified level-2 CNFs are the six kernel-excluded ones.
+   Conway/Z2Cubes12.lean (2026-10-19, branch feat/hz2-cube-and-conquer): `Cube.treeFor c`
+   splits each of the 12 CNFs on the partner orbit of a third far vertex
+   y2 = head of `freeReps [cy0, n, y1, s]` (37 positive cubes + 1 all-negative cube, 456 in
+   all).  `treeFor_wf`, the 12 `z2_*_of_cubes` and `noInvolution_of_cubes12` (hZ2 from the
+   456 cube refutations) are PROVED (choice-free), axioms [propext, Quot.sound]; the 12
+   `tree_*_wf`: [propext].  Exporter `lake exe z2cubes12` (Z2Cubes12Txt.lean); the 456 cube
+   literal lists used on omarchy equal the Lean `treeFor` cubes (checked by `#eval`).
+   Cube 37 of each subcase (partner of y2 on a used orbit): PROVED at CNF scope, CaDiCaL
+   `s UNSATISFIABLE` with 0 conflicts, drat-trim `s VERIFIED` (core 361-580 clauses), on the
+   Mac and again on omarchy with byte-identical DRAT (proofs/z2_cubes12/).  The 444
+   positive cubes: PENDING.  Proof-free 600 s triage under ~/conway_kit/z2_cubes12 (pass 2,
+   started 2026-10-19 18:46): the first 300 all ended `s UNKNOWN`.  The same split on
+   c2_s2 (z2cube_20261018: one tree1 cube and five positive tree2 cubes, 3 h each) also
+   ended `s UNKNOWN`, so one or two partner-orbit splits have not made these CNFs easy
+   for CaDiCaL.  Final pass-2 state (worker_status_pos.json): 310 positive leaves timed out
+   at 600 s and 134 were unattempted when the worker pool was stopped (2026-10-20 00:00).
+   Conway/Z2CubesLevel3.lean (2026-10-20): `treeLevel3 c` = `tree2 (Uc c) y2 y3`, with
+   y3 = head of `freeReps (y2 :: Uc c)`; 1298 cubes per subcase, 15576 in all.
+   `treeLevel3_c*_wf`, `treeLevel3_wf`: PROVED (choice-free), axioms [propext].
+   `noInvolution_of_cubes_level3` (hZ2 from the 15576 cube refutations): PROVED
+   (choice-free) as an implication, axioms [propext, Quot.sound].  Exporter
+   `lake exe z2cubes3` (Z2Cubes3Txt.lean); scripts/export_z2_cubes_level3.py output is
+   byte-identical to it for all 12 subcases.  Cube 1297 of each subcase equals level-2
+   cube 37 (certified above).  The other 15564 cubes: PENDING, no solver run.  First batch
+   planned: the 432 cubes with cube_id = 36 j, j = 1..36 (partner of y2 fixed, every
+   candidate partner of y3 false).  `Z2_c0_s2` and `Z2_c1_s44` have identical cube files
+   but different base CNFs.
    Conway/Z2Cases3.lean, Conway/Z2Cases3Reuse.lean (2026-10-18): third-level normal form of
    c2_s2, c2_s6, c2_s45 (`level3`, 13 + 13 + 6 = 32 children, `subcases3_length`), seven
    reused-partner children excluded in the kernel (`subcases3r_length`: 25 remain),
@@ -227,6 +254,21 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    Lean lesson: `(a, L).2 = L` by `rfl` hit max recursion when L
    contains `List.filter … (List.finRange 84)` with `B_val` (the unifier unfolds L before
    reducing the projection); prove such lemmas by `unfold f; dsimp only`.
+   Conway/Z2TwoTwin.lean, Conway/Z2NoTwinEdge.lean (2026-10-22/23): `Z2TwoTwin.noTwoTwin`
+   (no two quotient-twin edges) and Theorem P, `Z2NoTwinEdge.noTwinEdge` (no edge i with all
+   six edge-pairs through i of kind 2; docs/hz2_paths/11_sparse_cubes.md §1, formalization
+   notes in docs/hz2_paths/12_theoremP_lean.md), PROVED (choice-free), axioms
+   [propext, Quot.sound].  The only k = 14 input is `Z2TwoTwin.sB_oneG` (Step 4); Step 7 is
+   the kernel table `par_data`.  `noInvolution_iff_q0` (hZ2 iff no residual has all seven
+   edges non-twin), same axioms, is a reduction: case q0 is PENDING.  Theorem P refutes no
+   CNF; the even-quotient cube CNFs of docs/hz2_paths/10_twin_count.md are Python encodings
+   (EXPLORED).  Conway/Z2Quotient{Even,Mate,Mod7,Spectrum}.lean: eigenvectors of Mq, partner
+   types, (S-3I)(S+4I) = -G and its mod-7 form, S g_i = 0, tr S² = 420; PROVED (choice-free),
+   none refutes a `QuotientSystem` (docs/hZ2_quotient.md).  Level-3 semi-negative cubes:
+   docs/hZ2_plan.md (2026-10-21) records the 432 as PROVED at CNF scope on omarchy
+   (z2_l3_20261021, drat-trim `s VERIFIED`, DRAT kept); the integration of 2026-10-23 did not
+   re-inspect those logs, and the earlier Mac batch of 2026-10-20 kept none (EXPLORED).  The
+   15132 positive level-3 leaves: PENDING.  Research log: docs/hz2_paths/01-12.
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

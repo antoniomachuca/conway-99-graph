@@ -1,0 +1,466 @@
+{
+  "audit_version": "1.0.0",
+  "timestamp_utc": "2026-10-19T08:42:00Z",
+  "auditor": "teamwork_preview_auditor",
+  "verdict": "CLEAN",
+  "four_state_taxonomy_summary": {
+    "noInvolution_of_cubes12": {
+      "state": "PROVED (choice-free)",
+      "scope": "Lean 4 kernel (implication/reduction)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "treeFor_wf": {
+      "state": "PROVED (choice-free)",
+      "scope": "Lean 4 kernel",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "leaf37_12_subcases": {
+      "state": "PROVED",
+      "scope": "SAT (s UNSATISFIABLE + s VERIFIED)",
+      "count": 12
+    },
+    "positive_cubes_444": {
+      "state": "PENDING",
+      "scope": "Omarchy solver cluster queue",
+      "count": 444
+    },
+    "master_hypothesis_hZ2": {
+      "state": "PENDING",
+      "scope": "Global mathematical hypothesis",
+      "condition": "Awaiting verification of all 456 cube CNF refutations"
+    }
+  },
+  "core_codebase_files": {
+    "Conway/Z2Cubes12.lean": {
+      "size_bytes": 9055,
+      "sha256": "fa02c8fe68d8a8e5c9eaf58401b87706f0f24c8ddb41a37f8fba34497d58944a"
+    },
+    "Conway/TestZ2Cubes12.lean": {
+      "size_bytes": 3405,
+      "sha256": "1a0e28270a6542ca008c2f7f7d36d784f9afe4a122b0bb71d8c1d6dca25645d2"
+    },
+    "scripts/export_z2_cubes12.py": {
+      "size_bytes": 14494,
+      "sha256": "58e70116b15b79c56f05fa6c9ed77921ddc7db94ba18784d623a5a76e182c851"
+    },
+    "tests/test_z2_cubes12.py": {
+      "size_bytes": 8784,
+      "sha256": "9e22ae5443291e584bcbe0b525ea757f2bbc5b3c6399fb23f107fcfebf0a6c8f"
+    },
+    "scripts/triage_z2_cubes.py": {
+      "size_bytes": 12682,
+      "sha256": "dea1e8d8ddc46eef4b7c9df12253595294671e27a311d6714e9009626234075f"
+    },
+    "scripts/dispatch_z2_cubes_omarchy.py": {
+      "size_bytes": 19922,
+      "sha256": "b2bcf0e51871b793638503888bb52345581b125528248dd4ecf1602ea6ff90e3"
+    },
+    "proofs/z2_cubes12/triage/triage_manifest.json": {
+      "size_bytes": 10420,
+      "sha256": "eeedb0a76cf02a35a6adc798106526aa9cd879d29e9adef22f102bf358924534"
+    }
+  },
+  "leaf37_triage_audits": [
+    {
+      "subcase": "Z2_c1_s3",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s3/Z2_c1_s3_cube_37.core.cnf",
+          "size_bytes": 5723,
+          "sha256": "753a3e16a2e75534d1a80ecdb63afff33ccb12172b1bf03625e748c4cb3e6687"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s3/Z2_c1_s3_cube_37.drat",
+          "size_bytes": 1687747,
+          "sha256": "e57f126daf2d1e55557a0abfa5b88be9b01581e1d4ff72dbc8308382a954c4c5"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s3/Z2_c1_s3_cube_37.check.log",
+          "size_bytes": 3855,
+          "sha256": "786fb8ee3f4fbc8a97450f1889803920038f0f190803bc83d9b91fe6d323aee5"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s3/Z2_c1_s3_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c1_s4",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s4/Z2_c1_s4_cube_37.core.cnf",
+          "size_bytes": 7047,
+          "sha256": "88310e870d001ccaf05efd6893a6f9e10713d70dd10b7f893aa0db7ed556c6ad"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s4/Z2_c1_s4_cube_37.drat",
+          "size_bytes": 4979816,
+          "sha256": "1892c3b31b5996a588bfe98952a9715487209f176bade35fc94cc3a4f5013682"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s4/Z2_c1_s4_cube_37.check.log",
+          "size_bytes": 3856,
+          "sha256": "59dfec21b7843334448f2d04afeaf8c954f7034b12baab5dd019ba3e69cb3837"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s4/Z2_c1_s4_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c1_s24",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s24/Z2_c1_s24_cube_37.core.cnf",
+          "size_bytes": 9394,
+          "sha256": "9985128c71778fdf5a281074574bc3bf0c892622afc82b34a4e2a1445ed9aa00"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s24/Z2_c1_s24_cube_37.drat",
+          "size_bytes": 5381664,
+          "sha256": "1b638444d513ecc327d3ea358dda15f15483f2a122e762f60562ac96bbbd5e52"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s24/Z2_c1_s24_cube_37.check.log",
+          "size_bytes": 3857,
+          "sha256": "4ce8368c4d963e9dba600ddeb3ab389918c51c0b244db0f4e6116bf53236b1ec"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s24/Z2_c1_s24_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c1_s25",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s25/Z2_c1_s25_cube_37.core.cnf",
+          "size_bytes": 6107,
+          "sha256": "8c4ca64c9dddfcc9bf04d7471dd327c253ca08ac32dc9574586a96c2fff2e952"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s25/Z2_c1_s25_cube_37.drat",
+          "size_bytes": 5225429,
+          "sha256": "59fdfe1dbf096fcf10736d73247b8b124935f3a7d2461fa08c5115fef1240a3e"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s25/Z2_c1_s25_cube_37.check.log",
+          "size_bytes": 3856,
+          "sha256": "94c48f9db72a509dd852109cdf57c43725f487625cd8db50c9a849ec32d4f5ab"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s25/Z2_c1_s25_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c1_s26",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s26/Z2_c1_s26_cube_37.core.cnf",
+          "size_bytes": 6477,
+          "sha256": "770f0b2d8c2ff1fdea64f4367fe50460c5380c2fae1c4632945949b88400937f"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s26/Z2_c1_s26_cube_37.drat",
+          "size_bytes": 5226537,
+          "sha256": "2eeabd45b79218cb095c2cf8f8ca5ddf1d77ce58acdde1b29d12d856ff841fd3"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s26/Z2_c1_s26_cube_37.check.log",
+          "size_bytes": 3856,
+          "sha256": "f949f083f3c2808bab495c790525f719499c168cc8cb71eabaf515cad6af8d8e"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s26/Z2_c1_s26_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c1_s44",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s44/Z2_c1_s44_cube_37.core.cnf",
+          "size_bytes": 6625,
+          "sha256": "29f6290691c1712d1e819b9c540a7f6191d5e7c2549c6212ca91dbb0794ae0c3"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s44/Z2_c1_s44_cube_37.drat",
+          "size_bytes": 4002236,
+          "sha256": "5cbbbdff156811d53c1909e1c413516feb264a83f10fad69a92147357df907cf"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s44/Z2_c1_s44_cube_37.check.log",
+          "size_bytes": 3856,
+          "sha256": "372f795517d550f5d324f96c6d59c7b272e837dfbbc7d529d918a446660cf538"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s44/Z2_c1_s44_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c1_s60",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s60/Z2_c1_s60_cube_37.core.cnf",
+          "size_bytes": 8650,
+          "sha256": "e16b8441e943ef7f7a5b67d08af6de1733b6d96a126c980cf32c9e647545f973"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s60/Z2_c1_s60_cube_37.drat",
+          "size_bytes": 3819802,
+          "sha256": "aea319a1a5d8e40260101e6539a43fea5a40e3bbdbfa4ec32f08fda304b05866"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s60/Z2_c1_s60_cube_37.check.log",
+          "size_bytes": 3856,
+          "sha256": "d657c12287717ccf15be9f917302638e6fd9d41d8e3a2a6e831dfa5f2a8db1c2"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c1_s60/Z2_c1_s60_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c0_s2",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s2/Z2_c0_s2_cube_37.core.cnf",
+          "size_bytes": 9030,
+          "sha256": "1076f596a1f318bc4f820f19ea459f9709a79fac669ea67c2653b3736ab98f74"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s2/Z2_c0_s2_cube_37.drat",
+          "size_bytes": 3783755,
+          "sha256": "ad89066c38e8a278baf3ba3455d4cde68a91dad952d88bd513f0c0179f10eb98"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s2/Z2_c0_s2_cube_37.check.log",
+          "size_bytes": 3857,
+          "sha256": "61deea5a152bf0db5bf5830c25fb103805b8b8f75226262fc560a4df9f5c02c3"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s2/Z2_c0_s2_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c0_s6",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s6/Z2_c0_s6_cube_37.core.cnf",
+          "size_bytes": 6595,
+          "sha256": "ec667a411ae99fffbe3ef55c9dcd4213a6930dd33d428f318f2b372c4efd1690"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s6/Z2_c0_s6_cube_37.drat",
+          "size_bytes": 3790903,
+          "sha256": "fe1920d39c1bfdf9669f993d5e4910d29254e2e7c678fe79a0eaf586c11f1c03"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s6/Z2_c0_s6_cube_37.check.log",
+          "size_bytes": 3856,
+          "sha256": "fb6f0996b30e0f5fa5d046827f1989a2c43f4532acbea06bd492c05405f85181"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s6/Z2_c0_s6_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c0_s45",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s45/Z2_c0_s45_cube_37.core.cnf",
+          "size_bytes": 9571,
+          "sha256": "874761a849e163f6147b2b937fcf7b1c739807c71e8922386a9e977555e008b3"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s45/Z2_c0_s45_cube_37.drat",
+          "size_bytes": 2523750,
+          "sha256": "c725e0c89ddab1cb0b2d7fa78ce97a55bb96deb9e1c8ee1b9bcd2a799f167901"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s45/Z2_c0_s45_cube_37.check.log",
+          "size_bytes": 3856,
+          "sha256": "007745ef0a0caa64cfaf1ca5c7f89d72546d5b524661fc48f92663bfafefe5ed"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s45/Z2_c0_s45_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c0_s46",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s46/Z2_c0_s46_cube_37.core.cnf",
+          "size_bytes": 8872,
+          "sha256": "aacce9e87aa4b4c3831b275efece614804a222acbfaef641794406bd1b3c42f2"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s46/Z2_c0_s46_cube_37.drat",
+          "size_bytes": 2302503,
+          "sha256": "eae080d62c74648ecaf6da72cd445ef94683b761f1aed70c7eedf28bb970f711"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s46/Z2_c0_s46_cube_37.check.log",
+          "size_bytes": 3856,
+          "sha256": "629cd032e42e8ed330195ced7a4d3cb5dde6ac996c0ebd5ec967d691f81d1002"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s46/Z2_c0_s46_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    },
+    {
+      "subcase": "Z2_c0_s72",
+      "cube_idx": 37,
+      "is_all_negative": true,
+      "solver_status": "s UNSATISFIABLE",
+      "drat_trim_log_verified": true,
+      "independent_drat_trim_verified": true,
+      "independent_drat_trim_exit_code": 0,
+      "independent_core_count": null,
+      "artifacts": {
+        "core_cnf": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s72/Z2_c0_s72_cube_37.core.cnf",
+          "size_bytes": 8986,
+          "sha256": "b85f9d61b298bb276a2c359917e4434e8b307fd729dd991826ebe02b1e3e8dd5"
+        },
+        "drat": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s72/Z2_c0_s72_cube_37.drat",
+          "size_bytes": 2306741,
+          "sha256": "51ebb8afd11b7a36dcfbd2c81ca49859bd76129095fc862d5f8cf914f717c154"
+        },
+        "check_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s72/Z2_c0_s72_cube_37.check.log",
+          "size_bytes": 3856,
+          "sha256": "a679440570ffab5f94d2897eeb944b45b972fe374ad0a63112cb94703387adbb"
+        },
+        "solver_log": {
+          "path": "proofs/z2_cubes12/triage/Z2_c0_s72/Z2_c0_s72_cube_37.solver.log",
+          "size_bytes": 17,
+          "sha256": "145665dddcc2771322141c630b68f24f830ed83dbc4c07a1d69a70c1b1b4d5fe"
+        }
+      }
+    }
+  ],
+  "review_20261019": {
+    "note": "Manifest hashes of Conway/Z2Cubes12.lean and scripts/dispatch_z2_cubes_omarchy.py did not match the committed files of 6d20adf; recomputed after the review edits.",
+    "rehashed": [
+      "Conway/Z2Cubes12.lean",
+      "scripts/dispatch_z2_cubes_omarchy.py"
+    ],
+    "lean_check": "lake build Conway.Z2Cubes12, Conway.TestZ2Cubes12, Conway: success; 12 tree_*_wf [propext]; treeFor_wf, noInvolution_of_cubes12 and the 12 z2_*_of_cubes [propext, Quot.sound]",
+    "cube_check": "#eval of Cube.treeFor cubes for all 12 subcases equals the cube_lits of the 456 omarchy tasks (tasks_pos.json + tasks_leaf37.json): 0 mismatches",
+    "leaf37_omarchy": "remote/worker_status_leaf37.json: 12/12 s UNSATISFIABLE + drat-trim s VERIFIED on omarchy, DRAT sha256 equal to the Mac triage",
+    "positive_cubes": "PENDING; proof-free 600 s pass on omarchy: 300 of 444 ended s UNKNOWN as of 2026-10-19 23:47 CEST"
+  }
+}
