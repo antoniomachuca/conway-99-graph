@@ -190,6 +190,18 @@ theorem evalCNF_append (τ : Nat → Bool) (F G : CNF) :
     evalCNF τ (F ++ G) = (evalCNF τ F && evalCNF τ G) :=
   List.all_append
 
+/-- Appending clauses keeps an unsatisfiable formula unsatisfiable.
+    PROVED (choice-free). Axioms: [propext]. -/
+theorem unsat_append (F G : CNF) (h : ¬ Satisfiable F) : ¬ Satisfiable (F ++ G) := by
+  rintro ⟨τ, hτ⟩
+  apply h
+  refine ⟨τ, ?_⟩
+  rw [evalCNF_append] at hτ
+  cases hF : evalCNF τ F
+  · rw [hF, Bool.false_and] at hτ
+    exact nomatch hτ
+  · rfl
+
 theorem evalCNF_map (τ : Nat → Bool) (xs : List α) (f : α → Clause) :
     evalCNF τ (xs.map f) = xs.all (fun x => evalClause τ (f x)) := by
   show (xs.map f).all _ = _
@@ -905,4 +917,7 @@ def toDimacs (nvars : Nat) (F : CNF) : String :=
     String.intercalate "\n" (F.map clauseToDimacs) ++ "\n"
 
 end CounterSound
+
+#print axioms unsat_append
+
 end ConwayCNF
