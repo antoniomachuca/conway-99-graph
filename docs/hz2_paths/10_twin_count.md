@@ -164,4 +164,10 @@ Lean lessons from Conway/Z2TwoTwin.lean, for AGENTS.md §5:
 
 Open q0 cubes with no verdict yet (17): 0, 897, 899, 901, 951, 985, 989, 994, 998, 999, 1002, 1004, 1005, 1006, 1007, 1008, 1009. 278: verified on omarchy (23:13).
 
+### 2026-10-23 morning
+
+- 957: Mac rerun `s UNSATISFIABLE` (254,781 conflicts, same as omarchy) and drat-trim `s VERIFIED` (09:43). It is now Mac-certified; the proof is kept as `/Volumes/Untitled/conway_tools/certs/kc_0957.drat.zst`.
+- The verified Mac proofs of 76, 282, 287, 541, 543, 655, 656, 918, 936, 937, 939, 952, 958 and 993 were recovered from the volume Trash, where a shell hook had redirected `rm`, and kept in `certs/` (zstd). `one.sh` now keeps each verified proof.
+- 951 on the Mac was stopped by the disk guard at 09:39 (111,013,310 conflicts, no verdict). It still runs on omarchy.
+
 (Further results are appended as they arrive.)
