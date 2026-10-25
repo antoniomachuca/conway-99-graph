@@ -1,0 +1,108 @@
+{
+  "description": "Retry of timed-out batch432 cubes with larger timeout",
+  "solve_timeout": 1800,
+  "total_cubes": 9,
+  "completed": 9,
+  "proved": 9,
+  "results": [
+    {
+      "case_id": "Z2_c1_s24",
+      "cube_id": 1044,
+      "units_count": 65,
+      "status": "PROVED",
+      "solve_time": 39.273,
+      "verify_time": 3.113,
+      "cadical_unsat": true,
+      "drat_verified": true,
+      "error": null
+    },
+    {
+      "case_id": "Z2_c1_s25",
+      "cube_id": 936,
+      "units_count": 62,
+      "status": "PROVED",
+      "solve_time": 37.367,
+      "verify_time": 3.185,
+      "cadical_unsat": true,
+      "drat_verified": true,
+      "error": null
+    },
+    {
+      "case_id": "Z2_c1_s25",
+      "cube_id": 1296,
+      "units_count": 72,
+      "status": "PROVED",
+      "solve_time": 46.151,
+      "verify_time": 3.2,
+      "cadical_unsat": true,
+      "drat_verified": true,
+      "error": null
+    },
+    {
+      "case_id": "Z2_c1_s44",
+      "cube_id": 864,
+      "units_count": 60,
+      "status": "PROVED",
+      "solve_time": 51.695,
+      "verify_time": 3.188,
+      "cadical_unsat": true,
+      "drat_verified": true,
+      "error": null
+    },
+    {
+      "case_id": "Z2_c1_s60",
+      "cube_id": 720,
+      "units_count": 56,
+      "status": "PROVED",
+      "solve_time": 47.821,
+      "verify_time": 3.145,
+      "cadical_unsat": true,
+      "drat_verified": true,
+      "error": null
+    },
+    {
+      "case_id": "Z2_c1_s60",
+      "cube_id": 972,
+      "units_count": 63,
+      "status": "PROVED",
+      "solve_time": 58.067,
+      "verify_time": 3.264,
+      "cadical_unsat": true,
+      "drat_verified": true,
+      "error": null
+    },
+    {
+      "case_id": "Z2_c0_s2",
+      "cube_id": 504,
+      "units_count": 50,
+      "status": "PROVED",
+      "solve_time": 46.264,
+      "verify_time": 3.305,
+      "cadical_unsat": true,
+      "drat_verified": true,
+      "error": null
+    },
+    {
+      "case_id": "Z2_c0_s2",
+      "cube_id": 540,
+      "units_count": 51,
+      "status": "PROVED",
+      "solve_time": 53.244,
+      "verify_time": 3.326,
+      "cadical_unsat": true,
+      "drat_verified": true,
+      "error": null
+    },
+    {
+      "case_id": "Z2_c0_s46",
+      "cube_id": 216,
+      "units_count": 42,
+      "status": "PROVED",
+      "solve_time": 49.207,
+      "verify_time": 3.441,
+      "cadical_unsat": true,
+      "drat_verified": true,
+      "error": null
+    }
+  ]
+}
