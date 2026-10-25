@@ -313,6 +313,14 @@ def coverClauses (n b : Nat) : CNF :=
 
 def cnfT6C (n b : Nat) : Nat × CNF := ((cnfT6S n b).1, (cnfT6S n b).2 ++ coverClauses n b)
 
+/-- PROVED (choice-free). Axioms: [propext]. `cnfT6C` is `cnfT6S` plus
+    `coverClauses`, so a refutation of `cnfT6S` is a refutation of `cnfT6C`. -/
+theorem unsat_of_cnfT6S (n b : Nat) (h : ¬ Satisfiable (cnfT6S n b).2) :
+    ¬ Satisfiable (cnfT6C n b).2 := by
+  unfold cnfT6C
+  dsimp only
+  exact unsat_append _ _ h
+
 theorem coverClauses_true (G : Z3FpfGroupRing) (l : List (Nat × List Lit)) (n b : Nat)
     (hn : n ≤ 5) (h : SysT6 n G)
     (hs : ∀ i j : Fin 33, P n i → P n j → (G.S i j 0 = true ↔ i.val = cp n b j.val)) :
@@ -391,6 +399,7 @@ theorem conway_no_z3_fpf_t6_of_cnfC
     h (n, b) (Z3FpfGroupRing.CnfT6S.mem_casesT6S n hn b hb hpar)
       (fun e => hc ⟨congrArg Prod.fst e, congrArg Prod.snd e⟩)
 
+#print axioms Z3FpfGroupRing.CnfT6C.unsat_of_cnfT6S
 #print axioms Z3FpfGroupRing.CnfT6C.coverClauses_true
 #print axioms Z3FpfGroupRing.CnfT6C.cnfT6C_sound
 #print axioms Z3FpfGroupRing.CnfT6C.no_sysT6_of_cnfC

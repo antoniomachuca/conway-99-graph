@@ -1,9 +1,9 @@
 # Forensic Audit Report: 24-Dimensional Unimodular Lattices and Z2 Involution Support Bounds
 
-- **Execution Timestamp**: 2026-10-16T09:46:09.758669+00:00
+- **Execution Timestamp**: 2026-10-19T08:36:28.507684+00:00
 - **Mathematical Framework**: Borcherds 1993, Conway-Sloane SPLAG Ch. 16 & 17, Djematene Order-2 Reduction
 - **Total Lattices Audited**: 156 (24 Even Niemeier + 132 Odd Unimodular)
-- **Operational State**: **PROVED** (Zero False Positives, 100% Mathematically Rigorous)
+- **Operational State**: **PROVED** (Axiom audit passed, choice-free)
 
 ## 1. Executive Summary
 
@@ -120,7 +120,7 @@ in a 24-dimensional unimodular lattice.
 
 | Artifact | SHA-256 Checksum |
 |---|---|
-| `manifest.json` | `8cad4eadcc113618385aa49efb0a68a3aeb17eab9264801193f882ee82576633` |
+| `manifest.json` | `a6860381621ee7cd3b9bd8a6ea3af83fab6aada58cb60817ac4388365122f1f3` |
 | `proofs/z2_h8/audit_manifest.json` | `db8078babc90f8b48ab56f3f2bdc877ddc375f4706660a3a29cdcf9c0aebbf79` |
 | `proofs/z2_h10/audit_manifest.json` | `3c27aa4a371a04bf8ebd8085df6ff4098d2d4049cf85c40fe2ffabdeb35e244b` |
 

@@ -360,6 +360,16 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    `n_cov_mass` is PROVED (choice-free): every N-orbit has mass 10 on Cov n, agreeing with
    `lemC` by 12 · 10 = 20 · 6, so no σ-case is excluded. The new clauses are the negative
    units that vanishing forces. `(0, 0)` gains none. Refutations of `cnfT6N` are PENDING.
+   `ConwayCNF.unsat_append`, `CnfT6C.unsat_of_cnfT6S`, `CnfT6N.unsat_of_cnfT6C`
+   and `CnfT6N.unsat_of_cnfT6S` are PROVED (choice-free), axioms [propext]: a
+   refutation of `cnfT6S n b` or `cnfT6C n b` is a refutation of `cnfT6N n b`.
+   `GrandClassification.hT6_of_cases` is PROVED (choice-free) as an implication,
+   axioms [propext, Quot.sound]: those 11 `cnfT6N` refutations give
+   `Z3FpfT6CnfUnsat` by the fifth disjunct of each level, so a T6C certificate
+   and a T6N certificate on the same level can be mixed. The 11 refutations
+   themselves are PENDING. hT6 stays PENDING as a CNF hypothesis; on
+   feat/aut-trivial-reduction the discriminant route (ConwayLattice/, PROVED (classical))
+   replaces it, so these lemmas are not on the path to Aut(G) = {1}.
    Refutations PENDING: proof-free 6 h triage of the five cover cases under
    ~/conway_kit/t6c_triage_20261019 (started 2026-10-19 18:43; any verdict there is EXPLORED
    until a DRAT rerun is `s VERIFIED`).
