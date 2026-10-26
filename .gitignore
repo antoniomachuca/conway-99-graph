@@ -91,4 +91,13 @@ ideas.md
 
 # Agent internal scratch and transcripts
 .agents/
+docs/orca_rigid_orchestration_plan.md
 
+# Operational Telegram monitor. Token lives outside the repo.
+scripts/omarchy_telegram_monitor.py
+.telegram_bot_token
+.telegram_chat_id
+
+
+# Stale manuscript build archives
+manuscript/jar/*.zip

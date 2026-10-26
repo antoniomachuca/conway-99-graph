@@ -373,6 +373,20 @@ def offUnits (n : Nat) : CNF := ntUnits n ++ ttUnits n
 
 def cnfT6N (n b : Nat) : Nat × CNF := ((cnfT6C n b).1, (cnfT6C n b).2 ++ offUnits n)
 
+/-- PROVED (choice-free). Axioms: [propext]. `cnfT6N` is `cnfT6C` plus `offUnits`,
+    so a refutation of `cnfT6C` is a refutation of `cnfT6N`. -/
+theorem unsat_of_cnfT6C (n b : Nat) (h : ¬ Satisfiable (cnfT6C n b).2) :
+    ¬ Satisfiable (cnfT6N n b).2 := by
+  unfold cnfT6N
+  dsimp only
+  exact unsat_append _ _ h
+
+/-- PROVED (choice-free). Axioms: [propext]. A `cnfT6S` refutation lifts through
+    `cnfT6C` to `cnfT6N`. -/
+theorem unsat_of_cnfT6S (n b : Nat) (h : ¬ Satisfiable (cnfT6S n b).2) :
+    ¬ Satisfiable (cnfT6N n b).2 :=
+  unsat_of_cnfT6C n b (CnfT6C.unsat_of_cnfT6S n b h)
+
 theorem negUnit_eval (G : Z3FpfGroupRing) (l : List (Nat × List Lit))
     (i j : Fin 33) (s : Fin 3) (hne : i ≠ j) (hf : G.S i j s = false) :
     evalClause (extAll (baseAssign G) (allocSpecs l baseVars)) [-litOf i j s] = true := by
@@ -490,6 +504,8 @@ theorem conway_no_z3_fpf_t6_of_cnfN
 #print axioms Z3FpfGroupRing.T6N.S_TN
 #print axioms Z3FpfGroupRing.T6N.n_cov_mass
 #print axioms Z3FpfGroupRing.T6N.shift1_pred_N
+#print axioms Z3FpfGroupRing.CnfT6N.unsat_of_cnfT6C
+#print axioms Z3FpfGroupRing.CnfT6N.unsat_of_cnfT6S
 #print axioms Z3FpfGroupRing.CnfT6N.cnfT6N_sound
 #print axioms Z3FpfGroupRing.CnfT6N.no_sysT6_of_cnfN
 #print axioms Z3FpfGroupRing.CnfT6N.offUnits_length

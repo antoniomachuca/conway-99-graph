@@ -92,7 +92,11 @@
           force the negative units of `cnfT6N` (no shift-1 or shift-2 edge
           between the T-block and the N-block, nor between two T-orbits).
           CNF soundness (Z3FpfCNFT6, Z3FpfCNFT6L, Z3FpfCNFT6S, Z3FpfT6Cover,
-          Z3FpfT6NRow).
+          Z3FpfT6NRow). `ConwayCNF.unsat_append`, `CnfT6C.unsat_of_cnfT6S` and
+          `CnfT6N.unsat_of_cnfT6C` lift a refutation of `cnfT6S` or `cnfT6C` to
+          `cnfT6N` for the same `(n, b)`. `hT6_of_cases` then closes
+          `Z3FpfT6CnfUnsat` from the fifth disjunct, so certificates from
+          different families can be mixed inside one level.
           Refutations PENDING.
   - hT27  (`Z3FpfT27CnfUnsat`): exactly the six Lean-exported CNFs
           (cnfB 6/7/8/9/11, cnfS10) refuted by CaDiCaL + drat-trim
@@ -355,10 +359,24 @@ def Z3FpfT6CnfUnsat : Prop :=
     (∀ b, b ≤ n → (n - b) % 2 = 0 → ¬ (n = 2 ∧ b = 0) →
       ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6N.cnfT6N n b).2)
 
+/-- `Z3FpfT6CnfUnsat` from refutations of `cnfT6N n b` for every
+    `(n, b)` in `casesT6S` other than `(2, 0)`, via the fifth disjunct of each
+    level. A `cnfT6S` or `cnfT6C` refutation of the same pair lifts by
+    `CnfT6N.unsat_of_cnfT6S` or `CnfT6N.unsat_of_cnfT6C`.
+    Status: PROVED (choice-free) as an implication. Axioms: [propext, Quot.sound]. -/
+theorem hT6_of_cases
+    (h : ∀ nb ∈ Z3FpfGroupRing.CnfT6S.casesT6S, nb ≠ (2, 0) →
+      ¬ ConwayCNF.Satisfiable (Z3FpfGroupRing.CnfT6N.cnfT6N nb.1 nb.2).2) :
+    Z3FpfT6CnfUnsat :=
+  fun n hn => Or.inr (Or.inr (Or.inr (Or.inr
+    (fun b hb hpar hc =>
+      h (n, b) (Z3FpfGroupRing.CnfT6S.mem_casesT6S n hn b hb hpar)
+        (fun e => hc ⟨congrArg Prod.fst e, congrArg Prod.snd e⟩)))))
+
 /-- The t = 6 branch follows from the CNF refutations, level by level.
     Status: PROVED (choice-free) as an implication; soundness
-    `CnfT6.cnfT6_sound`, `CnfT6L.cnfT6L_sound`, `CnfT6S.no_sysT6_of_cnfS'` and
-    `CnfT6C.no_sysT6_of_cnfC`. -/
+    `CnfT6.cnfT6_sound`, `CnfT6L.cnfT6L_sound`, `CnfT6S.no_sysT6_of_cnfS'`,
+    `CnfT6C.no_sysT6_of_cnfC` and `CnfT6N.no_sysT6_of_cnfN`. -/
 theorem no_z3_fpf_t6_of_cnf_unsat (h : Z3FpfT6CnfUnsat) : NoZ3FpfT6 := by
   have hT := Z3FpfGroupRing.T6.conway_no_z3_fpf_t6 (fun n hn ⟨G, hG⟩ =>
     match h n hn with
@@ -545,6 +563,7 @@ theorem conway_aut_trivial_of_hypotheses
 #print axioms conway_literature_bounds
 #print axioms no_order11_fpf_of_cnf
 #print axioms no_z3_fixed3_of_cnf_unsat
+#print axioms hT6_of_cases
 #print axioms no_z3_fpf_t6_of_cnf_unsat
 #print axioms conway_no_z3_fpf_of_hypotheses
 #print axioms conway_no_z7_deduction
