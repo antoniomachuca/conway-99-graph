@@ -286,8 +286,8 @@ Both have large non-uniform weights. I did not reduce them to a pattern-level st
 | far-line a-row | PENDING (hand proof) | k = 14 (LL3) | §3.3 |
 | own bits c_x | PENDING (hand proof) | general | §4.2 |
 | BPin, BPout | PENDING (hand proof); EXPLORED (screen, 0 excess) | k = 14 (block law) | §4.2 |
-| BP | PENDING (hand proof, unscreened: no control has a 2-block) | k = 14 (block law) | §4.2 |
-| Lemma 2B | PENDING (hand proof, unscreened: no control has a 2-block) | general | §4.2 |
+| BP | PROVED (choice-free), axioms [propext, Quot.sound], as `Z2TwoBlock.bp`, `bp_star` (update 2026-10-29, note 28) | k = 14 (block law) | §4.2 |
+| Lemma 2B | local form PROVED (choice-free), axioms [propext, Quot.sound], as `Z2TwoBlock.lemma2B`, `lemma2B'`; the 2-block form and the three types PENDING (hand step, note 28 §1) | general | §4.2 |
 | Z/q consistency of the systems | EXPLORED | — | §1.4 |
 | multi-anchor GF(2) and LP on closed stars | EXPLORED | — | §4.1, §4.3 |
 | S1, Theorem P′, noInvolution_iff_kdeg2 (inputs) | PROVED (choice-free), axioms [propext, Quot.sound] | S1 is k = 14 | Conway/Z2Q0Deg3.lean (not rebuilt here) |
