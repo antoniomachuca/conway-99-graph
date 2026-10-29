@@ -41,6 +41,7 @@ import Conway.Z2BlockLaw
 import Conway.Z2BlockUnion
 import Conway.Z2TwoBlock
 import Conway.Z2Orient
+import Conway.Z2Mirror
 import Conway.Z2Cube
 import Conway.Z2Cubes12
 import Conway.Z2CubesLevel3

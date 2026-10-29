@@ -13,13 +13,13 @@ Notation as in notes 22 and 25.
 1. **BP and Lemma 2B are now Lean theorems** (Conway/Z2TwoBlock.lean). Both are PROVED (choice-free), axioms [propext, Quot.sound].
    - The Lean form of Lemma 2B is local and needs no 2-block. At an anchor p, μ_p straight and ν̃_p crossed on one pair of edges is impossible (`lemma2B`), and so is the reverse (`lemma2B'`).
    - BP (`bp`, `bp_star`) holds for every closed pair {s, s'} at e: a 2-block, or two singleton blocks.
-   - Not formalized: the step from the local form to note 25's statement "on a twin-free 2-block μ_p = ν̃_p", and the three-type classification. Both are short hand arguments (§1).
+   - The step from the local form to "on a closed pair with Q = 0, μ_p = ν̃_p" is `Z2Mirror.cp_agree` (§4). The three-type classification of note 25 is not formalized as such.
 2. **Orientation lemma** (Conway/Z2Orient.lean), PROVED (choice-free), axioms [propext, Quot.sound].
    - Suppose every base at e has Q ≥ 1. Then O_e = {s : tA(e, s)} is a union of blocks at e (`orient_closed`, k-general).
    - If, in addition, no base at e is kind 2, then |O_e| is even (`orient_even`; k = 14, through `noBlockUnion3` and `bl2`).
    - Consequence: no residual has Q = 1 on all 21 bases (`noFullL`). This excludes L = K₇, one of the 1,044 L-graphs at K = ∅.
 3. **The hand count "BP across anchors"** (note 25 §6.2) excludes no pattern at a single anchor. One forbidden link per anchor does not force a union of size 3 (§3).
-4. **Exclusivity and the mirror lemma** (hand proof, k-general; not in Lean) couple the 2-block types at anchors e and s (§4). Together with `noFullL` they give: (2,2,2) cannot hold at all seven anchors when K = ∅. That is the only new exclusion of this round, and it is a hand proof.
+4. **Exclusivity and the mirror lemma** (k-general) couple the 2-block types at anchors e and s (§4). Together with `noFullL` they give: (2,2,2) cannot hold at all seven anchors when K = ∅ (`Z2Mirror.noAllPairs`, PROVED (choice-free), axioms [propext, Quot.sound]). That is the only new exclusion of this round. It is global, not a single-anchor exclusion.
 
 None of this proves hZ2, which stays PENDING.
 
@@ -38,7 +38,7 @@ None of this proves hZ2, which stays PENDING.
 
 Proof of `lemma2B`. Under the four relations, {p, x} and {p', x} are distinct, non-adjacent far vertices with three common neighbours: the point x, {p, y} and {p', y}. The last two come from flipping μ_p x' = y' and ν̃_p x' = y. This contradicts μ = 2.
 
-The local form is stronger than note 25's statement, because it does not mention blocks. To recover note 25's Lemma 2B, let {s, s'} be closed at p and twin-free. Then μ_p and ν̃_p each map E_s into E_s' (by closure, irreflexivity, X(v, flip v) = 0 and twin-freeness). Each is injective (λ = 1 at p, μ = 2 at p'), so each is the straight or the crossed matching. If they differ, `lemma2B` or `lemma2B'` applies. These steps are hand arguments; the injectivity and existence of the star maps are not yet in Lean.
+The local form is stronger than note 25's statement, because it does not mention blocks. To recover note 25's Lemma 2B, let {s, s'} be closed at p and twin-free. Then μ_p and ν̃_p each map E_s into E_s' (by closure, irreflexivity, X(v, flip v) = 0 and twin-freeness). Each is injective (λ = 1 at p, μ = 2 at p'), so each is the straight or the crossed matching. If they differ, `lemma2B` or `lemma2B'` applies. For closed pairs with Q(e, s) = 0 this is `Z2Mirror.cp_agree`, with existence and injectivity of the star maps (`mu_ex`, `nu_ex`, `mu_inj`, `nu_inj`).
 
 These results were never screened against a control: no control has a 2-block (note 25 §4.2). The Lean proofs replace that screen.
 
@@ -66,7 +66,7 @@ Result: not from BP alone. A single missing link at anchor s excludes none of th
 
 With several (2,2,2) anchors, anchor s loses several links. I found no arrangement in which the lost links isolate a set of size 3 at some anchor, and I did not prove that none exists. The count did not reach an exclusion. What came out of it are §2 and §4.
 
-## 4. Exclusivity and the mirror lemma (hand proof, k-general)
+## 4. Exclusivity and the mirror lemma (Conway/Z2Mirror.lean)
 
 **Exclusivity.** Let v = {p, x}, with p ∈ E_e, x ∈ E_s, and let the base {e, s} not be kind 2. Then at most one of these holds:
 - (A_p) μ_p(x) = ν̃_p(x);
@@ -93,10 +93,17 @@ Proof. Write y = μ_p(x) and w = μ_x(p).
 
 The same argument applies whenever every edge at every anchor lies in a closed pair.
 
-**Status.** PENDING (hand proof). The Lean work this needs:
-- existence and injectivity of μ_p(x) and ν̃_p(x), via `LineLaw.sq` at (p, v) and at (p', v);
-- exclusivity, from `common3` and `X_self_flip`;
-- the closed-pair step, from `lemma2B` and `lemma2B'`.
+**Lean** (Conway/Z2Mirror.lean, imports Conway.Z2Orient, Conway.Structural, Conway.Order3Fixed). Every theorem is PROVED (choice-free) with axioms a subset of [propext, Quot.sound] (`flip_ne`: [propext]; `pairT_cases`, `mul_one_one`: none).
+- `mu_ex`, `nu_ex`: existence of μ_p(x) and ν̃_p(x). They use `conway_neighborhood_one_factor` (λ = 1) and `LineLaw.sq` with `o3_exists_other` (μ = 2).
+- `mu_inj`, `nu_inj`: injectivity, via `adj2` and `common3`.
+- `excl`: exclusivity, with the kind-2 case as the explicit exception `¬ (y = x' ∧ w = p')`.
+- `cp_mu`, `cp_nu`, `cp_agree`: on a closed pair {s, s'} at e with ¬tA(e, s) and ¬tA(s, e), μ_p(x) = ν̃_p(x) ∈ E_s'. Together with `lemma2B`, this is the 2-block form of Lemma 2B for Q = 0.
+- `no_mirror`: if {s, s'} is closed at e and {e, u} is closed at s, then tA(e, s) ∨ tA(s, e). This is item 1 of the mirror lemma in contrapositive form.
+- `noAllPairs`: `¬ ∃ X, FlipConway X ∧ (∀ c, ¬ K2 X c) ∧ ∀ e s, s ≠ e → ∃ s', s' ≠ e ∧ s' ≠ s ∧ BlockClosed X e (pairT s s')`. The proof gets Q = 1 on every base from `no_mirror` and the hypothesis on K, then applies `noFullL`.
+
+Item 2 of the mirror lemma (type 2 ↔ type 3) is not formalized and is not used by `noAllPairs`.
+
+Checks: `lake env lean Conway/Z2Mirror.lean` (stem mirror_03, rc 0) and `lake build Conway.Z2Mirror` (stem mirror_build01, rc 0, peak RSS 439 MB).
 
 **What it does not do.** It excludes (2,2,2) only when the pattern holds at all seven anchors. A single (2,2,2) anchor, or a mix of (2,2,2) with (6) or (4,2), is not excluded.
 
@@ -105,12 +112,15 @@ The same argument applies whenever every edge at every anchor lies in a closed p
 | Result | State | k-dependence | Where |
 |---|---|---|---|
 | `lemma2B`, `lemma2B'` (local Lemma 2B) | PROVED (choice-free), [propext, Quot.sound] | general | Z2TwoBlock |
-| Lemma 2B as in note 25 (2-block form), the three types | PENDING (hand proof, §1) | general | — |
+| Lemma 2B, 2-block form at Q = 0 (`cp_agree`) | PROVED (choice-free), [propext, Quot.sound] | general | Z2Mirror |
+| the three 2-block types of note 25 | PENDING (hand proof) | general | — |
 | `bp`, `bp_star` (BP) | PROVED (choice-free), [propext, Quot.sound] | k = 14 (block law) | Z2TwoBlock |
 | `orient_closed` | PROVED (choice-free), [propext, Quot.sound] | general | Z2Orient |
 | `orient_even` | PROVED (choice-free), [propext, Quot.sound] | k = 14 | Z2Orient |
 | `noFullL` (L = K₇ excluded) | PROVED (choice-free), [propext, Quot.sound] | k = 14 | Z2Orient |
-| Exclusivity, mirror lemma, all-(2,2,2) exclusion | PENDING (hand proof, §4) | general (+ `noFullL`) | — |
+| `excl`, `cp_agree`, `no_mirror` | PROVED (choice-free), [propext, Quot.sound] | general | Z2Mirror |
+| `noAllPairs` (all-(2,2,2) at K = ∅ excluded) | PROVED (choice-free), [propext, Quot.sound] | k = 14 (via `noFullL`) | Z2Mirror |
+| mirror lemma item 2 (type 2 ↔ type 3) | PENDING (hand proof, §4) | general | — |
 | BP across anchors: single-anchor pattern exclusion | none found | — | §3 |
 | hZ2 | PENDING | — | — |
 
