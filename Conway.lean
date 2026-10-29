@@ -98,3 +98,6 @@ import Conway.Z84Symmetry
 import Conway.TestZ84Symmetry
 import Conway.TestZ2NoTwinEdge
 import Conway.TestZ2Q0Deg3
+import Conway.Z2KEmptySplit
+import Conway.Z2CnfCuts3
+import Conway.Z2KTypeV2
