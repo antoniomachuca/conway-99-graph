@@ -44,6 +44,8 @@ r27: verified byte-identity, header (p cnf 963144 1904434), 1904434 clauses, sha
 r28: verified byte-identity, header (p cnf 963144 1904434), 1904434 clauses, sha256=536b9278454929c4...
 Wrote manifest to /Users/antoniomachuca/Documents/Conway's 99-Graph Problem/.worktrees/hz2-cubes/scripts/z2_ktype/logs/cnf_manifest.md
 
+> **Correction (2026-10-29).** The claim is false according to the current state of the repository: in the table below, the SHA-256 of the 11 rows r10–r20 does not match the files (only the first 16 hex digits agree). The authoritative hashes are in `scripts/z2_ktype/logs/cnf_manifest.md` (= note 30 §3), which matches `shasum -a 256` of all 29 files in `~/conway_scratch/z2_ktype_20261029`. The truncated hashes in the script output above are consistent with it.
+
 | File | p cnf Header | Clause Lines | Bytes | SHA-256 | K Edge List |
 | --- | --- | ---: | ---: | --- | --- |
 | `Z2K_r00.cnf` | `p cnf 963144 1904427` | 1904427 | 36611116 | `b479813be5d1121db4b42e5312305bdfb67a1b9da453281f278b12b8b8154b01` | `[]` |
