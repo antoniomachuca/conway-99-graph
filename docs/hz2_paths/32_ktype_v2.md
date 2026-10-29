@@ -266,3 +266,144 @@ recorded here. Helper timings: `lake build Conway.Z2CnfCuts3` 10.2 s / 0.95 GiB 
 
 Independence: the cuts come from parity and k = 14 counting (notes 29 and 30) and the K/L/block
 reductions. No eigenlattice, discriminant, 7-adic, tight-frame or Borcherds argument is used.
+
+## 8. Stretch: K = ∅ through the level-2 cube tree (worker T2b, 2026-10-29)
+
+Worker T2b (`cnf-v2-cubes`). No SAT solver and no drat-trim ran, on the Mac or on omarchy. The
+row "Stretch … not started" of §7 is superseded by this section.
+
+### Bridge (verbatim, Conway/Z2KEmptyCubes.lean)
+
+```lean
+def cubeUnits (c : Fin 84 × Fin 84 × Fin 84) (p : List Lit) : CNF :=
+  typeTail (KType.repTab.getD 0 []) ++ partUnits c ++ units p
+
+theorem kemptyCube_parts (c : Fin 84 × Fin 84 × Fin 84) (p : List Lit) :
+    (cnfKE tailKE c).2 ++ units p = baseNP ++ cutV2 ++ cubeUnits c p
+
+theorem kempty_of_cubes
+    (h : ∀ c ∈ remainingSubcases10, ∀ p ∈ (Cube.treeFor c).cubes,
+      ¬ Satisfiable ((cnfKE tailKE c).2 ++ units p)) :
+    ∀ c ∈ remainingSubcases10, ¬ Satisfiable (cnfKE tailKE c).2 :=
+  fun c hc => unsat_of_cubes _ (Cube.treeFor c) (Cube.treeFor_wf c hc) (h c hc)
+
+theorem noInvolution_of_ktype_kempty_cubes
+    (hK : ∀ r : Fin 29, r.val ≠ 0 → ¬ Satisfiable (cnfZ2K2 r.val).2)
+    (hE : ∀ c ∈ remainingSubcases10, ∀ p ∈ (Cube.treeFor c).cubes,
+      ¬ Satisfiable ((cnfKE tailKE c).2 ++ units p)) :
+    ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      (∀ i j, A (t i) (t j) = A i j) :=
+  noInvolution_of_ktype_cnfs_v2 hK (kempty_of_cubes hE)
+
+theorem noInvolution_of_ktype_kempty_cubes_parts
+    (hK : ∀ r : Fin 29, r.val ≠ 0 → ¬ Satisfiable (cnfZ2K2 r.val).2)
+    (hE : ∀ c ∈ remainingSubcases10, ∀ p ∈ (Cube.treeFor c).cubes,
+      ¬ Satisfiable (baseNP ++ cutV2 ++ cubeUnits c p)) :
+    ¬ ∃ (A : Matrix99 Nat), ConwayAdj A ∧ ∃ t : Fin 99 → Fin 99,
+      Function.CBijective t ∧ t^[2] = id ∧ HasExactlyOneFixedPoint t ∧
+      (∀ i j, A (t i) (t j) = A i j)
+
+theorem kempty_cube_count :
+    (remainingSubcases10.map fun c => (Cube.treeFor c).cubes.length) =
+      [38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38]
+```
+
+(Proof bodies of `kemptyCube_parts`, `_parts` and `kempty_cube_count` are omitted here: the
+first is `unfold` + `simp only [List.append_assoc]`, the second rewrites with it, the third is
+`decide +kernel`. The source is authoritative.)
+
+The tree is the one of `noInvolution_of_cubes12_cut` (Conway/Z2CnfCuts.lean), `Cube.treeFor c`
+(Conway/Z2Cubes12.lean), with its existing `treeFor_wf`; only the base formula changes, from
+`cnfZ2bc` to the K = ∅ subcase CNF `cnfKE tailKE c` of §3. `unsat_of_cubes` is propositional,
+so it needs no fact about the split variables. They are the AND variables
+`Cube.pv y2 k = Cnf.andvar y2 k (flip84 y2)`, whose defining clauses `Cnf.andClauses` are part of
+`baseNP`, so the split has the same meaning in the K = ∅ files as in the `cnfZ2bc` cubes.
+No new kernel table: `kempty_cube_count` is the only `decide +kernel` of the module.
+
+### Cubes
+
+12 subcases × 38 cubes = 456 (`kempty_cube_count`). Cube k = 0..36 of a subcase is
+¬pv y2 r_0, …, ¬pv y2 r_{k-1}, pv y2 r_k (r_j the j-th element of `freeReps (y2 :: Uc c)`);
+cube 37 is the all-negative cube (37 negative literals).
+
+| Subcase | y2 | first literal of cube 0 |
+|---|---|---|
+| c1_s3 | 4 | 36714 |
+| c1_s4 | 3 | 29406 |
+| c1_s24, c1_s25, c1_s26, c1_s44, c1_s60, c0_s2 | 3 | 29405 |
+| c0_s6, c0_s45, c0_s46, c0_s72 | 2 | 22432 |
+
+### Export (parts only)
+
+`lake exe z2cnfkemptycubes DIR` (Z2CnfKEmptyCubesTxt.lean) writes into
+`DIR = ~/conway_scratch/z2_ktype_v2_20261029/kempty_cubes/` (42 MB; 459 files written by the exporter, plus `export_stdout.txt` and `SHA256SUMS`; no full files):
+
+- `Z2K_base.cnf` (1897812 clauses) and `cut_tail_v2.cnf` (12642 clauses): `cmp`-identical to the
+  files of the same name in the parent directory (§4);
+- `Z2KEC_cT_sS_kNN_units.cnf`, NN = 00..37: the clause lines of `cubeUnits c p`, i.e. the 207
+  lines of `Z2KE_cT_sS_units.cnf` (§3) followed by one unit line per cube literal; 208 to 244
+  lines (12 files of each length 208..243, 24 of length 244);
+- `MANIFEST.tsv` (sha256 `b3648a24c76b54bce8d4ce85821db07bc768da6425c911fc3865bdc5e8fdc4c1`):
+  per units file the subcase, n, y1, s, y2, cube index, cube literals, units clause count and
+  the header `p cnf 963144 C` of the full cube CNF, C = 1910454 + units clauses
+  (1910662 to 1910698).
+
+Rebuild of a cube CNF: header line from `MANIFEST.tsv`, then `cat Z2K_base.cnf cut_tail_v2.cnf
+<units file>`. By `kemptyCube_parts` this is `toDimacs` of `(cnfKE tailKE c).2 ++ units p`.
+The exporter stdout is in `DIR/export_stdout.txt`.
+
+### Runs (Mac, wrapper `scratch/lead_bounded_long_20261011.py`, 4 GiB / 1800 s)
+
+| Stem (`scratch/hz2_p26/T2b/`) | Command | rc | s | peak GiB |
+|---|---|---|---|---|
+| `kcubes_01` | `lake env lean Conway/Z2KEmptyCubes.lean` | 0 | 6.1 | 0.35 |
+| `kcubes_build_02` | `lake build Conway.Z2KEmptyCubes` | 0 | 4.1 | n/a (4 s run; 0.07 sampled) |
+| `kcubes_exe_build_02` | `lake build z2cnfkemptycubes` | 0 | 2.0 | n/a (2 s run) |
+| `kcubes_export_01` | `.lake/build/bin/z2cnfkemptycubes DIR` | 0 | 8.6 | 0.68 |
+
+`kcubes_build_01` and `kcubes_exe_build_01` did not start (the command was passed as one
+string, wrapper `FileNotFoundError`); no Lean ran in them. No `maxRecDepth`.
+
+### Axioms
+
+Reproduced by helper T2b_01 (report `scratch/hz2_p26/helper_out/T2b_01_axioms_cubes.out.md`, logs
+`scratch/hz2_p26/T2b_01/{build,lean}_kempty_cubes.log`; `lake build Conway.Z2KEmptyCubes` rc 0,
+2.0 s; `lake env lean Conway/Z2KEmptyCubes.lean` rc 0, 4.1 s, 0.07 GiB), and checked by T2b with
+`grep` on those logs: 5 `#print axioms` lines, 0 `Classical.choice`, 0 `sorryAx`, no error or
+warning located in Conway/Z2KEmptyCubes.lean (the build log's warnings are replayed from other
+modules, e.g. Conway/SquareZeroTrace.lean). No `sorry`, `axiom`, `native_decide` or
+`maxRecDepth` in the two new files (grep, rc 1).
+
+| Theorem (`Matrix99.Z2Block.KEmptyCubes.`) | Axioms |
+|---|---|
+| `kemptyCube_parts` | [propext, Quot.sound] |
+| `kempty_of_cubes` | [propext, Quot.sound] |
+| `noInvolution_of_ktype_kempty_cubes` | [propext, Quot.sound] |
+| `noInvolution_of_ktype_kempty_cubes_parts` | [propext, Quot.sound] |
+| `kempty_cube_count` | [propext] |
+
+The same helper checked the export (read only, shell and Python): base and tail `cmp`-identical
+to the parent directory, base sha256 `d7650c89…e013`; for all 456 `MANIFEST.tsv` rows the line
+count matches, the first 207 lines equal `Z2KE_<subcase>_units.cnf`, the remaining lines are the
+cube literals as `<lit> 0` in order, and the header count is 1897812 + 12642 + units (456/456 for
+each check); 38 rows and cube indices 0..37 per subcase, one y2 per subcase. It wrote
+`DIR/SHA256SUMS` (459 lines: base, tail, `MANIFEST.tsv`, 456 units files; its sha256
+`6220a228a3055f43619012b4ded94d1d0292d6f7d173b734250eb9fc517ed4bc`); T2b re-ran
+`shasum -a 256 -c SHA256SUMS`: 459/459 OK.
+
+### Status
+
+| Item | State |
+|---|---|
+| `noInvolution_of_ktype_kempty_cubes`, `noInvolution_of_ktype_kempty_cubes_parts`, `kempty_of_cubes` | PROVED (choice-free), axioms [propext, Quot.sound], as implications |
+| `kemptyCube_parts` | PROVED (choice-free), axioms [propext, Quot.sound] |
+| `kempty_cube_count` | PROVED (choice-free), axioms [propext] |
+| Exporter `z2cnfkemptycubes` | COMPILED; output checked as above |
+| Refutations of the 456 K = ∅ cube CNFs and of the 28 `cnfZ2K2 r` | PENDING; no solver run |
+| hZ2 | PENDING |
+
+The cube CNFs are a refinement of the 12 `cnfKE tailKE c`: refuting all 456 refutes the 12
+(`kempty_of_cubes`). Whether the K = ∅ restriction and the v2 cuts make these cubes easier than
+the level-2 cubes of the proof-free 2026-10-19 triage (AGENTS.md §7: 310 positive leaves timed
+out at 600 s, 134 unattempted) is not known; nothing was run.
