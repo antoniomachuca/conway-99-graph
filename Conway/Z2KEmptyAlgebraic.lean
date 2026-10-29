@@ -58,13 +58,13 @@ theorem S_sq_mate (h : QuotientSystem Q S) (o : Fin 42) :
   omega
 
 /-- The entry `S o (mate o)` belongs to `{-1, 0, 1}` by the odd quotient definition.
-    PROVED (choice-free): axioms [propext]. -/
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
 theorem S_mate_range (h : QuotientSystem Q S) (o : Fin 42) :
     S o (mate o) = -1 ∨ S o (mate o) = 0 ∨ S o (mate o) = 1 :=
   h.2.2.2.2.2.2.1 o (mate o)
 
 /-- When `Q o (mate o) ≠ 1`, the entry `S o (mate o)` must be 0.
-    PROVED (choice-free): axioms [propext]. -/
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
 theorem S_mate_zero_of_ne_one (h : QuotientSystem Q S) (o : Fin 42) (h1 : Q o (mate o) ≠ 1) :
     S o (mate o) = 0 :=
   S_zero_of_not_one h h1
@@ -76,7 +76,7 @@ theorem S_sq_mate_zero_of_ne_one (h : QuotientSystem Q S) (o : Fin 42) (h1 : Q o
   rw [S_sq_mate h o, S_mate_zero_of_ne_one h o h1, Int.neg_zero]
 
 /-- Under `K = empty` (`∀ o, Q o (mate o) ≤ 1`), `S o (mate o)` belongs to `{-1, 0, 1}`.
-    PROVED (choice-free): axioms [propext]. -/
+    PROVED (choice-free): axioms [propext, Quot.sound]. -/
 theorem kempty_mate_range (h : QuotientSystem Q S) (hk : ∀ o, Q o (mate o) ≤ 1) (o : Fin 42) :
     S o (mate o) = -1 ∨ S o (mate o) = 0 ∨ S o (mate o) = 1 := by
   have _ := hk

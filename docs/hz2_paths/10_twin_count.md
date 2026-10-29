@@ -110,6 +110,7 @@ The other 30 roots are still running.
 
 **More per-root verdicts.**
 - 282 (`s UNSATISFIABLE`, 981,414 conflicts): drat-trim **`s NOT VERIFIED`**. Three deleted clauses were absent from the proof, and a RAT check failed at proof line 10,323,931. This fits a corrupted proof file; omarchy has a reproducible RAM bit flip (memtester, 2026-10-22). The verdict counts for nothing. Reruns: Kissat on omarchy, and CaDiCaL 2.1.3 + drat-trim built on the Mac (DRAT on the portable disk).
+  (Correction 2026-10-29.) The count 981,414 comes from this rejected run (`status_cubes.log` on omarchy, lines 9–13) and is not a valid conflict baseline for 282; prompt_23_orchestrator.md used it as one. The omarchy CaDiCaL rerun of 2026-10-28 (no DRAT) on the byte-identical CNF took 798,042 conflicts, and its trace first differs from the 10-22 trace at report line 402 (27_even_vs_full.md). Certified even verdicts for 282: the Kissat 4.0.4 rerun (`rerun/kc_0282.kis.log`, 2,082,440 conflicts, `s VERIFIED`) and the Mac CaDiCaL run listed below.
 - 287: `s UNSATISFIABLE`, 1,409,795 conflicts; drat-trim pending.
 - 918: `s UNSATISFIABLE`, 1,517,385 conflicts; drat-trim pending.
 

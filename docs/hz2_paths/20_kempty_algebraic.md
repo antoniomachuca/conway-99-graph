@@ -15,9 +15,9 @@ Scope of note: Forensic investigation of the algebraic, trace, spectral projecto
 
 ## 1. Short Answer / Executive Summary
 
-1. **Candidate Algebraic Refutation is FALSIFIED**:
-   The hypothesis that the quotient equations $(U)$ and $(S)$ alone force an algebraic, trace, or modular contradiction under $K = \emptyset$ is **FALSIFIED**.
-   The algebraic system is completely consistent with $S(o, \text{mate } o) = 0$ and $\operatorname{tr}(S M) = 0$. For any orbit $o$ with $Q(o, \text{mate } o) = 0$ (kinds 1 and 0a), the entrywise identities force both $S(o, \text{mate } o) = 0$ and $(S^2)_{o, \text{mate } o} = 0$, identically satisfying the equation $(S^2)_{o, \text{mate } o} = -S(o, \text{mate } o)$. This exact consistency is corroborated by all 363 non-isomorphic control involutions. An unconditional mathematical refutation of $K = \emptyset$ cannot be derived from quotient equations alone; it strictly requires additional combinatorial, star-map, cocycle, or cube SAT constraints.
+1. **Candidate algebraic refutation: not found (PENDING)**:
+   (Correction 2026-10-29, after 23_kempty_line_law.md §7.) This section first called the hypothesis "FALSIFIED" and the system "completely consistent". Neither is established. The 363 controls have k = 4 and k = 22 and say nothing about consistency at k = 14, and the K = ∅ even-quotient CNF (cube 0) has no verdict. What holds is narrower: the entrywise identities below do not by themselves give a contradiction. Whether $(U)$ and $(S)$ alone refute $K = \emptyset$ is PENDING.
+   For any orbit $o$ with $Q(o, \text{mate } o) = 0$ (kinds 1 and 0a), the entrywise identities force both $S(o, \text{mate } o) = 0$ and $(S^2)_{o, \text{mate } o} = 0$, identically satisfying the equation $(S^2)_{o, \text{mate } o} = -S(o, \text{mate } o)$. The 363 control involutions satisfy these identities (at k = 4 and k = 22). Whether a refutation of $K = \emptyset$ needs constraints beyond the quotient equations (combinatorial, star-map, cocycle or cube SAT) is not known.
 
 2. **What WAS Proved in Lean 4 (Choice-Free)**:
    In `Conway/Z2KEmptyAlgebraic.lean`, 6 theorems are formally certified in the Lean 4 kernel with zero `sorry`, zero `sorryAx`, and zero `Classical.choice` (axioms $\subseteq [\text{propext}, \text{Quot.sound}]$):
