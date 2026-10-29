@@ -77,3 +77,7 @@ root = "Z2CnfCutsTxt"
 name = "z2cnfquotient"
 root = "Z2CnfQuotientTxt"
 
+
+[[lean_exe]]
+name = "z2cnfktype"
+root = "Z2CnfKTypeTxt"
