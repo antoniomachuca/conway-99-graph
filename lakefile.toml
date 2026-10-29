@@ -72,3 +72,8 @@ root = "Z3T6NCnf"
 [[lean_exe]]
 name = "z2cnfcut"
 root = "Z2CnfCutsTxt"
+
+[[lean_exe]]
+name = "z2cnfquotient"
+root = "Z2CnfQuotientTxt"
+

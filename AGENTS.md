@@ -273,6 +273,14 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    Of the 20 open q0 cubes, 901, 958, 993, 994, 998, 999, 1005 and 1006 are no longer needed
    for hZ2 (their CNFs are not refuted); 29 types of K remain, 12 of them open cubes (0, 278,
    897, 899, 951, 985, 989, 1002, 1004, 1007, 1008, 1009). That case is PENDING.
+   Cube 989 (K = P5, 2026-10-25): its even-quotient CNF `kc_0989_redo.cnf` (sha256
+   feb6f80cd2947f5b69ac25178686c1ba2dc5e2e7d1b673aebaf0e63172d1bbc1) is refuted, PROVED at
+   CNF scope: CaDiCaL 2.1.3 `s UNSATISFIABLE` (rc 20, 13 h 50 min) and drat-trim `s VERIFIED`
+   (binary DRAT, 18,649,519,051 bytes, 33,610 s), on omarchy under
+   ~/conway_kit/z2_twincount_20261022/redo.  `kc_0989.drat.zst` (sha256
+   e2e7748df6bbcce3b9c1d488dba134dfe8db23761a3ef70fc2e47da602456102) is uploaded to Zenodo
+   deposition 23571481, not public on 2026-10-26.  The CNF is a Python encoding with no Lean
+   bridge, so this does not discharge hZ2.
    Conway/Z2Quotient{Even,Mate,Mod7,Spectrum}.lean: eigenvectors of Mq, partner
    types, (S-3I)(S+4I) = -G and its mod-7 form, S g_i = 0, tr S² = 420; PROVED (choice-free),
    none refutes a `QuotientSystem` (docs/hZ2_quotient.md).  Level-3 semi-negative cubes:

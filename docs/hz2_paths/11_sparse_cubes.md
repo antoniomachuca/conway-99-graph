@@ -285,7 +285,7 @@ From 10_open_cubes.txt and `status_mac.log`, re-read at 18:22. The log's only ne
 | 951 | 4 | 2 | 02 03 14 15 | open |
 | 958 | 5 | 4 | 01 03 04 05 12 | CaDiCaL `s UNSATISFIABLE` at 18:10, 24,411,733 conflicts; drat-trim running at 18:22; not certified |
 | 985 | 3 | 2 | 03 04 12 | open |
-| 989 | 4 | 2 | 02 03 12 14 | open |
+| 989 | 4 | 2 | 02 03 12 14 | PROVED at CNF scope (update 2026-10-26): `kc_0989_redo.cnf`, CaDiCaL 2.1.3 `s UNSATISFIABLE`, drat-trim `s VERIFIED` on omarchy, 2026-10-25; AGENTS.md §7 |
 | 993 | 5 | 3 | 01 02 03 12 14 | open |
 | 994 | 4 | 3 | 01 03 04 12 | open |
 | 998 | 5 | 4 | 01 02 03 04 12 | open |

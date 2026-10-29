@@ -44,8 +44,10 @@ STATE
   `cnfZ2bc_sound` and the bridges `noInvolution_of_cnf12_cut`, `noInvolution_of_cubes12_cut`
   and `noInvolution_of_cubes_level3_cut` are PROVED (choice-free) as implications. No solver
   has seen these files. The uncut `cnfZ2b` files timed out at 12 h with no verdict.
-- The even-quotient files `kc_*.cnf` come from the Python encoder. A DRAT verdict on one of
-  them is EXPLORED. Do not run them. Do not treat cube 278's omarchy DRAT as a proof of hZ2.
+- The even-quotient files `kc_*.cnf` come from the Python encoder. A drat-trim-verified
+  refutation of one of them is PROVED at CNF scope (cube 989, 2026-10-25), but the encoder has
+  no Lean bridge, so it is not a proof of hZ2. Do not run them. Do not treat the omarchy DRAT
+  of cube 278 or 989 as a proof of hZ2.
 
 OMARCHY, AS OF 2026-10-23 18:22 (UTC+2). RE-CHECK. DO NOT TRUST THIS LIST.
 Host `ssh antoniomachuca@100.124.116.26`. Three CaDiCaL 2.1.3 processes were in
