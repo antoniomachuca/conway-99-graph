@@ -101,3 +101,6 @@ scripts/omarchy_telegram_monitor.py
 
 # Stale manuscript build archives
 manuscript/jar/*.zip
+
+# local pickle cache written by a control script
+scripts/ctl_cache.pkl

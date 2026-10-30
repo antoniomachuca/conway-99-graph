@@ -123,8 +123,49 @@ Statements (notes 11 §1, 14 §2–§3, PROVED choice-free [propext, Quot.sound]
 | item | state |
 |---|---|
 | Novelty of results 1–3 | "not found in the sources read", sources and read levels above; not established as new |
-| Line law, block law, block-union parity | PENDING (hand proofs, not formalised; controls EXPLORED) |
+| Line law, block law, block-union parity | PROVED (choice-free) [propext, Quot.sound] since 2026-10-29 (note 24): `LineLaw.lineLaw`, `Z2BlockLaw.bl1`, `Z2BlockLaw.blockLaw`, `Z2BlockLaw.bl2`, `Z2BlockUnion.noBlockUnion3`; `#print axioms` rerun 2026-10-29 at commit 0191537. When this table was first written they were hand proofs (PENDING) |
 | Theorem P, S1, Theorem P′ | PROVED (choice-free) [propext, Quot.sound], as recorded in AGENTS.md §7; not re-checked in this track |
 | hZ2 | PENDING |
 
 Files: this note only. No Lean, Python or solver run; the text extractions used for keyword searches are in the session scratchpad and are not kept.
+
+## H. Addendum 2026-10-29: Wilbrink 1984 and Makhnev 1988 read in full
+
+Antonio supplied both texts. Read level: **full**, from text extracted with `pdftotext` and read page by page. The figures of Makhnev 1988 were not seen.
+
+| key | copy read | sha256 |
+|---|---|---|
+| Wil84 | H.A. Wilbrink, "On the (99,14,1,2) strongly regular graph", pp. 342–355 of *Papers dedicated to J.J. Seidel*, EUT Report 84-WSK-03 (1984), TU/e open-access copy https://pure.tue.nl/ws/portalfiles/portal/2449333/256699.pdf (393-page volume) | `5018106e8b11f06454e835bb49f86059ffe1b726fdeb31d3af13e4cec8b98e34` (whole volume) |
+| Mak88 | A.A. Makhnev, "Strongly regular graphs with λ = 1", Math. Notes 44 (1988) 847–850 (English translation, Plenum) | `0335878fa1b3a60c8924f695ba520983580c490727849f92cdb1395a5740abc6` |
+
+Neither PDF is stored in the repository.
+
+**Wil84, contents.**
+- Theorem 1: a bound on |Fix(g)| via Haemers interlacing.
+- Theorem 2 (Brouwer) and Corollary 3: the fixed subgraph for prime order p > max(λ, μ).
+- Theorem 4: orbit matrices, with C² + (μ−λ)C + (μ−k)I = μNJ, eigenvalues and tr C mod (r−s).
+- §3, for the 99-graph:
+  - the primes dividing |Aut| are 2, 3, 5, 7, 11;
+  - an involution fixes at most 17 points;
+  - Theorem 5: no automorphism of order 11. The proof uses a 9 × 9 orbit matrix with row types a–g, excluded partly by hand and partly by a 6-hour search on a pocket calculator.
+
+Not present: lines and their neighbourhoods N(L), the cubic graph on N(L), CᵀC, divisibility by 6, the structure at the fixed vertex of an involution, kind-2 pairs, parity counts.
+
+**Mak88, contents.**
+- Theorem 1: an srg with λ = 1 and condition (*) has μ ≤ 3 or is (27,10,1,5).
+- Theorem 2: no srg(99,14,1,2) or srg(115,18,1,3) satisfies (*).
+- The proof of Theorem 2 for the 99-graph (Lemmas 6–9) uses the same decomposition around a triangle Δ as note 23: the 36 points of N(Δ) and the 60 points outside Γ(Δ). It states the k-general count that each outside point has 3μ = 6 neighbours in Γ(Δ) (our C·1 = 6).
+- Everything after that uses (*). Under (*) the 36 points split into 12 triangles (Lemma 6), and each outside point lies on a unique triangle avoiding Γ(Δ) (Lemma 7). These lead to an srg(33,12,1,6) on the triangles, excluded by Theorem 1.
+
+Not present: CᵀC, the cubic graph A_N and its components, the (k − 14) eigenvector identity, involutions, parity counts.
+
+**Revised verdicts.**
+- Result 1:
+  - LL1–LL2 are still elementary k-general counts. The decomposition 3 + 36 + 60 around a triangle, and the count of 6 neighbours, are in Mak88 (under (*) for the conclusions, not for the count).
+  - The identity CᵀC u = (k − 14) u and LL3 are **not found in the sources read, now including Wil84 and Mak88**.
+- Result 2 (block law, block-union parity) and result 3 (Theorem P, S1, Theorem P′): **not found in the sources read, now including Wil84 and Mak88**.
+- Related: Mak88 is the closest source, through the setting (triangle neighbourhood). Wil84 is related only through automorphisms (fixed-point bound, order 11).
+
+**Gap left.** Makhnev 2010/2009 survey (Corollary 2.4), and the Cambridge print of BvM. Neither is an original source for line-neighbourhood counts, so the remaining risk is lower than before. It is not zero, and "new" is still not a verdict this note can give.
+
+**Side remark for the record.** Wil84's exclusion of order 11 rests on a hand argument plus an uncertified pocket-calculator search. In this repository, hP11 is a Lean-exported CNF refuted with two DRAT-verified solvers (AGENTS.md §7 item 1). That is an independent certified re-check of Wil84 Theorem 5 at CNF scope.

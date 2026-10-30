@@ -89,3 +89,11 @@ root = "Z2CnfKTypeV2Txt"
 [[lean_exe]]
 name = "z2cnfkemptycubes"
 root = "Z2CnfKEmptyCubesTxt"
+
+[[lean_exe]]
+name = "z2ktcubes"
+root = "Z2KTypeCubesTxt"
+
+[[lean_exe]]
+name = "z2ktnf"
+root = "Z2KTypeNFTxt"

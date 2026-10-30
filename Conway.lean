@@ -102,3 +102,15 @@ import Conway.Z2KEmptySplit
 import Conway.Z2CnfCuts3
 import Conway.Z2KTypeV2
 import Conway.Z2KEmptyCubes
+import Conway.Z2KTypeMix
+import Conway.Z2KTypeCubes
+import Conway.Z2KTypeNF
+import Conway.Z2KTypeNFR1
+import Conway.Z2KTypeNFR2
+import Conway.Z2KTypeNFR3
+import Conway.Z2KTypeNFR4
+import Conway.Z2KTypeNFR5
+import Conway.Z2KTypeNFR6
+import Conway.Z2KTypeNFR7
+import Conway.Z2KTypeNFData
+import Conway.Z2Twist
