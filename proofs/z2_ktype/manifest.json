@@ -1,0 +1,3231 @@
+{
+ "what": "Prompt 42: K-type certificates r08-r28 (cnfZ2K r, note 30) collected and rechecked on the Mac",
+ "prompt": "docs/hz2_paths/prompt_42_ktype_certificates.md",
+ "note": "docs/hz2_paths/54_ktype_certificates.md",
+ "zenodo": {
+  "deposition": 23763227,
+  "state": "unsubmitted",
+  "submitted": false,
+  "files_listed": 57,
+  "listing": "proofs/z2_ktype/zenodo_23763227_listing.tsv"
+ },
+ "mac_tools": {
+  "drat_trim": {
+   "path": "~/conway_scratch/tools/drat-trim/drat-trim",
+   "git_commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+   "sha256": "42a69f9a17bcd58001676abf02d58992bd0ede58410a467dda07a350fec498c9",
+   "command": "nice -n 10 drat-trim CNF DRAT -t 50000 -c CORE"
+  },
+  "kissat": {
+   "path": "/opt/homebrew/bin/kissat",
+   "version": "4.0.4",
+   "sha256": "133a270aeea70311365efaf5a243f14bfedde4c74606220b9896119de8c561c3"
+  }
+ },
+ "verdict_rule": "VERIFIED only if the CR-stripped result line is 's VERIFIED' and drat-trim exits 0",
+ "large_files": {
+  "zenodo_copies_and_mac_cores": "/Volumes/Untitled/conway_certs_20261104/rNN/",
+  "r18_r19_zenodo_copies": "~/conway_scratch/zenodo_recheck_20261029/"
+ },
+ "types": {
+  "r08": {
+   "K": "C3+P2",
+   "abs_K": 4,
+   "prompt_group": 2,
+   "zenodo_files": {
+    "Z2K_r08.cnf.zst": {
+     "bytes": 4790468,
+     "md5": "8b982b9cf31dd534e7b862000e3a2769",
+     "sha256": "6af5a744780d7674de5bf1392c5d4b428f4eb0f1973fb4c1996fdf344eaebe98",
+     "zenodo_listing_md5": "8b982b9cf31dd534e7b862000e3a2769",
+     "zenodo_listing_bytes": 4790468,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r08/Z2K_r08.cnf.zst"
+    },
+    "Z2K_r08.core.cnf.zst": {
+     "bytes": 194360,
+     "md5": "ebd6f8462ab83b4bad61d3e6fc39c095",
+     "sha256": "eb83d8348b7dcc398d5824cad6746c686eacfd640f700c008d775b03449d4a32",
+     "zenodo_listing_md5": "ebd6f8462ab83b4bad61d3e6fc39c095",
+     "zenodo_listing_bytes": 194360,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 1108960,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r08/Z2K_r08.core.cnf.zst"
+    },
+    "Z2K_r08.drat.zst": {
+     "bytes": 45331754,
+     "md5": "28ed3baa48ef5fa6d5a662a7e669167b",
+     "sha256": "0db01072735c48fc26f086213be810ff2ad82648651853460c6de668bdb56b35",
+     "zenodo_listing_md5": "28ed3baa48ef5fa6d5a662a7e669167b",
+     "zenodo_listing_bytes": 45331754,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 117323600,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r08/Z2K_r08.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r08.cnf",
+    "note30_sha256": "a5e4bf672c2c5602e933e24ee0bc8d76f0a6872ead9ac9ca1bb92dbecb1fbe35",
+    "header": "p cnf 963144 1904431",
+    "omarchy_sha256_file": "a5e4bf672c2c5602e933e24ee0bc8d76f0a6872ead9ac9ca1bb92dbecb1fbe35",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "a5e4bf672c2c5602e933e24ee0bc8d76f0a6872ead9ac9ca1bb92dbecb1fbe35",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 686004,
+    "real_time_s": 852.71,
+    "input": "cnf/Z2K_r08.cnf",
+    "proof": "drat/Z2K_r08.drat",
+    "log": "proofs/z2_ktype/r08/Z2K_r08.solve.log",
+    "status_log": [
+     "2026-10-29T15:53:58+01:00 rc=20 wall=853 s UNSATISFIABLE drat_bytes=117323600"
+    ],
+    "date": "2026-10-29T15:53:58+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T16:06:18+01:00 rc=0 wall=740 s VERIFIED verdict=VERIFIED core=p cnf 963144 60899"
+    ],
+    "core_clauses": 60899,
+    "formula_clauses": 1904431,
+    "rat_lemmas": 0,
+    "verification_time_s": 740.38,
+    "proof_bytes_read": 117323600,
+    "log": "proofs/z2_ktype/r08/Z2K_r08.check.log",
+    "drat_sha256": "690ebb54b7a17411893739a65c537d456688854346c6cf146ac4841c001f8647",
+    "core_sha256": "4bd30c114e9917d13f16bb5fe6ace178f436bcc903947081ea00c549c65f7654",
+    "date": "2026-10-29T16:06:18+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T16:54:54+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C3+P2",
+    "absK": 4,
+    "check": "VERIFIED",
+    "conflicts": 686004,
+    "core": 60899,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 1305
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r08/Z2K_r08.core.cnf.zst",
+     "sha256": "4bd30c114e9917d13f16bb5fe6ace178f436bcc903947081ea00c549c65f7654",
+     "clauses": 60899,
+     "header": "p cnf 963144 60899",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "08",
+     "cnf_sha256": "a5e4bf672c2c5602e933e24ee0bc8d76f0a6872ead9ac9ca1bb92dbecb1fbe35",
+     "drat_sha256": "690ebb54b7a17411893739a65c537d456688854346c6cf146ac4841c001f8647",
+     "drat_bytes": 117323600,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 131,
+     "core_header": "p cnf 963144 60899",
+     "core_clauses": 60899,
+     "core_sha256": "4bd30c114e9917d13f16bb5fe6ace178f436bcc903947081ea00c549c65f7654",
+     "core_line": "60899 of 1904431 clauses in core",
+     "lemma_line": "503798 of 3125630 lemmas in core using 42789885 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 370536 redundant literals in core lemmas",
+     "vtime": "130.278 seconds",
+     "finished": "2026-11-05T03:52:55+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:52:55+0100",
+     "log": "proofs/z2_ktype/r08/Z2K_r08.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r08.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r08/Z2K_r08.mac.core.cnf.zst",
+     "bytes": 194360,
+     "md5": "ebd6f8462ab83b4bad61d3e6fc39c095",
+     "sha256": "eb83d8348b7dcc398d5824cad6746c686eacfd640f700c008d775b03449d4a32"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r08/Z2K_r08.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r08/Z2K_r08.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r08/Z2K_r08.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r08/Z2K_r08.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r08.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r09": {
+   "K": "C4",
+   "abs_K": 4,
+   "prompt_group": 2,
+   "zenodo_files": {
+    "Z2K_r09.cnf.zst": {
+     "bytes": 4790467,
+     "md5": "d2a624d638fd752f1d7c05ad0402377f",
+     "sha256": "85da65b57292279dd120db419e00af15b529d0096ff364cc34c7c5065ce56d6d",
+     "zenodo_listing_md5": "d2a624d638fd752f1d7c05ad0402377f",
+     "zenodo_listing_bytes": 4790467,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r09/Z2K_r09.cnf.zst"
+    },
+    "Z2K_r09.core.cnf.zst": {
+     "bytes": 44596,
+     "md5": "05ca12c110c5f561d50c6a8f1be872e2",
+     "sha256": "6bcfbb17f7e1993e98a96da74096ca6315de90d6f10dba1ab30cc43de8be1fa3",
+     "zenodo_listing_md5": "05ca12c110c5f561d50c6a8f1be872e2",
+     "zenodo_listing_bytes": 44596,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 263379,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r09/Z2K_r09.core.cnf.zst"
+    },
+    "Z2K_r09.drat.zst": {
+     "bytes": 18188511,
+     "md5": "934fd0a00713dd38adf0e1ffbc220b5e",
+     "sha256": "0e37af140efd8eefe927905be316f25fe4bcf15d719975832e6d4fe50d64c93d",
+     "zenodo_listing_md5": "934fd0a00713dd38adf0e1ffbc220b5e",
+     "zenodo_listing_bytes": 18188511,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 50305264,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r09/Z2K_r09.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r09.cnf",
+    "note30_sha256": "b02dcfcd4816d32247a9587dbaa15a83e467d5e88d4d22de2c6161049be6c3ff",
+    "header": "p cnf 963144 1904431",
+    "omarchy_sha256_file": "b02dcfcd4816d32247a9587dbaa15a83e467d5e88d4d22de2c6161049be6c3ff",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "b02dcfcd4816d32247a9587dbaa15a83e467d5e88d4d22de2c6161049be6c3ff",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 47302,
+    "real_time_s": 163.18,
+    "input": "cnf/Z2K_r09.cnf",
+    "proof": "drat/Z2K_r09.drat",
+    "log": "proofs/z2_ktype/r09/Z2K_r09.solve.log",
+    "status_log": [
+     "2026-10-29T15:03:07+01:00 rc=20 wall=163 s UNSATISFIABLE drat_bytes=50305264"
+    ],
+    "date": "2026-10-29T15:03:07+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:04:46+01:00 rc=0 wall=99 s VERIFIED verdict=VERIFIED core=p cnf 963144 14547"
+    ],
+    "core_clauses": 14547,
+    "formula_clauses": 1904431,
+    "rat_lemmas": 0,
+    "verification_time_s": 97.957,
+    "proof_bytes_read": 50305264,
+    "log": "proofs/z2_ktype/r09/Z2K_r09.check.log",
+    "drat_sha256": "9cbed6eece48c43eb0390407f4a404f0c2e2bee70526b4065052ff15a07b06e6",
+    "core_sha256": "8e2e2f3cccfc986701b936bbec4306d0a8f107d03c189b31bbc39b8f9dea2542",
+    "date": "2026-10-29T15:04:46+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:08:36+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C4",
+    "absK": 4,
+    "check": "VERIFIED",
+    "conflicts": 47302,
+    "core": 14547,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 90
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r09/Z2K_r09.core.cnf.zst",
+     "sha256": "8e2e2f3cccfc986701b936bbec4306d0a8f107d03c189b31bbc39b8f9dea2542",
+     "clauses": 14547,
+     "header": "p cnf 963144 14547",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "09",
+     "cnf_sha256": "b02dcfcd4816d32247a9587dbaa15a83e467d5e88d4d22de2c6161049be6c3ff",
+     "drat_sha256": "9cbed6eece48c43eb0390407f4a404f0c2e2bee70526b4065052ff15a07b06e6",
+     "drat_bytes": 50305264,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 9,
+     "core_header": "p cnf 963144 14547",
+     "core_clauses": 14547,
+     "core_sha256": "8e2e2f3cccfc986701b936bbec4306d0a8f107d03c189b31bbc39b8f9dea2542",
+     "core_line": "14547 of 1904431 clauses in core",
+     "lemma_line": "48404 of 2105629 lemmas in core using 2232275 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 11462 redundant literals in core lemmas",
+     "vtime": "8.758 seconds",
+     "finished": "2026-11-05T03:53:07+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:53:07+0100",
+     "log": "proofs/z2_ktype/r09/Z2K_r09.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r09.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r09/Z2K_r09.mac.core.cnf.zst",
+     "bytes": 44596,
+     "md5": "05ca12c110c5f561d50c6a8f1be872e2",
+     "sha256": "6bcfbb17f7e1993e98a96da74096ca6315de90d6f10dba1ab30cc43de8be1fa3"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r09/Z2K_r09.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r09/Z2K_r09.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r09/Z2K_r09.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r09/Z2K_r09.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r09.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r10": {
+   "K": "P5",
+   "abs_K": 4,
+   "prompt_group": 2,
+   "zenodo_files": null,
+   "cnf": {
+    "name": "Z2K_r10.cnf",
+    "note30_sha256": "24262d5493469b7d5e2f70d2d63c4cc0e1f567bf38bd503b245db6924e4cd895",
+    "header": "p cnf 963144 1904431",
+    "omarchy_sha256_file": "24262d5493469b7d5e2f70d2d63c4cc0e1f567bf38bd503b245db6924e4cd895",
+    "omarchy_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 3226693,
+    "real_time_s": 3076.8,
+    "input": "cnf/Z2K_r10.cnf",
+    "proof": "drat/Z2K_r10.drat",
+    "log": "proofs/z2_ktype/r10/Z2K_r10.solve.log",
+    "status_log": [
+     "2026-10-29T19:17:20+01:00 rc=20 wall=3077 s UNSATISFIABLE drat_bytes=543289954"
+    ],
+    "date": "2026-10-29T19:17:20+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T21:13:14+01:00 rc=0 wall=6954 s VERIFIED verdict=VERIFIED core=p cnf 963144 345342"
+    ],
+    "core_clauses": 345342,
+    "formula_clauses": 1904431,
+    "rat_lemmas": 0,
+    "verification_time_s": 6954.359,
+    "proof_bytes_read": 543289954,
+    "log": "proofs/z2_ktype/r10/Z2K_r10.check.log",
+    "drat_sha256": "db4d55078e31c7bcbc3b2678d78e6051358be6086b8a5e7b8b88526cae1b01af",
+    "core_sha256": "06bed1325009f92a20fb8a4a8631646ff24d9d56cac17b27569f71b21064e944",
+    "date": "2026-10-29T21:13:14+01:00"
+   },
+   "omarchy_uploaded": [],
+   "note31": {
+    "K": "P5",
+    "absK": 4,
+    "check": "VERIFIED (rc 0, 6954s)",
+    "conflicts": 3226693,
+    "core": 345342,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT (rerun)",
+    "wall_s": 3077
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Users/antoniomachuca/conway_scratch/ktype_cores_20261030/Z2K_r10.core.cnf.zst",
+     "sha256": "06bed1325009f92a20fb8a4a8631646ff24d9d56cac17b27569f71b21064e944",
+     "clauses": 345342,
+     "header": "p cnf 963144 345342",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "10",
+     "cnf_sha256": "24262d5493469b7d5e2f70d2d63c4cc0e1f567bf38bd503b245db6924e4cd895",
+     "drat_sha256": "46ccd768d5e2beed941106b3684ade00e20dc29a9cc646b1a5f54bc9352d1836",
+     "drat_bytes": 706174101,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 1517,
+     "core_header": "p cnf 963144 386955",
+     "core_clauses": 386955,
+     "core_sha256": "a1a3d27d2058c2c4d6734a81183b83e3263aa9a0a4439653929199888228ef60",
+     "core_line": "386955 of 1904431 clauses in core",
+     "lemma_line": "3815450 of 9992144 lemmas in core using 284689878 resolution steps",
+     "rat_line": "20028 RAT lemmas in core; 3929311 redundant literals in core lemmas",
+     "vtime": "1516.877 seconds",
+     "finished": "2026-11-05T05:15:24+0100",
+     "drat_source": "Z2K_r10.mac.drat",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T05:15:24+0100",
+     "log": "proofs/z2_ktype/r10/Z2K_r10.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": false,
+     "core_matches_omarchy_core_sha256": false,
+     "core_comparison_note": "not comparable: this core comes from the Mac Kissat proof; the note 31 core and the omarchy core come from the omarchy CaDiCaL proof"
+    }
+   ],
+   "mac_resolve": {
+    "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+    "solver": "Kissat",
+    "solver_path": "/opt/homebrew/bin/kissat",
+    "solver_sha256": "133a270aeea70311365efaf5a243f14bfedde4c74606220b9896119de8c561c3",
+    "input": "~/conway_scratch/z2_ktype_20261029/Z2K_r10.cnf (Lean export), copied to /Volumes/Untitled/conway_certs_20261104/r10/",
+    "cnf_sha256": "24262d5493469b7d5e2f70d2d63c4cc0e1f567bf38bd503b245db6924e4cd895",
+    "solve_start": "2026-11-05T04:27:20+0100 SOLVE_START r10 gate=1 kissat 4.0.4 cmd: nice -n 10 kissat --time=14400 Z2K_r10.cnf Z2K_r10.mac.drat (binary DRAT)",
+    "solve_finish": "2026-11-05T04:49:41+0100 SOLVE_FINISH r10 rc=20 's UNSATISFIABLE' wall=1341s conflicts=5421320 process_time='21m 55s            1315.05 seconds' proof_bytes=706174101 ",
+    "exit_code": 20,
+    "verdict": "s UNSATISFIABLE",
+    "wall_s": 1341,
+    "conflicts": 5421320,
+    "process_time_s": 1315.05,
+    "proof_bytes": 706174101,
+    "version": "4.0.4 unknown",
+    "build": "Apple clang version 17.0.0 (clang-1700.0.13.3) -W -Wall -O3 -DNDEBUG",
+    "s_lines": [
+     "s UNSATISFIABLE"
+    ],
+    "log_exit": 20,
+    "log": "proofs/z2_ktype/r10/Z2K_r10.mac.kissat.log",
+    "proof": {
+     "name": "Z2K_r10.mac.drat",
+     "format": "binary DRAT",
+     "sha256": "46ccd768d5e2beed941106b3684ade00e20dc29a9cc646b1a5f54bc9352d1836",
+     "bytes": 706174101,
+     "kept_as": "/Volumes/Untitled/conway_certs_20261104/r10/Z2K_r10.mac.drat.zst",
+     "zst_sha256": "fad163e41bc8f20e51f8255e5f016916fbef7f28221700542587d731ef68ac0f",
+     "zst_md5": "4d9aa154a3aca7ea131a714fe4333371",
+     "zst_bytes": 361851335
+    },
+    "check": {
+     "r": "10",
+     "cnf_sha256": "24262d5493469b7d5e2f70d2d63c4cc0e1f567bf38bd503b245db6924e4cd895",
+     "drat_sha256": "46ccd768d5e2beed941106b3684ade00e20dc29a9cc646b1a5f54bc9352d1836",
+     "drat_bytes": 706174101,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 1517,
+     "core_header": "p cnf 963144 386955",
+     "core_clauses": "386955",
+     "core_sha256": "a1a3d27d2058c2c4d6734a81183b83e3263aa9a0a4439653929199888228ef60",
+     "core_line": "386955 of 1904431 clauses in core",
+     "lemma_line": "3815450 of 9992144 lemmas in core using 284689878 resolution steps",
+     "rat_line": "20028 RAT lemmas in core; 3929311 redundant literals in core lemmas",
+     "vtime": "1516.877 seconds",
+     "finished": "2026-11-05T05:15:24+0100",
+     "drat_source": "Z2K_r10.mac.drat"
+    }
+   },
+   "mac_zst_files": {
+    "Z2K_r10.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r10/Z2K_r10.mac.core.cnf.zst",
+     "bytes": 1269452,
+     "md5": "fb51ae8e76638c5e1efae68e29c34bab",
+     "sha256": "fb80e4184e7b22662bdc1a0c291704212893e7b68561c831da26f32a89a5f26d"
+    },
+    "Z2K_r10.mac.drat.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r10/Z2K_r10.mac.drat.zst",
+     "bytes": 361851335,
+     "md5": "4d9aa154a3aca7ea131a714fe4333371",
+     "sha256": "fad163e41bc8f20e51f8255e5f016916fbef7f28221700542587d731ef68ac0f"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac Kissat proof, Mac check 2026-11-05)",
+   "state_reason": "No r10 file in Zenodo draft 23763227. Re-solved on the Mac (prompt 42 sec 2 step 7): Kissat 4.0.4 's UNSATISFIABLE', exit 20, on the Lean export (sha256 = note 30); drat-trim 's VERIFIED', rc 0, core 386,955. The omarchy CaDiCaL proof of note 31 is 'omarchy log only': its logs say VERIFIED, but the proof is neither in the draft nor on the Mac (only its core, ~/conway_scratch/ktype_cores_20261030).",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r10/Z2K_r10.mac.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r10/Z2K_r10.mac.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r10/Z2K_r10.mac.kissat.log",
+    "~/conway_scratch/z2_ktype_20261029/Z2K_r10.cnf (CNF, Lean export, uncompressed)",
+    "~/conway_scratch/ktype_cores_20261030/Z2K_r10.core.cnf.zst (core of the omarchy CaDiCaL proof)"
+   ]
+  },
+  "r11": {
+   "K": "P2+P4",
+   "abs_K": 4,
+   "prompt_group": 2,
+   "zenodo_files": {
+    "Z2K_r11.cnf.zst": {
+     "bytes": 4790471,
+     "md5": "ba6db6303a19bedd67d05bcbfa8b08d5",
+     "sha256": "6e3c5999469407a408377d73b09e2342f3abdee9cce1b5eeeca0962bfc67d0ba",
+     "zenodo_listing_md5": "ba6db6303a19bedd67d05bcbfa8b08d5",
+     "zenodo_listing_bytes": 4790471,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r11/Z2K_r11.cnf.zst"
+    },
+    "Z2K_r11.core.cnf.zst": {
+     "bytes": 360973,
+     "md5": "3f6987a6703df7d93b121323b98a8b3e",
+     "sha256": "67df62a928af37ddb0a0519681658b35d3c0fdc195cd619477d62c61f1323d60",
+     "zenodo_listing_md5": "3f6987a6703df7d93b121323b98a8b3e",
+     "zenodo_listing_bytes": 360973,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 1999759,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r11/Z2K_r11.core.cnf.zst"
+    },
+    "Z2K_r11.drat.zst": {
+     "bytes": 29467999,
+     "md5": "c908e6c126c377b8811a88bf9d893b59",
+     "sha256": "45a870574924b13953be76408c2b954a164019926e05c1343b4b540b7e39ade6",
+     "zenodo_listing_md5": "c908e6c126c377b8811a88bf9d893b59",
+     "zenodo_listing_bytes": 29467999,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 75382259,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r11/Z2K_r11.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r11.cnf",
+    "note30_sha256": "0e9217184cfe2c90098572284f00e86ba2a7995e740dd0de39942cef39ec3158",
+    "header": "p cnf 963144 1904431",
+    "omarchy_sha256_file": "0e9217184cfe2c90098572284f00e86ba2a7995e740dd0de39942cef39ec3158",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "0e9217184cfe2c90098572284f00e86ba2a7995e740dd0de39942cef39ec3158",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 227474,
+    "real_time_s": 713.71,
+    "input": "cnf/Z2K_r11.cnf",
+    "proof": "drat/Z2K_r11.drat",
+    "log": "proofs/z2_ktype/r11/Z2K_r11.solve.log",
+    "status_log": [
+     "2026-10-29T15:25:19+01:00 rc=20 wall=714 s UNSATISFIABLE drat_bytes=75382259"
+    ],
+    "date": "2026-10-29T15:25:19+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:33:07+01:00 rc=0 wall=468 s VERIFIED verdict=VERIFIED core=p cnf 963144 109195"
+    ],
+    "core_clauses": 109195,
+    "formula_clauses": 1904431,
+    "rat_lemmas": 0,
+    "verification_time_s": 467.788,
+    "proof_bytes_read": 75382259,
+    "log": "proofs/z2_ktype/r11/Z2K_r11.check.log",
+    "drat_sha256": "79d733c3e747f194af3be9fedc81546cffb92d7a2522f428d1c7f078ddc86896",
+    "core_sha256": "fd6b96c7b6cc5e4f2862909f7e1174705ef59e8d66a46ef78f0afa11060bdb85",
+    "date": "2026-10-29T15:33:07+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:40:33+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "P2+P4",
+    "absK": 4,
+    "check": "VERIFIED",
+    "conflicts": 227474,
+    "core": 109195,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 749
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r11/Z2K_r11.core.cnf.zst",
+     "sha256": "fd6b96c7b6cc5e4f2862909f7e1174705ef59e8d66a46ef78f0afa11060bdb85",
+     "clauses": 109195,
+     "header": "p cnf 963144 109195",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "11",
+     "cnf_sha256": "0e9217184cfe2c90098572284f00e86ba2a7995e740dd0de39942cef39ec3158",
+     "drat_sha256": "79d733c3e747f194af3be9fedc81546cffb92d7a2522f428d1c7f078ddc86896",
+     "drat_bytes": 75382259,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 69,
+     "core_header": "p cnf 963144 109195",
+     "core_clauses": 109195,
+     "core_sha256": "fd6b96c7b6cc5e4f2862909f7e1174705ef59e8d66a46ef78f0afa11060bdb85",
+     "core_line": "109195 of 1904431 clauses in core",
+     "lemma_line": "271240 of 2519693 lemmas in core using 20916026 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 234941 redundant literals in core lemmas",
+     "vtime": "68.775 seconds",
+     "finished": "2026-11-05T03:54:19+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:54:19+0100",
+     "log": "proofs/z2_ktype/r11/Z2K_r11.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r11.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r11/Z2K_r11.mac.core.cnf.zst",
+     "bytes": 360973,
+     "md5": "3f6987a6703df7d93b121323b98a8b3e",
+     "sha256": "67df62a928af37ddb0a0519681658b35d3c0fdc195cd619477d62c61f1323d60"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r11/Z2K_r11.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r11/Z2K_r11.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r11/Z2K_r11.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r11/Z2K_r11.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r11.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r12": {
+   "K": "2P3",
+   "abs_K": 4,
+   "prompt_group": 2,
+   "zenodo_files": null,
+   "cnf": {
+    "name": "Z2K_r12.cnf",
+    "note30_sha256": "0371b743692f6aec58425c76d951972c6a51cda33855b53c95cad767eb9e54be",
+    "header": "p cnf 963144 1904431",
+    "omarchy_sha256_file": "0371b743692f6aec58425c76d951972c6a51cda33855b53c95cad767eb9e54be",
+    "omarchy_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 1122939,
+    "real_time_s": 1504.31,
+    "input": "cnf/Z2K_r12.cnf",
+    "proof": "drat/Z2K_r12.drat",
+    "log": "proofs/z2_ktype/r12/Z2K_r12.solve.log",
+    "status_log": [
+     "2026-10-29T16:35:11+01:00 rc=20 wall=1668 s UNSATISFIABLE drat_bytes=201132355",
+     "2026-10-29T17:17:21+01:00 rc=20 wall=1505 s UNSATISFIABLE drat_bytes=201124103"
+    ],
+    "date": "2026-10-29T17:17:21+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T16:35:15+01:00 rc=1 wall=4 s NOT VERIFIED verdict=FAILED core=",
+     "2026-10-29T17:43:47+01:00 rc=0 wall=1586 s VERIFIED verdict=VERIFIED core=p cnf 963144 314372"
+    ],
+    "core_clauses": 314372,
+    "formula_clauses": 1904431,
+    "rat_lemmas": 0,
+    "verification_time_s": 1586.44,
+    "proof_bytes_read": 201124103,
+    "log": "proofs/z2_ktype/r12/Z2K_r12.check.log",
+    "drat_sha256": "8a833e2aa220fa37c64d6dda3bddbe226d0de08a50364d0afa501bd4e28b7e5a",
+    "core_sha256": "ec05a12d2705845797635b9420bf12142897282696e9962c96a4788230dd1b8b",
+    "date": "2026-10-29T17:43:47+01:00"
+   },
+   "omarchy_uploaded": [],
+   "note31": {
+    "K": "2P3",
+    "absK": 4,
+    "check": "VERIFIED (rc 0, 1586s)",
+    "conflicts": 1122939,
+    "core": 314372,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT (rerun)",
+    "wall_s": 1505
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [],
+   "mac_checks": [
+    {
+     "r": "12",
+     "cnf_sha256": "0371b743692f6aec58425c76d951972c6a51cda33855b53c95cad767eb9e54be",
+     "drat_sha256": "807d7a52b77f1f1ef1fe81bd53d57f4763be96c3c40c0217911ab87d0a0e9825",
+     "drat_bytes": 242780461,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 766,
+     "core_header": "p cnf 963144 330707",
+     "core_clauses": 330707,
+     "core_sha256": "01dd4d7a460c45af716ce9ccfba172114134428d912038d2f5cbb97d9074935e",
+     "core_line": "330707 of 1904431 clauses in core",
+     "lemma_line": "1452614 of 5766336 lemmas in core using 87591030 resolution steps",
+     "rat_line": "12500 RAT lemmas in core; 940460 redundant literals in core lemmas",
+     "vtime": "765.819 seconds",
+     "finished": "2026-11-05T04:26:57+0100",
+     "drat_source": "Z2K_r12.mac.drat",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T04:26:57+0100",
+     "log": "proofs/z2_ktype/r12/Z2K_r12.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": false,
+     "core_matches_omarchy_core_sha256": false,
+     "core_comparison_note": "not comparable: this core comes from the Mac Kissat proof; the note 31 core and the omarchy core come from the omarchy CaDiCaL proof"
+    }
+   ],
+   "mac_resolve": {
+    "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+    "solver": "Kissat",
+    "solver_path": "/opt/homebrew/bin/kissat",
+    "solver_sha256": "133a270aeea70311365efaf5a243f14bfedde4c74606220b9896119de8c561c3",
+    "input": "~/conway_scratch/z2_ktype_20261029/Z2K_r12.cnf (Lean export), copied to /Volumes/Untitled/conway_certs_20261104/r12/",
+    "cnf_sha256": "0371b743692f6aec58425c76d951972c6a51cda33855b53c95cad767eb9e54be",
+    "solve_start": "2026-11-05T04:05:09+0100 SOLVE_START r12 gate=1 kissat 4.0.4 cmd: nice -n 10 kissat --time=14400 Z2K_r12.cnf Z2K_r12.mac.drat (binary DRAT)",
+    "solve_finish": "2026-11-05T04:13:30+0100 SOLVE_FINISH r12 rc=20 's UNSATISFIABLE' wall=501s conflicts=1535242 process_time='8m 4s             484.47 seconds' proof_bytes=242780461 ",
+    "exit_code": 20,
+    "verdict": "s UNSATISFIABLE",
+    "wall_s": 501,
+    "conflicts": 1535242,
+    "process_time_s": 484.47,
+    "proof_bytes": 242780461,
+    "version": "4.0.4 unknown",
+    "build": "Apple clang version 17.0.0 (clang-1700.0.13.3) -W -Wall -O3 -DNDEBUG",
+    "s_lines": [
+     "s UNSATISFIABLE"
+    ],
+    "log_exit": 20,
+    "log": "proofs/z2_ktype/r12/Z2K_r12.mac.kissat.log",
+    "proof": {
+     "name": "Z2K_r12.mac.drat",
+     "format": "binary DRAT",
+     "sha256": "807d7a52b77f1f1ef1fe81bd53d57f4763be96c3c40c0217911ab87d0a0e9825",
+     "bytes": 242780461,
+     "kept_as": "/Volumes/Untitled/conway_certs_20261104/r12/Z2K_r12.mac.drat.zst",
+     "zst_sha256": "2c043055db836e5976abca9e1012390dcb6722140b388f84c86385852f697368",
+     "zst_md5": "7f23e79e5418669ee3e25e0257dd9d2d",
+     "zst_bytes": 117767266
+    },
+    "check": {
+     "r": "12",
+     "cnf_sha256": "0371b743692f6aec58425c76d951972c6a51cda33855b53c95cad767eb9e54be",
+     "drat_sha256": "807d7a52b77f1f1ef1fe81bd53d57f4763be96c3c40c0217911ab87d0a0e9825",
+     "drat_bytes": 242780461,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 766,
+     "core_header": "p cnf 963144 330707",
+     "core_clauses": "330707",
+     "core_sha256": "01dd4d7a460c45af716ce9ccfba172114134428d912038d2f5cbb97d9074935e",
+     "core_line": "330707 of 1904431 clauses in core",
+     "lemma_line": "1452614 of 5766336 lemmas in core using 87591030 resolution steps",
+     "rat_line": "12500 RAT lemmas in core; 940460 redundant literals in core lemmas",
+     "vtime": "765.819 seconds",
+     "finished": "2026-11-05T04:26:57+0100",
+     "drat_source": "Z2K_r12.mac.drat"
+    }
+   },
+   "mac_zst_files": {
+    "Z2K_r12.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r12/Z2K_r12.mac.core.cnf.zst",
+     "bytes": 1089512,
+     "md5": "fa3e1caf921d69e55eeb76638fe94bff",
+     "sha256": "bd879ddbad7801719fee52a242af8b85097f8b849356d1c6469019a8717361ef"
+    },
+    "Z2K_r12.mac.drat.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r12/Z2K_r12.mac.drat.zst",
+     "bytes": 117767266,
+     "md5": "7f23e79e5418669ee3e25e0257dd9d2d",
+     "sha256": "2c043055db836e5976abca9e1012390dcb6722140b388f84c86385852f697368"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac Kissat proof, Mac check 2026-11-05)",
+   "state_reason": "No r12 file in Zenodo draft 23763227. Re-solved on the Mac (prompt 42 sec 2 step 7): Kissat 4.0.4 's UNSATISFIABLE', exit 20, on the Lean export (sha256 = note 30); drat-trim 's VERIFIED', rc 0, core 330,707. The omarchy CaDiCaL proof of note 31 is 'omarchy log only': its logs say VERIFIED, but the proof is neither in the draft nor on the Mac.",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r12/Z2K_r12.mac.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r12/Z2K_r12.mac.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r12/Z2K_r12.mac.kissat.log",
+    "~/conway_scratch/z2_ktype_20261029/Z2K_r12.cnf (CNF, Lean export, uncompressed)"
+   ]
+  },
+  "r13": {
+   "K": "2P2+P3",
+   "abs_K": 4,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r13.cnf.zst": {
+     "bytes": 4790472,
+     "md5": "4c01cc7b0c9c5ed3043b0a2a88c0e986",
+     "sha256": "d5e530f87546232ffbea669cf36e40abc4fa2c010f4f57382aca4c02b54419ae",
+     "zenodo_listing_md5": "4c01cc7b0c9c5ed3043b0a2a88c0e986",
+     "zenodo_listing_bytes": 4790472,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r13/Z2K_r13.cnf.zst"
+    },
+    "Z2K_r13.core.cnf.zst": {
+     "bytes": 95348,
+     "md5": "942fa1429b2ba4c0f47ea90a1fbe369d",
+     "sha256": "c1c014bc650323e254aab74687c334419d5ca2dd51a5990a23620cbbae2aa94a",
+     "zenodo_listing_md5": "942fa1429b2ba4c0f47ea90a1fbe369d",
+     "zenodo_listing_bytes": 95348,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 577288,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r13/Z2K_r13.core.cnf.zst"
+    },
+    "Z2K_r13.drat.zst": {
+     "bytes": 17566129,
+     "md5": "31e2b587376f6808dcb3229fa0a37844",
+     "sha256": "00b523a5856360a94b174cbffd5527235c0f9d0b75349464ca64bb0ddf5b4f2c",
+     "zenodo_listing_md5": "31e2b587376f6808dcb3229fa0a37844",
+     "zenodo_listing_bytes": 17566129,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 48417854,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r13/Z2K_r13.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r13.cnf",
+    "note30_sha256": "759c1401f740f929f8f57521d77dac66495a26d48f393754b72cbdb4137a1e4f",
+    "header": "p cnf 963144 1904431",
+    "omarchy_sha256_file": "759c1401f740f929f8f57521d77dac66495a26d48f393754b72cbdb4137a1e4f",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "759c1401f740f929f8f57521d77dac66495a26d48f393754b72cbdb4137a1e4f",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 26980,
+    "real_time_s": 113.15,
+    "input": "cnf/Z2K_r13.cnf",
+    "proof": "drat/Z2K_r13.drat",
+    "log": "proofs/z2_ktype/r13/Z2K_r13.solve.log",
+    "status_log": [
+     "2026-10-29T15:04:05+01:00 rc=20 wall=113 s UNSATISFIABLE drat_bytes=48417854"
+    ],
+    "date": "2026-10-29T15:04:05+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:04:59+01:00 rc=0 wall=54 s VERIFIED verdict=VERIFIED core=p cnf 963144 31099"
+    ],
+    "core_clauses": 31099,
+    "formula_clauses": 1904431,
+    "rat_lemmas": 0,
+    "verification_time_s": 53.717,
+    "proof_bytes_read": 48417854,
+    "log": "proofs/z2_ktype/r13/Z2K_r13.check.log",
+    "drat_sha256": "c3ef0f5d07301ef7d776fdd36f32a2b28afa8b45dbe746869b9d4731df01e242",
+    "core_sha256": "f5f9d80ffaa88149cb69d57c5ee0e4437bca79feaab37b95cb59175c97b22b65",
+    "date": "2026-10-29T15:04:59+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:11:10+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "2P2+P3",
+    "absK": 4,
+    "check": "VERIFIED",
+    "conflicts": 26980,
+    "core": 31099,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 104
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r13/Z2K_r13.core.cnf.zst",
+     "sha256": "f5f9d80ffaa88149cb69d57c5ee0e4437bca79feaab37b95cb59175c97b22b65",
+     "clauses": 31099,
+     "header": "p cnf 963144 31099",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "13",
+     "cnf_sha256": "759c1401f740f929f8f57521d77dac66495a26d48f393754b72cbdb4137a1e4f",
+     "drat_sha256": "c3ef0f5d07301ef7d776fdd36f32a2b28afa8b45dbe746869b9d4731df01e242",
+     "drat_bytes": 48417854,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 7,
+     "core_header": "p cnf 963144 31099",
+     "core_clauses": 31099,
+     "core_sha256": "f5f9d80ffaa88149cb69d57c5ee0e4437bca79feaab37b95cb59175c97b22b65",
+     "core_line": "31099 of 1904431 clauses in core",
+     "lemma_line": "44401 of 2024398 lemmas in core using 993968 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 6749 redundant literals in core lemmas",
+     "vtime": "6.958 seconds",
+     "finished": "2026-11-05T03:48:16+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:48:16+0100",
+     "log": "proofs/z2_ktype/r13/Z2K_r13.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r13.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r13/Z2K_r13.mac.core.cnf.zst",
+     "bytes": 95348,
+     "md5": "942fa1429b2ba4c0f47ea90a1fbe369d",
+     "sha256": "c1c014bc650323e254aab74687c334419d5ca2dd51a5990a23620cbbae2aa94a"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r13/Z2K_r13.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r13/Z2K_r13.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r13/Z2K_r13.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r13/Z2K_r13.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r13.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r14": {
+   "K": "C3+P3",
+   "abs_K": 5,
+   "prompt_group": 2,
+   "zenodo_files": {
+    "Z2K_r14.cnf.zst": {
+     "bytes": 4790470,
+     "md5": "bbcc1c46b1f01809b1d6d5c653fe787f",
+     "sha256": "37069b66fcd45772b33d83feaec8a3b75a6868ddf388c95dcf8c9d0e1b6556cd",
+     "zenodo_listing_md5": "bbcc1c46b1f01809b1d6d5c653fe787f",
+     "zenodo_listing_bytes": 4790470,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r14/Z2K_r14.cnf.zst"
+    },
+    "Z2K_r14.core.cnf.zst": {
+     "bytes": 55957,
+     "md5": "5c77e988cae32362ca743ac658200a37",
+     "sha256": "e33d0fab1c8ab56850d8a059244cf63496bc9ed4329debc0272156d8ba0f7897",
+     "zenodo_listing_md5": "5c77e988cae32362ca743ac658200a37",
+     "zenodo_listing_bytes": 55957,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 316148,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r14/Z2K_r14.core.cnf.zst"
+    },
+    "Z2K_r14.drat.zst": {
+     "bytes": 17167889,
+     "md5": "d6f6ea1cfcfdc1f39ef9dcf7539f8786",
+     "sha256": "b372b008512bee983404c774d7ffe657b3487161b2aabfbd9595e9c44c6dfe86",
+     "zenodo_listing_md5": "d6f6ea1cfcfdc1f39ef9dcf7539f8786",
+     "zenodo_listing_bytes": 17167889,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 47537739,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r14/Z2K_r14.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r14.cnf",
+    "note30_sha256": "0abfda66c1b78468d2e18684b951e87d939525497511c6a716c597cf8e522965",
+    "header": "p cnf 963144 1904432",
+    "omarchy_sha256_file": "0abfda66c1b78468d2e18684b951e87d939525497511c6a716c597cf8e522965",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "0abfda66c1b78468d2e18684b951e87d939525497511c6a716c597cf8e522965",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 24095,
+    "real_time_s": 100.88,
+    "input": "cnf/Z2K_r14.cnf",
+    "proof": "drat/Z2K_r14.drat",
+    "log": "proofs/z2_ktype/r14/Z2K_r14.solve.log",
+    "status_log": [
+     "2026-10-29T15:06:55+01:00 rc=20 wall=101 s UNSATISFIABLE drat_bytes=47537739"
+    ],
+    "date": "2026-10-29T15:06:55+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:07:52+01:00 rc=0 wall=57 s VERIFIED verdict=VERIFIED core=p cnf 963144 17670"
+    ],
+    "core_clauses": 17670,
+    "formula_clauses": 1904432,
+    "rat_lemmas": 0,
+    "verification_time_s": 56.103,
+    "proof_bytes_read": 47537739,
+    "log": "proofs/z2_ktype/r14/Z2K_r14.check.log",
+    "drat_sha256": "08f797dc8f1563e8555a1b55f44f44b7f9ff1cbd8b5b25a59f7ae34d62c8430d",
+    "core_sha256": "c82341c3ecc5ad275650ca0240636b7f80493df305931962602c2b1637fcf4d6",
+    "date": "2026-10-29T15:07:52+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:14:16+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C3+P3",
+    "absK": 5,
+    "check": "VERIFIED",
+    "conflicts": 24095,
+    "core": 17670,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 90
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r14/Z2K_r14.core.cnf.zst",
+     "sha256": "c82341c3ecc5ad275650ca0240636b7f80493df305931962602c2b1637fcf4d6",
+     "clauses": 17670,
+     "header": "p cnf 963144 17670",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "14",
+     "cnf_sha256": "0abfda66c1b78468d2e18684b951e87d939525497511c6a716c597cf8e522965",
+     "drat_sha256": "08f797dc8f1563e8555a1b55f44f44b7f9ff1cbd8b5b25a59f7ae34d62c8430d",
+     "drat_bytes": 47537739,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 7,
+     "core_header": "p cnf 963144 17670",
+     "core_clauses": 17670,
+     "core_sha256": "c82341c3ecc5ad275650ca0240636b7f80493df305931962602c2b1637fcf4d6",
+     "core_line": "17670 of 1904432 clauses in core",
+     "lemma_line": "30688 of 1983002 lemmas in core using 956392 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 4650 redundant literals in core lemmas",
+     "vtime": "6.419 seconds",
+     "finished": "2026-11-05T03:54:28+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:54:28+0100",
+     "log": "proofs/z2_ktype/r14/Z2K_r14.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r14.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r14/Z2K_r14.mac.core.cnf.zst",
+     "bytes": 55957,
+     "md5": "5c77e988cae32362ca743ac658200a37",
+     "sha256": "e33d0fab1c8ab56850d8a059244cf63496bc9ed4329debc0272156d8ba0f7897"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r14/Z2K_r14.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r14/Z2K_r14.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r14/Z2K_r14.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r14/Z2K_r14.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r14.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r15": {
+   "K": "C3+2P2",
+   "abs_K": 5,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r15.cnf.zst": {
+     "bytes": 4790475,
+     "md5": "ceb57087f09690cb9c26dc866639a988",
+     "sha256": "82780a669877fe5f69fabf5cb9fe0f47e50cc295f18c5d8d3a463a44da0f6dc1",
+     "zenodo_listing_md5": "ceb57087f09690cb9c26dc866639a988",
+     "zenodo_listing_bytes": 4790475,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r15/Z2K_r15.cnf.zst"
+    },
+    "Z2K_r15.core.cnf.zst": {
+     "bytes": 145254,
+     "md5": "cb7ac18790fb6bc7520b21d78478a511",
+     "sha256": "24eb732445debb741cb9af272483d3b3664f3972cf25aa0559cf62d81f239166",
+     "zenodo_listing_md5": "cb7ac18790fb6bc7520b21d78478a511",
+     "zenodo_listing_bytes": 145254,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 854032,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r15/Z2K_r15.core.cnf.zst"
+    },
+    "Z2K_r15.drat.zst": {
+     "bytes": 17038264,
+     "md5": "ad20724aadb25e8c161cd4d923bb2c77",
+     "sha256": "551a1ce34c40dd401a3abdab5b5714c6460b9a79806ba3c981a5642d19f5910b",
+     "zenodo_listing_md5": "ad20724aadb25e8c161cd4d923bb2c77",
+     "zenodo_listing_bytes": 17038264,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 47111790,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r15/Z2K_r15.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r15.cnf",
+    "note30_sha256": "aad35c7465764c919ab27a534ee2b8ca603cc813ddf02600ccf13d44a8470b0c",
+    "header": "p cnf 963144 1904432",
+    "omarchy_sha256_file": "aad35c7465764c919ab27a534ee2b8ca603cc813ddf02600ccf13d44a8470b0c",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "aad35c7465764c919ab27a534ee2b8ca603cc813ddf02600ccf13d44a8470b0c",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 29251,
+    "real_time_s": 109.23,
+    "input": "cnf/Z2K_r15.cnf",
+    "proof": "drat/Z2K_r15.drat",
+    "log": "proofs/z2_ktype/r15/Z2K_r15.solve.log",
+    "status_log": [
+     "2026-10-29T15:07:36+01:00 rc=20 wall=110 s UNSATISFIABLE drat_bytes=47111790"
+    ],
+    "date": "2026-10-29T15:07:36+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:08:43+01:00 rc=0 wall=67 s VERIFIED verdict=VERIFIED core=p cnf 963144 46460"
+    ],
+    "core_clauses": 46460,
+    "formula_clauses": 1904432,
+    "rat_lemmas": 0,
+    "verification_time_s": 66.94,
+    "proof_bytes_read": 47111790,
+    "log": "proofs/z2_ktype/r15/Z2K_r15.check.log",
+    "drat_sha256": "e9aa17d2f643f6658b441031c098f8810e1e2699728cb26e6a9998c9024a5c30",
+    "core_sha256": "c956996559ae4af475df6724d891ec8231d8361f88d11c7139429ed6ac15ad4f",
+    "date": "2026-10-29T15:08:43+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:16:57+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C3+2P2",
+    "absK": 5,
+    "check": "VERIFIED",
+    "conflicts": 29251,
+    "core": 46460,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 108
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r15/Z2K_r15.core.cnf.zst",
+     "sha256": "c956996559ae4af475df6724d891ec8231d8361f88d11c7139429ed6ac15ad4f",
+     "clauses": 46460,
+     "header": "p cnf 963144 46460",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "15",
+     "cnf_sha256": "aad35c7465764c919ab27a534ee2b8ca603cc813ddf02600ccf13d44a8470b0c",
+     "drat_sha256": "e9aa17d2f643f6658b441031c098f8810e1e2699728cb26e6a9998c9024a5c30",
+     "drat_bytes": 47111790,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 9,
+     "core_header": "p cnf 963144 46460",
+     "core_clauses": 46460,
+     "core_sha256": "c956996559ae4af475df6724d891ec8231d8361f88d11c7139429ed6ac15ad4f",
+     "core_line": "46460 of 1904432 clauses in core",
+     "lemma_line": "58010 of 1947759 lemmas in core using 746008 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 6202 redundant literals in core lemmas",
+     "vtime": "8.690 seconds",
+     "finished": "2026-11-05T03:48:27+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:48:27+0100",
+     "log": "proofs/z2_ktype/r15/Z2K_r15.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r15.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r15/Z2K_r15.mac.core.cnf.zst",
+     "bytes": 145254,
+     "md5": "cb7ac18790fb6bc7520b21d78478a511",
+     "sha256": "24eb732445debb741cb9af272483d3b3664f3972cf25aa0559cf62d81f239166"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r15/Z2K_r15.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r15/Z2K_r15.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r15/Z2K_r15.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r15/Z2K_r15.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r15.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r16": {
+   "K": "C4+P2",
+   "abs_K": 5,
+   "prompt_group": 2,
+   "zenodo_files": {
+    "Z2K_r16.cnf.zst": {
+     "bytes": 4790468,
+     "md5": "193582996c21ad28d8a6120b62196d01",
+     "sha256": "a54f3dd946fbe7d5871d4d7f3f9ee17915db516107412d23848e5235a97e5cf9",
+     "zenodo_listing_md5": "193582996c21ad28d8a6120b62196d01",
+     "zenodo_listing_bytes": 4790468,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r16/Z2K_r16.cnf.zst"
+    },
+    "Z2K_r16.core.cnf.zst": {
+     "bytes": 172231,
+     "md5": "cb3e877f8b3d7427099db657bcd4e478",
+     "sha256": "66bea6ede2cba90bb0f1cc895cc36e37a68c06ac0f044fed0266f91e4d569df0",
+     "zenodo_listing_md5": "cb3e877f8b3d7427099db657bcd4e478",
+     "zenodo_listing_bytes": 172231,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 989093,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r16/Z2K_r16.core.cnf.zst"
+    },
+    "Z2K_r16.drat.zst": {
+     "bytes": 18043991,
+     "md5": "2ec980173050b25ab4ebeb10162c7a75",
+     "sha256": "d7cde23db7e233a67e565f5535cdc2ff7384f2f07f577c0154e2375c11acb9b3",
+     "zenodo_listing_md5": "2ec980173050b25ab4ebeb10162c7a75",
+     "zenodo_listing_bytes": 18043991,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 49565925,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r16/Z2K_r16.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r16.cnf",
+    "note30_sha256": "552dba551ea0296790b04b363404fe0e70ca7c45c4275deddbb9334b8ed38b26",
+    "header": "p cnf 963144 1904432",
+    "omarchy_sha256_file": "552dba551ea0296790b04b363404fe0e70ca7c45c4275deddbb9334b8ed38b26",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "552dba551ea0296790b04b363404fe0e70ca7c45c4275deddbb9334b8ed38b26",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 43444,
+    "real_time_s": 136.91,
+    "input": "cnf/Z2K_r16.cnf",
+    "proof": "drat/Z2K_r16.drat",
+    "log": "proofs/z2_ktype/r16/Z2K_r16.solve.log",
+    "status_log": [
+     "2026-10-29T15:11:06+01:00 rc=20 wall=137 s UNSATISFIABLE drat_bytes=49565925"
+    ],
+    "date": "2026-10-29T15:11:06+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:12:38+01:00 rc=0 wall=92 s VERIFIED verdict=VERIFIED core=p cnf 963144 53955"
+    ],
+    "core_clauses": 53955,
+    "formula_clauses": 1904432,
+    "rat_lemmas": 0,
+    "verification_time_s": 91.937,
+    "proof_bytes_read": 49565925,
+    "log": "proofs/z2_ktype/r16/Z2K_r16.check.log",
+    "drat_sha256": "1164e4551eeb43cdd70cbac9ad8228e210d8c653748ca1ef432b3089b2ebb403",
+    "core_sha256": "b68006e5f8d49cd4bc3c452b6193f5f6533cf9ce41419ec9cb8118e587036321",
+    "date": "2026-10-29T15:12:38+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:22:08+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C4+P2",
+    "absK": 5,
+    "check": "VERIFIED",
+    "conflicts": 43444,
+    "core": 53955,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 160
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r16/Z2K_r16.core.cnf.zst",
+     "sha256": "b68006e5f8d49cd4bc3c452b6193f5f6533cf9ce41419ec9cb8118e587036321",
+     "clauses": 53955,
+     "header": "p cnf 963144 53955",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "16",
+     "cnf_sha256": "552dba551ea0296790b04b363404fe0e70ca7c45c4275deddbb9334b8ed38b26",
+     "drat_sha256": "1164e4551eeb43cdd70cbac9ad8228e210d8c653748ca1ef432b3089b2ebb403",
+     "drat_bytes": 49565925,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 11,
+     "core_header": "p cnf 963144 53955",
+     "core_clauses": 53955,
+     "core_sha256": "b68006e5f8d49cd4bc3c452b6193f5f6533cf9ce41419ec9cb8118e587036321",
+     "core_line": "53955 of 1904432 clauses in core",
+     "lemma_line": "74884 of 2032618 lemmas in core using 1475758 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 8769 redundant literals in core lemmas",
+     "vtime": "11.194 seconds",
+     "finished": "2026-11-05T03:54:42+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:54:42+0100",
+     "log": "proofs/z2_ktype/r16/Z2K_r16.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r16.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r16/Z2K_r16.mac.core.cnf.zst",
+     "bytes": 172231,
+     "md5": "cb3e877f8b3d7427099db657bcd4e478",
+     "sha256": "66bea6ede2cba90bb0f1cc895cc36e37a68c06ac0f044fed0266f91e4d569df0"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r16/Z2K_r16.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r16/Z2K_r16.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r16/Z2K_r16.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r16/Z2K_r16.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r16.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r17": {
+   "K": "C5",
+   "abs_K": 5,
+   "prompt_group": 2,
+   "zenodo_files": {
+    "Z2K_r17.cnf.zst": {
+     "bytes": 4790470,
+     "md5": "484685cf270b1b92748468382f0534bd",
+     "sha256": "70d2a9757946bcbfd906b5b85a94bd4399ed1f22a002c473197c764fa0953a9f",
+     "zenodo_listing_md5": "484685cf270b1b92748468382f0534bd",
+     "zenodo_listing_bytes": 4790470,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r17/Z2K_r17.cnf.zst"
+    },
+    "Z2K_r17.core.cnf.zst": {
+     "bytes": 922097,
+     "md5": "41cf7a12671f012ba8ed25955024958a",
+     "sha256": "38e7a9f70581d0e176abb715d7adc68def03fd029068229ee03b778c6be02b07",
+     "zenodo_listing_md5": "41cf7a12671f012ba8ed25955024958a",
+     "zenodo_listing_bytes": 922097,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 5267165,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r17/Z2K_r17.core.cnf.zst"
+    },
+    "Z2K_r17.drat.zst": {
+     "bytes": 62956510,
+     "md5": "8a73ace8db52d90ace8f1dfc8a5c2094",
+     "sha256": "78fb23d6dfc272eb895a0cea8e5db52cbd093e7713d66350715a2d2db41e3518",
+     "zenodo_listing_md5": "8a73ace8db52d90ace8f1dfc8a5c2094",
+     "zenodo_listing_bytes": 62956510,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 146199871,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r17/Z2K_r17.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r17.cnf",
+    "note30_sha256": "74fb564163f457546ece1c72bfde165f6dbf6ed79d27beb1f69cd06bf6644e24",
+    "header": "p cnf 963144 1904432",
+    "omarchy_sha256_file": "74fb564163f457546ece1c72bfde165f6dbf6ed79d27beb1f69cd06bf6644e24",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "74fb564163f457546ece1c72bfde165f6dbf6ed79d27beb1f69cd06bf6644e24",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 726213,
+    "real_time_s": 1343.29,
+    "input": "cnf/Z2K_r17.cnf",
+    "proof": "drat/Z2K_r17.drat",
+    "log": "proofs/z2_ktype/r17/Z2K_r17.solve.log",
+    "status_log": [
+     "2026-10-29T16:04:11+01:00 rc=20 wall=1344 s UNSATISFIABLE drat_bytes=146199871"
+    ],
+    "date": "2026-10-29T16:04:11+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T16:20:30+01:00 rc=0 wall=979 s VERIFIED verdict=VERIFIED core=p cnf 963144 285700"
+    ],
+    "core_clauses": 285700,
+    "formula_clauses": 1904432,
+    "rat_lemmas": 0,
+    "verification_time_s": 978.998,
+    "proof_bytes_read": 146199871,
+    "log": "proofs/z2_ktype/r17/Z2K_r17.check.log",
+    "drat_sha256": "1511bb02d0e40302bc413638c7d2337a20174105563d071757be9c798302317e",
+    "core_sha256": "4ce35a9aa58356cc8d2b5004ae9b0ce05b94bdca9aa68f5e39a2bff7cf1afc13",
+    "date": "2026-10-29T16:20:30+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T16:56:20+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C5",
+    "absK": 5,
+    "check": "VERIFIED",
+    "conflicts": 726213,
+    "core": 285700,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 1835
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r17/Z2K_r17.core.cnf.zst",
+     "sha256": "4ce35a9aa58356cc8d2b5004ae9b0ce05b94bdca9aa68f5e39a2bff7cf1afc13",
+     "clauses": 285700,
+     "header": "p cnf 963144 285700",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "17",
+     "cnf_sha256": "74fb564163f457546ece1c72bfde165f6dbf6ed79d27beb1f69cd06bf6644e24",
+     "drat_sha256": "1511bb02d0e40302bc413638c7d2337a20174105563d071757be9c798302317e",
+     "drat_bytes": 146199871,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 235,
+     "core_header": "p cnf 963144 285700",
+     "core_clauses": 285700,
+     "core_sha256": "4ce35a9aa58356cc8d2b5004ae9b0ce05b94bdca9aa68f5e39a2bff7cf1afc13",
+     "core_line": "285700 of 1904432 clauses in core",
+     "lemma_line": "706833 of 3435719 lemmas in core using 53177545 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 656122 redundant literals in core lemmas",
+     "vtime": "235.798 seconds",
+     "finished": "2026-11-05T03:58:44+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:58:44+0100",
+     "log": "proofs/z2_ktype/r17/Z2K_r17.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r17.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r17/Z2K_r17.mac.core.cnf.zst",
+     "bytes": 922097,
+     "md5": "41cf7a12671f012ba8ed25955024958a",
+     "sha256": "38e7a9f70581d0e176abb715d7adc68def03fd029068229ee03b778c6be02b07"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r17/Z2K_r17.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r17/Z2K_r17.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r17/Z2K_r17.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r17/Z2K_r17.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r17.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r18": {
+   "K": "P6",
+   "abs_K": 5,
+   "prompt_group": 2,
+   "zenodo_files": {
+    "Z2K_r18.cnf.zst": {
+     "bytes": 4790469,
+     "md5": "6a8635e12eac7d44ed01b7c4d4b5c18b",
+     "sha256": "a2717634e046091c5988a3da7a58fea38aa7147a69e2538039e3d389047f5c8d",
+     "zenodo_listing_md5": "6a8635e12eac7d44ed01b7c4d4b5c18b",
+     "zenodo_listing_bytes": 4790469,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Users/antoniomachuca/conway_scratch/zenodo_recheck_20261029/Z2K_r18.cnf.zst"
+    },
+    "Z2K_r18.core.cnf.zst": {
+     "bytes": 700636,
+     "md5": "0c82a8b4eb565d7019de36e31dd464a5",
+     "sha256": "3850d8cc8c1f0930f2a3e87410964b1d43c2c01da614a3a317645a5227706ff9",
+     "zenodo_listing_md5": "0c82a8b4eb565d7019de36e31dd464a5",
+     "zenodo_listing_bytes": 700636,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 3966051,
+     "path": "/Users/antoniomachuca/conway_scratch/zenodo_recheck_20261029/Z2K_r18.core.cnf.zst"
+    },
+    "Z2K_r18.drat.zst": {
+     "bytes": 24904263,
+     "md5": "d8b9d02b38d2ec6a18ba287242d66404",
+     "sha256": "15a367326186a5ac841cda3a9916031c6ce11353c82749e686816c2a6b4eec91",
+     "zenodo_listing_md5": "d8b9d02b38d2ec6a18ba287242d66404",
+     "zenodo_listing_bytes": 24904263,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 64075899,
+     "path": "/Users/antoniomachuca/conway_scratch/zenodo_recheck_20261029/Z2K_r18.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r18.cnf",
+    "note30_sha256": "e6d0edc4d1f734db1797a48037151a140496b6a29963f363f16df7cf7140f26b",
+    "header": "p cnf 963144 1904432",
+    "omarchy_sha256_file": "e6d0edc4d1f734db1797a48037151a140496b6a29963f363f16df7cf7140f26b",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "e6d0edc4d1f734db1797a48037151a140496b6a29963f363f16df7cf7140f26b",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 172539,
+    "real_time_s": 478.73,
+    "input": "cnf/Z2K_r18.cnf",
+    "proof": "drat/Z2K_r18.drat",
+    "log": "proofs/z2_ktype/r18/Z2K_r18.solve.log",
+    "status_log": [
+     "2026-10-29T12:13:07+01:00 rc=20 wall=479 s UNSATISFIABLE drat_bytes=64075899"
+    ],
+    "date": "2026-10-29T12:13:07+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T12:23:34+01:00 rc=0 wall=627 s NONE core=p cnf 963144 215802"
+    ],
+    "core_clauses": 215802,
+    "formula_clauses": 1904432,
+    "rat_lemmas": 0,
+    "verification_time_s": 626.057,
+    "proof_bytes_read": 64075899,
+    "log": "proofs/z2_ktype/r18/Z2K_r18.check.log",
+    "drat_sha256": "615b7a05fd3ac5bff7756c420a2276704cd57cc5841de5a58f37797fca724672",
+    "core_sha256": "63e569c2fa268d9352e6ce3501f645a38a3aaa2b25f2ab7531670dcf246ddd5d",
+    "date": "2026-10-29T12:23:34+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T12:27:21+01:00 to Zenodo draft 23763227 (6 files, md5 matched); deleted local drat, zst copies and core"
+   ],
+   "note31": {
+    "K": "P6",
+    "absK": 5,
+    "check": "VERIFIED",
+    "conflicts": 172539,
+    "core": 215802,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 338
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Users/antoniomachuca/conway_scratch/zenodo_recheck_20261029/Z2K_r18.core.cnf.zst",
+     "sha256": "63e569c2fa268d9352e6ce3501f645a38a3aaa2b25f2ab7531670dcf246ddd5d",
+     "clauses": 215802,
+     "header": "p cnf 963144 215802",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [],
+   "mac_check_20261029": {
+    "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+    "date": "2026-10-29 (file mtimes 13:11; the recheck status.log has no timestamps)",
+    "command": "nice -n 10 drat-trim Z2K_r18.cnf Z2K_r18.drat -t 50000 -c Z2K_r18.mac.core.cnf",
+    "script": "proofs/z2_ktype/mac_recheck_20261029/recheck.sh",
+    "status_log_line": "Z2K_r18 rc=0 wall=56s",
+    "rc": 0,
+    "text": "s VERIFIED",
+    "verdict": "VERIFIED",
+    "verification_time_s": "55.365",
+    "core_clauses": 215802,
+    "core_sha256": "63e569c2fa268d9352e6ce3501f645a38a3aaa2b25f2ab7531670dcf246ddd5d",
+    "core_matches_omarchy_core_sha256": true,
+    "cnf_sha256": null,
+    "cnf_note": "the 2026-10-29 log does not record the CNF hash; on 2026-11-05 the same Z2K_r18.cnf.zst (md5 = Zenodo listing) decompressed to the note 30 sha256",
+    "log": "proofs/z2_ktype/r18/Z2K_r18.mac.check.log",
+    "large_files": "~/conway_scratch/zenodo_recheck_20261029/"
+   },
+   "mac_zst_files": null,
+   "state": "PROVED at CNF scope (Mac check 2026-10-29)",
+   "state_reason": "filed, not rechecked (prompt 42 sec 1.3); recheck.sh rc 0, `s VERIFIED`; CNF sha256 established 2026-11-05 from the same .zst",
+   "large_files": [
+    "~/conway_scratch/zenodo_recheck_20261029/Z2K_r18.cnf.zst",
+    "~/conway_scratch/zenodo_recheck_20261029/Z2K_r18.drat.zst",
+    "~/conway_scratch/zenodo_recheck_20261029/Z2K_r18.core.cnf.zst",
+    "~/conway_scratch/zenodo_recheck_20261029/Z2K_r18.mac.core.cnf",
+    "Zenodo draft 23763227 (unpublished): Z2K_r18.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r19": {
+   "K": "P2+P5",
+   "abs_K": 5,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r19.cnf.zst": {
+     "bytes": 4790475,
+     "md5": "979df6b2407d6ae2b0f55d23cbd8aac0",
+     "sha256": "882e4641d6aa87586bd6000e25bc5967232b02dfe923527c0189d39dd645ac3b",
+     "zenodo_listing_md5": "979df6b2407d6ae2b0f55d23cbd8aac0",
+     "zenodo_listing_bytes": 4790475,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Users/antoniomachuca/conway_scratch/zenodo_recheck_20261029/Z2K_r19.cnf.zst"
+    },
+    "Z2K_r19.core.cnf.zst": {
+     "bytes": 205921,
+     "md5": "26753ce35327731c78acf5978197e371",
+     "sha256": "3149cb5cf358d1494868628c5864c597024077691dcdbac04a30dcaa982bd581",
+     "zenodo_listing_md5": "26753ce35327731c78acf5978197e371",
+     "zenodo_listing_bytes": 205921,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 1150455,
+     "path": "/Users/antoniomachuca/conway_scratch/zenodo_recheck_20261029/Z2K_r19.core.cnf.zst"
+    },
+    "Z2K_r19.drat.zst": {
+     "bytes": 17801835,
+     "md5": "f07c5565b0593d59753296839e72493a",
+     "sha256": "aaac00c600aeec6df4149928209de5af715eeeb4248a91f4accf9c077966a6f8",
+     "zenodo_listing_md5": "f07c5565b0593d59753296839e72493a",
+     "zenodo_listing_bytes": 17801835,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 48899702,
+     "path": "/Users/antoniomachuca/conway_scratch/zenodo_recheck_20261029/Z2K_r19.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r19.cnf",
+    "note30_sha256": "38cde79142222f7d98bbf92f4454e0f289f62328174f7623acaa86e05cf8834e",
+    "header": "p cnf 963144 1904432",
+    "omarchy_sha256_file": "38cde79142222f7d98bbf92f4454e0f289f62328174f7623acaa86e05cf8834e",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "38cde79142222f7d98bbf92f4454e0f289f62328174f7623acaa86e05cf8834e",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 30973,
+    "real_time_s": 125.08,
+    "input": "cnf/Z2K_r19.cnf",
+    "proof": "drat/Z2K_r19.drat",
+    "log": "proofs/z2_ktype/r19/Z2K_r19.solve.log",
+    "status_log": [
+     "2026-10-29T12:06:47+01:00 rc=20 wall=99 s UNSATISFIABLE drat_bytes=48899702",
+     "2026-10-29T12:10:42+01:00 rc=20 wall=125 s UNSATISFIABLE drat_bytes=48899702"
+    ],
+    "date": "2026-10-29T12:10:42+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T12:07:32+01:00 rc=0 wall=45 s NONE core=p cnf 963144 62326",
+     "2026-10-29T12:11:30+01:00 rc=0 wall=48 s VERIFIED core=p cnf 963144 62326"
+    ],
+    "core_clauses": 62326,
+    "formula_clauses": 1904432,
+    "rat_lemmas": 0,
+    "verification_time_s": 47.412,
+    "proof_bytes_read": 48899702,
+    "log": "proofs/z2_ktype/r19/Z2K_r19.check.log",
+    "drat_sha256": "79c1011d98563aa00ba3670ff15186016ae7fa52f8f58cab567900dff7b5464e",
+    "core_sha256": "89f109cd84566bf10f828dd10fa2f0ee9effee6b12f09eb50ec3675a72bb29de",
+    "date": "2026-10-29T12:11:30+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T12:15:21+01:00 to Zenodo draft 23763227 (7 files, md5 matched); deleted local drat.zst and cores"
+   ],
+   "note31": {
+    "K": "P2+P5",
+    "absK": 5,
+    "check": "VERIFIED",
+    "conflicts": 30973,
+    "core": 62326,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 60
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Users/antoniomachuca/conway_scratch/zenodo_recheck_20261029/Z2K_r19.core.cnf.zst",
+     "sha256": "89f109cd84566bf10f828dd10fa2f0ee9effee6b12f09eb50ec3675a72bb29de",
+     "clauses": 62326,
+     "header": "p cnf 963144 62326",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [],
+   "mac_check_20261029": {
+    "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+    "date": "2026-10-29 (file mtimes 13:11; the recheck status.log has no timestamps)",
+    "command": "nice -n 10 drat-trim Z2K_r19.cnf Z2K_r19.drat -t 50000 -c Z2K_r19.mac.core.cnf",
+    "script": "proofs/z2_ktype/mac_recheck_20261029/recheck.sh",
+    "status_log_line": "Z2K_r19 rc=0 wall=10s",
+    "rc": 0,
+    "text": "s VERIFIED",
+    "verdict": "VERIFIED",
+    "verification_time_s": "10.144",
+    "core_clauses": 62326,
+    "core_sha256": "89f109cd84566bf10f828dd10fa2f0ee9effee6b12f09eb50ec3675a72bb29de",
+    "core_matches_omarchy_core_sha256": true,
+    "cnf_sha256": null,
+    "cnf_note": "the 2026-10-29 log does not record the CNF hash; on 2026-11-05 the same Z2K_r19.cnf.zst (md5 = Zenodo listing) decompressed to the note 30 sha256",
+    "log": "proofs/z2_ktype/r19/Z2K_r19.mac.check.log",
+    "large_files": "~/conway_scratch/zenodo_recheck_20261029/"
+   },
+   "mac_zst_files": null,
+   "state": "PROVED at CNF scope (Mac check 2026-10-29)",
+   "state_reason": "filed, not rechecked (prompt 42 sec 1.3); recheck.sh rc 0, `s VERIFIED`; CNF sha256 established 2026-11-05 from the same .zst",
+   "large_files": [
+    "~/conway_scratch/zenodo_recheck_20261029/Z2K_r19.cnf.zst",
+    "~/conway_scratch/zenodo_recheck_20261029/Z2K_r19.drat.zst",
+    "~/conway_scratch/zenodo_recheck_20261029/Z2K_r19.core.cnf.zst",
+    "~/conway_scratch/zenodo_recheck_20261029/Z2K_r19.mac.core.cnf",
+    "Zenodo draft 23763227 (unpublished): Z2K_r19.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r20": {
+   "K": "P3+P4",
+   "abs_K": 5,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r20.cnf.zst": {
+     "bytes": 4790478,
+     "md5": "ee58ea4445c0ea22e4f33f3004a22b3a",
+     "sha256": "d4d60288b4434cc48e62aa6a0e5b3fa27a5a8ee306a186d975efadc4adaaf9b2",
+     "zenodo_listing_md5": "ee58ea4445c0ea22e4f33f3004a22b3a",
+     "zenodo_listing_bytes": 4790478,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r20/Z2K_r20.cnf.zst"
+    },
+    "Z2K_r20.core.cnf.zst": {
+     "bytes": 165204,
+     "md5": "f0ec8dc617da90b6623f9c3b89dd959a",
+     "sha256": "6c7771f78b8ef42d22b6bb405810a90e96a3064c01108ee5d17e63aef848f543",
+     "zenodo_listing_md5": "f0ec8dc617da90b6623f9c3b89dd959a",
+     "zenodo_listing_bytes": 165204,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 959017,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r20/Z2K_r20.core.cnf.zst"
+    },
+    "Z2K_r20.drat.zst": {
+     "bytes": 17665753,
+     "md5": "93f2356db18be81ebc72a309d40f6930",
+     "sha256": "8c456df91188f49541e20b08f74a61cf59127cf0bdcfeb8253b937d4051534c8",
+     "zenodo_listing_md5": "93f2356db18be81ebc72a309d40f6930",
+     "zenodo_listing_bytes": 17665753,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 48499771,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r20/Z2K_r20.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r20.cnf",
+    "note30_sha256": "8a088a05fd2584f3c3c19639adac439cdcc271aaf971a2f82491adef05ec2640",
+    "header": "p cnf 963144 1904432",
+    "omarchy_sha256_file": "8a088a05fd2584f3c3c19639adac439cdcc271aaf971a2f82491adef05ec2640",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "8a088a05fd2584f3c3c19639adac439cdcc271aaf971a2f82491adef05ec2640",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 33050,
+    "real_time_s": 109.07,
+    "input": "cnf/Z2K_r20.cnf",
+    "proof": "drat/Z2K_r20.drat",
+    "log": "proofs/z2_ktype/r20/Z2K_r20.solve.log",
+    "status_log": [
+     "2026-10-29T15:11:10+01:00 rc=20 wall=109 s UNSATISFIABLE drat_bytes=48499771"
+    ],
+    "date": "2026-10-29T15:11:10+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:12:26+01:00 rc=0 wall=76 s VERIFIED verdict=VERIFIED core=p cnf 963144 51961"
+    ],
+    "core_clauses": 51961,
+    "formula_clauses": 1904432,
+    "rat_lemmas": 0,
+    "verification_time_s": 75.918,
+    "proof_bytes_read": 48499771,
+    "log": "proofs/z2_ktype/r20/Z2K_r20.check.log",
+    "drat_sha256": "a786449db2be908c2fe082d2b549089fecf4cd12af3d5b6dff19d619582def69",
+    "core_sha256": "5ebcc750586385ad40d7560360f0ebee93923d7d8d26e422240599c7a460cb55",
+    "date": "2026-10-29T15:12:26+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:19:51+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "P3+P4",
+    "absK": 5,
+    "check": "VERIFIED",
+    "conflicts": 33050,
+    "core": 51961,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 145
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r20/Z2K_r20.core.cnf.zst",
+     "sha256": "5ebcc750586385ad40d7560360f0ebee93923d7d8d26e422240599c7a460cb55",
+     "clauses": 51961,
+     "header": "p cnf 963144 51961",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "20",
+     "cnf_sha256": "8a088a05fd2584f3c3c19639adac439cdcc271aaf971a2f82491adef05ec2640",
+     "drat_sha256": "a786449db2be908c2fe082d2b549089fecf4cd12af3d5b6dff19d619582def69",
+     "drat_bytes": 48499771,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 9,
+     "core_header": "p cnf 963144 51961",
+     "core_clauses": 51961,
+     "core_sha256": "5ebcc750586385ad40d7560360f0ebee93923d7d8d26e422240599c7a460cb55",
+     "core_line": "51961 of 1904432 clauses in core",
+     "lemma_line": "66977 of 1997358 lemmas in core using 1311868 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 7665 redundant literals in core lemmas",
+     "vtime": "9.508 seconds",
+     "finished": "2026-11-05T03:48:40+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:48:40+0100",
+     "log": "proofs/z2_ktype/r20/Z2K_r20.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r20.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r20/Z2K_r20.mac.core.cnf.zst",
+     "bytes": 165204,
+     "md5": "f0ec8dc617da90b6623f9c3b89dd959a",
+     "sha256": "6c7771f78b8ef42d22b6bb405810a90e96a3064c01108ee5d17e63aef848f543"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r20/Z2K_r20.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r20/Z2K_r20.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r20/Z2K_r20.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r20/Z2K_r20.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r20.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r21": {
+   "K": "2C3",
+   "abs_K": 6,
+   "prompt_group": 2,
+   "zenodo_files": {
+    "Z2K_r21.cnf.zst": {
+     "bytes": 4790470,
+     "md5": "818fe5ef3d225fe6c561be2f4533e5b8",
+     "sha256": "8c79a514becb2c217ea73dfb939f59b509b5e902d70351e2ba6d7c95715c5796",
+     "zenodo_listing_md5": "818fe5ef3d225fe6c561be2f4533e5b8",
+     "zenodo_listing_bytes": 4790470,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r21/Z2K_r21.cnf.zst"
+    },
+    "Z2K_r21.core.cnf.zst": {
+     "bytes": 132091,
+     "md5": "e88796bb859a0d95cc31a3dd51a21963",
+     "sha256": "ab14b9a337609d715392bae3c92c807d86a6d8eb6f7458e5662e4a030d374b8a",
+     "zenodo_listing_md5": "e88796bb859a0d95cc31a3dd51a21963",
+     "zenodo_listing_bytes": 132091,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 750112,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r21/Z2K_r21.core.cnf.zst"
+    },
+    "Z2K_r21.drat.zst": {
+     "bytes": 17018893,
+     "md5": "50d9847df4643a0007e13b3125f80e1f",
+     "sha256": "adf367255ab3eb1d198e3dc14e605a9ada18eeb09381090522dbc36ef9adcbc1",
+     "zenodo_listing_md5": "50d9847df4643a0007e13b3125f80e1f",
+     "zenodo_listing_bytes": 17018893,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 47426812,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r21/Z2K_r21.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r21.cnf",
+    "note30_sha256": "35cc7e67d59acbff2efba798fa8969fc7c5c82eb805d13b2fc23c6d253879e4b",
+    "header": "p cnf 963144 1904433",
+    "omarchy_sha256_file": "35cc7e67d59acbff2efba798fa8969fc7c5c82eb805d13b2fc23c6d253879e4b",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "35cc7e67d59acbff2efba798fa8969fc7c5c82eb805d13b2fc23c6d253879e4b",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 32477,
+    "real_time_s": 107.2,
+    "input": "cnf/Z2K_r21.cnf",
+    "proof": "drat/Z2K_r21.drat",
+    "log": "proofs/z2_ktype/r21/Z2K_r21.solve.log",
+    "status_log": [
+     "2026-10-29T15:14:41+01:00 rc=20 wall=108 s UNSATISFIABLE drat_bytes=47426812"
+    ],
+    "date": "2026-10-29T15:14:41+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:16:08+01:00 rc=0 wall=87 s VERIFIED verdict=VERIFIED core=p cnf 963144 41697"
+    ],
+    "core_clauses": 41697,
+    "formula_clauses": 1904433,
+    "rat_lemmas": 0,
+    "verification_time_s": 86.819,
+    "proof_bytes_read": 47426812,
+    "log": "proofs/z2_ktype/r21/Z2K_r21.check.log",
+    "drat_sha256": "9a5dbfb6abe4fba1034aa6795d4c21c46e1e341831023750c45464ccbe3ad0fe",
+    "core_sha256": "7a672d201ea197e4a9f709853cc2c9b2feb9ae4b4439db64cb397ebb4e4e3ac1",
+    "date": "2026-10-29T15:16:08+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:24:26+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "2C3",
+    "absK": 6,
+    "check": "VERIFIED",
+    "conflicts": 32477,
+    "core": 41697,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 118
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r21/Z2K_r21.core.cnf.zst",
+     "sha256": "7a672d201ea197e4a9f709853cc2c9b2feb9ae4b4439db64cb397ebb4e4e3ac1",
+     "clauses": 41697,
+     "header": "p cnf 963144 41697",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "21",
+     "cnf_sha256": "35cc7e67d59acbff2efba798fa8969fc7c5c82eb805d13b2fc23c6d253879e4b",
+     "drat_sha256": "9a5dbfb6abe4fba1034aa6795d4c21c46e1e341831023750c45464ccbe3ad0fe",
+     "drat_bytes": 47426812,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 10,
+     "core_header": "p cnf 963144 41697",
+     "core_clauses": 41697,
+     "core_sha256": "7a672d201ea197e4a9f709853cc2c9b2feb9ae4b4439db64cb397ebb4e4e3ac1",
+     "core_line": "41697 of 1904433 clauses in core",
+     "lemma_line": "53242 of 1962277 lemmas in core using 1376065 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 6870 redundant literals in core lemmas",
+     "vtime": "10.224 seconds",
+     "finished": "2026-11-05T03:59:08+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:59:08+0100",
+     "log": "proofs/z2_ktype/r21/Z2K_r21.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r21.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r21/Z2K_r21.mac.core.cnf.zst",
+     "bytes": 132091,
+     "md5": "e88796bb859a0d95cc31a3dd51a21963",
+     "sha256": "ab14b9a337609d715392bae3c92c807d86a6d8eb6f7458e5662e4a030d374b8a"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r21/Z2K_r21.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r21/Z2K_r21.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r21/Z2K_r21.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r21/Z2K_r21.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r21.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r22": {
+   "K": "C3+P4",
+   "abs_K": 6,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r22.cnf.zst": {
+     "bytes": 4790476,
+     "md5": "3f347dedd6958e7a32038caa4de6773b",
+     "sha256": "8ff6f8a737d0a597835913048b334867b85b9e9c3a3d02f01c9d487cd61fc095",
+     "zenodo_listing_md5": "3f347dedd6958e7a32038caa4de6773b",
+     "zenodo_listing_bytes": 4790476,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r22/Z2K_r22.cnf.zst"
+    },
+    "Z2K_r22.core.cnf.zst": {
+     "bytes": 134099,
+     "md5": "bb857762e22217916326ac6b34fab1e1",
+     "sha256": "98cf80355b157c5f05040ba243718c6b9a5c289dbc478303b345c1099065540b",
+     "zenodo_listing_md5": "bb857762e22217916326ac6b34fab1e1",
+     "zenodo_listing_bytes": 134099,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 744978,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r22/Z2K_r22.core.cnf.zst"
+    },
+    "Z2K_r22.drat.zst": {
+     "bytes": 17142593,
+     "md5": "a82bbf928eccda5000dfe79b46f53cb4",
+     "sha256": "53643c7589175db2db6ca656ff54d747fe00ffee30ff5375b90ed2ddca65be6f",
+     "zenodo_listing_md5": "a82bbf928eccda5000dfe79b46f53cb4",
+     "zenodo_listing_bytes": 17142593,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 47172225,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r22/Z2K_r22.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r22.cnf",
+    "note30_sha256": "954bd93b68cf30e06c46dbe8fd0a39dc7fd367ddd71ea2e1dad9624b20f063f0",
+    "header": "p cnf 963144 1904433",
+    "omarchy_sha256_file": "954bd93b68cf30e06c46dbe8fd0a39dc7fd367ddd71ea2e1dad9624b20f063f0",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "954bd93b68cf30e06c46dbe8fd0a39dc7fd367ddd71ea2e1dad9624b20f063f0",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 39687,
+    "real_time_s": 129.56,
+    "input": "cnf/Z2K_r22.cnf",
+    "proof": "drat/Z2K_r22.drat",
+    "log": "proofs/z2_ktype/r22/Z2K_r22.solve.log",
+    "status_log": [
+     "2026-10-29T15:19:08+01:00 rc=20 wall=130 s UNSATISFIABLE drat_bytes=47172225"
+    ],
+    "date": "2026-10-29T15:19:08+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:20:09+01:00 rc=0 wall=61 s VERIFIED verdict=VERIFIED core=p cnf 963144 41442"
+    ],
+    "core_clauses": 41442,
+    "formula_clauses": 1904433,
+    "rat_lemmas": 0,
+    "verification_time_s": 60.763,
+    "proof_bytes_read": 47172225,
+    "log": "proofs/z2_ktype/r22/Z2K_r22.check.log",
+    "drat_sha256": "638f64b6b8b66a05270a047b2617712aad7216c0dd90c6c6bb19adee4b9d37b7",
+    "core_sha256": "f9e8710bf19e98fbed6d9164057ce851a861ace588a8bbbc630c7f735bba3f7c",
+    "date": "2026-10-29T15:20:09+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:27:11+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C3+P4",
+    "absK": 6,
+    "check": "VERIFIED",
+    "conflicts": 39687,
+    "core": 41442,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 113
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r22/Z2K_r22.core.cnf.zst",
+     "sha256": "f9e8710bf19e98fbed6d9164057ce851a861ace588a8bbbc630c7f735bba3f7c",
+     "clauses": 41442,
+     "header": "p cnf 963144 41442",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "22",
+     "cnf_sha256": "954bd93b68cf30e06c46dbe8fd0a39dc7fd367ddd71ea2e1dad9624b20f063f0",
+     "drat_sha256": "638f64b6b8b66a05270a047b2617712aad7216c0dd90c6c6bb19adee4b9d37b7",
+     "drat_bytes": 47172225,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 9,
+     "core_header": "p cnf 963144 41442",
+     "core_clauses": 41442,
+     "core_sha256": "f9e8710bf19e98fbed6d9164057ce851a861ace588a8bbbc630c7f735bba3f7c",
+     "core_line": "41442 of 1904433 clauses in core",
+     "lemma_line": "55386 of 1924414 lemmas in core using 849812 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 4389 redundant literals in core lemmas",
+     "vtime": "8.998 seconds",
+     "finished": "2026-11-05T03:48:51+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:48:51+0100",
+     "log": "proofs/z2_ktype/r22/Z2K_r22.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r22.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r22/Z2K_r22.mac.core.cnf.zst",
+     "bytes": 134099,
+     "md5": "bb857762e22217916326ac6b34fab1e1",
+     "sha256": "98cf80355b157c5f05040ba243718c6b9a5c289dbc478303b345c1099065540b"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r22/Z2K_r22.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r22/Z2K_r22.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r22/Z2K_r22.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r22/Z2K_r22.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r22.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r23": {
+   "K": "C4+P3",
+   "abs_K": 6,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r23.cnf.zst": {
+     "bytes": 4790476,
+     "md5": "7a3452463362b9d48d7514911eb0c4fd",
+     "sha256": "88a9d89dd40e6c391872d91468c3f260c96032f9825f54f2c917567c1b7b811f",
+     "zenodo_listing_md5": "7a3452463362b9d48d7514911eb0c4fd",
+     "zenodo_listing_bytes": 4790476,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r23/Z2K_r23.cnf.zst"
+    },
+    "Z2K_r23.core.cnf.zst": {
+     "bytes": 120191,
+     "md5": "17e43146774f4cf7d87193db0a1358b6",
+     "sha256": "350961301be9519fd17b0178c330949e5730cba0249327d6efe8060ee3f3beaf",
+     "zenodo_listing_md5": "17e43146774f4cf7d87193db0a1358b6",
+     "zenodo_listing_bytes": 120191,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 703122,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r23/Z2K_r23.core.cnf.zst"
+    },
+    "Z2K_r23.drat.zst": {
+     "bytes": 17038948,
+     "md5": "6349c6e7e6caa222f072bf6159051483",
+     "sha256": "7faca060f0af37c276e13bc310347bd5f90719793810f25c4fef86afc81ada35",
+     "zenodo_listing_md5": "6349c6e7e6caa222f072bf6159051483",
+     "zenodo_listing_bytes": 17038948,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 46953346,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r23/Z2K_r23.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r23.cnf",
+    "note30_sha256": "655f3064a8ca94aac8237ea7073e5fbc3c522b02ec2c76153d014d3e2e962d93",
+    "header": "p cnf 963144 1904433",
+    "omarchy_sha256_file": "655f3064a8ca94aac8237ea7073e5fbc3c522b02ec2c76153d014d3e2e962d93",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "655f3064a8ca94aac8237ea7073e5fbc3c522b02ec2c76153d014d3e2e962d93",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 33188,
+    "real_time_s": 85.23,
+    "input": "cnf/Z2K_r23.cnf",
+    "proof": "drat/Z2K_r23.drat",
+    "log": "proofs/z2_ktype/r23/Z2K_r23.solve.log",
+    "status_log": [
+     "2026-10-29T15:22:26+01:00 rc=20 wall=86 s UNSATISFIABLE drat_bytes=46953346"
+    ],
+    "date": "2026-10-29T15:22:26+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:23:05+01:00 rc=0 wall=39 s VERIFIED verdict=VERIFIED core=p cnf 963144 38535"
+    ],
+    "core_clauses": 38535,
+    "formula_clauses": 1904433,
+    "rat_lemmas": 0,
+    "verification_time_s": 39.298,
+    "proof_bytes_read": 46953346,
+    "log": "proofs/z2_ktype/r23/Z2K_r23.check.log",
+    "drat_sha256": "516a437691c86f9a8344a15c7259cab9d2783ffb572ad8126688afc6e46605c0",
+    "core_sha256": "7713e702b2770d3584187090eff23c4fe1ed17189e3d4bb9b8a696a52a7ca183",
+    "date": "2026-10-29T15:23:05+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:29:29+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C4+P3",
+    "absK": 6,
+    "check": "VERIFIED",
+    "conflicts": 33188,
+    "core": 38535,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 115
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r23/Z2K_r23.core.cnf.zst",
+     "sha256": "7713e702b2770d3584187090eff23c4fe1ed17189e3d4bb9b8a696a52a7ca183",
+     "clauses": 38535,
+     "header": "p cnf 963144 38535",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "23",
+     "cnf_sha256": "655f3064a8ca94aac8237ea7073e5fbc3c522b02ec2c76153d014d3e2e962d93",
+     "drat_sha256": "516a437691c86f9a8344a15c7259cab9d2783ffb572ad8126688afc6e46605c0",
+     "drat_bytes": 46953346,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 9,
+     "core_header": "p cnf 963144 38535",
+     "core_clauses": 38535,
+     "core_sha256": "7713e702b2770d3584187090eff23c4fe1ed17189e3d4bb9b8a696a52a7ca183",
+     "core_line": "38535 of 1904433 clauses in core",
+     "lemma_line": "54952 of 1926429 lemmas in core using 875885 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 4589 redundant literals in core lemmas",
+     "vtime": "9.174 seconds",
+     "finished": "2026-11-05T03:49:03+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:49:03+0100",
+     "log": "proofs/z2_ktype/r23/Z2K_r23.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r23.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r23/Z2K_r23.mac.core.cnf.zst",
+     "bytes": 120191,
+     "md5": "17e43146774f4cf7d87193db0a1358b6",
+     "sha256": "350961301be9519fd17b0178c330949e5730cba0249327d6efe8060ee3f3beaf"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r23/Z2K_r23.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r23/Z2K_r23.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r23/Z2K_r23.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r23/Z2K_r23.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r23.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r24": {
+   "K": "C5+P2",
+   "abs_K": 6,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r24.cnf.zst": {
+     "bytes": 4790477,
+     "md5": "bac43c8cdd019a89049848412e5e66e1",
+     "sha256": "5c92821c1baa55bcbe82aed9b2807b50092f61d26d0dc18296671946adf2fc74",
+     "zenodo_listing_md5": "bac43c8cdd019a89049848412e5e66e1",
+     "zenodo_listing_bytes": 4790477,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r24/Z2K_r24.cnf.zst"
+    },
+    "Z2K_r24.core.cnf.zst": {
+     "bytes": 291206,
+     "md5": "987ad9fa99f58b5ce59c7e912fe03a39",
+     "sha256": "bdcafec069c00a5fc989b3cdfaf50176169122f12a7a305b200c76cf2a7f5f03",
+     "zenodo_listing_md5": "987ad9fa99f58b5ce59c7e912fe03a39",
+     "zenodo_listing_bytes": 291206,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 1615385,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r24/Z2K_r24.core.cnf.zst"
+    },
+    "Z2K_r24.drat.zst": {
+     "bytes": 17464214,
+     "md5": "b60466c448dea59d6d0b0621edfa5f2d",
+     "sha256": "67554e2e0a18a0b78a5361270310efc4ff9911252c51d0de06158e9a78a74d8c",
+     "zenodo_listing_md5": "b60466c448dea59d6d0b0621edfa5f2d",
+     "zenodo_listing_bytes": 17464214,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 47792302,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r24/Z2K_r24.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r24.cnf",
+    "note30_sha256": "ecade05ab295d77b5d8cb0db1d218701b1cf6f3776f06d6347604e74839dfab3",
+    "header": "p cnf 963144 1904433",
+    "omarchy_sha256_file": "ecade05ab295d77b5d8cb0db1d218701b1cf6f3776f06d6347604e74839dfab3",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "ecade05ab295d77b5d8cb0db1d218701b1cf6f3776f06d6347604e74839dfab3",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 39644,
+    "real_time_s": 89.14,
+    "input": "cnf/Z2K_r24.cnf",
+    "proof": "drat/Z2K_r24.drat",
+    "log": "proofs/z2_ktype/r24/Z2K_r24.solve.log",
+    "status_log": [
+     "2026-10-29T15:25:02+01:00 rc=20 wall=89 s UNSATISFIABLE drat_bytes=47792302"
+    ],
+    "date": "2026-10-29T15:25:02+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:26:02+01:00 rc=0 wall=60 s VERIFIED verdict=VERIFIED core=p cnf 963144 87589"
+    ],
+    "core_clauses": 87589,
+    "formula_clauses": 1904433,
+    "rat_lemmas": 0,
+    "verification_time_s": 59.308,
+    "proof_bytes_read": 47792302,
+    "log": "proofs/z2_ktype/r24/Z2K_r24.check.log",
+    "drat_sha256": "53ee8d8697d5f575c3172964cea6f64e4536fdd6389745e4845c0f71a47fbe5a",
+    "core_sha256": "ab949a9b055b8ac60861e4445291fb6c5df84a269bca510a0c2c34fc0207c932",
+    "date": "2026-10-29T15:26:02+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:32:50+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C5+P2",
+    "absK": 6,
+    "check": "VERIFIED",
+    "conflicts": 39644,
+    "core": 87589,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 112
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r24/Z2K_r24.core.cnf.zst",
+     "sha256": "ab949a9b055b8ac60861e4445291fb6c5df84a269bca510a0c2c34fc0207c932",
+     "clauses": 87589,
+     "header": "p cnf 963144 87589",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "24",
+     "cnf_sha256": "ecade05ab295d77b5d8cb0db1d218701b1cf6f3776f06d6347604e74839dfab3",
+     "drat_sha256": "53ee8d8697d5f575c3172964cea6f64e4536fdd6389745e4845c0f71a47fbe5a",
+     "drat_bytes": 47792302,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 15,
+     "core_header": "p cnf 963144 87589",
+     "core_clauses": 87589,
+     "core_sha256": "ab949a9b055b8ac60861e4445291fb6c5df84a269bca510a0c2c34fc0207c932",
+     "core_line": "87589 of 1904433 clauses in core",
+     "lemma_line": "109913 of 1928034 lemmas in core using 1570637 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 15410 redundant literals in core lemmas",
+     "vtime": "15.236 seconds",
+     "finished": "2026-11-05T03:49:20+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:49:20+0100",
+     "log": "proofs/z2_ktype/r24/Z2K_r24.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r24.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r24/Z2K_r24.mac.core.cnf.zst",
+     "bytes": 291206,
+     "md5": "987ad9fa99f58b5ce59c7e912fe03a39",
+     "sha256": "bdcafec069c00a5fc989b3cdfaf50176169122f12a7a305b200c76cf2a7f5f03"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r24/Z2K_r24.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r24/Z2K_r24.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r24/Z2K_r24.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r24/Z2K_r24.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r24.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r25": {
+   "K": "C6",
+   "abs_K": 6,
+   "prompt_group": 2,
+   "zenodo_files": {
+    "Z2K_r25.cnf.zst": {
+     "bytes": 4790470,
+     "md5": "e3e0726843a4b844b7579fc7ab8d39fb",
+     "sha256": "ff276a6c13f9fb76eccf0d3253ef81e3027b8c28f1c7a2011f21901d834b7f44",
+     "zenodo_listing_md5": "e3e0726843a4b844b7579fc7ab8d39fb",
+     "zenodo_listing_bytes": 4790470,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r25/Z2K_r25.cnf.zst"
+    },
+    "Z2K_r25.core.cnf.zst": {
+     "bytes": 480943,
+     "md5": "52abb35bc8d5468dd3b094c6a2f280e5",
+     "sha256": "e94ed1ddfcc0b0aef604bb4f203d720f6556901e8cab844d2de6617e6e11ca97",
+     "zenodo_listing_md5": "52abb35bc8d5468dd3b094c6a2f280e5",
+     "zenodo_listing_bytes": 480943,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 2796299,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r25/Z2K_r25.core.cnf.zst"
+    },
+    "Z2K_r25.drat.zst": {
+     "bytes": 21847016,
+     "md5": "271c13d187d2ecac86b0c0ebe7d0fe02",
+     "sha256": "a57a029614f3e9bfd113ae9a01cc95f7ec44c522940121598c3595af5f59ecbc",
+     "zenodo_listing_md5": "271c13d187d2ecac86b0c0ebe7d0fe02",
+     "zenodo_listing_bytes": 21847016,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 57670014,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r25/Z2K_r25.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r25.cnf",
+    "note30_sha256": "8c75d0e95ed8a5469b069fa84bf0a9feaddcc7cbd2f47906747e0b88489f5530",
+    "header": "p cnf 963144 1904433",
+    "omarchy_sha256_file": "8c75d0e95ed8a5469b069fa84bf0a9feaddcc7cbd2f47906747e0b88489f5530",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "8c75d0e95ed8a5469b069fa84bf0a9feaddcc7cbd2f47906747e0b88489f5530",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 142905,
+    "real_time_s": 243.57,
+    "input": "cnf/Z2K_r25.cnf",
+    "proof": "drat/Z2K_r25.drat",
+    "log": "proofs/z2_ktype/r25/Z2K_r25.solve.log",
+    "status_log": [
+     "2026-10-29T15:38:16+01:00 rc=20 wall=244 s UNSATISFIABLE drat_bytes=57670014"
+    ],
+    "date": "2026-10-29T15:38:16+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:41:15+01:00 rc=0 wall=179 s VERIFIED verdict=VERIFIED core=p cnf 963144 152746"
+    ],
+    "core_clauses": 152746,
+    "formula_clauses": 1904433,
+    "rat_lemmas": 0,
+    "verification_time_s": 178.85,
+    "proof_bytes_read": 57670014,
+    "log": "proofs/z2_ktype/r25/Z2K_r25.check.log",
+    "drat_sha256": "fcaf1e8749fbb554d68532dfe98f74a75f60ee06309b2e7745884bbbebb85c39",
+    "core_sha256": "5cd5163d3eeb1022d200e8cfad819725cca01d3e63a95940b89381f70c659588",
+    "date": "2026-10-29T15:41:15+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T16:53:23+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C6",
+    "absK": 6,
+    "check": "VERIFIED",
+    "conflicts": 142905,
+    "core": 152746,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 427
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r25/Z2K_r25.core.cnf.zst",
+     "sha256": "5cd5163d3eeb1022d200e8cfad819725cca01d3e63a95940b89381f70c659588",
+     "clauses": 152746,
+     "header": "p cnf 963144 152746",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "25",
+     "cnf_sha256": "8c75d0e95ed8a5469b069fa84bf0a9feaddcc7cbd2f47906747e0b88489f5530",
+     "drat_sha256": "fcaf1e8749fbb554d68532dfe98f74a75f60ee06309b2e7745884bbbebb85c39",
+     "drat_bytes": 57670014,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 34,
+     "core_header": "p cnf 963144 152746",
+     "core_clauses": 152746,
+     "core_sha256": "5cd5163d3eeb1022d200e8cfad819725cca01d3e63a95940b89381f70c659588",
+     "core_line": "152746 of 1904433 clauses in core",
+     "lemma_line": "222494 of 2160906 lemmas in core using 6074170 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 54589 redundant literals in core lemmas",
+     "vtime": "33.342 seconds",
+     "finished": "2026-11-05T04:04:49+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T04:04:49+0100",
+     "log": "proofs/z2_ktype/r25/Z2K_r25.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r25.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r25/Z2K_r25.mac.core.cnf.zst",
+     "bytes": 480943,
+     "md5": "52abb35bc8d5468dd3b094c6a2f280e5",
+     "sha256": "e94ed1ddfcc0b0aef604bb4f203d720f6556901e8cab844d2de6617e6e11ca97"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r25/Z2K_r25.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r25/Z2K_r25.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r25/Z2K_r25.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r25/Z2K_r25.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r25.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r26": {
+   "K": "P7",
+   "abs_K": 6,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r26.cnf.zst": {
+     "bytes": 4790476,
+     "md5": "68406fcaed48dd3047b4f407f8b1688c",
+     "sha256": "80194aa0128d64f8f110c2a10cceb51bc4c1422054526c0aa2c069a57585611f",
+     "zenodo_listing_md5": "68406fcaed48dd3047b4f407f8b1688c",
+     "zenodo_listing_bytes": 4790476,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r26/Z2K_r26.cnf.zst"
+    },
+    "Z2K_r26.core.cnf.zst": {
+     "bytes": 341952,
+     "md5": "85858f862d358304c6a12a58df5bf5f6",
+     "sha256": "5213ff91ef4744ac93ae3e703c329ca71798fdeb8c5588eb13b3da8c90a4e32c",
+     "zenodo_listing_md5": "85858f862d358304c6a12a58df5bf5f6",
+     "zenodo_listing_bytes": 341952,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 2013506,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r26/Z2K_r26.core.cnf.zst"
+    },
+    "Z2K_r26.drat.zst": {
+     "bytes": 17733164,
+     "md5": "4acc15af6274d187a04c66504ac6eac7",
+     "sha256": "f6a43f51ee5616695068a1dc7c30fa156bd5eaa6881666d1dc2d228f94154200",
+     "zenodo_listing_md5": "4acc15af6274d187a04c66504ac6eac7",
+     "zenodo_listing_bytes": 17733164,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 48468955,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r26/Z2K_r26.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r26.cnf",
+    "note30_sha256": "163ba124a42a2a2fec5b56b537f3736502cdac8257acb7ad1135e44155f1c0d6",
+    "header": "p cnf 963144 1904433",
+    "omarchy_sha256_file": "163ba124a42a2a2fec5b56b537f3736502cdac8257acb7ad1135e44155f1c0d6",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "163ba124a42a2a2fec5b56b537f3736502cdac8257acb7ad1135e44155f1c0d6",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 39259,
+    "real_time_s": 131.4,
+    "input": "cnf/Z2K_r26.cnf",
+    "proof": "drat/Z2K_r26.drat",
+    "log": "proofs/z2_ktype/r26/Z2K_r26.solve.log",
+    "status_log": [
+     "2026-10-29T15:30:49+01:00 rc=20 wall=132 s UNSATISFIABLE drat_bytes=48468955"
+    ],
+    "date": "2026-10-29T15:30:49+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:32:54+01:00 rc=0 wall=125 s VERIFIED verdict=VERIFIED core=p cnf 963144 109468"
+    ],
+    "core_clauses": 109468,
+    "formula_clauses": 1904433,
+    "rat_lemmas": 0,
+    "verification_time_s": 124.681,
+    "proof_bytes_read": 48468955,
+    "log": "proofs/z2_ktype/r26/Z2K_r26.check.log",
+    "drat_sha256": "7fbf885255e9765d0da9503a3c7ec6aecf76ae488f62e22835d8ce4e6fea0912",
+    "core_sha256": "3a25f95ace6da86fb3207ef16a3f6737e801ff1d50a696278a454825f955772f",
+    "date": "2026-10-29T15:32:54+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:38:24+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "P7",
+    "absK": 6,
+    "check": "VERIFIED",
+    "conflicts": 39259,
+    "core": 109468,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 150
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r26/Z2K_r26.core.cnf.zst",
+     "sha256": "3a25f95ace6da86fb3207ef16a3f6737e801ff1d50a696278a454825f955772f",
+     "clauses": 109468,
+     "header": "p cnf 963144 109468",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "26",
+     "cnf_sha256": "163ba124a42a2a2fec5b56b537f3736502cdac8257acb7ad1135e44155f1c0d6",
+     "drat_sha256": "7fbf885255e9765d0da9503a3c7ec6aecf76ae488f62e22835d8ce4e6fea0912",
+     "drat_bytes": 48468955,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 16,
+     "core_header": "p cnf 963144 109468",
+     "core_clauses": 109468,
+     "core_sha256": "3a25f95ace6da86fb3207ef16a3f6737e801ff1d50a696278a454825f955772f",
+     "core_line": "109468 of 1904433 clauses in core",
+     "lemma_line": "126211 of 1946800 lemmas in core using 2111430 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 13336 redundant literals in core lemmas",
+     "vtime": "16.568 seconds",
+     "finished": "2026-11-05T03:49:40+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:49:40+0100",
+     "log": "proofs/z2_ktype/r26/Z2K_r26.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r26.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r26/Z2K_r26.mac.core.cnf.zst",
+     "bytes": 341952,
+     "md5": "85858f862d358304c6a12a58df5bf5f6",
+     "sha256": "5213ff91ef4744ac93ae3e703c329ca71798fdeb8c5588eb13b3da8c90a4e32c"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r26/Z2K_r26.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r26/Z2K_r26.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r26/Z2K_r26.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r26/Z2K_r26.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r26.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r27": {
+   "K": "C3+C4",
+   "abs_K": 7,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r27.cnf.zst": {
+     "bytes": 4790475,
+     "md5": "9fd60038c365bad8ec88e788f38b2607",
+     "sha256": "b712c10f78ab19dd862e8c730975e73570fe97ca17853817973791dc7b971112",
+     "zenodo_listing_md5": "9fd60038c365bad8ec88e788f38b2607",
+     "zenodo_listing_bytes": 4790475,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r27/Z2K_r27.cnf.zst"
+    },
+    "Z2K_r27.core.cnf.zst": {
+     "bytes": 82720,
+     "md5": "7809da517890722317a7829a75cc6897",
+     "sha256": "baaa4fa7f594c7561b1ae9ecfdf615ae24b2b44a60d088679b8be9c0b0dba212",
+     "zenodo_listing_md5": "7809da517890722317a7829a75cc6897",
+     "zenodo_listing_bytes": 82720,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 477534,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r27/Z2K_r27.core.cnf.zst"
+    },
+    "Z2K_r27.drat.zst": {
+     "bytes": 16345795,
+     "md5": "9bade20b0e344e8721cd143652283198",
+     "sha256": "6d243f3fca62bed7278b21e91752c1dfd6e9461cb9d1aedfe036602d247b39a0",
+     "zenodo_listing_md5": "9bade20b0e344e8721cd143652283198",
+     "zenodo_listing_bytes": 16345795,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 45593850,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r27/Z2K_r27.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r27.cnf",
+    "note30_sha256": "75eedaca058612f961f235e87ea197a33f496e938c29a9bed806aab5a1bb51a6",
+    "header": "p cnf 963144 1904434",
+    "omarchy_sha256_file": "75eedaca058612f961f235e87ea197a33f496e938c29a9bed806aab5a1bb51a6",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "75eedaca058612f961f235e87ea197a33f496e938c29a9bed806aab5a1bb51a6",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 26179,
+    "real_time_s": 59.61,
+    "input": "cnf/Z2K_r27.cnf",
+    "proof": "drat/Z2K_r27.drat",
+    "log": "proofs/z2_ktype/r27/Z2K_r27.solve.log",
+    "status_log": [
+     "2026-10-29T15:27:35+01:00 rc=20 wall=60 s UNSATISFIABLE drat_bytes=45593850"
+    ],
+    "date": "2026-10-29T15:27:35+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:28:02+01:00 rc=0 wall=27 s VERIFIED verdict=VERIFIED core=p cnf 963144 26376"
+    ],
+    "core_clauses": 26376,
+    "formula_clauses": 1904434,
+    "rat_lemmas": 0,
+    "verification_time_s": 27.187,
+    "proof_bytes_read": 45593850,
+    "log": "proofs/z2_ktype/r27/Z2K_r27.check.log",
+    "drat_sha256": "2784c597abd559f9d14e8e6fefb35b3441cf4be5e50b46644bdb46b846ad7ad6",
+    "core_sha256": "c0315a415243b55ab71feb27a4e62e008faaf6f4f2d7fbc7b5171d574a4a6a74",
+    "date": "2026-10-29T15:28:02+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:34:58+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C3+C4",
+    "absK": 7,
+    "check": "VERIFIED",
+    "conflicts": 26179,
+    "core": 26376,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 88
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r27/Z2K_r27.core.cnf.zst",
+     "sha256": "c0315a415243b55ab71feb27a4e62e008faaf6f4f2d7fbc7b5171d574a4a6a74",
+     "clauses": 26376,
+     "header": "p cnf 963144 26376",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "27",
+     "cnf_sha256": "75eedaca058612f961f235e87ea197a33f496e938c29a9bed806aab5a1bb51a6",
+     "drat_sha256": "2784c597abd559f9d14e8e6fefb35b3441cf4be5e50b46644bdb46b846ad7ad6",
+     "drat_bytes": 45593850,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 7,
+     "core_header": "p cnf 963144 26376",
+     "core_clauses": 26376,
+     "core_sha256": "c0315a415243b55ab71feb27a4e62e008faaf6f4f2d7fbc7b5171d574a4a6a74",
+     "core_line": "26376 of 1904434 clauses in core",
+     "lemma_line": "35411 of 1839469 lemmas in core using 584734 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 4282 redundant literals in core lemmas",
+     "vtime": "6.928 seconds",
+     "finished": "2026-11-05T03:49:49+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:49:49+0100",
+     "log": "proofs/z2_ktype/r27/Z2K_r27.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r27.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r27/Z2K_r27.mac.core.cnf.zst",
+     "bytes": 82720,
+     "md5": "7809da517890722317a7829a75cc6897",
+     "sha256": "baaa4fa7f594c7561b1ae9ecfdf615ae24b2b44a60d088679b8be9c0b0dba212"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r27/Z2K_r27.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r27/Z2K_r27.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r27/Z2K_r27.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r27/Z2K_r27.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r27.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  },
+  "r28": {
+   "K": "C7",
+   "abs_K": 7,
+   "prompt_group": 1,
+   "zenodo_files": {
+    "Z2K_r28.cnf.zst": {
+     "bytes": 4790482,
+     "md5": "6e85a62dd14eaa8a84054bd7699dd012",
+     "sha256": "0b6635dff3b59be78d4e285c4bd0e128c029ed42ef915fa3905cc9fb73c5c240",
+     "zenodo_listing_md5": "6e85a62dd14eaa8a84054bd7699dd012",
+     "zenodo_listing_bytes": 4790482,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 36611116,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r28/Z2K_r28.cnf.zst"
+    },
+    "Z2K_r28.core.cnf.zst": {
+     "bytes": 657786,
+     "md5": "6c027bd8420cf9ec083b24f58e102a4d",
+     "sha256": "56225b7efbcfa2966c343f50f067746a1f89a7baf24673a1bb8d10d5633fe49f",
+     "zenodo_listing_md5": "6c027bd8420cf9ec083b24f58e102a4d",
+     "zenodo_listing_bytes": 657786,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 3793016,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r28/Z2K_r28.core.cnf.zst"
+    },
+    "Z2K_r28.drat.zst": {
+     "bytes": 18952682,
+     "md5": "b9004c4ca3170106e9515d8839015b90",
+     "sha256": "74d757082f7f3ec6f10733fedba5adf55e6803761ab4da4be7aa913dc8eed1b4",
+     "zenodo_listing_md5": "b9004c4ca3170106e9515d8839015b90",
+     "zenodo_listing_bytes": 18952682,
+     "md5_and_size_match_listing": true,
+     "sha256_matches_omarchy_sha256_file": true,
+     "uncompressed_bytes": 51171298,
+     "path": "/Volumes/Untitled/conway_certs_20261104/r28/Z2K_r28.drat.zst"
+    }
+   },
+   "cnf": {
+    "name": "Z2K_r28.cnf",
+    "note30_sha256": "536b9278454929c4c48546f321ceed28b27aa735b1a95709095add77ff2ee0e5",
+    "header": "p cnf 963144 1904434",
+    "omarchy_sha256_file": "536b9278454929c4c48546f321ceed28b27aa735b1a95709095add77ff2ee0e5",
+    "omarchy_matches_note30": true,
+    "sha256_from_zenodo_zst": "536b9278454929c4c48546f321ceed28b27aa735b1a95709095add77ff2ee0e5",
+    "zenodo_matches_note30": true
+   },
+   "omarchy_solve": {
+    "machine": "omarchy",
+    "solver": "CaDiCaL",
+    "version": "2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8",
+    "verdict": "s UNSATISFIABLE",
+    "exit_code": 20,
+    "conflicts": 81901,
+    "real_time_s": 155.82,
+    "input": "cnf/Z2K_r28.cnf",
+    "proof": "drat/Z2K_r28.drat",
+    "log": "proofs/z2_ktype/r28/Z2K_r28.solve.log",
+    "status_log": [
+     "2026-10-29T15:36:16+01:00 rc=20 wall=156 s UNSATISFIABLE drat_bytes=51171298"
+    ],
+    "date": "2026-10-29T15:36:16+01:00"
+   },
+   "omarchy_check": {
+    "machine": "omarchy",
+    "checker": "drat-trim (~/conway_kit/tools/drat-trim/drat-trim)",
+    "verdict": "s VERIFIED",
+    "status_log": [
+     "2026-10-29T15:39:03+01:00 rc=0 wall=167 s VERIFIED verdict=VERIFIED core=p cnf 963144 205795"
+    ],
+    "core_clauses": 205795,
+    "formula_clauses": 1904434,
+    "rat_lemmas": 0,
+    "verification_time_s": 166.362,
+    "proof_bytes_read": 51171298,
+    "log": "proofs/z2_ktype/r28/Z2K_r28.check.log",
+    "drat_sha256": "0eb86eab3e85fc2b8e13225f3ee9f228561dd515e4edd081f6d9c64e5257c03e",
+    "core_sha256": "77c6f37983525be8d14ae1e9324768c9e51621ab7de447e4813a60a1b06119b6",
+    "date": "2026-10-29T15:39:03+01:00"
+   },
+   "omarchy_uploaded": [
+    "2026-10-29T15:43:44+01:00 to Zenodo draft 23763227 (md5 matched); deleted local proof, zst copies and core"
+   ],
+   "note31": {
+    "K": "C7",
+    "absK": 7,
+    "check": "VERIFIED",
+    "conflicts": 81901,
+    "core": 205795,
+    "state": "PROVED (CNF)",
+    "triage": "UNSAT",
+    "wall_s": 189
+   },
+   "note31_agrees": {
+    "conflicts": true,
+    "core": true
+   },
+   "zenodo_core": [
+    {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r28/Z2K_r28.core.cnf.zst",
+     "sha256": "77c6f37983525be8d14ae1e9324768c9e51621ab7de447e4813a60a1b06119b6",
+     "clauses": 205795,
+     "header": "p cnf 963144 205795",
+     "matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_checks": [
+    {
+     "r": "28",
+     "cnf_sha256": "536b9278454929c4c48546f321ceed28b27aa735b1a95709095add77ff2ee0e5",
+     "drat_sha256": "0eb86eab3e85fc2b8e13225f3ee9f228561dd515e4edd081f6d9c64e5257c03e",
+     "drat_bytes": 51171298,
+     "rc": 0,
+     "text": "s VERIFIED",
+     "verdict": "VERIFIED",
+     "wall_s": 40,
+     "core_header": "p cnf 963144 205795",
+     "core_clauses": 205795,
+     "core_sha256": "77c6f37983525be8d14ae1e9324768c9e51621ab7de447e4813a60a1b06119b6",
+     "core_line": "205795 of 1904434 clauses in core",
+     "lemma_line": "252398 of 1951695 lemmas in core using 4798022 resolution steps",
+     "rat_line": "0 RAT lemmas in core; 39609 redundant literals in core lemmas",
+     "vtime": "39.920 seconds",
+     "finished": "2026-11-05T03:50:33+0100",
+     "drat_source": "zenodo",
+     "machine": "Mac (MacBook Air, Apple M2, 16 GiB, macOS 15.6, hostname Air-de-Antonio)",
+     "date": "2026-11-05T03:50:33+0100",
+     "log": "proofs/z2_ktype/r28/Z2K_r28.mac.check.log",
+     "cnf_matches_note30": true,
+     "core_matches_note31": true,
+     "core_matches_omarchy_core_sha256": true
+    }
+   ],
+   "mac_zst_files": {
+    "Z2K_r28.mac.core.cnf.zst": {
+     "path": "/Volumes/Untitled/conway_certs_20261104/r28/Z2K_r28.mac.core.cnf.zst",
+     "bytes": 657786,
+     "md5": "6c027bd8420cf9ec083b24f58e102a4d",
+     "sha256": "56225b7efbcfa2966c343f50f067746a1f89a7baf24673a1bb8d10d5633fe49f"
+    }
+   },
+   "state": "PROVED at CNF scope (Mac check 2026-11-05)",
+   "state_reason": "Zenodo draft proof; CNF sha256 = note 30 and drat-trim `s VERIFIED`, rc 0, on this Mac",
+   "large_files": [
+    "/Volumes/Untitled/conway_certs_20261104/r28/Z2K_r28.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r28/Z2K_r28.drat.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r28/Z2K_r28.core.cnf.zst",
+    "/Volumes/Untitled/conway_certs_20261104/r28/Z2K_r28.mac.core.cnf.zst",
+    "Zenodo draft 23763227 (unpublished): Z2K_r28.cnf.zst, .drat.zst, .core.cnf.zst"
+   ]
+  }
+ }
+}
