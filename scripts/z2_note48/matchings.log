@@ -1,0 +1,27 @@
+BvLS: n=243 deg={22} lambda={1} mu={2} triangles=891
+  (delta, sorted {r_AB, r_AC, r_BC}): count
+    (10, (10, 10, 10)): 891
+  {'min_i != delta': 0, 'min_ii != delta': 0, 'rBC readings differ': 0}
+Gamma': n=243 deg={22} lambda={1} mu={2} triangles=891
+  (delta, sorted {r_AB, r_AC, r_BC}): count
+    (1, (1, 1, 1)): 240
+    (2, (2, 2, 2)): 540
+    (10, (10, 10, 10)): 111
+  {'min_i != delta': 0, 'min_ii != delta': 0, 'rBC readings differ': 0}
+Gamma3: n=243 deg={22} lambda={1} mu={2} triangles=891
+  (delta, sorted {r_AB, r_AC, r_BC}): count
+    (2, (2, 2, 10)): 54
+    (2, (2, 6, 6)): 108
+    (4, (4, 4, 4)): 648
+    (10, (10, 10, 10)): 81
+  {'min_i != delta': 0, 'min_ii != delta': 0, 'rBC readings differ': 20}
+Gamma4: n=243 deg={22} lambda={1} mu={2} triangles=891
+  (delta, sorted {r_AB, r_AC, r_BC}): count
+    (4, (4, 4, 4)): 324
+    (6, (6, 6, 10)): 486
+    (10, (10, 10, 10)): 81
+  {'min_i != delta': 0, 'min_ii != delta': 0, 'rBC readings differ': 188}
+Paley9: n=9 deg={4} lambda={1} mu={2} triangles=6
+  (delta, sorted {r_AB, r_AC, r_BC}): count
+    (1, (1, 1, 1)): 6
+  {'min_i != delta': 0, 'min_ii != delta': 0, 'rBC readings differ': 0}
