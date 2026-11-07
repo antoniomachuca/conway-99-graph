@@ -34,6 +34,7 @@ import Conway.Z2QuotientEven
 import Conway.Z2QuotientMate
 import Conway.Z2QuotientMod7
 import Conway.Z2QuotientSpectrum
+import Conway.Z2RowIdentity
 import Conway.Z2Cube
 import Conway.Z2Cubes12
 import Conway.Z2CubesLevel3
