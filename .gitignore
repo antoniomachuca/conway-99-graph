@@ -91,6 +91,10 @@ ideas.md
 
 # Agent internal scratch and transcripts
 .agents/
+
+# Personal Kanvas board. The skill copies live under .agents/ (above) and .claude/.
+kanvas.json
+.claude/skills/kanvas/
 docs/orca_rigid_orchestration_plan.md
 
 # Operational Telegram monitor. Token lives outside the repo.
