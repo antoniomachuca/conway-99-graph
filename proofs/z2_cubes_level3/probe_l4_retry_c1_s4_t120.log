@@ -1,0 +1,8 @@
+Retry of the one level-4 timeout: Z2_c1_s4 under cube 0, y4=6.
+Previous cap was 60s. This cap is 120s. The other 23 proved cubes are not rerun.
+Units: 36. hZ2 remains PENDING.
+
+[1/1] PROVED Z2_c1_s4 under cube    0 y4=6   | Solve: 36.25s | Verify: 3.10s | s UNSATISFIABLE | s VERIFIED | Total Proved: 1 (39.6s elapsed)
+
+Completed 1/1 in 39.6s. Verified PROVED at CNF scope: 1/1.
+hZ2 remains PENDING.

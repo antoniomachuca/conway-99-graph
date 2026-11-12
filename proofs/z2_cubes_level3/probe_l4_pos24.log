@@ -1,0 +1,36 @@
+Level-4 named-partner probe: first partner of y4, under level-3 cube 0 and cube 1.
+Units: the level-3 cube plus +pv(y4, partners[0]). All-false y4 literals are not added.
+Closed level-3 ids are rejected. The 24 all-false y4 children are not rerun.
+The 15108 remaining all-false y4 cubes are not in this run.
+The 15132 open level-3 cubes are not given a longer cap.
+Total cubes selected: 24 (Expected: 24)
+Launching pool with 4 worker threads on Mac. Solve timeout 120s.
+hZ2 remains PENDING. A proved line is this named-partner child only.
+
+[1/24] TIMEOUT Z2_c1_s4 under cube    1 y4=8   p0=9   lit=65278 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (120.7s elapsed)
+[2/24] TIMEOUT Z2_c1_s4 under cube    0 y4=6   p0=7   lit=50996 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (120.8s elapsed)
+[3/24] TIMEOUT Z2_c1_s3 under cube    0 y4=6   p0=7   lit=50996 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (120.8s elapsed)
+[4/24] TIMEOUT Z2_c1_s3 under cube    1 y4=8   p0=9   lit=65278 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (120.8s elapsed)
+[5/24] TIMEOUT Z2_c1_s24 under cube    0 y4=5   p0=6   lit=43687 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (241.5s elapsed)
+[6/24] TIMEOUT Z2_c1_s25 under cube    1 y4=7   p0=8   lit=57969 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (241.5s elapsed)
+[7/24] TIMEOUT Z2_c1_s24 under cube    1 y4=7   p0=8   lit=57969 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (241.5s elapsed)
+[8/24] TIMEOUT Z2_c1_s25 under cube    0 y4=5   p0=6   lit=43687 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (241.5s elapsed)
+[9/24] TIMEOUT Z2_c1_s44 under cube    1 y4=7   p0=8   lit=57969 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (362.3s elapsed)
+[10/24] TIMEOUT Z2_c1_s44 under cube    0 y4=5   p0=6   lit=43687 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (362.3s elapsed)
+[11/24] TIMEOUT Z2_c1_s26 under cube    0 y4=5   p0=6   lit=43687 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (362.3s elapsed)
+[12/24] TIMEOUT Z2_c1_s26 under cube    1 y4=7   p0=8   lit=57969 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (362.3s elapsed)
+[13/24] TIMEOUT Z2_c0_s2 under cube    1 y4=7   p0=8   lit=57969 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (483.2s elapsed)
+[14/24] TIMEOUT Z2_c0_s2 under cube    0 y4=5   p0=6   lit=43687 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (483.2s elapsed)
+[15/24] TIMEOUT Z2_c1_s60 under cube    0 y4=5   p0=6   lit=43687 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (483.2s elapsed)
+[16/24] TIMEOUT Z2_c1_s60 under cube    1 y4=7   p0=8   lit=57969 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (483.2s elapsed)
+[17/24] TIMEOUT Z2_c0_s45 under cube    1 y4=6   p0=7   lit=50996 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (604.1s elapsed)
+[18/24] TIMEOUT Z2_c0_s6 under cube    0 y4=4   p0=5   lit=36714 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (604.1s elapsed)
+[19/24] TIMEOUT Z2_c0_s6 under cube    1 y4=7   p0=8   lit=57969 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (604.1s elapsed)
+[20/24] TIMEOUT Z2_c0_s45 under cube    0 y4=4   p0=5   lit=36714 | Solve: 120.02s | Verify: 0.00s | - | - | Total Proved: 0 (604.1s elapsed)
+[21/24] TIMEOUT Z2_c0_s72 under cube    1 y4=6   p0=7   lit=50996 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (724.8s elapsed)
+[22/24] TIMEOUT Z2_c0_s72 under cube    0 y4=4   p0=5   lit=36714 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (724.8s elapsed)
+[23/24] TIMEOUT Z2_c0_s46 under cube    0 y4=4   p0=5   lit=36714 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (724.9s elapsed)
+[24/24] TIMEOUT Z2_c0_s46 under cube    1 y4=6   p0=7   lit=50996 | Solve: 120.01s | Verify: 0.00s | - | - | Total Proved: 0 (724.9s elapsed)
+
+Completed 24/24 in 724.9s. Verified PROVED at CNF scope: 0/24. Timeouts: 24/24.
+hZ2 remains PENDING.

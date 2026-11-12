@@ -1,0 +1,10 @@
+Retrying 9 cubes, solve timeout 1800s, sequential
+[1/9] PROVED Z2_c1_s24 cube 1044 | solve 39.273s | verify 3.113s | error None
+[2/9] PROVED Z2_c1_s25 cube 936 | solve 37.367s | verify 3.185s | error None
+[3/9] PROVED Z2_c1_s25 cube 1296 | solve 46.151s | verify 3.2s | error None
+[4/9] PROVED Z2_c1_s44 cube 864 | solve 51.695s | verify 3.188s | error None
+[5/9] PROVED Z2_c1_s60 cube 720 | solve 47.821s | verify 3.145s | error None
+[6/9] PROVED Z2_c1_s60 cube 972 | solve 58.067s | verify 3.264s | error None
+[7/9] PROVED Z2_c0_s2 cube 504 | solve 46.264s | verify 3.305s | error None
+[8/9] PROVED Z2_c0_s2 cube 540 | solve 53.244s | verify 3.326s | error None
+[9/9] PROVED Z2_c0_s46 cube 216 | solve 49.207s | verify 3.441s | error None

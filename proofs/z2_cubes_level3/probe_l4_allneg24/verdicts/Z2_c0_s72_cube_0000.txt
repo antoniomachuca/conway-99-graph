@@ -1,0 +1,5 @@
+s UNSATISFIABLE
+s VERIFIED
+solve_s 1.67
+verify_s 1.91
+drat_sha256 f391fd858063ad847dac3a26f848c679b25151ac3a3e495deb1f34a7112063a8

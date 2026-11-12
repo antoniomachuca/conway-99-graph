@@ -1,0 +1,15 @@
+{
+  "case_id": "Z2_c1_s4",
+  "cube_id": 0,
+  "units_count": 36,
+  "status": "PROVED",
+  "classification": "PROVED at CNF scope",
+  "solve_time": 36.252,
+  "verify_time": 3.095,
+  "solver_line": "s UNSATISFIABLE",
+  "drat_line": "s VERIFIED",
+  "cadical_returncode": 20,
+  "drat_returncode": 0,
+  "drat_sha256": "51ef8bbe311b5855307a8bee48d83c8e159cfec7570178a5e99a8ea31dd256df",
+  "error": null
+}
