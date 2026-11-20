@@ -1,0 +1,34 @@
+[r07_proved] Loaded 1910666 base clauses for bk0
+[d=0] Solving & DRAT-verifying 17 explicit leaves...
+[d=0] ALL 17/17 leaves s VERIFIED (0.6s)
+[d=1] Solving 69 leaves (CaDiCaL -t 45)...
+[d=1] Certified 58/69; expanding 11 leaves at d=2 (x2=20) (1.7s)
+[d=2] Solving 2871 leaves (CaDiCaL -t 30)...
+  [d=2 wave1] 250/2871, retry=3 (11.0s)
+  [d=2 wave1] 500/2871, retry=4 (17.9s)
+  [d=2 wave1] 750/2871, retry=4 (24.0s)
+  [d=2 wave1] 1000/2871, retry=4 (29.1s)
+  [d=2 wave1] 1250/2871, retry=7 (35.0s)
+  [d=2 wave1] 1500/2871, retry=8 (41.9s)
+  [d=2 wave1] 1750/2871, retry=8 (48.6s)
+  [d=2 wave1] 2000/2871, retry=8 (54.5s)
+  [d=2 wave1] 2250/2871, retry=10 (59.8s)
+  [d=2 wave1] 2500/2871, retry=13 (69.1s)
+  [d=2 wave1] 2750/2871, retry=15 (75.2s)
+  [d=2 wave1] 2871/2871, retry=15 (83.3s)
+[d=2 wave2] Retrying 15 leaves with CaDiCaL -t 180...
+[d=2 wave2] Done; remaining=15 (83.3s)
+[d=2 wave3] Running 15 leaves with Kissat --time=300...
+[d=2 wave3] Done; need d=3 split=15 (83.3s)
+[d=3] Solving 15435 leaves (CaDiCaL -t 180)...
+[finish] long solve d1_i1_j2_nn_d2_i1_j0_nnnn_d3_i0_j3_nnnnnn
+[finish] long solve d1_i0_j3_np_d2_i1_j0_nnnn_d3_i1_j2_nnnnnn
+[finish] long solve d1_i0_j3_nn_d2_i1_j0_nnnn_d3_i1_j2_nnnnpn
+[finish] long solve d1_i0_j3_nn_d2_i1_j0_nnnn_d3_i1_j2_nnnnnn
+[finish] d1_i1_j2_nn_d2_i1_j0_nnnn_d3_i0_j3_nnnnnn ok=True solver=cadical
+[finish] long solve d1_i3_j0_nn_d2_i1_j0_nnnn_d3_i1_j2_nnnnnn
+[finish] d1_i0_j3_np_d2_i1_j0_nnnn_d3_i1_j2_nnnnnn ok=True solver=cadical
+[finish] d1_i0_j3_nn_d2_i1_j0_nnnn_d3_i1_j2_nnnnnn ok=True solver=cadical
+[finish] d1_i0_j3_nn_d2_i1_j0_nnnn_d3_i1_j2_nnnnpn ok=True solver=cadical
+[finish] d1_i3_j0_nn_d2_i1_j0_nnnn_d3_i1_j2_nnnnnn ok=True solver=cadical
+[DONE] verified_leaves=18366, folded=3, total_drat_MB=29369.3, wall=450.99s

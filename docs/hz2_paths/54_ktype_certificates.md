@@ -6,7 +6,7 @@
 - **r18, r19**: filed from the Mac check of 2026-10-29, not checked again, as prompt 42 §1 asks (§5).
 - **r10, r12**: the draft held no file for either, contrary to note 31 §3 (§6). Both were solved again on the Mac with Kissat 4.0.4, and the new proofs were checked (§4). The omarchy CaDiCaL proofs of r10 and r12 are "omarchy log only". Their files are still on omarchy (§11). The Mac files of both were added to the draft on 2026-11-05 (§12).
 
-hZ2 is still **PENDING**. The bridge `noInvolution_of_ktype_cnfs` also needs refutations of r00–r07, and there are none.
+hZ2 is still **PENDING**. The bridge `noInvolution_of_ktype_cnfs` also needs refutations of r00–r07. Update 2026-11-20: r07 is refuted by symmetry-folded cubes (note 75), and `noInvolution_of_ktype_mixed_r07` combines it with these v1 certificates; r00–r06 have none.
 
 Date 2026-11-05. Worktree `.worktrees/hz2-cubes`, branch `feat/hz2-cube-and-conquer`. The prompt 42 run committed and uploaded nothing, and wrote nothing on omarchy. The upload and the commit made afterwards are in §12. Scripts, `status.log` and the JSON intermediates are in `~/conway_scratch/ktype_certs_20261104/`. Large files are listed in §8. The small files are in `proofs/z2_ktype/`: `README.md` indexes them and `manifest.json` holds the per-type data.
 

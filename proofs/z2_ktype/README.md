@@ -4,7 +4,7 @@ This directory holds the evidence for the refutations of the 21 dense K-type CNF
 
 Every file here is small: a log, a hash list or a listing. The proofs are stored outside the repository (see "Large files").
 
-hZ2 is **PENDING**. The bridge also needs refutations of r00–r07, and there are none.
+hZ2 is **PENDING**. The bridge also needs refutations of r00–r07. Update 2026-11-20: r07 is refuted (note 75, `proofs/z2_r07_sym/`); r00–r06 have none.
 
 ## Contents
 

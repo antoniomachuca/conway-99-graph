@@ -288,6 +288,15 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    (z2_l3_20261021, drat-trim `s VERIFIED`, DRAT kept); the integration of 2026-10-23 did not
    re-inspect those logs, and the earlier Mac batch of 2026-10-20 kept none (EXPLORED).  The
    15132 positive level-3 leaves: PENDING.  Research log: docs/hz2_paths/01-14.
+   K-type r07 (2026-11-20, note 75): Conway/Z2SymTree.lean (symmetry-folded cube trees: `fold`
+   leaves relabel by a kernel-checked π with `permOK` and `fixG`; `kill`) and the generated
+   Conway/Z2R07Sym{Data,OkA,Ok,}.lean (scripts/r07_sym/gen_lean.py; build one per `lake build`,
+   one file exceeded -M1536).  `R07Sym.no_r07`, `noInvolution_of_ktype_cnfs_v2_r07` and
+   `noInvolution_of_ktype_mixed_r07` (v1 or v2 file per type, so note 54's r08–r28 count) are
+   PROVED (choice-free) as implications, axioms [propext, Quot.sound].  The 18404 cubes of
+   `r07Cubes` are PROVED at CNF scope (omarchy r07_proved_20261120, all `s VERIFIED`; Lean
+   export equals the solved set, base parts sha256-equal to `lake exe z2cnfktype2`;
+   proofs/z2_r07_sym/).  Open K-types: r00 (K = ∅) and r01–r06.
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

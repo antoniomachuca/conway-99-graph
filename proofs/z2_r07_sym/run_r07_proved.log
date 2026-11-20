@@ -1,0 +1,31 @@
+[r07_proved] Loaded 1910666 base clauses for bk0
+[d=0] Solving & DRAT-verifying 17 explicit leaves...
+[d=0] ALL 17/17 leaves s VERIFIED (6.2s)
+[d=1] Solving 69 leaves (CaDiCaL -t 45)...
+[d=1] Certified 58/69; expanding 11 leaves at d=2 (x2=20) (101.4s)
+[d=2] Solving 2871 leaves (CaDiCaL -t 30)...
+  [d=2 wave1] 250/2871, retry=9 (217.2s)
+  [d=2 wave1] 500/2871, retry=14 (309.2s)
+  [d=2 wave1] 750/2871, retry=17 (391.6s)
+  [d=2 wave1] 1000/2871, retry=17 (470.1s)
+  [d=2 wave1] 1250/2871, retry=21 (566.4s)
+  [d=2 wave1] 1500/2871, retry=28 (667.3s)
+  [d=2 wave1] 1750/2871, retry=32 (752.6s)
+  [d=2 wave1] 2000/2871, retry=35 (840.4s)
+  [d=2 wave1] 2250/2871, retry=39 (931.2s)
+  [d=2 wave1] 2500/2871, retry=53 (1054.4s)
+  [d=2 wave1] 2750/2871, retry=60 (1153.1s)
+  [d=2 wave1] 2871/2871, retry=73 (1233.4s)
+[d=2 wave2] Retrying 73 leaves with CaDiCaL -t 180...
+[d=2 wave2] Done; remaining=24 (2510.5s)
+[d=2 wave3] Running 24 leaves with Kissat --time=300...
+[d=2 wave3] Done; need d=3 split=15 (3975.7s)
+[d=3] Solving 15435 leaves (CaDiCaL -t 180)...
+Traceback (most recent call last):
+  File "/home/antoniomachuca/conway_kit/r07_proved_20261120/run_r07_proved.py", line 458, in <module>
+    main()
+    ~~~~^^
+  File "/home/antoniomachuca/conway_kit/r07_proved_20261120/run_r07_proved.py", line 376, in main
+    assert r["ok"], f"d3 leaf failed: {r}"
+           ~^^^^^^
+AssertionError: d3 leaf failed: {'leaf_id': 'd1_i0_j3_nn_d2_i1_j0_nnnn_d3_i1_j2_nnnnpn', 'ok': False, 'solver': 'cadical', 'rc': 0, 'solve_s': 180.2861430644989}
