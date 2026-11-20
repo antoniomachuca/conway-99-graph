@@ -63,3 +63,5 @@ import Conway.TestZ84Subconstituent
 import Conway.Z84Symmetry
 import Conway.TestZ84Symmetry
 import Conway.TestZ2NoTwinEdge
+import Conway.Z2CD08
+import Conway.TestZ2CD08Q2
