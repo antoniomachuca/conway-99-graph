@@ -114,3 +114,5 @@ import Conway.Z2KTypeNFR6
 import Conway.Z2KTypeNFR7
 import Conway.Z2KTypeNFData
 import Conway.Z2Twist
+import Conway.Z2CD08
+import Conway.TestZ2CD08Q2
