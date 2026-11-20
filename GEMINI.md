@@ -11,17 +11,20 @@ This file defines the permanent behavioral and communication directives for all 
 
 ---
 
-## 2. Strict Four-State Taxonomy
-Every reported result must be explicitly categorized into one of these four operational states:
+## 2. Strict Five-State Taxonomy
+Every reported result must be explicitly categorized into one of these five operational states:
 1. **PROVED:**
-   - In Lean 4: Requires 0 `sorry`, 0 `sorryAx`, and `#print axioms` showing exclusively standard foundations (`[propext, Quot.sound]`).
+   - In Lean 4: Requires 0 `sorry`, 0 `sorryAx`, no project-specific `axiom` declarations, and `#print axioms` showing a subset of the standard Lean/Mathlib foundation `[propext, Classical.choice, Quot.sound]` (state exact axiom set: **PROVED (choice-free)** vs **PROVED (classical)**).
    - In SAT: Requires that the solver log explicitly terminates in `s UNSATISFIABLE` or `s SATISFIABLE`, and the DRAT proof is verified with `drat-trim` returning `s VERIFIED`.
-2. **COMPILED:**
+2. **COMPUTATIONALLY VERIFIED:**
+   - Classical peer-reviewed computer-assisted proof standard (*Mathematics of Computation* / *Journal of Combinatorial Designs*; policy amended 2026-11-20), strictly distinct from formal **PROVED** (Lean/DRAT).
+   - Requires **all five** criteria (otherwise **EXPLORED**): (1) rigorous zero-heuristic arithmetic (exact integer/GMP or certified outward-rounded IEEE-754 intervals), (2) two completely independent implementations matching exhaustively, (3) proved mathematical reduction + independent regeneration of all input catalogs/instances from the formal definition (`ConwayAdj` / `QuotientSystem`), (4) positive and negative controls covering all active rules (with Lean formalization for any rule lacking a natural positive instance), and (5) full on-disk reproducibility with SHA-256 manifests.
+3. **COMPILED:**
    - Code that compiles cleanly with `lake build` or standard compiler, but whose theorems contain `sorry`, transitively depend on `sorryAx`, or assume premises not formally certified in the kernel.
    - Production Python SAT compilers whose canonical symmetry cuts and constraint encodings pass deterministic unit test suites (`tests/test_canonical_sat_compilers.py`).
-3. **EXPLORED:**
-   - SAT searches that have not reached a conclusion (interrupted by timeout/SIGTERM or currently running), or Python/SMT (Z3) scripts that serve as exploratory heuristics without certified resolution proofs.
-4. **PENDING:**
+4. **EXPLORED:**
+   - SAT searches that have not reached a conclusion (interrupted by timeout/SIGTERM or currently running), Python/SMT (Z3) scripts without certified resolution proofs, or exhaustive computational searches missing any criterion of **COMPUTATIONALLY VERIFIED**.
+5. **PENDING:**
    - Open mathematical hypotheses, unresolved instances, or pending lemmas.
 
 ---

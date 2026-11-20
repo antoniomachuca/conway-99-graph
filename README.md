@@ -125,20 +125,23 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
 
 ---
 
-## 5. Strict Four-State Taxonomy
+## 5. Strict Five-State Taxonomy
 
-Every result in this project conforms to the four-state taxonomy defined in `AGENTS.md`:
+Every result in this project conforms to the five-state taxonomy defined in `AGENTS.md` (amended 2026-11-20):
 
 1. **PROVED:**
    - In Lean 4: Requires 0 `sorry`, 0 `sorryAx`, and `#print axioms` showing a subset of `[propext, Quot.sound]` (choice-free) or `[propext, Classical.choice, Quot.sound]` (classical).
    - In SAT: Requires solver log ending in `s UNSATISFIABLE` or `s SATISFIABLE`, and the DRAT proof verified by `drat-trim` returning `s VERIFIED`.
-2. **COMPILED:**
+2. **COMPUTATIONALLY VERIFIED:**
+   - The peer-reviewed computer-assisted proof standard, kept distinct from formal PROVED. It needs all five criteria of `AGENTS.md` §2: exact or certified-interval arithmetic, two independent implementations that agree exhaustively, an audited reduction with independently regenerated instances, positive and negative controls, and full on-disk reproducibility. Missing any one leaves the result EXPLORED.
+3. **COMPILED:**
    - Code that compiles cleanly with `lake build`, but depends on unproved premises or external hypotheses.
    - Python encoders that pass deterministic unit test suites (`tests/test_canonical_sat_compilers.py`).
-3. **EXPLORED:**
+4. **EXPLORED:**
    - SAT searches interrupted by timeout/SIGTERM or currently running.
    - `#eval` checks in Lean and exploratory Python/SMT scripts without certified resolution proofs.
-4. **PENDING:**
+   - Exhaustive computational searches that miss a criterion of COMPUTATIONALLY VERIFIED.
+5. **PENDING:**
    - Open mathematical hypotheses or unrefuted instances ($hZ2$).
 
 ---
