@@ -149,6 +149,63 @@
 }
 
 % ---------------------------------------------------------------------------
+% Counting and search context for hZ2 / K-type r00 (hz2_paths notes 41, 46, 74).
+% Added 2026-11-20; metadata checked against the arXiv abstract pages that day.
+% ---------------------------------------------------------------------------
+
+% WHY: identity (6), 3 n_1 + n_3 = n k (k-2)/4 (prisms n_1, "two triangles joined by two
+% edges" n_3), and H = H_0 + n_3 (display before Theorem 2). Used in note 41 sections 1, 7
+% and in note 46 section 5 for |K| + 2 gamma = 231 - (3b + n_3)/18; note 74 section 7
+% re-derives (6) by counting induced 4-cycles. The paper conjectures n_3 = 0 for every
+% such graph; Djematene's Gamma' (srg(243,22,1,2)) refutes that conjecture (note 08).
+% CAUTION: arXiv preprint, one version.
+@misc{Reimbayev2024,
+  author        = {Reimbayev, Reimbay},
+  title         = {The Lower Bound for Number of Hexagons in Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$},
+  year          = {2024},
+  eprint        = {2409.10620},
+  archiveprefix = {arXiv},
+  primaryclass  = {math.CO},
+  doi           = {10.48550/arXiv.2409.10620},
+  note          = {Version 1},
+  annote        = {Identity (6) and H = H_0 + n_3; source of the grid-count identity of note 46.}
+}
+
+% WHY: list of the 6-vertex subgraphs of srg(n,k,1,2). Context for the 6-vertex counts
+% (prisms, grids' sub-configurations) in notes 41 and 74. Only the abstract was read (note 08).
+% CAUTION: arXiv preprint.
+@misc{Reimbayev2025,
+  author        = {Reimbayev, Reimbay},
+  title         = {The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$},
+  year          = {2025},
+  eprint        = {2508.03377},
+  archiveprefix = {arXiv},
+  primaryclass  = {math.CO},
+  doi           = {10.48550/arXiv.2508.03377},
+  note          = {Version 2},
+  annote        = {Census of 6-vertex subgraphs for lambda = 1, mu = 2.}
+}
+
+% WHY: Conjecture 3.4.4: a srg(99,14,1,2) contains no Paley(9) = K_3 x K_3 (3x3 grid)
+% subgraph. Unproven; its only evidence is a 12 h SAT run without a verdict or certificate.
+% Theorem 3.4.2 (hand proof) excludes only the "Paley(9) pattern" (every frame closes to a
+% grid). Cited in note 74 section 7: if the conjecture holds, "every r00 configuration
+% contains a grid" is true only when r00 is empty. Also an earlier SAT/PB attempt on the
+% 99-graph (MPhil thesis, Cambridge 2023, per note 08).
+% CAUTION: arXiv preprint (cs.LO); the conjecture is not supported by a certificate.
+@misc{Keramatipour2026,
+  author        = {Keramatipour, Ali},
+  title         = {Approaching the {C}onway-99 problem using {SAT} solvers},
+  year          = {2026},
+  eprint        = {2604.23037},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.LO},
+  doi           = {10.48550/arXiv.2604.23037},
+  note          = {Version 2},
+  annote        = {Conjecture 3.4.4 (no 3x3 grid in a Conway 99-graph); SAT runs give no verdict.}
+}
+
+% ---------------------------------------------------------------------------
 % Tools.
 % ---------------------------------------------------------------------------
 

@@ -4,7 +4,7 @@ This file defines the permanent behavioral and communication directives for all 
 
 ## Personal planning board (Kanvas)
 
-`kanvas.json` at the repo root is Antonio's private idea board. It is gitignored, as are `.agents/skills/kanvas/` and `.claude/skills/kanvas/`. It is not a record of mathematical status. Sections 2 and 3 remain the only status rules. A card's state is not PROVED, COMPILED, EXPLORED, or PENDING.
+`kanvas.json` at the repo root is Antonio's private idea board. It is gitignored, as are `.agents/skills/kanvas/` and `.claude/skills/kanvas/`. It is not a record of mathematical status. Sections 2 and 3 remain the only status rules. A card's state is not PROVED, COMPUTATIONALLY VERIFIED, COMPILED, EXPLORED, or PENDING.
 
 Use the board only when Antonio asks. Then follow `.agents/skills/kanvas/SKILL.md` and change the board only through `python3 .agents/skills/kanvas/kanvas.py`. Do not edit `kanvas.json` by hand. Do not run the skill's session protocol on your own.
 
@@ -17,19 +17,28 @@ Use the board only when Antonio asks. Then follow `.agents/skills/kanvas/SKILL.m
 
 ---
 
-## 2. Strict Four-State Taxonomy
-Every reported result must be explicitly categorized into one of these four operational states:
+## 2. Strict Five-State Taxonomy
+Every reported result must be explicitly categorized into one of these five operational states:
 1. **PROVED:**
    - In Lean 4: Requires 0 `sorry`, 0 `sorryAx`, no project-specific `axiom` declarations, and `#print axioms` showing a subset of the standard Lean/Mathlib foundation `[propext, Classical.choice, Quot.sound]`.
    - Every reported Lean result must state its exact axiom set, so choice-free results stay distinguishable: write **PROVED (choice-free)** for a subset of `[propext, Quot.sound]` and **PROVED (classical)** when `Classical.choice` appears. Record the set in the docstring or status table next to the theorem, and keep the `#print axioms` line in the file.
    - Policy amended 2026-10-16 at the user's request. Before that date, PROVED meant choice-free only; every result recorded as PROVED before the amendment is choice-free.
    - In SAT: Requires that the solver log explicitly terminates in `s UNSATISFIABLE` or `s SATISFIABLE`, and the DRAT proof is verified with `drat-trim` returning `s VERIFIED`.
-2. **COMPILED:**
+2. **COMPUTATIONALLY VERIFIED:**
+   - Policy amended 2026-11-20 at the user's request to recognize the classical peer-reviewed computer-assisted proof standard (*Mathematics of Computation* / *Journal of Combinatorial Designs*), while keeping formal **PROVED** (Lean/DRAT) strictly distinct.
+   - Requires **all five** of the following criteria (if any single criterion is missing, the result remains **EXPLORED**):
+     1. *Rigorous arithmetic with no uncertified floating-point heuristics:* exact arbitrary-precision / integer arithmetic (e.g., GMP, exact Bareiss) or outward-rounded IEEE-754 interval arithmetic with verified runtime environment (`-ffp-contract=off`, `-fno-fast-math`, runtime rounding-mode check).
+     2. *Two completely independent implementations:* zero shared search code and distinct algorithmic formulations matching exhaustively across the entire search space (exact per-case / per-block agreement).
+     3. *Audited mathematical reduction and independent instance generation from the formal definition:* every pruning rule and symmetry cut (`Stab(K)`, `d0`, etc.) has a proved mathematical derivation (in Lean or auditable proof), and all input catalogs/instances are independently regenerated from the original graph/quotient definition (`ConwayAdj` / `QuotientSystem`) with zero shared generator code and verified to match completely (eliminating shared-specification bugs).
+     4. *Positive and negative controls covering all active rules:* verified against known positive solutions and fault-injection negative controls; any active rule without a natural positive instance at the target parameter must be formally proved in Lean (and/or exercised on verified synthetic positive controls).
+     5. *Complete reproducibility on disk:* archived source code, compiler flags, input files, full execution logs, and SHA-256 manifests audited against disk.
+   - Never label a **COMPUTATIONALLY VERIFIED** result as formal **PROVED**.
+3. **COMPILED:**
    - Code that compiles cleanly with `lake build` or standard compiler, but whose theorems contain `sorry`, transitively depend on `sorryAx`, or assume premises not formally certified in the kernel.
    - Production Python SAT compilers whose canonical symmetry cuts and constraint encodings pass deterministic unit test suites (`tests/test_canonical_sat_compilers.py`).
-3. **EXPLORED:**
-   - SAT searches that have not reached a conclusion (interrupted by timeout/SIGTERM or currently running), or Python/SMT (Z3) scripts that serve as exploratory heuristics without certified resolution proofs.
-4. **PENDING:**
+4. **EXPLORED:**
+   - SAT searches that have not reached a conclusion (interrupted by timeout/SIGTERM or currently running), Python/SMT (Z3) scripts without certified resolution proofs, or exhaustive computational searches that do not satisfy all five criteria of **COMPUTATIONALLY VERIFIED** (e.g., single implementation, floating-point heuristics, or unverified/shared instance generators).
+5. **PENDING:**
    - Open mathematical hypotheses, unresolved instances, or pending lemmas.
 
 ---
