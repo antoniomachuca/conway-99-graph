@@ -68,6 +68,7 @@ import Conway.Z2TwoBlock
 import Conway.Z2Orient
 import Conway.Z2Mirror
 import Conway.Z2OrientParity
+import Conway.Z2RowIdentity
 import Conway.Z2Cube
 import Conway.Z2Cubes12
 import Conway.Z2CubesLevel3
@@ -114,3 +115,5 @@ import Conway.Z2KTypeNFR6
 import Conway.Z2KTypeNFR7
 import Conway.Z2KTypeNFData
 import Conway.Z2Twist
+import Conway.Z2CD08
+import Conway.TestZ2CD08Q2
