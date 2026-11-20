@@ -68,6 +68,7 @@ import Conway.Z2TwoBlock
 import Conway.Z2Orient
 import Conway.Z2Mirror
 import Conway.Z2OrientParity
+import Conway.Z2RowIdentity
 import Conway.Z2Cube
 import Conway.Z2Cubes12
 import Conway.Z2CubesLevel3
