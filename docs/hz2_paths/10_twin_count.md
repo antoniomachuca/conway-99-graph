@@ -110,6 +110,7 @@ The other 30 roots are still running.
 
 **More per-root verdicts.**
 - 282 (`s UNSATISFIABLE`, 981,414 conflicts): drat-trim **`s NOT VERIFIED`**. Three deleted clauses were absent from the proof, and a RAT check failed at proof line 10,323,931. This fits a corrupted proof file; omarchy has a reproducible RAM bit flip (memtester, 2026-10-22). The verdict counts for nothing. Reruns: Kissat on omarchy, and CaDiCaL 2.1.3 + drat-trim built on the Mac (DRAT on the portable disk).
+  (Correction 2026-10-29.) The count 981,414 comes from this rejected run (`status_cubes.log` on omarchy, lines 9–13) and is not a valid conflict baseline for 282; prompt_23_orchestrator.md used it as one. The omarchy CaDiCaL rerun of 2026-10-28 (no DRAT) on the byte-identical CNF took 798,042 conflicts, and its trace first differs from the 10-22 trace at report line 402 (27_even_vs_full.md). Certified even verdicts for 282: the Kissat 4.0.4 rerun (`rerun/kc_0282.kis.log`, 2,082,440 conflicts, `s VERIFIED`) and the Mac CaDiCaL run listed below.
 - 287: `s UNSATISFIABLE`, 1,409,795 conflicts; drat-trim pending.
 - 918: `s UNSATISFIABLE`, 1,517,385 conflicts; drat-trim pending.
 
@@ -163,5 +164,11 @@ Lean lessons from Conway/Z2TwoTwin.lean, for AGENTS.md §5:
 - 993: Mac rerun `s UNSATISFIABLE` (1,788,917 conflicts) and drat-trim `s VERIFIED` (21:40), certified.
 
 Open q0 cubes with no verdict yet (17): 0, 897, 899, 901, 951, 985, 989, 994, 998, 999, 1002, 1004, 1005, 1006, 1007, 1008, 1009. 278: verified on omarchy (23:13).
+
+### 2026-10-23 morning
+
+- 957: Mac rerun `s UNSATISFIABLE` (254,781 conflicts, same as omarchy) and drat-trim `s VERIFIED` (09:43). It is now Mac-certified; the proof is kept as `/Volumes/Untitled/conway_tools/certs/kc_0957.drat.zst`.
+- The verified Mac proofs of 76, 282, 287, 541, 543, 655, 656, 918, 936, 937, 939, 952, 958 and 993 were recovered from the volume Trash, where a shell hook had redirected `rm`, and kept in `certs/` (zstd). `one.sh` now keeps each verified proof.
+- 951 on the Mac was stopped by the disk guard at 09:39 (111,013,310 conflicts, no verdict). It still runs on omarchy.
 
 (Further results are appended as they arrive.)

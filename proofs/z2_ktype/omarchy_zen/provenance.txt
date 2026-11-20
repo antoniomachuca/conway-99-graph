@@ -1,0 +1,12 @@
+hZ2 K-type triage (prompt 25 stage 2, widened by Antonio 2026-10-29: all 29 cnfZ2K r with cuts
++ no-cut variants of r00 (K = empty, cube 0), r18 (P6, cube 918), r19 (P5+P2, cube 282)).
+Source: branch feat/hz2-cubes, commit 0191537 (Conway/Z2KType.lean, bridge noInvolution_of_ktype_cnfs).
+Export: lake exe z2cnfktype on the Mac, ~/conway_scratch/z2_ktype_20261029; sha256 manifest = note 30 §3.
+Parts transferred: Z2K_base.cnf, cut_tail.cnf, Z2K_rNN_units.cnf; full files rebuilt here by build.sh
+and accepted only on sha256 match with the Lean export (manifest.full.sha256).
+No-cut variants: header + base + units (subsets of cnfZ2K r; no Lean statement, triage only).
+Solver: ~/conway_kit/tools/cadical2/build/cadical (2.1.3), -t 10800, no DRAT, nice 10, 8 parallel.
+Status: every verdict here is EXPLORED. rc 134/139 count for nothing (RAM fault 2026-10-22).
+sha256 cadical: 1f0fce33647b27f46628b35dda92225125307404b3a81002dd70450c05959e33  /home/antoniomachuca/conway_kit/tools/cadical2/build/cadical
+DRAT reruns (approved by Antonio 2026-10-29): Z2K_r19, Z2K_r18 via drat_one.sh, drat-trim /home/antoniomachuca/conway_kit/tools/drat-trim/drat-trim
+drat_one3.sh supersedes drat_one.sh/drat_one2.sh for all later DRAT runs: VERIFIED needs the CR-stripped text match and drat-trim rc 0; proof deleted only on s NOT VERIFIED with rc 1.

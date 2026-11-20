@@ -108,11 +108,12 @@ def run_search(graph_type, mode, max_depth, timeout, samples, seed, verbose, out
         bin_path,
         "--graph-type", graph_type,
         "--mode", mode,
-        "--max-depth", str(max_depth),
         "--timeout", str(timeout),
         "--samples", str(samples),
         "--seed", str(seed),
     ]
+    if max_depth is not None:
+        cmd.extend(["--max-depth", str(max_depth)])
     if input_json:
         cmd.extend(["--input-json", input_json])
     if output_json:
@@ -147,10 +148,7 @@ def run_search(graph_type, mode, max_depth, timeout, samples, seed, verbose, out
     print(f" Nodes Visited:   {data.get('nodes_visited')}")
     print(f" Solutions Found: {data.get('solutions_found')}")
     if mode == "probe":
-        print(f" Knuth Estimate:  {data.get('knuth_estimate'):.4e} (Solutions)")
-        if "tree_nodes_estimate" in data:
-            print(f" Tree Nodes Est:  {data.get('tree_nodes_estimate'):.4e} (Mean)")
-            print(f" Tree Nodes Med:  {data.get('tree_nodes_median'):.4e} (Median)")
+        print(f" Knuth Estimate:  {data.get('knuth_estimate'):.4e}")
     print(f" C++ Elapsed:     {data.get('elapsed_seconds', 0.0):.4f} s (Wall: {elapsed:.4f} s)")
     
     depth_counts = data.get("depth_counts", [])
@@ -170,8 +168,8 @@ def main():
                         help="Graph / K-type target")
     parser.add_argument("--mode", default="solve", choices=["solve", "count", "probe"],
                         help="Search mode")
-    parser.add_argument("--max-depth", type=int, default=42,
-                        help="Maximum row depth")
+    parser.add_argument("--max-depth", type=int, default=None,
+                        help="Maximum row depth (default: all rows)")
     parser.add_argument("--timeout", type=float, default=1800.0,
                         help="Timeout in seconds")
     parser.add_argument("--samples", type=int, default=100,

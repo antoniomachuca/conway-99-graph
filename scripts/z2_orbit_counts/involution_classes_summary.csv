@@ -1,0 +1,6 @@
+graph,iso_class,orbit_size,m,K_size,K_type,P_t,E,fixed_K3,fixed_C4,fixed_C5,fixed_C6,fixed_grids_through_a,fixed_K13,fixed_P4,fixed_K2xK3
+Paley9,Paley9_class0,9,2,1,K2,2,0,2,1,0,2,1,0,4,2
+BvLS,BvLS_class0,243,11,55,K11,110,0,11,55,0,770,55,0,220,110
+Gamma',Gamma'_class0,3,11,55,K11,110,0,11,55,0,770,55,0,220,110
+Gamma3,Gamma3_class0,27,11,23,K1_join_(K4+K2+K4),62,16,11,55,0,722,23,0,220,62
+Gamma4,Gamma4_class0,81,11,31,K1_join_(K6+K4),86,24,11,55,0,746,31,0,220,86

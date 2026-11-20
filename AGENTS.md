@@ -74,6 +74,8 @@ far vertices (AND variables a(y, k, flip84 y)); bridges `z2_c2_s2_of_cubes1/2` P
 - Build heavy modules one target per `lake build`; multi-target builds run several Lean processes in parallel and exceed the memory cap.
 - Mathlib coexists with `Conway.*` only since 2026-10-21: `Conway/Matrix.lean` used to declare `Function.Bijective` and a root `f^[n]` notation, both of which clash with Mathlib. They are now `Function.CBijective` and the notation named `conwayIterNotation`. Mathlib-based modules live in the `ConwayLattice/` subproject (it requires `conway` at `..`). Inside a file that imports both, `f^[n]` is ambiguous with Mathlib's `Nat.iterate` notation; avoid writing it there.
 - `scripts/run_lean_root_closer.py` exits immediately while `scratch/closer.pause` exists. Another agent on this machine has restarted the closer before.
+- A single `decide +kernel` over `∀ i s1 s2 s3 : Fin 7` with `List.find?`-based maps exceeded 2 GiB (killed at 2,053 MiB after 22.5 s; Conway/Z2Q0Deg3.lean, docs/hz2_paths/14_q0_kind2_saturation.md §3). One edge at a time costs about 215 MiB above the import baseline. Within one file the footprint grows with the number of such declarations: two of them peaked at 704 MiB. The two-stage relabelling (`swapE`, then `pperm`) needs one check over 216 tuples, and the whole file peaks near 0.5 GiB.
+- `etr 0 i i = 0` for a variable `i` is not closed by `unfold etr; split <;> rfl`. The kernel-checked `etr_snd : ∀ x y, etr x y y = x` closes it.
 
 ---
 
@@ -268,13 +270,53 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    the kernel table `par_data`.  `noInvolution_iff_q0` (hZ2 iff no residual has all seven
    edges non-twin), same axioms, is a reduction: case q0 is PENDING.  Theorem P refutes no
    CNF; the even-quotient cube CNFs of docs/hz2_paths/10_twin_count.md are Python encodings
-   (EXPLORED).  Conway/Z2Quotient{Even,Mate,Mod7,Spectrum}.lean: eigenvectors of Mq, partner
+   (EXPLORED).  Conway/Z2Q0Deg3.lean (2026-10-23): S1, `Z2Q0Deg3.sB_oneK` (a single kind-2
+   edge-pair c gives every orbit over an edge-pair disjoint from c exactly one neighbour orbit
+   over c; row sums 2·(12−2) = 20 = 2·C(5,2), the only k = 14 input), Theorem P′,
+   `Z2Q0Deg3.noKDeg3` (no edge with three distinct kind-2 edge-pairs), and
+   `noInvolution_iff_kdeg2` (hZ2 iff no residual whose kind-2 graph has maximum degree ≤ 2),
+   PROVED (choice-free), axioms [propext, Quot.sound]; docs/hz2_paths/14_q0_kind2_saturation.md.
+   Of the 20 open q0 cubes, 901, 958, 993, 994, 998, 999, 1005 and 1006 are no longer needed
+   for hZ2 (their CNFs are not refuted); 29 types of K remain, 12 of them open cubes (0, 278,
+   897, 899, 951, 985, 989, 1002, 1004, 1007, 1008, 1009). That case is PENDING.
+   Cube 989 (K = P5, 2026-10-25): its even-quotient CNF `kc_0989_redo.cnf` (sha256
+   feb6f80cd2947f5b69ac25178686c1ba2dc5e2e7d1b673aebaf0e63172d1bbc1) is refuted, PROVED at
+   CNF scope: CaDiCaL 2.1.3 `s UNSATISFIABLE` (rc 20, 13 h 50 min) and drat-trim `s VERIFIED`
+   (binary DRAT, 18,649,519,051 bytes, 33,610 s), on omarchy under
+   ~/conway_kit/z2_twincount_20261022/redo.  `kc_0989.drat.zst` (sha256
+   e2e7748df6bbcce3b9c1d488dba134dfe8db23761a3ef70fc2e47da602456102) is uploaded to Zenodo
+   deposition 23571481, not public on 2026-10-26.  The CNF is a Python encoding with no Lean
+   bridge, so this does not discharge hZ2.
+   Conway/Z2Quotient{Even,Mate,Mod7,Spectrum}.lean: eigenvectors of Mq, partner
    types, (S-3I)(S+4I) = -G and its mod-7 form, S g_i = 0, tr S² = 420; PROVED (choice-free),
    none refutes a `QuotientSystem` (docs/hZ2_quotient.md).  Level-3 semi-negative cubes:
    docs/hZ2_plan.md (2026-10-21) records the 432 as PROVED at CNF scope on omarchy
    (z2_l3_20261021, drat-trim `s VERIFIED`, DRAT kept); the integration of 2026-10-23 did not
    re-inspect those logs, and the earlier Mac batch of 2026-10-20 kept none (EXPLORED).  The
-   15132 positive level-3 leaves: PENDING.  Research log: docs/hz2_paths/01-12.
+   15132 positive level-3 leaves: PENDING.  Research log: docs/hz2_paths/01-14.
+   K-type r07 (2026-11-20, note 75): Conway/Z2SymTree.lean (symmetry-folded cube trees: `fold`
+   leaves relabel by a kernel-checked π with `permOK` and `fixG`; `kill`) and the generated
+   Conway/Z2R07Sym{Data,OkA,Ok,}.lean (scripts/r07_sym/gen_lean.py; build one per `lake build`,
+   one file exceeded -M1536).  `R07Sym.no_r07`, `noInvolution_of_ktype_cnfs_v2_r07` and
+   `noInvolution_of_ktype_mixed_r07` (v1 or v2 file per type, so note 54's r08–r28 count) are
+   PROVED (choice-free) as implications, axioms [propext, Quot.sound].  The 18404 cubes of
+   `r07Cubes` are PROVED at CNF scope (omarchy r07_proved_20261120, all `s VERIFIED`; Lean
+   export equals the solved set, base parts sha256-equal to `lake exe z2cnfktype2`;
+   proofs/z2_r07_sym/).
+   K-type r06 (2026-11-20, note 76): Conway/Z2SymCert.lean (levelled certificates: levels of
+   entries (cube, none = DRAT | some ITree); `fold k i` leaves relabel by table permutation k,
+   checked once by `permGood`, onto entry i of the next level; `chain_kill`, `none_of_chain`;
+   PROVED (choice-free), axioms [propext, Quot.sound]) and the generated
+   Conway/Z2R06Cert{Perms,Data0,Levels,Ok0,OkP0,}.lean (scripts/ktype_sym/gen_cert.py from
+   proofs/z2_r06_sym/r06.json).  `R06Cert.no_r06` and
+   `R06Cert.noInvolution_of_ktype_mixed_r06_r07` (Conway/Z2R06R07Hook.lean; v1 or v2 file per
+   type r ∉ {0, 6, 7}) are PROVED (choice-free) as implications, axioms [propext, Quot.sound].
+   The 151 cubes of `r06Cubes` are PROVED at CNF scope (omarchy ktype_sym_20261120, CaDiCaL
+   2.1.3, all `s VERIFIED`; audit `bad 0` on omarchy and again on the Mac; Lean export equals
+   the solved set; base parts sha256-equal to `lake exe z2cnfktype2`; kernel negative controls
+   in proofs/z2_r06_sym/lean/).  Lean wrapper stems must not contain a dot (`with_suffix`
+   makes `build_Conway.X` and `build_Conway.Y` collide).  Open K-types: r00 (K = ∅) and
+   r01–r05 (r04/r05 certificate runs on omarchy, ktype_sym_20261120).
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

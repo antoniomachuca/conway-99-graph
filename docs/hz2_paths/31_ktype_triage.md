@@ -15,8 +15,10 @@ r08–r28 (every K-type with |K| ≥ 4 kind-2 edge-pairs). Through `noInvolution
 the remaining 8 sparse CNFs: r00–r07 (|K| ≤ 3: ∅, P2, P3, 2P2, C3, P4, P2+P3, 3P2). The Lean bridge
 still needs all 29 hypotheses; no new Lean statement was made. r00–r07 reached the 3 h cap
 without a verdict (EXPLORED). Reruns of r10 (3,226,693 conflicts, 3,077 s; check 6,954 s, core 345,342)
-and r12 (1,122,939 conflicts, 1,505 s; check 1,586 s, core 314,372) are both VERIFIED (rc 0).
-All 21 dense K-types (|K| ≥ 4) are now certified. hZ2 stays PENDING (8 sparse K-types unrefuted).
+and r12 (1,122,939 conflicts, 1,505 s; check 1,586 s, core 314,372) are both VERIFIED (rc 0) on
+omarchy. Those two proofs never reached the Zenodo draft. The draft's certificates for r10 and
+r12 are Mac Kissat proofs, added on 2026-11-05 (correction in §3). All 21 dense K-types
+(|K| ≥ 4) are now certified. hZ2 stays PENDING (8 sparse K-types unrefuted).
 
 ## 1. Setup
 
@@ -101,6 +103,15 @@ Hash spot checks: each uploaded CNF's sha256 equals the note 30 manifest (checke
 zen_stage.sh against manifest.full.sha256 for r08, r11, r17, r22–r28, and by hand for r09,
   r13–r16, r18–r21).
 
+**Correction, 2026-11-05 (note 54 §6).** The first paragraph of this section does not hold for
+r10 and r12. Their omarchy checks ended on 10-29 at 17:43 CET (r12) and 21:13 CET (r10), after
+the last change to the draft (16:53 CET). Their proofs were staged in `zen/` but never uploaded:
+on 2026-11-05 the draft held 57 files for 19 types and none for r10 or r12. Those CaDiCaL proofs
+are still in omarchy's `zen/` and were not checked on the Mac. On 2026-11-05 both CNFs were
+solved again on the Mac with Kissat 4.0.4, and the new proofs were checked there (`s VERIFIED`,
+exit code 0; note 54 §4). The same day these files went to the draft: `Z2K_rNN.cnf.zst`,
+`Z2K_rNN.mac.drat.zst` and `Z2K_rNN.mac.core.cnf.zst` for r = 10, 12 (note 54 §12).
+
 ## 4. Incidents
 
 - r00_nocut try 1: SIGTERM (rc 143) at 4,699 s from an unknown sender. CaDiCaL logged
@@ -134,9 +145,9 @@ zen_stage.sh against manifest.full.sha256 for r08, r11, r17, r22–r28, and by h
 
 | Item | State |
 |---|---|
-| `cnfZ2K r` for r ∈ {08–28} (21 CNFs, all |K| ≥ 4) | PROVED at CNF scope (CaDiCaL + drat-trim `s VERIFIED`, rc 0) |
+| `cnfZ2K r` for r ∈ {08–28} (21 CNFs, all \|K\| ≥ 4) | PROVED at CNF scope (CaDiCaL + drat-trim `s VERIFIED`, rc 0) |
 | Bridge `noInvolution_of_ktype_cnfs` | PROVED (choice-free) as an implication, [propext, Quot.sound] |
 | `cnfZ2K r` for r ∈ {00–07} (8 sparse CNFs) | EXPLORED (3 h, no verdict) |
-| `cnfZ2K 10`, `cnfZ2K 12` | PROVED at CNF scope (rerun verified, proofs staged) |
+| `cnfZ2K 10`, `cnfZ2K 12` | PROVED at CNF scope. The omarchy rerun proofs were verified on omarchy, staged in `zen/` and never uploaded. Mac Kissat proofs, verified on the Mac, are in the draft since 2026-11-05 (§3) |
 | No-cut runs (r00, r18, r19) | EXPLORED |
 | hZ2 | PENDING (8 sparse K-type CNFs unrefuted) |

@@ -1,0 +1,76 @@
+18:38:29 expand level 0: 1 hard reps -> level 1 has 2 reps
+18:38:29 triage level 1: 2 reps, T=120
+18:40:31 level 1: drat 1, hard 1
+18:40:31 expand level 1: 1 hard reps -> level 2 has 4 reps
+18:40:31 triage level 2: 4 reps, T=120
+18:42:34 level 2: drat 3, hard 1
+18:42:34 expand level 2: 1 hard reps -> level 3 has 3 reps
+18:42:34 triage level 3: 3 reps, T=120
+18:44:35 level 3: drat 1, hard 2
+18:44:35 expand level 3: 2 hard reps -> level 4 has 8 reps
+18:44:35 triage level 4: 8 reps, T=120
+18:46:42 level 4: drat 5, hard 3
+18:46:42 expand level 4: 3 hard reps -> level 5 has 7 reps
+18:46:42 triage level 5: 7 reps, T=120
+18:49:14 level 5: drat 4, hard 3
+18:49:14 expand level 5: 3 hard reps -> level 6 has 13 reps
+18:49:14 triage level 6: 13 reps, T=120
+18:53:50 level 6: drat 9, hard 4
+18:53:50 expand level 6: 4 hard reps -> level 7 has 15 reps
+18:53:50 triage level 7: 15 reps, T=120
+18:56:34 level 7: drat 12, hard 3
+18:56:34 expand level 7: 3 hard reps -> level 8 has 9 reps
+18:56:34 triage level 8: 9 reps, T=120
+18:58:47 level 8: drat 6, hard 3
+18:58:47 expand level 8: 3 hard reps -> level 9 has 15 reps
+18:58:47 triage level 9: 15 reps, T=120
+19:01:20 level 9: drat 11, hard 4
+19:01:20 expand level 9: 4 hard reps -> level 10 has 16 reps
+19:01:20 triage level 10: 16 reps, T=120
+19:03:33 level 10: drat 13, hard 3
+19:03:33 expand level 10: 3 hard reps -> level 11 has 6 reps
+19:03:33 triage level 11: 6 reps, T=120
+19:06:11 level 11: drat 3, hard 3
+19:06:11 expand level 11: 3 hard reps -> level 12 has 6 reps
+19:06:11 triage level 12: 6 reps, T=120
+19:08:53 level 12: drat 3, hard 3
+19:08:53 expand level 12: 3 hard reps -> level 13 has 15 reps
+19:08:53 triage level 13: 15 reps, T=120
+19:17:41 level 13: drat 8, hard 7
+19:17:41 expand level 13: 7 hard reps -> level 14 has 35 reps
+19:17:41 triage level 14: 35 reps, T=120
+19:24:13 level 14: drat 29, hard 6
+19:24:13 expand level 14: 6 hard reps -> level 15 has 12 reps
+19:24:13 triage level 15: 12 reps, T=120
+19:30:59 level 15: drat 8, hard 4
+19:30:59 expand level 15: 4 hard reps -> level 16 has 8 reps
+19:30:59 triage level 16: 8 reps, T=120
+19:36:42 level 16: drat 5, hard 3
+19:36:42 expand level 16: 3 hard reps -> level 17 has 6 reps
+19:36:42 triage level 17: 6 reps, T=120
+19:39:42 level 17: drat 3, hard 3
+19:39:42 expand level 17: 3 hard reps -> level 18 has 6 reps
+19:39:42 triage level 18: 6 reps, T=120
+19:45:57 level 18: drat 4, hard 2
+19:45:57 expand level 18: 2 hard reps -> level 19 has 10 reps
+19:45:57 triage level 19: 10 reps, T=120
+19:49:21 level 19: drat 8, hard 2
+19:49:21 expand level 19: 2 hard reps -> level 20 has 10 reps
+19:49:21 triage level 20: 10 reps, T=120
+19:53:34 level 20: drat 9, hard 1
+19:53:34 expand level 20: 1 hard reps -> level 21 has 2 reps
+19:53:34 triage level 21: 2 reps, T=120
+19:55:34 level 21: drat 1, hard 1
+19:55:34 expand level 21: 1 hard reps -> level 22 has 2 reps
+19:55:34 triage level 22: 2 reps, T=120
+19:57:43 level 22: drat 1, hard 1
+19:57:43 expand level 22: 1 hard reps -> level 23 has 2 reps
+19:57:43 triage level 23: 2 reps, T=120
+19:59:44 level 23: drat 1, hard 1
+19:59:44 expand level 23: 1 hard reps -> level 24 has 2 reps
+19:59:44 triage level 24: 2 reps, T=120
+20:01:45 level 24: drat 1, hard 1
+20:01:45 expand level 24: 1 hard reps -> level 25 has 2 reps
+20:01:45 triage level 25: 2 reps, T=120
+20:06:12 level 25: drat 2, hard 0
+20:06:12 [DONE] r06: every rep killed

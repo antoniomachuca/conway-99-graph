@@ -1,0 +1,203 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.3 f13d74439a5b5c963ac5b02d05ce93a8098018b8
+c g++ (GCC) 16.2.1 20260810 -Wall -Wextra -O3 -DNDEBUG -ggdb3
+c Wed Oct 14 10:28:59 CEST 2026 Linux omarchy 7.2.5-3-omarchy x86_64
+c 
+c --- [ limit ] --------------------------------------------------------------
+c 
+c setting time limit to 10800 seconds real time (due to '-t 10800')
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'drat/Z2K_r27.drat'
+c writing binary proof trace to 'drat/Z2K_r27.drat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'cnf/Z2K_r27.cnf'
+c opening file to read 'cnf/Z2K_r27.cnf'
+c found 'p cnf 963144 1904434' header
+c parsed 1904434 clauses in 1.29 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c all options are set to their default value
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds   reductions  redundant   irredundant
+c          MB    restarts       trail        variables
+c           level   conflicts       glue           remaining
+c 
+c *  1.29 342  0 0   0    0    0  0% 0 1875117 402110 42%
+c {  1.33 343  0 0   0    0    0  0% 0 1875117 402110 42%
+c i  1.34 343  1 0   0    1    0 12% 0 1875117 402109 42%
+c i  2.80 351 26 0  31  184  169 15% 5 1875117 402108 42%
+c -  4.26 346 27 1  40  301  273 15% 5 1265048 402108 42%
+c i  4.60 348 24 1  47  405  361 15% 5 1265048 402107 42%
+c i  5.52 348 22 1  47  667  592 15% 5 1265048 402106 42%
+c }  6.56 348 26 1  48 1000  901 15% 5 1265048 402106 42%
+c [  6.56 348  0 1  48 1000  901  0% 0 1265048 402106 42%
+c O  6.59 348 30 1  48 1002  903 15% 2 1265048 402106 42%
+c i  6.59 348 19 1  48 1004  904 15% 1 1265048 402104 42%
+c i  8.80 348 17 1  48 1280 1166 18% 7 1265048 402100 42%
+c i 10.21 348 17 1  48 1481 1359 18% 7 1265048 402099 42%
+c - 12.21 400 17 2  48 1565 1377 18% 7 1265016 402099 42%
+c ] 19.30 400 14 2  49 3000 2620 16% 7 1265016 402099 42%
+c { 19.30 400 26 2  49 3000 2620 15% 5 1265016 402099 42%
+c F 21.21 328 26 2  49 3008 2628  4% 5 1265016 402099 42%
+c i 21.95 328 26 2  73 3339 2938  9% 5 1265016 402098 42%
+c - 22.85 338 25 3  93 3456 2676  9% 5 1265012 402098 42%
+c i 24.05 338 24 3 137 3816 3015  9% 5 1265012 402097 42%
+c 
+c  seconds   reductions  redundant   irredundant
+c          MB    restarts       trail        variables
+c           level   conflicts       glue           remaining
+c 
+c i 24.06 338 24 3 137 3817 3015  9% 5 1265012 402096 42%
+c i 24.06 338 24 3 137 3818 3015  9% 5 1265012 402095 42%
+c i 24.07 338 24 3 137 3819 3015  9% 5 1265012 402094 42%
+c i 24.10 338 24 3 137 3826 3021  9% 5 1265012 402093 42%
+c s 26.34 310 23 3 157 4445 3525  8% 5 1261572 402093 42%
+c v 28.06 334 23 3 157 4445 3525  8% 5 1261466 402093 42%
+c t 28.64 334 23 3 157 4445 3524  8% 5 1261218 402071 42%
+c e 32.74 357 23 3 157 4445  226  8% 5 836491 135171 14%
+c s 33.74 388 23 3 157 4445  222  8% 5 827203 135171 14%
+c e 34.29 388 23 3 157 4445  197  8% 5 826213 134308 14%
+c d 36.05 372 22 3 221 5002  708  7% 5 823965 133184 14%
+c 2 37.49 372 22 3 221 5002 4013  7% 5 822244 133182 14%
+c p 38.16 372 22 3 221 5002 23118  7% 5 822244 132758 14%
+c d 38.55 372 22 3 221 5002 20217  7% 5 819105 132751 14%
+c i 39.12 372 21 3 272 5437 20594  6% 6 819105 132750 14%
+c - 40.39 342 21 4 321 5979 1963  6% 6 819096 132750 14%
+c # 40.44 342 21 4 328 6009 1991  6% 6 819096 132750 14%
+c } 41.13 342 19 4 433 7003 2824  5% 6 819095 132750 14%
+c [ 41.13 342 14 4 433 7003 2824 39% 7 819095 132750 14%
+c - 42.65 377 14 5 434 8849 4002 22% 8 819093 132750 14%
+c 
+c  seconds   reductions   redundant  irredundant
+c          MB    restarts        trail       variables
+c           level    conflicts       glue          remaining
+c 
+c I 44.35 348 14 5 435 10012 5009  3% 8 819091 132750 14%
+c - 45.80 348 16 6 437 12294 5578  4% 9 819091 132750 14%
+c s 47.74 348 16 6 438 14929 7293  3% 10 814810 132750 14%
+c v 49.39 348 16 6 438 14929 7293  3% 10 814745 132750 14%
+c w 49.61 348 16 6 438 14929 7290  3% 10 814745 132750 14%
+c t 49.80 348 16 6 438 14929 7290  3% 10 814726 132716 14%
+c e 50.51 348 16 6 438 14929 6334  3% 10 810658 130724 14%
+c s 50.72 348 16 6 438 14929 6296  3% 10 809678 130724 14%
+c e 51.05 348 16 6 438 14929 6293  3% 10 809263 130410 14%
+c 2 52.10 292 16 6 438 15002 7319  3% 10 809186 130408 14%
+c p 52.71 292 16 6 438 15002 24008  3% 10 809186 130381 14%
+c d 52.98 292 16 6 438 15002 20646  3% 10 808967 130373 14%
+c ] 53.17 292 16 6 438 15005 20649  3% 10 808967 130373 14%
+c { 53.17 292 19 6 438 15005 20649 16% 6 808967 130373 14%
+c B 53.18 292 19 6 441 15013 20656 16% 6 808967 130373 14%
+c - 54.46 316 18 7 528 16311 6059 13% 6 808967 130373 14%
+c i 56.34 316 16 7 750 19793 9040 10% 6 808967 130369 14%
+c - 57.16 322 16 8 893 20891 7818  9% 6 808936 130369 14%
+c W 57.56 322 16 8 922 21014 7931  9% 6 808936 130369 14%
+c i 58.49 322 14 8 1186 24536 10377  7% 6 808936 130352 14%
+c 
+c  seconds   reductions     redundant  irredundant
+c          MB    restarts          trail       variables
+c           level     conflicts        glue          remaining
+c 
+c i 58.56 322 14 8 1186 24863 10557  7% 6 808936 130323 14%
+c i 58.66 322 13 8 1186 25368 10888  7% 6 808936 130316 14%
+c i 58.70 322 13 8 1186 25517 10973  7% 6 808936 130314 14%
+c i 58.76 322 13 8 1186 25716 11038  7% 6 808936 130290 14%
+c i 58.77 322 13 8 1186 25752 11050  7% 6 808936 130289 14%
+c i 58.83 322 13 8 1186 26019 11196  7% 6 808936 130014 13%
+c - 59.23 322 13 9 1186 26042 5838  7% 6 802623 130014 13%
+c i 59.23 322 13 9 1186 26055 5841  7% 6 802623 130012 13%
+c i 59.24 322 13 9 1186 26073 5846  7% 6 802623 129989 13%
+c i 59.25 322 13 9 1186 26134 5870  7% 6 802623 129982 13%
+c i 59.25 322 13 9 1186 26144 5877  7% 6 802623 129933 13%
+c i 59.25 322 13 9 1186 26151 5880  7% 6 802623 129927 13%
+c i 59.25 322 13 9 1186 26152 5880  7% 6 802623 129926 13%
+c i 59.25 322 13 9 1186 26175 5893  7% 6 802623 129897 13%
+c i 59.25 322 13 9 1186 26176 5893  7% 6 802623 129661 13%
+c } 59.25 322 13 9 1186 26179 5893  7% 6 802623 129055 13%
+c 0 59.25 322 13 9 1186 26179 5893  7% 6 802623 129055 13%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c DRAT proof file 'drat/Z2K_r27.drat' closed
+c DRAT 1839468 added clauses 39.55%
+c DRAT 2811371 deleted clauses 60.45%
+c DRAT 45593850 bytes (43.48 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c        40.85   70.48% search
+c        21.27   36.69% unstable
+c        19.20   33.12% stable
+c        17.11   29.52% simplify
+c         5.45    9.40% elim
+c         3.34    5.76% vivify
+c         2.66    4.58% subsume
+c         1.62    2.79% ternary
+c         1.29    2.22% parse
+c         1.28    2.21% probe
+c         0.34    0.58% walk
+c         0.05    0.08% lucky
+c   =================================
+c        57.97   97.83% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:              6293        24.04 %  of conflicts
+c conflicts:                 26179       451.61    per second
+c decisions:                 47645       821.92    per second
+c eliminated:               260922        27.09 %  of all variables
+c fixed:                    124014        12.88 %  of all variables
+c learned:                   25573        97.69 %  per conflict
+c learned_lits:             542306       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                 123876        22.84 %  learned literals
+c minishrunken:              68511        12.63 %  learned literals
+c otfs:                        247         0.94 %  of conflict
+c propagations:           83192978         1.44 M  per second
+c reduced:                    7724        29.50 %  per conflict
+c rephased:                      6      4363.17    interval
+c restarts:                   1186        22.07    interval
+c stabilizing:                   2        38.17 %  of conflicts
+c substituted:                1139         0.12 %  of all variables
+c subsumed:                  26782         0.82 %  of all clauses
+c strengthened:              20482         0.62 %  of all clauses
+c ternary:                    4293         0.75 %  of resolved
+c vivified:                    251         0.01 %  of all clauses
+c walked:                        1     26179.00    interval
+c weakened:                 700171         2.25    average size
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:        59.25    seconds
+c total real time since initialization:           59.61    seconds
+c maximum resident set size of process:          442.29    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20

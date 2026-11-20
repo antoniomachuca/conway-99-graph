@@ -40,6 +40,9 @@ struct QuotientInstance {
     // Precomputed edge lists: edges_of[o] = {v1, v2}
     std::vector<std::vector<int>> edges_of;
 
+    // Optional fixed prefix rows: fixed_prefix.size() x no
+    std::vector<std::vector<uint8_t>> fixed_prefix;
+
     void compute_derived_tables();
 
     static QuotientInstance create_conway(const std::string& ktype_name);
@@ -48,19 +51,13 @@ struct QuotientInstance {
 };
 
 struct SearchConfig {
-    enum Mode { MODE_SOLVE, MODE_COUNT, MODE_PROBE };
+    enum Mode { MODE_SOLVE, MODE_COUNT, MODE_PROBE, MODE_CHECK };
     Mode mode = MODE_SOLVE;
-    int max_depth = 42;
+    int max_depth = -1;
     double timeout_seconds = 1800.0;
     int num_samples = 100;
     uint64_t random_seed = 20261101ULL;
     bool verbose = false;
-};
-
-struct ProbeWalkResult {
-    int termination_depth = 0;
-    std::vector<int> branching_factors;
-    double tree_nodes = 0.0;
 };
 
 struct SearchResult {
@@ -71,14 +68,6 @@ struct SearchResult {
     std::string status = "UNSAT";
     double elapsed_seconds = 0.0;
     std::vector<std::vector<uint8_t>> solution_Q;
-
-    // Milestone 3 Sizing Extensions
-    double tree_nodes_estimate = 0.0;
-    double tree_nodes_median = 0.0;
-    std::vector<int> termination_counts;
-    std::vector<double> avg_branching_factors;
-    std::vector<double> depth_nodes_estimate;
-    std::vector<ProbeWalkResult> probe_walks;
 
     std::string to_json() const;
 };
@@ -95,6 +84,7 @@ private:
     SearchResult result;
     std::chrono::steady_clock::time_point start_time;
     std::mt19937_64 rng;
+    uint64_t comb_count = 0;
 
     // State matrix Q (no x no)
     std::vector<std::vector<uint8_t>> Q;
@@ -110,10 +100,11 @@ private:
 
     void solve_dfs(int depth);
     void count_dfs(int depth);
-    ProbeWalkResult probe_walk(int sample_idx);
+    double probe_walk();
 
     std::vector<std::vector<uint8_t>> generate_row_candidates(int d);
     bool is_canonical(int d, const std::vector<uint8_t>& row) const;
+    bool verify_row_pruning(int d, const std::vector<uint8_t>& row, std::string& err_msg);
 
     // Helper for generating combinations of ones
     void find_ones_combinations(

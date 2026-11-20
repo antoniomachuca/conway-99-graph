@@ -1,0 +1,216 @@
+{"leaf_id": "r06_L1_1", "ok": true, "solver": "cadical", "solve_s": 0.705, "trim_s": 1.343, "drat_bytes": 844897, "drat_sha256": "730dfc086bf31fdf1b2cae4868bd2cf1f8432adcc1cd09c39d8367ec184c03da"}
+{"leaf_id": "r06_L1_0", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.0969455242157}
+{"leaf_id": "r06_L2_0", "ok": true, "solver": "cadical", "solve_s": 1.009, "trim_s": 2.699, "drat_bytes": 844554, "drat_sha256": "ed234dae0387b43f4b600c212b35ad2a7b19a27fd9d4ec69bea2aeceb95e36ad"}
+{"leaf_id": "r06_L2_1", "ok": true, "solver": "cadical", "solve_s": 2.188, "trim_s": 1.825, "drat_bytes": 844554, "drat_sha256": "e079f5c85612e7a721c0aa61d7d8aedd80e9b59a96d5fa88df115d77b861deb4"}
+{"leaf_id": "r06_L2_3", "ok": true, "solver": "cadical", "solve_s": 2.298, "trim_s": 1.841, "drat_bytes": 848574, "drat_sha256": "3823ad544c8ac41c0dddfa68b7975bc48c603e1d39ab6cb2197a600ed9f3ebbf"}
+{"leaf_id": "r06_L2_2", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.12126636505127}
+{"leaf_id": "r06_L3_2", "ok": true, "solver": "cadical", "solve_s": 1.096, "trim_s": 1.764, "drat_bytes": 856754, "drat_sha256": "1cbc5f3899cd1617a2cfc2005a3d2de85c836c4f227b031bb0bfaf580f9eaf23"}
+{"leaf_id": "r06_L3_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.17180752754211}
+{"leaf_id": "r06_L3_0", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.13517808914185}
+{"leaf_id": "r06_L4_0", "ok": true, "solver": "cadical", "solve_s": 0.923, "trim_s": 1.247, "drat_bytes": 856777, "drat_sha256": "b576ef5e09b21634b4eb6b1db9ac5ced18d2dd942c5528945144ac0a10d62ee0"}
+{"leaf_id": "r06_L4_1", "ok": true, "solver": "cadical", "solve_s": 0.852, "trim_s": 1.279, "drat_bytes": 856777, "drat_sha256": "1433d6a05aece6000e449f3e3aff813c61405d6588a7c584ad06eb21ee78cdc0"}
+{"leaf_id": "r06_L4_4", "ok": true, "solver": "cadical", "solve_s": 1.083, "trim_s": 1.847, "drat_bytes": 863804, "drat_sha256": "8406c153216aaca3b82582d41d572b763cf8e084cf5df45c4385eccb4908dca2"}
+{"leaf_id": "r06_L4_5", "ok": true, "solver": "cadical", "solve_s": 1.073, "trim_s": 1.887, "drat_bytes": 854540, "drat_sha256": "02e11e9b03791081f2682b119b8567293a29acfb2e978f4a2468c7f4b34e4229"}
+{"leaf_id": "r06_L4_7", "ok": true, "solver": "cadical", "solve_s": 1.926, "trim_s": 3.07, "drat_bytes": 861567, "drat_sha256": "ceba2e7cc17dbc10c8850eb22a8472c62b99dc73f5a0bbcda7ef14db618eceb5"}
+{"leaf_id": "r06_L4_2", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.18478226661682}
+{"leaf_id": "r06_L4_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.1957356929779}
+{"leaf_id": "r06_L4_6", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.16231966018677}
+{"leaf_id": "r06_L5_2", "ok": true, "solver": "cadical", "solve_s": 1.84, "trim_s": 2.646, "drat_bytes": 870070, "drat_sha256": "b89920cfff07724b455c0eeaaacce1a601784df8be1928a59a5a094c8c20ccf3"}
+{"leaf_id": "r06_L5_4", "ok": true, "solver": "cadical", "solve_s": 1.375, "trim_s": 2.545, "drat_bytes": 872905, "drat_sha256": "9c1d8963d68730a4e6f5412d8e646dfff24b27fc9ae5459c1699ab9cb1ad7393"}
+{"leaf_id": "r06_L5_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.67260146141052}
+{"leaf_id": "r06_L5_0", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.7000904083252}
+{"leaf_id": "r06_L5_6", "ok": true, "solver": "cadical", "solve_s": 1.239, "trim_s": 1.797, "drat_bytes": 867868, "drat_sha256": "50fcf1c6dedb4dced1dfd7dd0d842f48c63a8a17e00f922611cb66a54e53bfec"}
+{"leaf_id": "r06_L5_5", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.20727610588074}
+{"leaf_id": "r06_L5_3", "ok": true, "solver": "cadical", "solve_s": 116.659, "trim_s": 30.594, "drat_bytes": 52998591, "drat_sha256": "e0d39ddcaf45170ae40427eeb2f87a3e2e2d9b2303206b4c2646c12fb9dd1185"}
+{"leaf_id": "r06_L6_3", "ok": true, "solver": "cadical", "solve_s": 1.563, "trim_s": 2.561, "drat_bytes": 873253, "drat_sha256": "1655ca625c158394a4d6b89ee824a16a555733c75c80de5248ade05d3a349baf"}
+{"leaf_id": "r06_L6_0", "ok": true, "solver": "cadical", "solve_s": 1.555, "trim_s": 2.606, "drat_bytes": 870776, "drat_sha256": "47264acd65ee45ec555c40d54015a4b4ca005721addfbf497317fdda79cb4c9e"}
+{"leaf_id": "r06_L6_2", "ok": true, "solver": "cadical", "solve_s": 1.619, "trim_s": 2.601, "drat_bytes": 871350, "drat_sha256": "0083fabe68900a0a2492e0a26ea15777e86ebe06deb35bc708c47ea1befa7977"}
+{"leaf_id": "r06_L6_4", "ok": true, "solver": "cadical", "solve_s": 1.763, "trim_s": 2.676, "drat_bytes": 873442, "drat_sha256": "47dae872fdd99ca9a58f4d072315564f2c5e0901cfa7a105826c964f2fda3ff7"}
+{"leaf_id": "r06_L6_7", "ok": true, "solver": "cadical", "solve_s": 1.688, "trim_s": 2.76, "drat_bytes": 882182, "drat_sha256": "5d45690995358c8ddb2dee39ceaf188f8050381ff8b6e8608c53d42db64b2352"}
+{"leaf_id": "r06_L6_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.27315950393677}
+{"leaf_id": "r06_L6_5", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.36991477012634}
+{"leaf_id": "r06_L6_6", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 123.15977096557617}
+{"leaf_id": "r06_L6_10", "ok": true, "solver": "cadical", "solve_s": 1.267, "trim_s": 2.28, "drat_bytes": 868549, "drat_sha256": "540fd3dcd61c175e8512160b1cd39b187b594ed0792d3767c31f299a981b5f65"}
+{"leaf_id": "r06_L6_11", "ok": true, "solver": "cadical", "solve_s": 1.746, "trim_s": 2.923, "drat_bytes": 871026, "drat_sha256": "9736ccafb9d9aa3efa1c23d58e1383092037ad47b1ce4dd60f73390c0bfcb1f1"}
+{"leaf_id": "r06_L6_12", "ok": true, "solver": "cadical", "solve_s": 1.691, "trim_s": 2.756, "drat_bytes": 871217, "drat_sha256": "8dd785a4029dd4001c2f4166f40e667552638490ea587d593d16ba16b899811a"}
+{"leaf_id": "r06_L6_8", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.4958107471466}
+{"leaf_id": "r06_L6_9", "ok": true, "solver": "cadical", "solve_s": 109.907, "trim_s": 44.77, "drat_bytes": 54885616, "drat_sha256": "5ee38606fc48d6178ab737a694bda2d00290e0b7c61677849e773b38e44ad41c"}
+{"leaf_id": "r06_L7_3", "ok": true, "solver": "cadical", "solve_s": 1.64, "trim_s": 2.648, "drat_bytes": 881396, "drat_sha256": "3accc7e9a177ef6cc601652a5db403edc1924f79fe26ecdca45ae35f2167cd54"}
+{"leaf_id": "r06_L7_2", "ok": true, "solver": "cadical", "solve_s": 1.298, "trim_s": 2.241, "drat_bytes": 875936, "drat_sha256": "2a940ee25d23ef6b86b03f1e08fc9591e8b5ac9594299f7b3b6f1104931e5414"}
+{"leaf_id": "r06_L7_1", "ok": true, "solver": "cadical", "solve_s": 1.71, "trim_s": 2.829, "drat_bytes": 875936, "drat_sha256": "185d0e86c7829fe3c46e0874a37bb7aee82084c69de57c4d07fdbb5c15f17d4d"}
+{"leaf_id": "r06_L7_4", "ok": true, "solver": "cadical", "solve_s": 1.421, "trim_s": 2.649, "drat_bytes": 881582, "drat_sha256": "70b4903d14da87e69f85536ecf1ec8fa194896f38693c504872564f246d79452"}
+{"leaf_id": "r06_L7_5", "ok": true, "solver": "cadical", "solve_s": 1.83, "trim_s": 2.34, "drat_bytes": 881582, "drat_sha256": "e01c1b56c2259447f5461a5abe6258c42e596cfea728d72de05cb00da7cd9789"}
+{"leaf_id": "r06_L7_7", "ok": true, "solver": "cadical", "solve_s": 1.678, "trim_s": 2.159, "drat_bytes": 881594, "drat_sha256": "d9e3739566e8870a237ca54cf89594363a28ae1f076cc35c974a8a8cedc81beb"}
+{"leaf_id": "r06_L7_8", "ok": true, "solver": "cadical", "solve_s": 1.261, "trim_s": 2.513, "drat_bytes": 882190, "drat_sha256": "3e9a42510492ca1d7988658fc2685f420ca4337fc8d76349cb1fcb26659c2d8b"}
+{"leaf_id": "r06_L7_9", "ok": true, "solver": "cadical", "solve_s": 1.282, "trim_s": 2.933, "drat_bytes": 882190, "drat_sha256": "f510d8933fa29e0aa552e7decb6301522a1201c6363500a85657c1ed1a4d4f6d"}
+{"leaf_id": "r06_L7_11", "ok": true, "solver": "cadical", "solve_s": 1.959, "trim_s": 3.046, "drat_bytes": 887610, "drat_sha256": "a1b7745f60f96f2581037c8d75b62bd2584f11ba00d0f362642e6fccc161ab97"}
+{"leaf_id": "r06_L7_0", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.34161877632141}
+{"leaf_id": "r06_L7_13", "ok": true, "solver": "cadical", "solve_s": 1.805, "trim_s": 3.003, "drat_bytes": 879968, "drat_sha256": "aaae4936b17d7c1b29c87d61189f38fbec264b0daa214a6794ad6414c4c028a7"}
+{"leaf_id": "r06_L7_6", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.34396958351135}
+{"leaf_id": "r06_L7_14", "ok": true, "solver": "cadical", "solve_s": 1.7, "trim_s": 2.073, "drat_bytes": 885398, "drat_sha256": "4ca88c427264d8e2046362e2b87e7ac380afd62c941d7e5dee376642b13c2fb8"}
+{"leaf_id": "r06_L7_10", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.2144033908844}
+{"leaf_id": "r06_L7_12", "ok": true, "solver": "cadical", "solve_s": 105.824, "trim_s": 33.765, "drat_bytes": 52897856, "drat_sha256": "135d9d90e7c426b9b2da3bd373291e2c85541406aa53a602ae11aef6b3a14f93"}
+{"leaf_id": "r06_L8_0", "ok": true, "solver": "cadical", "solve_s": 1.727, "trim_s": 2.849, "drat_bytes": 915674, "drat_sha256": "231ec1f0f72869241f526a9a41e8e171f00ca6e9f434ade99b9cffc5cf6c8fbc"}
+{"leaf_id": "r06_L8_2", "ok": true, "solver": "cadical", "solve_s": 1.744, "trim_s": 2.679, "drat_bytes": 893534, "drat_sha256": "1b889d037f727cc27da345e60a440adea1a57ac990d8346ed61b450e4a8dfd57"}
+{"leaf_id": "r06_L8_4", "ok": true, "solver": "cadical", "solve_s": 1.833, "trim_s": 2.878, "drat_bytes": 928578, "drat_sha256": "e047c957abf3a2424872db9596c6468de00f034a0d25f4c2779f2e02fa83e07e"}
+{"leaf_id": "r06_L8_5", "ok": true, "solver": "cadical", "solve_s": 1.783, "trim_s": 2.833, "drat_bytes": 928439, "drat_sha256": "3067b20e1fba55d89f5936a92e91974d0a89495ea87dd6f356021a317bae75c3"}
+{"leaf_id": "r06_L8_7", "ok": true, "solver": "cadical", "solve_s": 1.814, "trim_s": 2.988, "drat_bytes": 920330, "drat_sha256": "851247f8fa95d958ab002b837816840f318dc5de4dc6a8daf896e233db771853"}
+{"leaf_id": "r06_L8_8", "ok": true, "solver": "cadical", "solve_s": 1.859, "trim_s": 2.775, "drat_bytes": 920861, "drat_sha256": "55eed16146087a727c171a454b3da0791c176d2dadf535e19e42d01f4bb5ea90"}
+{"leaf_id": "r06_L8_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 121.31110906600952}
+{"leaf_id": "r06_L8_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.23071432113647}
+{"leaf_id": "r06_L8_6", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.30467510223389}
+{"leaf_id": "r06_L9_1", "ok": true, "solver": "cadical", "solve_s": 1.693, "trim_s": 2.95, "drat_bytes": 897397, "drat_sha256": "d8d0cfa06ded1e16ef7eaf1d8a5682febf9363df2a36d5e9f968ac70d821a1ed"}
+{"leaf_id": "r06_L9_0", "ok": true, "solver": "cadical", "solve_s": 1.796, "trim_s": 3.089, "drat_bytes": 894953, "drat_sha256": "11fb7854dd5299c8114927ae5aebdf56b85edf7639f48d6452bd85b1a588a5e9"}
+{"leaf_id": "r06_L9_4", "ok": true, "solver": "cadical", "solve_s": 1.375, "trim_s": 2.266, "drat_bytes": 906131, "drat_sha256": "cf0f84eb0eeabf518f932792194b672bee035ed193cc51e2000564a2bc7ec754"}
+{"leaf_id": "r06_L9_5", "ok": true, "solver": "cadical", "solve_s": 1.753, "trim_s": 2.498, "drat_bytes": 894308, "drat_sha256": "7132a9f69d7ae5a588ec249e55980c2ad3b5b3526d4557c3ef8246a1cbaed268"}
+{"leaf_id": "r06_L9_7", "ok": true, "solver": "cadical", "solve_s": 1.944, "trim_s": 3.161, "drat_bytes": 894887, "drat_sha256": "2cadabcccda57523d8cc063849a6227a609cbe161ccd40a86ccd8b098e2e6673"}
+{"leaf_id": "r06_L9_8", "ok": true, "solver": "cadical", "solve_s": 1.884, "trim_s": 3.122, "drat_bytes": 897032, "drat_sha256": "3020a08d00fc0a5accf577e894dc8076fbfa2418aff06a6db7dd37fb43a2cb96"}
+{"leaf_id": "r06_L9_9", "ok": true, "solver": "cadical", "solve_s": 1.929, "trim_s": 2.995, "drat_bytes": 898256, "drat_sha256": "adca303075766615851512c628ef26cdfd7b37fe157731017afe6991d9fa9d4a"}
+{"leaf_id": "r06_L9_10", "ok": true, "solver": "cadical", "solve_s": 1.859, "trim_s": 2.921, "drat_bytes": 900944, "drat_sha256": "c90123e8ff40ed61b089b041b92eeab35ac57a521601cb6a7e906a1ff88f709d"}
+{"leaf_id": "r06_L9_2", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.15305399894714}
+{"leaf_id": "r06_L9_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.22424268722534}
+{"leaf_id": "r06_L9_12", "ok": true, "solver": "cadical", "solve_s": 1.23, "trim_s": 2.065, "drat_bytes": 901513, "drat_sha256": "21d66be76cd77a27befbbf095444720d5f66bfb2ffaac133336d49ab2a3a140f"}
+{"leaf_id": "r06_L9_13", "ok": true, "solver": "cadical", "solve_s": 1.594, "trim_s": 2.434, "drat_bytes": 903534, "drat_sha256": "d807745d166dfba0221c5e6cc7515db7820f5001b49f7692bb4640d0bf4b6367"}
+{"leaf_id": "r06_L9_14", "ok": true, "solver": "cadical", "solve_s": 1.191, "trim_s": 2.043, "drat_bytes": 904743, "drat_sha256": "0d42ee8de81535e033a9b67c9ee09b4412c315aa09b770e1658765870ddae7c5"}
+{"leaf_id": "r06_L9_6", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.19728398323059}
+{"leaf_id": "r06_L9_11", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.20752239227295}
+{"leaf_id": "r06_L10_0", "ok": true, "solver": "cadical", "solve_s": 1.43, "trim_s": 2.056, "drat_bytes": 908256, "drat_sha256": "e9536ef89c1e3416b38490e188cd54b83cfb84d50a9cd5237abee8a57d8b3ada"}
+{"leaf_id": "r06_L10_1", "ok": true, "solver": "cadical", "solve_s": 1.355, "trim_s": 2.573, "drat_bytes": 908256, "drat_sha256": "f9b3966658efb8226522d967815ec6cf9535480674d52acf7146378d866dd742"}
+{"leaf_id": "r06_L10_2", "ok": true, "solver": "cadical", "solve_s": 1.599, "trim_s": 2.53, "drat_bytes": 908256, "drat_sha256": "f24f7a1109f4cce9a8e38179761493d0019c2b8a7b1d81f71f6e5aee3a787dde"}
+{"leaf_id": "r06_L10_5", "ok": true, "solver": "cadical", "solve_s": 1.79, "trim_s": 2.281, "drat_bytes": 906139, "drat_sha256": "308b1fbc16a37c4001b2afc08ba6a7902b33a31c1fd8b3e88b4e296d9ef9d8fa"}
+{"leaf_id": "r06_L10_4", "ok": true, "solver": "cadical", "solve_s": 1.719, "trim_s": 2.647, "drat_bytes": 908268, "drat_sha256": "b087567c73659b363524288dadb707e81af6231bf7612257344cdd72590f3ca1"}
+{"leaf_id": "r06_L10_6", "ok": true, "solver": "cadical", "solve_s": 1.833, "trim_s": 2.728, "drat_bytes": 906139, "drat_sha256": "74f8dc4f5988904f23c2b0649fd376998be3dcb90e105142ec8089c0a31e5f99"}
+{"leaf_id": "r06_L10_9", "ok": true, "solver": "cadical", "solve_s": 2.074, "trim_s": 3.092, "drat_bytes": 914424, "drat_sha256": "fe4da45051c2d0d332c3c68fa546450dd289dd9ab835e1bd5cb1301ce2229d22"}
+{"leaf_id": "r06_L10_10", "ok": true, "solver": "cadical", "solve_s": 1.423, "trim_s": 2.485, "drat_bytes": 900233, "drat_sha256": "9b3258cfdcd57ccf2c20f8e9ead6c59ca373f9db60a9469cb12e3fd3401ebcc8"}
+{"leaf_id": "r06_L10_11", "ok": true, "solver": "cadical", "solve_s": 1.357, "trim_s": 2.507, "drat_bytes": 900233, "drat_sha256": "66d71958350c0beff11d7e847b2ad8acec85200d2b655ba26984a91b057fb560"}
+{"leaf_id": "r06_L10_12", "ok": true, "solver": "cadical", "solve_s": 1.807, "trim_s": 2.755, "drat_bytes": 908118, "drat_sha256": "a3ae6d90264c5b8a7c00be6b7aac3f6aaa80c747727bfdcf53a68cc77b922ff7"}
+{"leaf_id": "r06_L10_13", "ok": true, "solver": "cadical", "solve_s": 1.95, "trim_s": 2.972, "drat_bytes": 906639, "drat_sha256": "246bb202150d9984c92422acab772ac9440f8e449585e28e523356c7baef1369"}
+{"leaf_id": "r06_L10_14", "ok": true, "solver": "cadical", "solve_s": 1.795, "trim_s": 2.895, "drat_bytes": 906639, "drat_sha256": "eaee6b141f6e8777a5a0ddd02739e31657b6632c9b4bb7a80b8054b3edd96426"}
+{"leaf_id": "r06_L10_15", "ok": true, "solver": "cadical", "solve_s": 1.526, "trim_s": 2.11, "drat_bytes": 914524, "drat_sha256": "a2595bf73314d6f2e0f075e4197d2cce1c8dc6f1ce866760fe6c39489befb03b"}
+{"leaf_id": "r06_L10_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.20491862297058}
+{"leaf_id": "r06_L10_7", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.27934455871582}
+{"leaf_id": "r06_L10_8", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.2166657447815}
+{"leaf_id": "r06_L11_2", "ok": true, "solver": "cadical", "solve_s": 4.476, "trim_s": 4.404, "drat_bytes": 7086211, "drat_sha256": "ba8529fee417d8073a56b50ce21b3a238e0b9a2bb0ccb2eab42ee6c7d79ab967"}
+{"leaf_id": "r06_L11_4", "ok": true, "solver": "cadical", "solve_s": 17.755, "trim_s": 9.117, "drat_bytes": 9874186, "drat_sha256": "f4c0b6eedd7588ffd4b1968cdb0df68debcc43be50012e0ebfd55179db21beba"}
+{"leaf_id": "r06_L11_0", "ok": true, "solver": "cadical", "solve_s": 77.165, "trim_s": 30.482, "drat_bytes": 49083417, "drat_sha256": "095c99fc9f51d43c91c25f1392476d2b9d8d9c188698b12cd26fc76c20a17cc2"}
+{"leaf_id": "r06_L11_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.20704770088196}
+{"leaf_id": "r06_L11_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.58967757225037}
+{"leaf_id": "r06_L11_5", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.18446516990662}
+{"leaf_id": "r06_L12_2", "ok": true, "solver": "cadical", "solve_s": 15.418, "trim_s": 7.454, "drat_bytes": 7288070, "drat_sha256": "26873f17ecfc55e5612c56af83f3e36f50d2a6188be255e17385adf813affc0b"}
+{"leaf_id": "r06_L12_4", "ok": true, "solver": "cadical", "solve_s": 12.381, "trim_s": 5.468, "drat_bytes": 7272595, "drat_sha256": "173585e988663dc3404e2ea2ca1f5e7a3552ea737b6dba3ca7f503e852a602ec"}
+{"leaf_id": "r06_L12_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.31756854057312}
+{"leaf_id": "r06_L12_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.32678937911987}
+{"leaf_id": "r06_L12_0", "ok": true, "solver": "cadical", "solve_s": 73.836, "trim_s": 52.212, "drat_bytes": 49848826, "drat_sha256": "210496ae9e191b6e1ca266d7f49dfaf6269d76441526fbe3a2b920d058db86ad"}
+{"leaf_id": "r06_L12_5", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.19299936294556}
+{"leaf_id": "r06_L13_2", "ok": true, "solver": "cadical", "solve_s": 13.479, "trim_s": 10.959, "drat_bytes": 6740699, "drat_sha256": "43936a32650b2e5b3ce60b95bbb46a60737d0544f5ed09f63e8c47be67b66cc4"}
+{"leaf_id": "r06_L13_4", "ok": true, "solver": "cadical", "solve_s": 1.353, "trim_s": 2.658, "drat_bytes": 917303, "drat_sha256": "75cab93de2c20caddd01ea539927a5107e1c12f6475364f5ca86a54fa6506ec8"}
+{"leaf_id": "r06_L13_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.1796305179596}
+{"leaf_id": "r06_L13_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.35275602340698}
+{"leaf_id": "r06_L13_0", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.22681498527527}
+{"leaf_id": "r06_L13_7", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.29236674308777}
+{"leaf_id": "r06_L13_9", "ok": true, "solver": "cadical", "solve_s": 1.495, "trim_s": 2.46, "drat_bytes": 933341, "drat_sha256": "d9622e4130bf2788932eaa35b607efe144dd04b5e4553666a16cc6a5e699f98e"}
+{"leaf_id": "r06_L13_5", "ok": true, "solver": "cadical", "solve_s": 119.286, "trim_s": 118.906, "drat_bytes": 51074709, "drat_sha256": "a9779c9e7c8b06f2d60812cc5f239ed87d094561574881b0a7ccef63a8da158d"}
+{"leaf_id": "r06_L13_6", "ok": true, "solver": "cadical", "solve_s": 102.671, "trim_s": 67.193, "drat_bytes": 51591942, "drat_sha256": "a9b94a0485a30c9a16621c1a52f70a166daad79e19ae4a01ae0c4f35179b0fb6"}
+{"leaf_id": "r06_L13_8", "ok": true, "solver": "cadical", "solve_s": 92.474, "trim_s": 88.359, "drat_bytes": 51526214, "drat_sha256": "d8367608126927f5b234c60ec03051ba5c9370dc8859a544e6fa358ab9dc3692"}
+{"leaf_id": "r06_L13_10", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.20498895645142}
+{"leaf_id": "r06_L13_14", "ok": true, "solver": "cadical", "solve_s": 1.866, "trim_s": 3.018, "drat_bytes": 937456, "drat_sha256": "af4794b33eac9bd0e3440445f5d163d528ee6bfb386a380a97de50dc435290fb"}
+{"leaf_id": "r06_L13_11", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.28408622741699}
+{"leaf_id": "r06_L13_12", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.60660362243652}
+{"leaf_id": "r06_L13_13", "ok": true, "solver": "cadical", "solve_s": 113.427, "trim_s": 109.993, "drat_bytes": 54655602, "drat_sha256": "4b21381a9d6d7e6ac1c63b33f2ce55cd24ff1b59f6a483af895457a4c83fa10b"}
+{"leaf_id": "r06_L14_2", "ok": true, "solver": "cadical", "solve_s": 1.77, "trim_s": 2.873, "drat_bytes": 917362, "drat_sha256": "5d24575f315721d3eb4bc4750d5cd3c85d8b262704ca63ab6f2522e52074980c"}
+{"leaf_id": "r06_L14_3", "ok": true, "solver": "cadical", "solve_s": 1.72, "trim_s": 2.974, "drat_bytes": 917362, "drat_sha256": "0c174afb4fe2d877de53f4601539c529225aa626fd169102ba14cff9bc9ce522"}
+{"leaf_id": "r06_L14_4", "ok": true, "solver": "cadical", "solve_s": 1.96, "trim_s": 2.769, "drat_bytes": 923309, "drat_sha256": "33fc07d1092bebf9b75710f07670bc1586213a2262f08589b6da0562afeac942"}
+{"leaf_id": "r06_L14_5", "ok": true, "solver": "cadical", "solve_s": 1.89, "trim_s": 2.712, "drat_bytes": 926962, "drat_sha256": "f284af4ff48dadeedcb6caa27b9af7369326bfb5f97cfd0beffec6d39b4bbe10"}
+{"leaf_id": "r06_L14_7", "ok": true, "solver": "cadical", "solve_s": 1.284, "trim_s": 2.418, "drat_bytes": 926962, "drat_sha256": "ee1ca62dc46b7621b0abcaa9c486fc136c9dd311b30a5250f68cbd05f171d144"}
+{"leaf_id": "r06_L14_0", "ok": true, "solver": "cadical", "solve_s": 7.222, "trim_s": 9.645, "drat_bytes": 6652017, "drat_sha256": "de04d3ab8a3d357d280f00f064d087726ae2a971d691648de80dfff1bf2d3880"}
+{"leaf_id": "r06_L14_8", "ok": true, "solver": "cadical", "solve_s": 1.382, "trim_s": 2.573, "drat_bytes": 926962, "drat_sha256": "92a29b49dd0aa57e6dd6c6699a2dddac333053ffdf18d502fdcc4df00df78e73"}
+{"leaf_id": "r06_L14_9", "ok": true, "solver": "cadical", "solve_s": 1.957, "trim_s": 2.851, "drat_bytes": 926974, "drat_sha256": "31f29038341b59551a17e36d09bb6916b64d3a8c605be5f625fa81d117053c07"}
+{"leaf_id": "r06_L14_10", "ok": true, "solver": "cadical", "solve_s": 1.911, "trim_s": 3.005, "drat_bytes": 917311, "drat_sha256": "9d84f27b040f4ed7ea1cd388ecf8ec235c87f37e1ac5bdcc4b516028d6445183"}
+{"leaf_id": "r06_L14_11", "ok": true, "solver": "cadical", "solve_s": 1.891, "trim_s": 2.995, "drat_bytes": 917311, "drat_sha256": "522ec7aa688df96acd475a82909ed61d883a50aac857576564d7711fee38e99a"}
+{"leaf_id": "r06_L14_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 121.08356666564941}
+{"leaf_id": "r06_L14_14", "ok": true, "solver": "cadical", "solve_s": 1.778, "trim_s": 2.896, "drat_bytes": 926787, "drat_sha256": "0f4729c1e3163aaca8e255273c903176dee92acd2e197023fa4924999436b37a"}
+{"leaf_id": "r06_L14_6", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.21969890594482}
+{"leaf_id": "r06_L14_15", "ok": true, "solver": "cadical", "solve_s": 1.856, "trim_s": 2.935, "drat_bytes": 923807, "drat_sha256": "c1daabae12550a59e4cb630fd991a31da5bb247de731220ad90b88a4b2fdb549"}
+{"leaf_id": "r06_L14_16", "ok": true, "solver": "cadical", "solve_s": 1.777, "trim_s": 2.951, "drat_bytes": 923807, "drat_sha256": "1e512a1f3b807b985237bc081873f766e44855c9a0a6ce95a5dad48dab24893f"}
+{"leaf_id": "r06_L14_13", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.22992992401123}
+{"leaf_id": "r06_L14_19", "ok": true, "solver": "cadical", "solve_s": 1.897, "trim_s": 2.951, "drat_bytes": 929680, "drat_sha256": "03b5a87d651c226d46196a3cd00b4d7b5f4607c915dbf83b413cbbec44cee72f"}
+{"leaf_id": "r06_L14_20", "ok": true, "solver": "cadical", "solve_s": 10.293, "trim_s": 6.753, "drat_bytes": 7226487, "drat_sha256": "6d7a91a9683503babd2420283e6c66e26d8bcccb1eea23830e0585d1ad04eaf9"}
+{"leaf_id": "r06_L14_17", "ok": true, "solver": "cadical", "solve_s": 52.224, "trim_s": 30.682, "drat_bytes": 8104757, "drat_sha256": "237204793d5f452000e0e1fe80ce7fe54d6a1d795e38afa53c218a1178b49dc5"}
+{"leaf_id": "r06_L14_22", "ok": true, "solver": "cadical", "solve_s": 1.882, "trim_s": 2.839, "drat_bytes": 923588, "drat_sha256": "febc90d75ef9fd157ba3fce3d9be9189493710849d144950e7873604cac62a90"}
+{"leaf_id": "r06_L14_23", "ok": true, "solver": "cadical", "solve_s": 1.875, "trim_s": 2.846, "drat_bytes": 923588, "drat_sha256": "d97552c94e129600198ecf99a8e80a5d0b4d28862666cf5c3ab65453ca25f99b"}
+{"leaf_id": "r06_L14_24", "ok": true, "solver": "cadical", "solve_s": 1.547, "trim_s": 2.14, "drat_bytes": 929535, "drat_sha256": "223339973ff21faaee218d48266644558ef9fde3fdb47346f11eedfefda493b0"}
+{"leaf_id": "r06_L14_25", "ok": true, "solver": "cadical", "solve_s": 1.795, "trim_s": 2.917, "drat_bytes": 933188, "drat_sha256": "f2683cd6a0182b71cbabbe2ef3e58c63217a427955f64d05074b3fc8151aa215"}
+{"leaf_id": "r06_L14_12", "ok": true, "solver": "cadical", "solve_s": 100.135, "trim_s": 117.076, "drat_bytes": 50447121, "drat_sha256": "e800cd6b1c9c90997d66a9e1a18b5a54ea5b4f02041b13ed38eab50f9e427bf6"}
+{"leaf_id": "r06_L14_27", "ok": true, "solver": "cadical", "solve_s": 1.262, "trim_s": 2.212, "drat_bytes": 933188, "drat_sha256": "5b229a227414395894e79989126ed15648c20ed8f726a6794d3dcac3bab1cefe"}
+{"leaf_id": "r06_L14_28", "ok": true, "solver": "cadical", "solve_s": 1.805, "trim_s": 2.741, "drat_bytes": 933188, "drat_sha256": "3ac0570f87f641209b9ef8316afb4076c37af189791701cab4b956d1f91fa4bd"}
+{"leaf_id": "r06_L14_29", "ok": true, "solver": "cadical", "solve_s": 1.884, "trim_s": 2.916, "drat_bytes": 933200, "drat_sha256": "795a6c69f4f22846cd69eb4734d0b2e47b01fee36a869086329a3840de0a7024"}
+{"leaf_id": "r06_L14_30", "ok": true, "solver": "cadical", "solve_s": 1.942, "trim_s": 2.966, "drat_bytes": 933129, "drat_sha256": "bf1fd90849e0c858578a78ebcef05d03f41fea869a3e3f97cf38310585b418f8"}
+{"leaf_id": "r06_L14_31", "ok": true, "solver": "cadical", "solve_s": 1.826, "trim_s": 3.125, "drat_bytes": 933129, "drat_sha256": "1fd069e28787bc395b7c98ff487bfef3d074a0c08e0cc81db1d9e68007cbe711"}
+{"leaf_id": "r06_L14_32", "ok": true, "solver": "cadical", "solve_s": 1.847, "trim_s": 2.82, "drat_bytes": 933129, "drat_sha256": "289d0cef0cca138f16cde8b93e489d07a8f886ee3f456f7b2f5276fc06984419"}
+{"leaf_id": "r06_L14_21", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.17338109016418}
+{"leaf_id": "r06_L14_34", "ok": true, "solver": "cadical", "solve_s": 1.344, "trim_s": 2.284, "drat_bytes": 933141, "drat_sha256": "a51f3008204f87e5f1eddaafd6ed0cd6fe5e2c9424ce278a4b8df2b0542ad36c"}
+{"leaf_id": "r06_L14_26", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.27571296691895}
+{"leaf_id": "r06_L14_18", "ok": true, "solver": "cadical", "solve_s": 102.33, "trim_s": 137.662, "drat_bytes": 50765330, "drat_sha256": "12e6ce908f630af03b655546d53daeb95ad878b24280eb6fd36053e2facf200a"}
+{"leaf_id": "r06_L14_33", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.75720357894897}
+{"leaf_id": "r06_L15_2", "ok": true, "solver": "cadical", "solve_s": 1.932, "trim_s": 3.081, "drat_bytes": 926966, "drat_sha256": "bdf449ab57ec4daac8f8efe9f406498182598f32835a23335e3cc14f1fcaba2c"}
+{"leaf_id": "r06_L15_0", "ok": true, "solver": "cadical", "solve_s": 20.4, "trim_s": 4.842, "drat_bytes": 7082613, "drat_sha256": "114fbcf6beec980f9dca3ade3207c13b5d80e1a9718f591b111f16d42d54e13b"}
+{"leaf_id": "r06_L15_4", "ok": true, "solver": "cadical", "solve_s": 47.862, "trim_s": 18.581, "drat_bytes": 7396257, "drat_sha256": "b4eb01195e07103775a510c631f5f39a59b75ba56c3d9b82440adea1ba24282a"}
+{"leaf_id": "r06_L15_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.71977305412292}
+{"leaf_id": "r06_L15_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.69782066345215}
+{"leaf_id": "r06_L15_8", "ok": true, "solver": "cadical", "solve_s": 1.649, "trim_s": 2.663, "drat_bytes": 933192, "drat_sha256": "c470f79e70700944fae91745c339bc75146d0024417d44956a7457d91862e9f3"}
+{"leaf_id": "r06_L15_5", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.17305207252502}
+{"leaf_id": "r06_L15_6", "ok": true, "solver": "cadical", "solve_s": 47.098, "trim_s": 31.625, "drat_bytes": 39522580, "drat_sha256": "aace7d924e9ae08ad6e6c1fe0f0c52a9eb9655a44e4a56da5f6ed2bfc01cebc7"}
+{"leaf_id": "r06_L15_10", "ok": true, "solver": "cadical", "solve_s": 21.025, "trim_s": 19.338, "drat_bytes": 8440123, "drat_sha256": "d9db836666c2a6423abf59be0196b15b06ea9595503f37bfcc54c1d8975dfdd4"}
+{"leaf_id": "r06_L15_11", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.32304263114929}
+{"leaf_id": "r06_L15_7", "ok": true, "solver": "cadical", "solve_s": 116.212, "trim_s": 91.048, "drat_bytes": 53273496, "drat_sha256": "a6a88018737b4527e15f1ee694d74019808e97aaaa2d683bc27ae03b52bd0504"}
+{"leaf_id": "r06_L15_9", "ok": true, "solver": "cadical", "solve_s": 119.483, "trim_s": 159.549, "drat_bytes": 59285581, "drat_sha256": "6224bd0887203290074df19a5505945de382d1fa466d9ea8122b0bf278d7a20b"}
+{"leaf_id": "r06_L16_0", "ok": true, "solver": "cadical", "solve_s": 1.451, "trim_s": 2.703, "drat_bytes": 924159, "drat_sha256": "4d0b805704c9fb5d093d849bbfddc8616cf02fd9001365f45d7acd5e4f6dfc32"}
+{"leaf_id": "r06_L16_2", "ok": true, "solver": "cadical", "solve_s": 1.767, "trim_s": 3.089, "drat_bytes": 926970, "drat_sha256": "22ccc84f394cb5b90345135af6e733bbe97710f5395e9b4de37dff4c9dddcc6b"}
+{"leaf_id": "r06_L16_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.27166175842285}
+{"leaf_id": "r06_L16_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.31251931190491}
+{"leaf_id": "r06_L16_5", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 121.16963124275208}
+{"leaf_id": "r06_L16_4", "ok": true, "solver": "cadical", "solve_s": 66.172, "trim_s": 62.361, "drat_bytes": 49610141, "drat_sha256": "9ba441d7c71341172136ba7035a2e63cfe4fcf23c3ac1f39db8bfd18aefd362f"}
+{"leaf_id": "r06_L16_6", "ok": true, "solver": "cadical", "solve_s": 72.686, "trim_s": 56.223, "drat_bytes": 50092602, "drat_sha256": "205bc6e4a75b757597c97b1120158e9a615ee5d991092e6b948216d0ff712d5d"}
+{"leaf_id": "r06_L16_7", "ok": true, "solver": "cadical", "solve_s": 102.368, "trim_s": 117.485, "drat_bytes": 56682927, "drat_sha256": "365019e5e127f26665eed44f5dae7136810fdc1702acdea1932d414233c5a3ba"}
+{"leaf_id": "r06_L17_2", "ok": true, "solver": "cadical", "solve_s": 38.37, "trim_s": 16.96, "drat_bytes": 7937128, "drat_sha256": "26317974dbc84c5eb9b6c6a86a9ac118976fa2118b21dbdf56d02bb37abd1572"}
+{"leaf_id": "r06_L17_4", "ok": true, "solver": "cadical", "solve_s": 1.259, "trim_s": 2.214, "drat_bytes": 928616, "drat_sha256": "1bfbe5553830022247b1a182b808f97683de0e188fabff422d742874b6e2dead"}
+{"leaf_id": "r06_L17_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.28975868225098}
+{"leaf_id": "r06_L17_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 122.96040940284729}
+{"leaf_id": "r06_L17_0", "ok": true, "solver": "cadical", "solve_s": 76.088, "trim_s": 61.917, "drat_bytes": 50239008, "drat_sha256": "6c708b4f4cfa57bfe89987327fd3d49965720ef96deec2b856e0a20568464824"}
+{"leaf_id": "r06_L17_5", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.21460700035095}
+{"leaf_id": "r06_L18_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.20406150817871}
+{"leaf_id": "r06_L18_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.1685905456543}
+{"leaf_id": "r06_L18_4", "ok": true, "solver": "cadical", "solve_s": 1.427, "trim_s": 1.862, "drat_bytes": 928620, "drat_sha256": "48029e38e6eda6270a9732d5f922c52a3c47523c3b7f1a5d496cfc0033f2965a"}
+{"leaf_id": "r06_L18_2", "ok": true, "solver": "cadical", "solve_s": 98.022, "trim_s": 48.554, "drat_bytes": 49980683, "drat_sha256": "ce7479de47417f7b5422aab9cbabc650339d440dff9525a1d5df6600389bec86"}
+{"leaf_id": "r06_L18_0", "ok": true, "solver": "cadical", "solve_s": 96.945, "trim_s": 61.774, "drat_bytes": 49819282, "drat_sha256": "482a81f33c06efedc948bfa4718aa32d0d75ce38d70462e3c08aa1f85aa6c2a9"}
+{"leaf_id": "r06_L18_5", "ok": true, "solver": "cadical", "solve_s": 102.487, "trim_s": 148.731, "drat_bytes": 54534634, "drat_sha256": "3e970afa9c2f7193f253825ce452538982343f5d4be95901323a40d227fc22de"}
+{"leaf_id": "r06_L19_0", "ok": true, "solver": "cadical", "solve_s": 4.252, "trim_s": 3.503, "drat_bytes": 1470238, "drat_sha256": "fabf39df731cf5b9d30aec1385a3776fb28c032787d16501487526058dd9827e"}
+{"leaf_id": "r06_L19_1", "ok": true, "solver": "cadical", "solve_s": 6.108, "trim_s": 3.664, "drat_bytes": 7341712, "drat_sha256": "1adfc9f0d551525d3d92f732a828dc68be1a703bf348b7133eefa92815bfc55f"}
+{"leaf_id": "r06_L19_4", "ok": true, "solver": "cadical", "solve_s": 1.68, "trim_s": 2.866, "drat_bytes": 942005, "drat_sha256": "4378e668f11ade04e8eda147007dc5cf2aa7f1019183f0b6ae9715432c1ff04b"}
+{"leaf_id": "r06_L19_5", "ok": true, "solver": "cadical", "solve_s": 1.782, "trim_s": 2.522, "drat_bytes": 928807, "drat_sha256": "127dd58c34c579205219a6329fae2f57c0125594c2d87860cc05ece9befbc1d4"}
+{"leaf_id": "r06_L19_6", "ok": true, "solver": "cadical", "solve_s": 7.294, "trim_s": 8.485, "drat_bytes": 8748831, "drat_sha256": "9a939bbc6396a719e3a121a1000f0298ba38439f974f8e09e1373c3954dfc3e8"}
+{"leaf_id": "r06_L19_2", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.18417692184448}
+{"leaf_id": "r06_L19_9", "ok": true, "solver": "cadical", "solve_s": 1.75, "trim_s": 2.661, "drat_bytes": 944231, "drat_sha256": "32b4f270ec389601d146c27f58ba80e0ba762e226e29c29df3bd79f69b8429f5"}
+{"leaf_id": "r06_L19_7", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.17384552955627}
+{"leaf_id": "r06_L19_8", "ok": true, "solver": "cadical", "solve_s": 89.755, "trim_s": 67.425, "drat_bytes": 50712270, "drat_sha256": "628fc6737118935764551f40d46558749732f30c272d7361d37b66b8a8a28c6f"}
+{"leaf_id": "r06_L19_3", "ok": true, "solver": "cadical", "solve_s": 103.744, "trim_s": 99.762, "drat_bytes": 50097012, "drat_sha256": "9bc717a6125a47d6eeffcfcd67946a5586236b11113aa61407248ebb40955bc7"}
+{"leaf_id": "r06_L20_1", "ok": true, "solver": "cadical", "solve_s": 1.613, "trim_s": 2.617, "drat_bytes": 932954, "drat_sha256": "6c9f67d4d0c6eed412b1dc69af39feb37535dd00d55b246c399d23772078874a"}
+{"leaf_id": "r06_L20_0", "ok": true, "solver": "cadical", "solve_s": 1.759, "trim_s": 2.409, "drat_bytes": 932954, "drat_sha256": "a652f269a8afd25f75096896edb2b54d8db0c6a631da2e7e6a6dfae4cdc167d8"}
+{"leaf_id": "r06_L20_4", "ok": true, "solver": "cadical", "solve_s": 1.79, "trim_s": 2.585, "drat_bytes": 939760, "drat_sha256": "a229ac8e1eb2724de36f9b677d7e8a6266e99097d7fe2f2e9158083306f40615"}
+{"leaf_id": "r06_L20_5", "ok": true, "solver": "cadical", "solve_s": 1.776, "trim_s": 2.336, "drat_bytes": 935172, "drat_sha256": "892185b68d2d66fdd7f66dc83f67e01dbae0873e60cd92572e26432e2d99a0be"}
+{"leaf_id": "r06_L20_6", "ok": true, "solver": "cadical", "solve_s": 1.746, "trim_s": 2.289, "drat_bytes": 935172, "drat_sha256": "52e6da1b3752c1ff3dd98841164e76349ffdd86f58542c2f9c8c2ef2fd21d48c"}
+{"leaf_id": "r06_L20_7", "ok": true, "solver": "cadical", "solve_s": 42.804, "trim_s": 48.43, "drat_bytes": 9586854, "drat_sha256": "755f7e8049f20342f3abe3d1540d198050c0eb9aeab850780ee27e89d75e2f25"}
+{"leaf_id": "r06_L20_9", "ok": true, "solver": "cadical", "solve_s": 1.579, "trim_s": 2.556, "drat_bytes": 941978, "drat_sha256": "453a5719e71e8034864561105f09423ec45491f8f9de9cd9a5abedd63ad96736"}
+{"leaf_id": "r06_L20_3", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.19614791870117}
+{"leaf_id": "r06_L20_2", "ok": true, "solver": "cadical", "solve_s": 83.992, "trim_s": 83.743, "drat_bytes": 50674696, "drat_sha256": "23fb9ed31b909dc6522d86c55078e173ef6e588cb0f20adcd7c8c05d33e45058"}
+{"leaf_id": "r06_L20_8", "ok": true, "solver": "cadical", "solve_s": 112.055, "trim_s": 125.893, "drat_bytes": 52850784, "drat_sha256": "4a2602832449d3961b88eed74313787faa7a94dd984b0ebd4eddfb0d3c32c356"}
+{"leaf_id": "r06_L21_0", "ok": true, "solver": "cadical", "solve_s": 52.142, "trim_s": 49.223, "drat_bytes": 49039095, "drat_sha256": "725eb05b1d0dc78257cda47509023fae40d7531f5baae10742091204ccf0f743"}
+{"leaf_id": "r06_L21_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.18068647384644}
+{"leaf_id": "r06_L22_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.24897384643555}
+{"leaf_id": "r06_L22_0", "ok": true, "solver": "cadical", "solve_s": 77.841, "trim_s": 50.055, "drat_bytes": 49066583, "drat_sha256": "5f81a809271c6c366425a89db3633f6ac433264eb8f2302302b4e7d0f41d88fe"}
+{"leaf_id": "r06_L23_0", "ok": true, "solver": "cadical", "solve_s": 1.664, "trim_s": 2.748, "drat_bytes": 941579, "drat_sha256": "af7fd509f5a568323ef4848ac3bc83c68dbb844aa7bee0737cc2b29d811efbce"}
+{"leaf_id": "r06_L23_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.56833958625793}
+{"leaf_id": "r06_L24_0", "ok": true, "solver": "cadical", "solve_s": 1.587, "trim_s": 2.716, "drat_bytes": 941583, "drat_sha256": "b0aa952f40d22b7acfbb324da8a8b1490e2287e21ebfbfe71820a6394439914e"}
+{"leaf_id": "r06_L24_1", "ok": false, "solver": "cadical", "rc": 0, "solve_s": 120.14742612838745}
+{"leaf_id": "r06_L25_0", "ok": true, "solver": "cadical", "solve_s": 70.63, "trim_s": 79.531, "drat_bytes": 49305609, "drat_sha256": "f1f0aa766b9ff113df534b5d82b1d0cf24f14c3bd4dcdbe49d88127d1fe07f35"}
+{"leaf_id": "r06_L25_1", "ok": true, "solver": "cadical", "solve_s": 116.567, "trim_s": 148.468, "drat_bytes": 53641691, "drat_sha256": "cd576bbeae27619289f07e6fdfa00872fa36bd0308b8dec62af70f1537626711"}

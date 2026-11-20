@@ -1,0 +1,3 @@
+/Users/antoniomachuca/Documents/Conway's 99-Graph Problem/scratch/r06_commit_20261120/r06_harness_check.lean:11:58: error: Tactic `decide` proved that the proposition
+  c0_0.all (entryOK ps6 (pres lv1)) = false
+is false

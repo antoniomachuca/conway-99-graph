@@ -10,23 +10,25 @@ void print_usage(const char* prog) {
     std::cerr << "Usage: " << prog << " [options]\n"
               << "Options:\n"
               << "  --graph-type <type>    Problem type (r02, r18, r19, kdeg3, gamma3, gamma4)\n"
-              << "  --mode <mode>          Execution mode: solve, count, probe (default: solve)\n"
+              << "  --mode <mode>          Execution mode: solve, count, probe, check (default: solve)\n"
               << "  --max-depth <depth>    Maximum row depth (default: all rows)\n"
               << "  --timeout <seconds>    Timeout in seconds (default: 1800)\n"
               << "  --samples <num>        Number of random walks in probe mode (default: 100)\n"
               << "  --seed <seed>          Random seed for probe mode (default: 20261101)\n"
               << "  --input-json <path>    Load problem instance from JSON file\n"
               << "  --output-json <path>   Write result JSON to file\n"
+              << "  --fixed-prefix <path>  Load fixed prefix matrix from JSON file or string\n"
               << "  --verbose              Verbose logging\n";
 }
 
 int main(int argc, char* argv[]) {
     std::string graph_type = "r02";
     std::string mode_str = "solve";
-    int max_depth = 42;
+    int max_depth = -1;
     double timeout = 1800.0;
     int samples = 100;
     uint64_t seed = 20261101ULL;
+    std::string fixed_prefix_arg = "";
     std::string input_json_path = "";
     std::string output_json_path = "";
     bool verbose = false;
@@ -46,6 +48,8 @@ int main(int argc, char* argv[]) {
             seed = std::stoull(argv[++i]);
         } else if (std::strcmp(argv[i], "--input-json") == 0 && i + 1 < argc) {
             input_json_path = argv[++i];
+        } else if (std::strcmp(argv[i], "--fixed-prefix") == 0 && i + 1 < argc) {
+            fixed_prefix_arg = argv[++i];
         } else if (std::strcmp(argv[i], "--output-json") == 0 && i + 1 < argc) {
             output_json_path = argv[++i];
         } else if (std::strcmp(argv[i], "--verbose") == 0) {
@@ -72,6 +76,48 @@ int main(int argc, char* argv[]) {
         inst = QuotientInstance::create_conway(graph_type);
     }
 
+    if (!fixed_prefix_arg.empty()) {
+        std::string content = fixed_prefix_arg;
+        if (fixed_prefix_arg[0] != '[') {
+            std::ifstream f(fixed_prefix_arg);
+            if (f.is_open()) {
+                std::string str((std::istreambuf_iterator<char>(f)),
+                                 std::istreambuf_iterator<char>());
+                content = str;
+            }
+        }
+        size_t fp_pos = content.find("\"fixed_prefix\"");
+        size_t start = (fp_pos != std::string::npos) ? content.find("[", fp_pos) : content.find("[");
+        if (start != std::string::npos) {
+            size_t end = content.rfind("]");
+            if (end != std::string::npos && end > start) {
+                std::string sub = content.substr(start, end - start + 1);
+                std::vector<uint8_t> current_row;
+                int current_num = 0;
+                bool in_number = false;
+                inst.fixed_prefix.clear();
+                for (char ch : sub) {
+                    if (std::isdigit(ch)) {
+                        current_num = current_num * 10 + (ch - '0');
+                        in_number = true;
+                    } else {
+                        if (in_number) {
+                            current_row.push_back((uint8_t)current_num);
+                            current_num = 0;
+                            in_number = false;
+                        }
+                        if (ch == ']') {
+                            if (!current_row.empty()) {
+                                inst.fixed_prefix.push_back(current_row);
+                                current_row.clear();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     SearchConfig cfg;
     if (mode_str == "solve") {
         cfg.mode = SearchConfig::MODE_SOLVE;
@@ -79,12 +125,18 @@ int main(int argc, char* argv[]) {
         cfg.mode = SearchConfig::MODE_COUNT;
     } else if (mode_str == "probe") {
         cfg.mode = SearchConfig::MODE_PROBE;
+    } else if (mode_str == "check") {
+        cfg.mode = SearchConfig::MODE_CHECK;
+        if (inst.fixed_prefix.empty()) {
+            std::cerr << "Error: check mode requires a fixed prefix\n";
+            return 1;
+        }
     } else {
         std::cerr << "Invalid mode: " << mode_str << "\n";
         return 1;
     }
 
-    cfg.max_depth = std::min(max_depth, inst.no);
+    cfg.max_depth = (max_depth > 0) ? std::min(max_depth, inst.no) : inst.no;
     cfg.timeout_seconds = timeout;
     cfg.num_samples = samples;
     cfg.random_seed = seed;

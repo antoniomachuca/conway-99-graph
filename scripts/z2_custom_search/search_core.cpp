@@ -285,6 +285,39 @@ QuotientInstance QuotientInstance::load_from_json(const std::string& json_str) {
         }
     }
 
+    // Parse fixed_prefix matrix if present
+    size_t fp_pos = json_str.find("\"fixed_prefix\"");
+    if (fp_pos != std::string::npos) {
+        size_t start = json_str.find("[", fp_pos);
+        if (start != std::string::npos) {
+            size_t end = json_str.find("]]", start);
+            if (end != std::string::npos) {
+                std::string sub = json_str.substr(start, end - start + 2);
+                std::vector<uint8_t> current_row;
+                int current_num = 0;
+                bool in_number = false;
+                for (char ch : sub) {
+                    if (std::isdigit(ch)) {
+                        current_num = current_num * 10 + (ch - '0');
+                        in_number = true;
+                    } else {
+                        if (in_number) {
+                            current_row.push_back((uint8_t)current_num);
+                            current_num = 0;
+                            in_number = false;
+                        }
+                        if (ch == ']') {
+                            if (!current_row.empty()) {
+                                inst.fixed_prefix.push_back(current_row);
+                                current_row.clear();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     inst.compute_derived_tables();
     return inst;
 }
@@ -310,27 +343,20 @@ std::string SearchResult::to_json() const {
     ss << "],\n";
     ss << std::fixed << std::setprecision(6);
     ss << "  \"knuth_estimate\": " << knuth_estimate << ",\n";
-    ss << "  \"tree_nodes_estimate\": " << std::scientific << std::setprecision(6) << tree_nodes_estimate << ",\n";
-    ss << "  \"tree_nodes_median\": " << std::scientific << std::setprecision(6) << tree_nodes_median << ",\n";
-    ss << "  \"termination_counts\": [";
-    for (size_t i = 0; i < termination_counts.size(); ++i) {
-        ss << termination_counts[i] << (i + 1 < termination_counts.size() ? ", " : "");
-    }
-    ss << "],\n";
-    ss << "  \"avg_branching_factors\": [";
-    for (size_t i = 0; i < avg_branching_factors.size(); ++i) {
-        ss << std::fixed << std::setprecision(2) << avg_branching_factors[i] << (i + 1 < avg_branching_factors.size() ? ", " : "");
-    }
-    ss << "],\n";
-    ss << "  \"depth_nodes_estimate\": [";
-    for (size_t i = 0; i < depth_nodes_estimate.size(); ++i) {
-        ss << std::scientific << std::setprecision(4) << depth_nodes_estimate[i] << (i + 1 < depth_nodes_estimate.size() ? ", " : "");
-    }
-    ss << "],\n";
     ss << "  \"status\": \"" << status << "\",\n";
-    ss << std::fixed << std::setprecision(6);
-    ss << "  \"elapsed_seconds\": " << elapsed_seconds << "\n";
-    ss << "}";
+    ss << "  \"elapsed_seconds\": " << elapsed_seconds;
+    if (solutions_found > 0 && !solution_Q.empty()) {
+        ss << ",\n  \"solution_Q\": [";
+        for (size_t r = 0; r < solution_Q.size(); ++r) {
+            ss << (r > 0 ? ",\n    [" : "\n    [");
+            for (size_t c = 0; c < solution_Q[r].size(); ++c) {
+                ss << (int)solution_Q[r][c] << (c + 1 < solution_Q[r].size() ? ", " : "");
+            }
+            ss << "]";
+        }
+        ss << "\n  ]";
+    }
+    ss << "\n}";
     return ss.str();
 }
 
@@ -355,74 +381,73 @@ bool SearchEngine::check_timeout() {
 
 SearchResult SearchEngine::run() {
     start_time = std::chrono::steady_clock::now();
+    comb_count = 0;
+
+    int start_depth = 0;
+    if (config.mode != SearchConfig::MODE_CHECK && !inst.fixed_prefix.empty()) {
+        start_depth = inst.fixed_prefix.size();
+        for (int r = 0; r < start_depth; ++r) {
+            result.depth_counts[r] = 1;
+            int p = -1;
+            for (int w = 0; w < inst.no; ++w) {
+                uint8_t val = inst.fixed_prefix[r][w];
+                Q[r][w] = val;
+                Q[w][r] = val;
+                if (val == 2) p = w;
+            }
+            partner[r] = p;
+            if (p >= 0) partner[p] = r;
+        }
+    }
 
     if (config.mode == SearchConfig::MODE_SOLVE) {
-        solve_dfs(0);
+        solve_dfs(start_depth);
         if (result.status != "TIMEOUT") {
             result.status = (result.solutions_found > 0) ? "COMPLETED" : "UNSAT";
         }
     } else if (config.mode == SearchConfig::MODE_COUNT) {
-        count_dfs(0);
+        count_dfs(start_depth);
         if (result.status != "TIMEOUT") {
             result.status = (result.solutions_found > 0) ? "COMPLETED" : "UNSAT";
         }
     } else if (config.mode == SearchConfig::MODE_PROBE) {
         double total_w = 0.0;
-        double total_tree_nodes = 0.0;
-        std::vector<double> walk_tree_nodes;
-        result.termination_counts.assign(inst.no + 1, 0);
-        result.depth_nodes_estimate.assign(inst.no + 1, 0.0);
-        std::vector<double> sum_branching(inst.no + 1, 0.0);
-        std::vector<int> count_branching(inst.no + 1, 0);
-
         for (int s = 0; s < config.num_samples; ++s) {
-            if (check_timeout()) break;
-            ProbeWalkResult wr = probe_walk(s);
-            result.probe_walks.push_back(wr);
-            walk_tree_nodes.push_back(wr.tree_nodes);
-            total_tree_nodes += wr.tree_nodes;
-            result.termination_counts[wr.termination_depth]++;
-
-            double cum_prod = 1.0;
-            result.depth_nodes_estimate[0] += 1.0;
-            for (size_t d = 0; d < wr.branching_factors.size(); ++d) {
-                int b = wr.branching_factors[d];
-                sum_branching[d] += b;
-                count_branching[d]++;
-                cum_prod *= b;
-                if (d + 1 <= (size_t)inst.no) {
-                    result.depth_nodes_estimate[d + 1] += cum_prod;
-                }
-            }
-
-            if (wr.termination_depth == inst.no) {
-                total_w += cum_prod;
-            }
+            if (check_timeout() || result.status == "TIMEOUT") break;
+            total_w += probe_walk();
         }
-
-        int actual_samples = walk_tree_nodes.size();
-        if (actual_samples > 0) {
-            result.knuth_estimate = total_w / actual_samples;
-            result.tree_nodes_estimate = total_tree_nodes / actual_samples;
-
-            std::sort(walk_tree_nodes.begin(), walk_tree_nodes.end());
-            result.tree_nodes_median = (actual_samples % 2 == 1)
-                ? walk_tree_nodes[actual_samples / 2]
-                : 0.5 * (walk_tree_nodes[actual_samples / 2 - 1] + walk_tree_nodes[actual_samples / 2]);
-
-            for (size_t d = 0; d < result.depth_nodes_estimate.size(); ++d) {
-                result.depth_nodes_estimate[d] /= actual_samples;
-            }
-
-            result.avg_branching_factors.assign(inst.no + 1, 0.0);
-            for (int d = 0; d <= inst.no; ++d) {
-                if (count_branching[d] > 0) {
-                    result.avg_branching_factors[d] = sum_branching[d] / count_branching[d];
-                }
-            }
-        }
+        result.knuth_estimate = (config.num_samples > 0) ? (total_w / config.num_samples) : 0.0;
         if (result.status != "TIMEOUT") {
             result.status = "COMPLETED";
+        }
+    } else if (config.mode == SearchConfig::MODE_CHECK) {
+        bool all_ok = true;
+        for (size_t d = 0; d < inst.fixed_prefix.size(); ++d) {
+            if (check_timeout() || result.status == "TIMEOUT") {
+                all_ok = false;
+                break;
+            }
+            std::string err_msg;
+            if (!verify_row_pruning(d, inst.fixed_prefix[d], err_msg)) {
+                result.status = "PRUNING_FAILURE: row " + std::to_string(d) + " (" + err_msg + ")";
+                result.depth_counts[d] = 0;
+                all_ok = false;
+                break;
+            }
+            result.depth_counts[d] = 1;
+            int p = -1;
+            for (int w = 0; w < inst.no; ++w) {
+                uint8_t val = inst.fixed_prefix[d][w];
+                Q[d][w] = val;
+                Q[w][d] = val;
+                if (val == 2) p = w;
+            }
+            partner[d] = p;
+            if (p >= 0) partner[p] = d;
+        }
+        if (all_ok) {
+            result.status = "VERIFIED";
+            result.solutions_found = 1;
         }
     }
 
@@ -432,7 +457,7 @@ SearchResult SearchEngine::run() {
 }
 
 void SearchEngine::solve_dfs(int depth) {
-    if (check_timeout()) return;
+    if (check_timeout() || result.status == "TIMEOUT") return;
     result.nodes_visited++;
     result.depth_counts[depth]++;
 
@@ -447,6 +472,8 @@ void SearchEngine::solve_dfs(int depth) {
 
     auto candidates = generate_row_candidates(depth);
     for (const auto& row : candidates) {
+        if (check_timeout() || result.status == "TIMEOUT") break;
+
         // Apply row at depth
         int p = -1;
         for (int w = 0; w < inst.no; ++w) {
@@ -467,12 +494,13 @@ void SearchEngine::solve_dfs(int depth) {
             Q[w][depth] = 0;
         }
 
+        if (check_timeout() || result.status == "TIMEOUT") break;
         if (result.solutions_found > 0) return; // return on first solution in solve mode
     }
 }
 
 void SearchEngine::count_dfs(int depth) {
-    if (check_timeout()) return;
+    if (check_timeout() || result.status == "TIMEOUT") return;
     result.nodes_visited++;
     result.depth_counts[depth]++;
 
@@ -486,6 +514,8 @@ void SearchEngine::count_dfs(int depth) {
 
     auto candidates = generate_row_candidates(depth);
     for (const auto& row : candidates) {
+        if (check_timeout() || result.status == "TIMEOUT") break;
+
         int p = -1;
         for (int w = 0; w < inst.no; ++w) {
             Q[depth][w] = row[w];
@@ -503,29 +533,24 @@ void SearchEngine::count_dfs(int depth) {
             Q[depth][w] = 0;
             Q[w][depth] = 0;
         }
+
+        if (check_timeout() || result.status == "TIMEOUT") break;
     }
 }
 
-ProbeWalkResult SearchEngine::probe_walk(int sample_idx) {
-    ProbeWalkResult wr;
+double SearchEngine::probe_walk() {
     int d = 0;
-    double current_level_weight = 1.0;
-    double tree_nodes = 1.0;
+    double weight = 1.0;
     std::vector<int> walk_partners(inst.no, -1);
 
     while (d < config.max_depth && d < inst.no) {
+        if (check_timeout() || result.status == "TIMEOUT") break;
         result.nodes_visited++;
         result.depth_counts[d]++;
 
         auto candidates = generate_row_candidates(d);
         if (candidates.empty()) {
             // Dead end reached
-            wr.termination_depth = d;
-            wr.tree_nodes = tree_nodes;
-            if (config.verbose) {
-                std::cerr << "[probe sample " << sample_idx << "] dead end at depth " << d
-                          << ", tree_nodes_estimate = " << std::scientific << tree_nodes << "\n";
-            }
             // Clean up assigned rows in Q
             for (int r = 0; r < d; ++r) {
                 if (walk_partners[r] >= 0) partner[walk_partners[r]] = -1;
@@ -535,18 +560,11 @@ ProbeWalkResult SearchEngine::probe_walk(int sample_idx) {
                     Q[c][r] = 0;
                 }
             }
-            return wr;
+            return 0.0;
         }
 
         int b = candidates.size();
-        wr.branching_factors.push_back(b);
-        current_level_weight *= b;
-        tree_nodes += current_level_weight;
-
-        if (config.verbose) {
-            std::cerr << "[probe sample " << sample_idx << "] depth " << d
-                      << ": " << b << " candidates (cum_weight=" << std::scientific << current_level_weight << ")\n";
-        }
+        weight *= b;
 
         std::uniform_int_distribution<int> dist(0, b - 1);
         int choice = dist(rng);
@@ -565,9 +583,6 @@ ProbeWalkResult SearchEngine::probe_walk(int sample_idx) {
         d++;
     }
 
-    wr.termination_depth = d;
-    wr.tree_nodes = tree_nodes;
-
     // Clean up
     for (int r = 0; r < d; ++r) {
         if (walk_partners[r] >= 0) partner[walk_partners[r]] = -1;
@@ -578,7 +593,7 @@ ProbeWalkResult SearchEngine::probe_walk(int sample_idx) {
         }
     }
 
-    return wr;
+    return weight;
 }
 
 bool SearchEngine::is_canonical(int d, const std::vector<uint8_t>& row) const {
@@ -625,6 +640,7 @@ bool SearchEngine::is_canonical(int d, const std::vector<uint8_t>& row) const {
 
 std::vector<std::vector<uint8_t>> SearchEngine::generate_row_candidates(int d) {
     std::vector<std::vector<uint8_t>> valid_candidates;
+    if (check_timeout() || result.status == "TIMEOUT") return valid_candidates;
 
     // Check prefix consistency for row d
     int cnt_2 = 0;
@@ -707,6 +723,7 @@ std::vector<std::vector<uint8_t>> SearchEngine::generate_row_candidates(int d) {
     }
 
     for (int p : partner_choices) {
+        if (check_timeout() || result.status == "TIMEOUT") break;
         int rem_ones = (inst.k - 4) - cnt_1;
         std::vector<int> req_block = target_block;
         for (int v = 0; v < inst.m; ++v) {
@@ -760,7 +777,7 @@ std::vector<std::vector<uint8_t>> SearchEngine::generate_row_candidates(int d) {
                 rem_block_cap[i] = rem_block_cap[i + 1];
                 for (int v : inst.edges_of[c]) rem_block_cap[i][v]++;
                 rem_dot_cap[i] = rem_dot_cap[i + 1];
-                for (int j = 0; j < d; ++j) rem_dot_cap[i][j] += (Q[j][c] > 0 ? 1 : 0);
+                for (int j = 0; j < d; ++j) rem_dot_cap[i][j] += Q[j][c];
             }
 
             bool cap_ok = true;
@@ -773,11 +790,13 @@ std::vector<std::vector<uint8_t>> SearchEngine::generate_row_candidates(int d) {
             }
             if (!cap_ok) goto next_partner;
 
+            if (check_timeout() || result.status == "TIMEOUT") break;
             std::vector<int> current_ones;
             find_ones_combinations(
                 d, p, eligible_cols, rem_block_cap, rem_dot_cap, 0, rem_ones,
                 current_ones, req_block, req_dot, valid_candidates
             );
+            if (result.status == "TIMEOUT") break;
         }
     next_partner:;
     }
@@ -796,6 +815,9 @@ void SearchEngine::find_ones_combinations(
     std::vector<int>& req_dot,
     std::vector<std::vector<uint8_t>>& out_candidates
 ) {
+    if (result.status == "TIMEOUT") return;
+    if ((++comb_count & 4095) == 0 && check_timeout()) return;
+
     if (rem_ones == 0) {
         for (int v = 0; v < inst.m; ++v) {
             if (req_block[v] != 0) return;
@@ -860,6 +882,7 @@ void SearchEngine::find_ones_combinations(
         current_ones.pop_back();
         for (int j = 0; j < d; ++j) req_dot[j] += Q[j][col];
         for (int v : inst.edges_of[col]) req_block[v]++;
+        if (result.status == "TIMEOUT") return;
     }
 
     // Branch 2: Try setting col = 0
@@ -867,6 +890,217 @@ void SearchEngine::find_ones_combinations(
         d, p, eligible_cols, rem_block_cap, rem_dot_cap, idx + 1, rem_ones,
         current_ones, req_block, req_dot, out_candidates
     );
+}
+
+bool SearchEngine::verify_row_pruning(int d, const std::vector<uint8_t>& row, std::string& err_msg) {
+    // 1. Prefix counts
+    int cnt_2 = 0;
+    int cnt_1 = 0;
+    for (int j = 0; j < d; ++j) {
+        if (Q[d][j] == 2) cnt_2++;
+        else if (Q[d][j] == 1) cnt_1++;
+    }
+    if (cnt_2 > 1) { err_msg = "cnt_2 > 1 in prefix"; return false; }
+    if (cnt_1 > inst.k - 4) { err_msg = "cnt_1 > k - 4 in prefix"; return false; }
+
+    // 2. Block sums (Ue)
+    std::vector<int> target_block(inst.m, 0);
+    std::vector<int> cur_block(inst.m, 0);
+    for (int v = 0; v < inst.m; ++v) {
+        target_block[v] = 4 - 2 * inst.E[v][d];
+        for (int j = 0; j < d; ++j) {
+            cur_block[v] += inst.E[v][j] * Q[d][j];
+        }
+        if (cur_block[v] > target_block[v]) {
+            err_msg = "cur_block > target_block"; return false;
+        }
+    }
+
+    // 3. Dot products (U) with previous rows j < d
+    std::vector<int> target_dot(d, 0);
+    std::vector<int> cur_dot(d, 0);
+    for (int j = 0; j < d; ++j) {
+        target_dot[j] = 4 - inst.Mq[d][j] - Q[d][j];
+        if (target_dot[j] < 0) { err_msg = "target_dot < 0"; return false; }
+        for (int w = 0; w < d; ++w) {
+            cur_dot[j] += Q[d][w] * Q[j][w];
+        }
+        if (cur_dot[j] > target_dot[j]) {
+            err_msg = "cur_dot > target_dot"; return false;
+        }
+    }
+
+    // 4. Partner check
+    int true_p = -1;
+    for (int w = 0; w < inst.no; ++w) {
+        if (row[w] == 2) { true_p = w; break; }
+    }
+    if (true_p < 0) { err_msg = "no partner 2 in row"; return false; }
+
+    if (cnt_2 == 1) {
+        if (true_p >= d) { err_msg = "cnt_2 == 1 but true_p >= d"; return false; }
+    } else {
+        if (true_p <= d) { err_msg = "cnt_2 == 0 but true_p <= d"; return false; }
+        if (inst.kind2_partner[d] >= 0) {
+            if (inst.kind2_partner[d] != true_p) {
+                err_msg = "kind2_partner mismatch"; return false;
+            }
+        } else {
+            if (inst.forbidden_partner[d][true_p]) {
+                err_msg = "partner is forbidden"; return false;
+            }
+            if (partner[true_p] >= 0) {
+                err_msg = "partner already partnered"; return false;
+            }
+            if (inst.kind2_partner[true_p] >= 0) {
+                err_msg = "partner is kind2_partner of other"; return false;
+            }
+            for (int v : inst.edges_of[true_p]) {
+                if (cur_block[v] + 2 > target_block[v]) {
+                    err_msg = "partner violates block capacity"; return false;
+                }
+            }
+            for (int j = 0; j < d; ++j) {
+                if (cur_dot[j] + 2 * Q[j][true_p] > target_dot[j]) {
+                    err_msg = "partner violates dot capacity"; return false;
+                }
+            }
+        }
+    }
+
+    // 5. Remaining ones and requirements
+    int p = (cnt_2 == 1) ? -1 : true_p;
+    int rem_ones = (inst.k - 4) - cnt_1;
+    std::vector<int> req_block = target_block;
+    for (int v = 0; v < inst.m; ++v) {
+        req_block[v] -= cur_block[v];
+        if (p >= 0 && inst.E[v][p]) req_block[v] -= 2;
+        if (req_block[v] < 0) { err_msg = "req_block < 0"; return false; }
+    }
+    int sum_req_block = 0;
+    for (int v = 0; v < inst.m; ++v) sum_req_block += req_block[v];
+    if (sum_req_block != 2 * rem_ones) {
+        err_msg = "sum_req_block != 2 * rem_ones"; return false;
+    }
+
+    std::vector<int> req_dot = target_dot;
+    for (int j = 0; j < d; ++j) {
+        req_dot[j] -= cur_dot[j];
+        if (p >= 0) req_dot[j] -= 2 * Q[j][p];
+        if (req_dot[j] < 0) { err_msg = "req_dot < 0"; return false; }
+    }
+
+    // 6. Eligible columns
+    std::vector<int> eligible_cols;
+    std::vector<int> col_to_el_idx(inst.no, -1);
+    for (int col = d + 1; col < inst.no; ++col) {
+        if (col == p) continue;
+        bool ok = true;
+        for (int v : inst.edges_of[col]) {
+            if (req_block[v] <= 0) { ok = false; break; }
+        }
+        if (!ok) continue;
+        for (int j = 0; j < d; ++j) {
+            if (Q[j][col] > 0 && req_dot[j] < Q[j][col]) { ok = false; break; }
+        }
+        if (!ok) continue;
+        col_to_el_idx[col] = (int)eligible_cols.size();
+        eligible_cols.push_back(col);
+    }
+
+    if ((int)eligible_cols.size() < rem_ones) {
+        err_msg = "eligible_cols.size() < rem_ones"; return false;
+    }
+
+    std::vector<int> true_ones_cols;
+    for (int col = d + 1; col < inst.no; ++col) {
+        if (col == p) continue;
+        if (row[col] == 1) {
+            if (col_to_el_idx[col] < 0) {
+                err_msg = "true 1 at col " + std::to_string(col) + " is not in eligible_cols";
+                return false;
+            }
+            true_ones_cols.push_back(col);
+        }
+    }
+    if ((int)true_ones_cols.size() != rem_ones) {
+        err_msg = "true_ones_cols.size() != rem_ones"; return false;
+    }
+
+    // 7. Suffix capacity tables
+    int num_el = eligible_cols.size();
+    std::vector<std::vector<int>> rem_block_cap(num_el + 1, std::vector<int>(inst.m, 0));
+    std::vector<std::vector<int>> rem_dot_cap(num_el + 1, std::vector<int>(d, 0));
+    for (int i = num_el - 1; i >= 0; --i) {
+        int c = eligible_cols[i];
+        rem_block_cap[i] = rem_block_cap[i + 1];
+        for (int v : inst.edges_of[c]) rem_block_cap[i][v]++;
+        rem_dot_cap[i] = rem_dot_cap[i + 1];
+        for (int j = 0; j < d; ++j) rem_dot_cap[i][j] += Q[j][c];
+    }
+
+    for (int v = 0; v < inst.m; ++v) {
+        if (req_block[v] > rem_block_cap[0][v]) {
+            err_msg = "initial req_block > rem_block_cap[0]"; return false;
+        }
+    }
+    for (int j = 0; j < d; ++j) {
+        if (req_dot[j] > rem_dot_cap[0][j]) {
+            err_msg = "initial req_dot > rem_dot_cap[0]"; return false;
+        }
+    }
+
+    // 8. Simulate combination branch trajectory
+    std::vector<int> cur_req_block = req_block;
+    std::vector<int> cur_req_dot = req_dot;
+    int ones_left = rem_ones;
+    for (int idx = 0; idx < num_el; ++idx) {
+        int col = eligible_cols[idx];
+        if (idx + ones_left > num_el) {
+            err_msg = "combination prune: idx + ones_left > num_el"; return false;
+        }
+        for (int v = 0; v < inst.m; ++v) {
+            if (cur_req_block[v] > rem_block_cap[idx][v]) {
+                err_msg = "combination prune: req_block > rem_block_cap at idx " + std::to_string(idx);
+                return false;
+            }
+        }
+        for (int j = 0; j < d; ++j) {
+            if (cur_req_dot[j] > rem_dot_cap[idx][j]) {
+                err_msg = "combination prune: req_dot > rem_dot_cap at idx " + std::to_string(idx);
+                return false;
+            }
+        }
+
+        bool is_one = (row[col] == 1);
+        if (is_one) {
+            for (int v : inst.edges_of[col]) {
+                if (cur_req_block[v] <= 0) {
+                    err_msg = "can_pick false for true 1 at col " + std::to_string(col);
+                    return false;
+                }
+            }
+            for (int j = 0; j < d; ++j) {
+                if (Q[j][col] > 0 && cur_req_dot[j] < Q[j][col]) {
+                    err_msg = "can_pick false (dot) for true 1 at col " + std::to_string(col);
+                    return false;
+                }
+            }
+            for (int v : inst.edges_of[col]) cur_req_block[v]--;
+            for (int j = 0; j < d; ++j) cur_req_dot[j] -= Q[j][col];
+            ones_left--;
+        }
+    }
+    if (ones_left != 0) {
+        err_msg = "ones_left != 0 at end of eligible_cols"; return false;
+    }
+
+    // 9. Canonicity
+    if (!is_canonical(d, row)) {
+        err_msg = "row is not canonical under G_r"; return false;
+    }
+
+    return true;
 }
 
 } // namespace z2_search

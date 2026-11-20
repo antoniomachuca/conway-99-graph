@@ -105,3 +105,13 @@ scripts/omarchy_telegram_monitor.py
 
 # Stale manuscript build archives
 manuscript/jar/*.zip
+
+# local pickle cache written by a control script
+scripts/ctl_cache.pkl
+
+# Agent prompts and helper specs (kept out of the repository)
+docs/hz2_paths/prompt_*.md
+docs/*_prompt.md
+docs/*_prompts.md
+**/helper_spec_*.md
+**/SPEC_*.md

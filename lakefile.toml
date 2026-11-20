@@ -68,3 +68,32 @@ root = "Z3T6CCnf"
 [[lean_exe]]
 name = "z3t6ncnf"
 root = "Z3T6NCnf"
+
+[[lean_exe]]
+name = "z2cnfcut"
+root = "Z2CnfCutsTxt"
+
+[[lean_exe]]
+name = "z2cnfquotient"
+root = "Z2CnfQuotientTxt"
+
+
+[[lean_exe]]
+name = "z2cnfktype"
+root = "Z2CnfKTypeTxt"
+
+[[lean_exe]]
+name = "z2cnfktype2"
+root = "Z2CnfKTypeV2Txt"
+
+[[lean_exe]]
+name = "z2cnfkemptycubes"
+root = "Z2CnfKEmptyCubesTxt"
+
+[[lean_exe]]
+name = "z2ktcubes"
+root = "Z2KTypeCubesTxt"
+
+[[lean_exe]]
+name = "z2ktnf"
+root = "Z2KTypeNFTxt"
