@@ -2,6 +2,12 @@
 
 This file defines the permanent behavioral and communication directives for all agents, subagents, and models interacting with this repository.
 
+## Personal planning board (Kanvas)
+
+`kanvas.json` at the repo root is Antonio's private idea board. It is gitignored, as are `.agents/skills/kanvas/` and `.claude/skills/kanvas/`. It is not a record of mathematical status. Sections 2 and 3 remain the only status rules. A card's state is not PROVED, COMPILED, EXPLORED, or PENDING.
+
+Use the board only when Antonio asks. Then follow `.agents/skills/kanvas/SKILL.md` and change the board only through `python3 .agents/skills/kanvas/kanvas.py`. Do not edit `kanvas.json` by hand. Do not run the skill's session protocol on your own.
+
 ---
 
 ## 1. Radical Honesty and Epistemological Rigor (Anti-AI-Slop)

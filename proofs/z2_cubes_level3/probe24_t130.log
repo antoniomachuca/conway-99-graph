@@ -1,0 +1,23 @@
+Level-3 positive-class probe: cube 0 and cube 1 of each of the 12 subcases.
+Total cubes selected: 24 (Expected: 24)
+Launching pool with 4 worker threads on Mac. Solve timeout 130s.
+hZ2 remains PENDING. A proved line below is one cube CNF, not the hypothesis.
+
+[1/24] TIMEOUT Z2_c1_s4 cube    0 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (130.7s elapsed)
+[2/24] TIMEOUT Z2_c1_s3 cube    0 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (130.7s elapsed)
+[3/24] TIMEOUT Z2_c1_s3 cube    1 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (130.7s elapsed)
+[4/24] TIMEOUT Z2_c1_s4 cube    1 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (130.7s elapsed)
+[5/24] TIMEOUT Z2_c1_s25 cube    1 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (261.5s elapsed)
+[6/24] TIMEOUT Z2_c1_s24 cube    0 | Solve: 130.02s | Verify: 0.00s | - | - | Total Proved: 0 (261.5s elapsed)
+[7/24] TIMEOUT Z2_c1_s25 cube    0 | Solve: 130.02s | Verify: 0.00s | - | - | Total Proved: 0 (261.5s elapsed)
+[8/24] TIMEOUT Z2_c1_s24 cube    1 | Solve: 130.02s | Verify: 0.00s | - | - | Total Proved: 0 (261.5s elapsed)
+[9/24] TIMEOUT Z2_c1_s44 cube    1 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (392.2s elapsed)
+[10/24] TIMEOUT Z2_c1_s44 cube    0 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (392.2s elapsed)
+[11/24] TIMEOUT Z2_c1_s26 cube    0 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (392.2s elapsed)
+[12/24] TIMEOUT Z2_c1_s26 cube    1 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (392.2s elapsed)
+[13/24] TIMEOUT Z2_c0_s2 cube    1 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (522.9s elapsed)
+[14/24] TIMEOUT Z2_c0_s2 cube    0 | Solve: 130.02s | Verify: 0.00s | - | - | Total Proved: 0 (522.9s elapsed)
+[15/24] TIMEOUT Z2_c1_s60 cube    0 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (522.9s elapsed)
+[16/24] TIMEOUT Z2_c1_s60 cube    1 | Solve: 130.01s | Verify: 0.00s | - | - | Total Proved: 0 (523.0s elapsed)
+
+Stopped after 16/24. Replaced by the level-4 all-negative probe. The 130s cap was not finishing these cubes.

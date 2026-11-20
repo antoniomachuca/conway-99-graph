@@ -1,0 +1,32 @@
+Level-3 positive-class probe: cube 0 and cube 1 of each of the 12 subcases.
+Total cubes selected: 24 (Expected: 24)
+Launching pool with 4 worker threads on Mac. Solve timeout 60s.
+hZ2 remains PENDING. A proved line below is one cube CNF, not the hypothesis.
+
+[1/24] TIMEOUT Z2_c1_s3 cube    0 | Solve: 60.02s | Verify: 0.00s | - | - | Total Proved: 0 (60.8s elapsed)
+[2/24] TIMEOUT Z2_c1_s4 cube    0 | Solve: 60.02s | Verify: 0.00s | - | - | Total Proved: 0 (60.8s elapsed)
+[3/24] TIMEOUT Z2_c1_s4 cube    1 | Solve: 60.02s | Verify: 0.00s | - | - | Total Proved: 0 (60.8s elapsed)
+[4/24] TIMEOUT Z2_c1_s3 cube    1 | Solve: 60.02s | Verify: 0.00s | - | - | Total Proved: 0 (60.8s elapsed)
+[5/24] TIMEOUT Z2_c1_s25 cube    1 | Solve: 60.02s | Verify: 0.00s | - | - | Total Proved: 0 (121.5s elapsed)
+[6/24] TIMEOUT Z2_c1_s25 cube    0 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (121.5s elapsed)
+[7/24] TIMEOUT Z2_c1_s24 cube    0 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (121.5s elapsed)
+[8/24] TIMEOUT Z2_c1_s24 cube    1 | Solve: 60.02s | Verify: 0.00s | - | - | Total Proved: 0 (121.5s elapsed)
+[9/24] TIMEOUT Z2_c1_s44 cube    1 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (182.2s elapsed)
+[10/24] TIMEOUT Z2_c1_s44 cube    0 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (182.2s elapsed)
+[11/24] TIMEOUT Z2_c1_s26 cube    0 | Solve: 60.03s | Verify: 0.00s | - | - | Total Proved: 0 (182.2s elapsed)
+[12/24] TIMEOUT Z2_c1_s26 cube    1 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (182.2s elapsed)
+[13/24] TIMEOUT Z2_c1_s60 cube    0 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (242.8s elapsed)
+[14/24] TIMEOUT Z2_c1_s60 cube    1 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (242.8s elapsed)
+[15/24] TIMEOUT Z2_c0_s2 cube    1 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (242.9s elapsed)
+[16/24] TIMEOUT Z2_c0_s2 cube    0 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (242.9s elapsed)
+[17/24] TIMEOUT Z2_c0_s6 cube    0 | Solve: 60.02s | Verify: 0.00s | - | - | Total Proved: 0 (303.5s elapsed)
+[18/24] TIMEOUT Z2_c0_s6 cube    1 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (303.5s elapsed)
+[19/24] TIMEOUT Z2_c0_s45 cube    1 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (303.5s elapsed)
+[20/24] TIMEOUT Z2_c0_s45 cube    0 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (303.5s elapsed)
+[21/24] TIMEOUT Z2_c0_s46 cube    1 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (364.2s elapsed)
+[22/24] TIMEOUT Z2_c0_s46 cube    0 | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 0 (364.2s elapsed)
+[23/24] TIMEOUT Z2_c0_s72 cube    1 | Solve: 60.00s | Verify: 0.00s | - | - | Total Proved: 0 (364.2s elapsed)
+[24/24] TIMEOUT Z2_c0_s72 cube    0 | Solve: 60.00s | Verify: 0.00s | - | - | Total Proved: 0 (364.2s elapsed)
+
+Completed 24/24 in 364.2s. Verified PROVED at CNF scope: 0/24.
+hZ2 remains PENDING.

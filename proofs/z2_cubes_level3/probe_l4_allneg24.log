@@ -1,0 +1,33 @@
+Level-4 all-negative probe: y4 has no partner, under level-3 cube 0 and cube 1.
+The 432 semi-negative cubes and the 12 outer all-negative cubes are not in this run.
+Total cubes selected: 24 (Expected: 24)
+Launching pool with 4 worker threads on Mac. Solve timeout 60s.
+hZ2 remains PENDING. A proved line is this child only, not its positive y4 siblings.
+
+[1/24] PROVED Z2_c1_s3 under cube    1 y4=8   | Solve: 2.47s | Verify: 1.61s | s UNSATISFIABLE | s VERIFIED | Total Proved: 1 (4.8s elapsed)
+[2/24] PROVED Z2_c1_s4 under cube    1 y4=8   | Solve: 3.36s | Verify: 1.72s | s UNSATISFIABLE | s VERIFIED | Total Proved: 2 (5.8s elapsed)
+[3/24] PROVED Z2_c1_s3 under cube    0 y4=6   | Solve: 20.76s | Verify: 3.96s | s UNSATISFIABLE | s VERIFIED | Total Proved: 3 (25.5s elapsed)
+[4/24] PROVED Z2_c1_s24 under cube    0 y4=5   | Solve: 27.50s | Verify: 4.83s | s UNSATISFIABLE | s VERIFIED | Total Proved: 4 (37.4s elapsed)
+[5/24] PROVED Z2_c1_s24 under cube    1 y4=7   | Solve: 26.72s | Verify: 4.73s | s UNSATISFIABLE | s VERIFIED | Total Proved: 5 (37.6s elapsed)
+[6/24] PROVED Z2_c1_s25 under cube    0 y4=5   | Solve: 14.46s | Verify: 3.17s | s UNSATISFIABLE | s VERIFIED | Total Proved: 6 (43.4s elapsed)
+[7/24] PROVED Z2_c1_s26 under cube    0 y4=5   | Solve: 13.14s | Verify: 3.17s | s UNSATISFIABLE | s VERIFIED | Total Proved: 7 (54.2s elapsed)
+[8/24] PROVED Z2_c1_s26 under cube    1 y4=7   | Solve: 12.20s | Verify: 3.21s | s UNSATISFIABLE | s VERIFIED | Total Proved: 8 (59.1s elapsed)
+[9/24] PROVED Z2_c1_s44 under cube    0 y4=5   | Solve: 4.57s | Verify: 1.38s | s UNSATISFIABLE | s VERIFIED | Total Proved: 9 (60.4s elapsed)
+[10/24] TIMEOUT Z2_c1_s4 under cube    0 y4=6   | Solve: 60.01s | Verify: 0.00s | - | - | Total Proved: 9 (60.8s elapsed)
+[11/24] PROVED Z2_c1_s25 under cube    1 y4=7   | Solve: 19.35s | Verify: 3.80s | s UNSATISFIABLE | s VERIFIED | Total Proved: 10 (61.0s elapsed)
+[12/24] PROVED Z2_c1_s44 under cube    1 y4=7   | Solve: 1.87s | Verify: 1.47s | s UNSATISFIABLE | s VERIFIED | Total Proved: 11 (62.6s elapsed)
+[13/24] PROVED Z2_c0_s2 under cube    0 y4=5   | Solve: 2.21s | Verify: 1.49s | s UNSATISFIABLE | s VERIFIED | Total Proved: 12 (64.9s elapsed)
+[14/24] PROVED Z2_c0_s6 under cube    0 y4=4   | Solve: 3.20s | Verify: 1.55s | s UNSATISFIABLE | s VERIFIED | Total Proved: 13 (69.9s elapsed)
+[15/24] PROVED Z2_c0_s6 under cube    1 y4=7   | Solve: 2.24s | Verify: 1.45s | s UNSATISFIABLE | s VERIFIED | Total Proved: 14 (73.8s elapsed)
+[16/24] PROVED Z2_c0_s45 under cube    0 y4=4   | Solve: 2.99s | Verify: 1.55s | s UNSATISFIABLE | s VERIFIED | Total Proved: 15 (78.5s elapsed)
+[17/24] PROVED Z2_c1_s60 under cube    0 y4=5   | Solve: 17.70s | Verify: 3.80s | s UNSATISFIABLE | s VERIFIED | Total Proved: 16 (82.2s elapsed)
+[18/24] PROVED Z2_c0_s2 under cube    1 y4=7   | Solve: 16.84s | Verify: 3.72s | s UNSATISFIABLE | s VERIFIED | Total Proved: 17 (83.5s elapsed)
+[19/24] PROVED Z2_c0_s46 under cube    0 y4=4   | Solve: 3.22s | Verify: 1.54s | s UNSATISFIABLE | s VERIFIED | Total Proved: 18 (87.2s elapsed)
+[20/24] PROVED Z2_c0_s46 under cube    1 y4=6   | Solve: 3.01s | Verify: 1.79s | s UNSATISFIABLE | s VERIFIED | Total Proved: 19 (88.5s elapsed)
+[21/24] PROVED Z2_c0_s72 under cube    0 y4=4   | Solve: 1.67s | Verify: 1.91s | s UNSATISFIABLE | s VERIFIED | Total Proved: 20 (91.0s elapsed)
+[22/24] PROVED Z2_c1_s60 under cube    1 y4=7   | Solve: 34.30s | Verify: 4.02s | s UNSATISFIABLE | s VERIFIED | Total Proved: 21 (99.4s elapsed)
+[23/24] PROVED Z2_c0_s45 under cube    1 y4=6   | Solve: 17.98s | Verify: 4.06s | s UNSATISFIABLE | s VERIFIED | Total Proved: 22 (100.9s elapsed)
+[24/24] PROVED Z2_c0_s72 under cube    1 y4=6   | Solve: 23.80s | Verify: 2.88s | s UNSATISFIABLE | s VERIFIED | Total Proved: 23 (115.6s elapsed)
+
+Completed 24/24 in 115.6s. Verified PROVED at CNF scope: 23/24.
+hZ2 remains PENDING.
