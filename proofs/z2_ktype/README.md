@@ -4,7 +4,7 @@ This directory holds the evidence for the refutations of the 21 dense K-type CNF
 
 Every file here is small: a log, a hash list or a listing. The proofs are stored outside the repository (see "Large files").
 
-hZ2 is **PENDING**. The bridge also needs refutations of r00–r07. Update 2026-11-20: r07 is refuted (note 75, `proofs/z2_r07_sym/`); r00–r06 have none.
+hZ2 is **PENDING**. The bridge also needs refutations of r00–r07. Update 2026-11-20: r07 is refuted (note 75, `proofs/z2_r07_sym/`) and r06 is refuted (note 76, `proofs/z2_r06_sym/`); r00–r05 have none.
 
 ## Contents
 
@@ -77,7 +77,8 @@ The tools:
 | r08, r09, r11, r13–r17, r20–r28 (17) | **PROVED** at CNF scope: Zenodo draft proof, Mac check 2026-11-05, core byte-identical to omarchy's |
 | r18, r19 | **PROVED** at CNF scope: Zenodo draft proof, Mac check 2026-10-29 (filed, not rechecked; see note 54 §5) |
 | r10, r12 | **PROVED** at CNF scope: Mac Kissat 4.0.4 proof, Mac check 2026-11-05, in the draft since 2026-11-05 (note 54 §12). The omarchy CaDiCaL proofs of note 31 are omarchy log only: they are not in the draft and not on the Mac. Their files are on omarchy, `~/conway_kit/z2_ktype_20261029/zen/` (note 54 §11) |
-| r00–r07 | **PENDING**: no refutation |
+| r06, r07 | Refuted outside this family: symmetry certificates over the v2 files, cubes **PROVED** at CNF scope, Lean bridges **PROVED** (choice-free) as implications (notes 75, 76; `proofs/z2_r07_sym/`, `proofs/z2_r06_sym/`) |
+| r00–r05 | **PENDING**: no refutation |
 | hZ2 | **PENDING** |
 
 "PROVED at CNF scope" means the solver log ends with `s UNSATISFIABLE` and drat-trim returned `s VERIFIED` with exit code 0, for a CNF with the note 30 sha256. Each row certifies one CNF, not hZ2.

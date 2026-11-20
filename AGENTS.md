@@ -296,7 +296,21 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    PROVED (choice-free) as implications, axioms [propext, Quot.sound].  The 18404 cubes of
    `r07Cubes` are PROVED at CNF scope (omarchy r07_proved_20261120, all `s VERIFIED`; Lean
    export equals the solved set, base parts sha256-equal to `lake exe z2cnfktype2`;
-   proofs/z2_r07_sym/).  Open K-types: r00 (K = ∅) and r01–r06.
+   proofs/z2_r07_sym/).
+   K-type r06 (2026-11-20, note 76): Conway/Z2SymCert.lean (levelled certificates: levels of
+   entries (cube, none = DRAT | some ITree); `fold k i` leaves relabel by table permutation k,
+   checked once by `permGood`, onto entry i of the next level; `chain_kill`, `none_of_chain`;
+   PROVED (choice-free), axioms [propext, Quot.sound]) and the generated
+   Conway/Z2R06Cert{Perms,Data0,Levels,Ok0,OkP0,}.lean (scripts/ktype_sym/gen_cert.py from
+   proofs/z2_r06_sym/r06.json).  `R06Cert.no_r06` and
+   `R06Cert.noInvolution_of_ktype_mixed_r06_r07` (Conway/Z2R06R07Hook.lean; v1 or v2 file per
+   type r ∉ {0, 6, 7}) are PROVED (choice-free) as implications, axioms [propext, Quot.sound].
+   The 151 cubes of `r06Cubes` are PROVED at CNF scope (omarchy ktype_sym_20261120, CaDiCaL
+   2.1.3, all `s VERIFIED`; audit `bad 0` on omarchy and again on the Mac; Lean export equals
+   the solved set; base parts sha256-equal to `lake exe z2cnfktype2`; kernel negative controls
+   in proofs/z2_r06_sym/lean/).  Lean wrapper stems must not contain a dot (`with_suffix`
+   makes `build_Conway.X` and `build_Conway.Y` collide).  Open K-types: r00 (K = ∅) and
+   r01–r05 (r04/r05 certificate runs on omarchy, ktype_sym_20261120).
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

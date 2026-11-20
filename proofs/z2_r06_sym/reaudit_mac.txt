@@ -1,0 +1,3 @@
+reps 217 Counter({'drat': 151, 'expanded': 66})
+lean cubes 151 distinct 151 drat reps 151 set equal True
+bad 0 | drat files hashed 151
