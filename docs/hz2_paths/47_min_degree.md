@@ -144,16 +144,30 @@ the “grids per line” tables of note 36, recomputed from the edge lists.
 | \(\Gamma_4\) | 22 | \(4{:}\,324,\ 6{:}\,486,\ 10{:}\,81\) | 4 |
 | BvLS | 22 | \(10\) on all 891 triangles | 10 |
 
-The equality \(\operatorname{fix}(\mu) = 2\delta\) was checked on all 6
-triangles of Paley(9) and all 891 triangles of \(\Gamma'\) and of \(\Gamma_3\).
-It holds on all 891 triangles of BvLS as well: every triangle there has
-\(\delta = 10\) and \(\operatorname{fix}(\mu) = 20\). It fails on \(\Gamma_4\).
-Of its 891 triangles, 216 have \(\delta = 4\) and \(\operatorname{fix}(\mu) = 14\),
-so the excess is 6. The other 675 triangles of \(\Gamma_4\) have excess 0
-(\(\delta = 4\) on 108 of them, \(\delta = 6\) on 486, \(\delta = 10\) on 81).
+The equality \(\operatorname{fix}(\mu) = 2\delta\) holds on all 6 triangles of
+Paley(9) and all 891 triangles of \(\Gamma'\). It also holds on all 891
+triangles of BvLS, where every triangle has \(\delta = 10\) and
+\(\operatorname{fix}(\mu) = 20\).
+
+It fails on \(\Gamma_3\) and on \(\Gamma_4\):
+
+- On \(\Gamma_3\), 432 triangles have \(\delta = 4\), \(b(\Delta) = 2\) and
+  \(\operatorname{fix}(\mu) = 10\), so the excess is 2. The other 459 have excess
+  0: \(\delta = 2\) on 162, \(\delta = 4\) on 216 and \(\delta = 10\) on 81.
+- On \(\Gamma_4\), 216 triangles have \(\delta = 4\), \(b(\Delta) = 6\) and
+  \(\operatorname{fix}(\mu) = 14\), so the excess is 6. The other 675 have excess
+  0: \(\delta = 4\) on 108, \(\delta = 6\) on 486 and \(\delta = 10\) on 81.
+
 The first draft of this note did not include \(\Gamma_4\) or BvLS in the
-monodromy check. The \(\Gamma_4\) failures are the reason
-\(\operatorname{fix}(\mu) = 2\delta\) is not a general identity.
+monodromy check. Until 2026-11-21 this note also stated that
+\(\operatorname{fix}(\mu) = 2\delta\) held on all of \(\Gamma_3\). That was wrong.
+Note 62 recorded the correction, and so does the census
+`scratch/noiso_opus_20261121/mono_census.out` (EXPLORED, single
+implementation). Both show the 432 triangles above. This agrees with
+\(b = 432\) on \(\Gamma_3\) in note 41 §7.2 and with
+\(\operatorname{fix}(\mu) = 2\delta + b(\Delta)\). The failures on \(\Gamma_3\)
+and \(\Gamma_4\) are the reason \(\operatorname{fix}(\mu) = 2\delta\) is not a
+general identity.
 
 A minimum of 1 is sharp. It is attained by every triangle of Paley(9) and by
 240 triangles of \(\Gamma'\). A proof of \(\delta \ge 1\) has to allow equality.
@@ -204,6 +218,6 @@ is the computation notes 44 and 45 already found too large.
 | the ten types in that class are the VERIFIED rows of note 31 listed in §1 | citation of note 31; drat-trim not re-run |
 | link of a triangle: three bijections, cubic induced subgraph, monodromy | hand proof from \(\lambda = 1\), \(\mu = 2\) |
 | \(\operatorname{fix}(\mu) = 2\delta + b(\Delta)\) | hand proof from the link in §3 |
-| \(\operatorname{fix}(\mu) = 2\delta\), i.e. \(b(\Delta) = 0\) | false on 216 triangles of \(\Gamma_4\) (excess 6); holds on Paley(9), \(\Gamma'\), \(\Gamma_3\), BvLS and the other 675 triangles of \(\Gamma_4\). EXPLORED |
+| \(\operatorname{fix}(\mu) = 2\delta\), i.e. \(b(\Delta) = 0\) | false on 432 triangles of \(\Gamma_3\) (excess 2) and 216 triangles of \(\Gamma_4\) (excess 6); holds on Paley(9), \(\Gamma'\), BvLS, the other 459 triangles of \(\Gamma_3\) and the other 675 of \(\Gamma_4\) (corrected 2026-11-21). EXPLORED |
 | \(\delta \ge 1\) for every triangle, hence no isolated line through \(a\) | EXPLORED on the controls; PENDING at \(k = 14\) |
 | Reimbayev’s \(k = 6\) count of triangles through \(W\) | does not transfer; the two neighbours in \(X_A\) are a non-edge |
