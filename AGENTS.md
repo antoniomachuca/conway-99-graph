@@ -330,8 +330,14 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    is COMPUTATIONALLY VERIFIED, not PROVED. Catalog-B dual run (Engine A and Engine B, 259,111
    blocks, 0 solutions each; final manifest 83 × OK; proofs/z2_kne_catB_audit/), glue and rules
    PROVED (choice-free) in Conway/Z2KNonEmpty{Reduction,Glue,Rules,Stab}.lean, criteria 2/3 by the
-   accepted judgement of note 77 §5. No Lean bridge to the ktype hooks; at Lean level r01–r05 stay
-   open. hZ2 reduces computationally to r00, which is PENDING.
+   accepted judgement of note 77 §5. Lean hook (Conway/Z2KNonEmptyHook.lean): `NoKEdge` (the claim of the
+   run as a Lean Prop), `noKEdge_of_cases9` (the nine catB cases suffice, via
+   `exists_canonical_case9`), `noInvolution_of_noKEdge_cnfKE` and `noInvolution_of_cases9_cnfKE`
+   (hZ2 from `NoKEdge` and the 12 K = ∅ subcase CNFs), PROVED (choice-free) as implications,
+   axioms [propext, Quot.sound]. `NoKEdge` itself is COMPUTATIONALLY VERIFIED, not PROVED, so at
+   Lean level r01–r05 stay open. hZ2 reduces to r00 (K = ∅), which is PENDING. Building the chain
+   on the Mac: `Conway.Z2CnfCuts2` and `Conway.Z2KTypeChunks.C16` exceed the 2 GiB wrapper
+   (C16 peak 2.14 GiB); build them with a plain one-target `lake build` at nice 10.
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

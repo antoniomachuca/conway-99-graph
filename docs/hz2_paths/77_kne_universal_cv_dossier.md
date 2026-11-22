@@ -10,8 +10,9 @@ package `r01_attack/` (below, §0), the two Gemini terminal transcripts, the oma
 Conway residual has a kind-2 (K) edge, i.e. the K-types r01–r28 admit no residual. The label rests
 on the catalog-B dual run (§3.1, run 2: both engines 0 solutions on all 259,111 blocks, Engine A
 `cap=0`, final manifest 83/83 OK, `verify rc=0`) and on the judgement of §5 for criteria 2 and 3,
-accepted by Antonio on 2026-11-22. The caveats of §2.1, §2.2 and §5 stay part of the label. There
-is no Lean bridge from this computation to the `noInvolution_of_ktype_*` hooks. hZ2 is still
+accepted by Antonio on 2026-11-22. The caveats of §2.1, §2.2 and §5 stay part of the label. The
+Lean hook `Z2KNonEmptyHook` takes this claim as the hypothesis `NoKEdge` (§7); the computation
+itself is not checked in Lean. hZ2 is still
 PENDING: K = ∅ (r00) is open. Until 20:30 the status was EXPLORED; the checklist below keeps the
 history.
 
@@ -353,8 +354,12 @@ audited the status stays EXPLORED.
    judgement of §5 (byte checks archived; gauge argument plus control).
 7. Sign-off: audit of the runs by Claude (not the author of the engines), acceptance by Antonio.
 
-Not done, and not part of the label: a Lean bridge from this computation to the
-`noInvolution_of_ktype_*` hooks; r00 (K = ∅).
+Lean hook (added 2026-11-22 evening): Conway/Z2KNonEmptyHook.lean states the claim as
+`NoKEdge`, proves `noKEdge_of_cases9` (it suffices to exclude the nine catB cases) and
+`noInvolution_of_noKEdge_cnfKE` / `noInvolution_of_cases9_cnfKE` (hZ2 from `NoKEdge` and the 12
+K = ∅ subcase CNFs), PROVED (choice-free) as implications, axioms [propext, Quot.sound]. The
+hypothesis `NoKEdge` is what this note verifies computationally; it is not proved in Lean.
+Not done: r00 (K = ∅).
 
 ## 8. Reproduction commands
 
