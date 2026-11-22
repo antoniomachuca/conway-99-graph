@@ -6,10 +6,14 @@ were committed with this note). Machine: omarchy, `~/conway_kit/kne_cert_2026112
 the `#print axioms` output of the nine modules are archived in `proofs/z2_kne_catB_audit/`), `scratch/handoff_kne_criterion3_20261122.md`, the Gemini
 package `r01_attack/` (below, §0), the two Gemini terminal transcripts, the omarchy logs.
 
-**Status: EXPLORED.** Nothing in this note promotes any result. It is a checklist of AGENTS.md
-§2.2 (five criteria) for the claim "no flip-invariant Conway residual has a kind-2 (K) edge", with
-what is on disk and what is still owed. Even if every item closes, the label would be
-COMPUTATIONALLY VERIFIED, not PROVED, and hZ2 would still be PENDING (K = ∅, r00, is open).
+**Status: COMPUTATIONALLY VERIFIED (2026-11-22 20:30), not PROVED.** Claim: no flip-invariant
+Conway residual has a kind-2 (K) edge, i.e. the K-types r01–r28 admit no residual. The label rests
+on the catalog-B dual run (§3.1, run 2: both engines 0 solutions on all 259,111 blocks, Engine A
+`cap=0`, final manifest 83/83 OK, `verify rc=0`) and on the judgement of §5 for criteria 2 and 3,
+accepted by Antonio on 2026-11-22. The caveats of §2.1, §2.2 and §5 stay part of the label. There
+is no Lean bridge from this computation to the `noInvolution_of_ktype_*` hooks. hZ2 is still
+PENDING: K = ∅ (r00) is open. Until 20:30 the status was EXPLORED; the checklist below keeps the
+history.
 
 Path prefix `r01_attack/` = `/Users/antoniomachuca/.gemini/antigravity-cli/brain/ae1de154-14d6-4af8-8575-ece2a3646aa6/scratch/no_iso_attack/theory/r01_attack/`.
 Figures below were recomputed from logs or files on 2026-11-22 unless marked "not rechecked".
@@ -115,8 +119,9 @@ Notes on this table.
 | Run | Inputs | Result | Evidence |
 |---|---|---|---|
 | **Run 1** (done 2026-11-22 08:02) | `r01_9cases.{txt,json}`, `bk_a10_catalog.txt` (catalog A, sha `060c3e59…`) | Engine A and Engine B both 0 solutions | `full_run_logs/` |
-| **Run 2, Engine B** (started 12:03) | `catB_9cases.*`, `catB_catalog.txt` (catalog B recoded) | Stage 1 done, Stage 2 running | `indep_catB_run/` |
-| **Run 2, Engine A** | same inputs as run 2 Engine B | queued (PID 297417 waits for PID 293984; `master.log` is empty) | `engineA_catB_run/` |
+| **Run 2, Engine B** (12:03–19:21) | `catB_9cases.*`, `catB_catalog.txt` (catalog B recoded) | 0 solutions, 259,111 blocks | `indep_catB_run/` |
+| **Run 2, Engine A** (19:21–20:13) | same inputs as run 2 Engine B | 0 solutions, 259,111 blocks, `cap=0` | `engineA_catB_run/` |
+| **Final manifest** (20:13) | 83 files: binaries, `libcd08_exact_13.so`, sources, inputs, shards, logs, provenance | 83 × OK, `verify rc=0` | `final_manifest_catB/` |
 
 Run 1.
 
@@ -146,11 +151,19 @@ Run 2, Engine B (log `indep_catB_run/`).
 * Stage 1 (finished 12:35): shard `TOTAL` lines sum to empty 19,770 + Farkas 220,125 +
   survivors 19,216 = 259,111, `unver=0`; 19,216 survivor lines, no repeated id. The totals equal
   run 1's, as they should if the two catalogs are bijective (§3.2); the survivor files differ.
-* Stage 2: running. Last progress line at 14:00 (poll 14:07): `[ 3700/19216] … sols=0`. Run 1's
-  Stage 2 took 24,196.60 s on the same 16 threads, so completion is expected near 19:15 to 19:30
-  (an extrapolation, not a measurement). Then `CATB_RUN_SHA256SUMS.txt` and
-  `CATB_RUN_SHA256_VERIFY.log` are written by `run_engineB_catB.sh`.
-* Engine A on catB starts after that and, from run 1, would take about 50 min on 16 threads.
+* Stage 2 (finished 19:21:52): `ENGINE B STAGE 2 COMPLETE: blocks=19216 sols=0 tot_d4=239247056
+  tot_d5=708943 tot_d6=162 tot_gmp=689404673 elapsed=24399.93s`; no progress line has `sols>0`.
+  `CATB_RUN_SHA256_VERIFY.log`: every entry OK.
+* Engine A on catB (`engineA_catB_run/`, 19:21:59–20:13:33): `COMPLETE range=[0,259111)
+  processed=259111 sols=0 empty=23490 d4=361111942 d5=956107 d6=1752 exact_cert=5149569 cap=0
+  elapsed=3093.77s`; no progress line has `sols>0`; `empty=23490` equals run 1, as predicted.
+  Binary and source hashed OK in `master.log`.
+* Final manifest (`final_manifest_catB/`, 20:13:57): 83 entries, `FINAL_CATB_VERIFY.log` 83 × OK,
+  `verify rc=0`. Binary hashes: `k_nonempty_engineA_v2` `61984712…`, `engineB_exact_dfs`
+  `50aeaa25…`, `libcd08_exact_13.so` `dea59bca…` (as in §4.2). The six Lean files in
+  `provenance_20261122/lean` have the same sha256 as the committed repository files (commit
+  `72bba20`).
+* Engine A smoke test, before the full run:
   Smoke test (Claude, 2026-11-22 ~15:00, `engineA_catB_smoke/`, blocks [0, 50), 1 thread, nice 19):
   `COMPLETE range=[0,50) processed=50 sols=0 empty=1 … exact_cert=1136 cap=0 elapsed=74.59s`.
   The parser (`k_nonempty_engineA_v2.cpp:847–873`: 4 geometry blocks, `ncases`, per case 5 header
@@ -210,10 +223,10 @@ Run 2, Engine B (log `indep_catB_run/`).
 | # | Criterion (AGENTS.md §2.2) | Status | Evidence / what is missing |
 |---|---|---|---|
 | 1 | Rigorous arithmetic | **Met for the code as run; re-audit of run 2 pending** | §3.3. Exact integer/GMP everywhere except Engine A's certified intervals; the exactness of the Bareiss routines is code review (kne-auditor, kne-reauditor, Gemini terminal gap-5 review), plus Gate 0 including the tiny-pivot and 1000·I₁₆ GMP-overflow controls. The five blockers of the kne-auditor (`r01_attack/AUDIT_REPORT.md`) were fixed before the run. I did not line-review the Bareiss routines for this note. |
-| 2 | Two independent implementations, per-case agreement | **Met by judgement once both engines finish on catalog B with 0 solutions (§5); pending** | Run 1 gives both engines 0; run 2 gives Engine B Stage 2 running, Engine A queued. Agreement is per block outcome. |
+| 2 | Two independent implementations, per-case agreement | **Met (judgement of §5, accepted)** | Run 1 and run 2: both engines 0 solutions on every block. Agreement is per block outcome. |
 | 3 | Audited reduction; instances regenerated from the definition | **Met by judgement for the catalog-B route (§5)** | §2 and §3.2. Open inside the judgement: §2.1 items 1, 2, 4, 5. |
-| 4 | Positive and negative controls for all active rules | **Partly met; two items pending** | Gate 0 (§4.1). No positive control at the target (none exists: the target is open). Rules with no natural positive instance must be covered in Lean: covered for the glue, Stab, row/line/pair rules, and b1 at U22; not covered: Stage 2 second-line and B(4) orderings (code review only). |
-| 5 | Complete reproducibility on disk | **Pending** | §4.2. |
+| 4 | Positive and negative controls for all active rules | **Partly met; two items pending** | Gate 0 (§4.1). No positive control at the target (none exists: the target is open). Rules with no natural positive instance must be covered in Lean: covered for the glue, Stab, row/line/pair rules, and b1 at U22; Stage 2 ordering: every node test is an instance of the ∀-`inT` lemmas; b1 gauge: exact factor-2 positive control (§2.2). Engine A's B(4) ordering: code reading only. |
+| 5 | Complete reproducibility on disk | **Met** | §4.2: final manifest 83 × OK; Lean files committed (`72bba20`). |
 
 ### 4.1 Controls (criterion 4)
 
@@ -248,7 +261,7 @@ Done: sources, inputs and logs of run 1 are hashed and re-verified (18/18); gene
 the repository files); compiler flags are in `run_full_kne_dual.sh` (sha `2380c1df…`), which is in
 the run 1 manifest.
 
-Missing:
+Missing at noon, closed at 20:13 by `final_manifest_catB/` (83 × OK) and commit `72bba20`:
 
 1. The post-run manifests of run 2 (`CATB_RUN_SHA256SUMS.txt` + verify log; the Engine A one).
    `run_engineB_catB.sh` writes the former, and it hashes inputs, sources and three logs but not
@@ -329,26 +342,19 @@ audited the status stays EXPLORED.
   no role in this dossier (§2).
 * The two Python-Bareiss figures (1692 and 4,255) are unlogged agent statements (§4.1).
 
-## 7. Remaining steps (all PENDING)
+## 7. Steps (closed 2026-11-22 20:30)
 
-1. Engine B run 2, Stage 2: finish 19,216 blocks with `sols=0`; read `CATB_RUN_SHA256_VERIFY.log`.
-2. Engine A on catalog B: require `COMPLETE … processed=259111 sols=0 … cap=0` and 259,111 blocks
-   read; hash with `ENGINEA_CATB_SHA256SUMS.txt`.
-3. Criterion 4: the Stage 2 ordering is covered by the ∀-`inT` Lean lemmas and the gauge by the
-   exact factor-2 control (§2.2); Engine A's B(4) ordering by code reading only. (The Engine A
-   smoke test on catalog B is done, §3.1.)
-4. Criterion 5: `final_manifest_catB/make_final_manifest.sh` is queued on omarchy (waits for the
-   Engine A catB driver, then hashes binaries, `libcd08_exact_13.so`, sources, inputs, shards,
-   survivors, logs and `provenance_20261122`, and runs `sha256sum -c`). Audit its output. Decide where the untracked Lean modules go
-   (a commit is not made by this note).
-5. Close or state the bridge between the engine input format and the Lean statements (§2.1 item 5),
-   at least as a written check of each file against Lean (geometry, cases, rank caps), run in a
-   script that is archived.
-6. Close or accept item 4 of §2.1 (b1 gauge to the full `QuotientSystem`).
-7. A written sign-off against the five criteria by someone other than the author of the runs.
-   Only then may the status be changed, and to COMPUTATIONALLY VERIFIED, not PROVED. The label
-   would apply to the orbit-quotient claim; it would not discharge hZ2 (r00, K = ∅, PENDING), and
-   no Lean bridge to `noInvolution_of_ktype_*` hooks would exist for it.
+1. Engine B run 2: done, `sols=0`, verify log all OK.
+2. Engine A on catalog B: done, `processed=259111 sols=0 cap=0`, `ENGINEA_CATB_SHA256SUMS.txt`.
+3. Criterion 4: Stage 2 ordering by the ∀-`inT` lemmas, gauge by the factor-2 control (§2.2);
+   Engine A's B(4) ordering by code reading.
+4. Criterion 5: final manifest 83 × OK; the nine Lean modules committed in `72bba20`.
+5, 6. Engine input format vs Lean, and the b1 gauge beyond U22: not formalized. Accepted under the
+   judgement of §5 (byte checks archived; gauge argument plus control).
+7. Sign-off: audit of the runs by Claude (not the author of the engines), acceptance by Antonio.
+
+Not done, and not part of the label: a Lean bridge from this computation to the
+`noInvolution_of_ktype_*` hooks; r00 (K = ∅).
 
 ## 8. Reproduction commands
 

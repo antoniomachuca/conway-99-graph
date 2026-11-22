@@ -326,6 +326,12 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    in proofs/z2_r06_sym/lean/).  Lean wrapper stems must not contain a dot (`with_suffix`
    makes `build_Conway.X` and `build_Conway.Y` collide).  Open K-types: r00 (K = ∅) and
    r01–r05 (r04/r05 certificate runs on omarchy, ktype_sym_20261120).
+   K ≠ ∅ universal (2026-11-22, note 77): no flip-invariant residual has a K edge (all of r01–r28)
+   is COMPUTATIONALLY VERIFIED, not PROVED. Catalog-B dual run (Engine A and Engine B, 259,111
+   blocks, 0 solutions each; final manifest 83 × OK; proofs/z2_kne_catB_audit/), glue and rules
+   PROVED (choice-free) in Conway/Z2KNonEmpty{Reduction,Glue,Rules,Stab}.lean, criteria 2/3 by the
+   accepted judgement of note 77 §5. No Lean bridge to the ktype hooks; at Lean level r01–r05 stay
+   open. hZ2 reduces computationally to r00, which is PENDING.
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

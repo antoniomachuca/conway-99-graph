@@ -1,0 +1,205 @@
+=== ENGINE B STAGE 2 (100% ZERO-FLOAT EXACT int64/__int128/GMP BAREISS, SECOND-LINE ORDERING, threads=16, blocks=19216) ===
+  [    1/19216] line=50 Case 0 d4=1311 d5=4 d6=0 sols=0 gmp=7739 t=2.00s
+  [    2/19216] line=39 Case 0 d4=2717 d5=0 d6=0 sols=0 gmp=9045 t=2.43s
+  [    3/19216] line=0 Case 0 d4=2196 d5=5 d6=0 sols=0 gmp=12295 t=2.71s
+  [    4/19216] line=74 Case 0 d4=1829 d5=0 d6=0 sols=0 gmp=8369 t=2.79s
+  [    5/19216] line=8 Case 0 d4=2420 d5=2 d6=0 sols=0 gmp=14618 t=3.08s
+  [    6/19216] line=114 Case 0 d4=2336 d5=3 d6=0 sols=0 gmp=8154 t=1.87s
+  [    7/19216] line=75 Case 0 d4=5017 d5=87 d6=0 sols=0 gmp=17099 t=6.10s
+  [    8/19216] line=71 Case 0 d4=4885 d5=16 d6=0 sols=0 gmp=16667 t=6.26s
+  [    9/19216] line=150 Case 0 d4=3197 d5=9 d6=0 sols=0 gmp=20346 t=4.45s
+  [   10/19216] line=27 Case 0 d4=7667 d5=8 d6=0 sols=0 gmp=27570 t=8.83s
+  [  100/19216] line=611 Case 0 d4=25404 d5=5 d6=0 sols=0 gmp=73933 t=30.40s
+  [  200/19216] line=1017 Case 0 d4=21430 d5=23 d6=0 sols=0 gmp=50781 t=33.42s
+  [  300/19216] line=1626 Case 0 d4=13761 d5=11 d6=0 sols=0 gmp=42502 t=14.35s
+  [  400/19216] line=2136 Case 0 d4=3139 d5=13 d6=0 sols=0 gmp=11460 t=3.91s
+  [  500/19216] line=2796 Case 0 d4=6265 d5=9 d6=0 sols=0 gmp=20738 t=8.57s
+  [  600/19216] line=3824 Case 0 d4=5784 d5=1 d6=0 sols=0 gmp=15441 t=5.87s
+  [  700/19216] line=4466 Case 0 d4=3011 d5=2 d6=0 sols=0 gmp=10079 t=2.88s
+  [  800/19216] line=5605 Case 0 d4=7703 d5=15 d6=0 sols=0 gmp=20480 t=11.60s
+  [  900/19216] line=6223 Case 0 d4=15876 d5=8 d6=0 sols=0 gmp=47227 t=28.23s
+  [ 1000/19216] line=7048 Case 0 d4=9219 d5=11 d6=0 sols=0 gmp=38707 t=20.55s
+  [ 1100/19216] line=7693 Case 0 d4=3808 d5=1 d6=0 sols=0 gmp=17371 t=6.17s
+  [ 1200/19216] line=8245 Case 0 d4=1669 d5=2 d6=0 sols=0 gmp=5001 t=1.44s
+  [ 1300/19216] line=9809 Case 0 d4=361 d5=1 d6=0 sols=0 gmp=2374 t=0.69s
+  [ 1400/19216] line=10920 Case 0 d4=6521 d5=18 d6=0 sols=0 gmp=27098 t=8.18s
+  [ 1500/19216] line=11429 Case 0 d4=17843 d5=109 d6=0 sols=0 gmp=51114 t=52.87s
+  [ 1600/19216] line=14179 Case 0 d4=6562 d5=3 d6=0 sols=0 gmp=22087 t=8.70s
+  [ 1700/19216] line=15553 Case 0 d4=2948 d5=1 d6=0 sols=0 gmp=8423 t=5.27s
+  [ 1800/19216] line=17274 Case 0 d4=9278 d5=6 d6=0 sols=0 gmp=35099 t=20.98s
+  [ 1900/19216] line=18281 Case 0 d4=6474 d5=16 d6=0 sols=0 gmp=22572 t=11.00s
+  [ 2000/19216] line=18275 Case 0 d4=28153 d5=72 d6=0 sols=0 gmp=97100 t=92.07s
+  [ 2100/19216] line=22336 Case 0 d4=5557 d5=5 d6=0 sols=0 gmp=17587 t=9.50s
+  [ 2200/19216] line=23910 Case 0 d4=1847 d5=1 d6=0 sols=0 gmp=10085 t=2.53s
+  [ 2300/19216] line=24774 Case 0 d4=2557 d5=0 d6=0 sols=0 gmp=8200 t=2.64s
+  [ 2400/19216] line=25723 Case 0 d4=14088 d5=33 d6=0 sols=0 gmp=51683 t=26.56s
+  [ 2500/19216] line=27311 Case 0 d4=1568 d5=1 d6=0 sols=0 gmp=7934 t=1.77s
+  [ 2600/19216] line=28931 Case 0 d4=6141 d5=9 d6=0 sols=0 gmp=17546 t=10.94s
+  [ 2700/19216] line=161999 Case 4 d4=5761 d5=3 d6=0 sols=0 gmp=21314 t=6.73s
+  [ 2800/19216] line=164959 Case 4 d4=5439 d5=1 d6=0 sols=0 gmp=24860 t=7.08s
+  [ 2900/19216] line=167090 Case 4 d4=5813 d5=4 d6=0 sols=0 gmp=19290 t=7.08s
+  [ 3000/19216] line=168996 Case 4 d4=2045 d5=5 d6=0 sols=0 gmp=7157 t=2.78s
+  [ 3100/19216] line=172340 Case 5 d4=10187 d5=29 d6=0 sols=0 gmp=33123 t=15.71s
+  [ 3200/19216] line=173014 Case 5 d4=8588 d5=7820 d6=1 sols=0 gmp=47177 t=18.46s
+  [ 3300/19216] line=174344 Case 5 d4=11345 d5=54 d6=0 sols=0 gmp=28357 t=14.13s
+  [ 3400/19216] line=176644 Case 6 d4=3580 d5=5 d6=0 sols=0 gmp=12093 t=5.11s
+  [ 3500/19216] line=177010 Case 6 d4=8098 d5=17 d6=0 sols=0 gmp=24202 t=10.79s
+  [ 3600/19216] line=177566 Case 6 d4=2801 d5=8 d6=0 sols=0 gmp=9744 t=3.73s
+  [ 3700/19216] line=178118 Case 6 d4=7911 d5=3 d6=0 sols=0 gmp=24569 t=10.26s
+  [ 3800/19216] line=178445 Case 6 d4=25408 d5=27 d6=0 sols=0 gmp=64702 t=39.03s
+  [ 3900/19216] line=179079 Case 6 d4=2047 d5=1 d6=0 sols=0 gmp=6089 t=1.98s
+  [ 4000/19216] line=180079 Case 6 d4=8266 d5=20 d6=0 sols=0 gmp=20138 t=8.75s
+  [ 4100/19216] line=181043 Case 6 d4=4800 d5=5 d6=0 sols=0 gmp=14453 t=6.50s
+  [ 4200/19216] line=182542 Case 6 d4=19933 d5=31 d6=0 sols=0 gmp=47863 t=24.58s
+  [ 4300/19216] line=184069 Case 6 d4=6719 d5=4 d6=0 sols=0 gmp=17792 t=9.27s
+  [ 4400/19216] line=185090 Case 6 d4=22436 d5=44 d6=0 sols=0 gmp=56760 t=28.98s
+  [ 4500/19216] line=185865 Case 6 d4=27829 d5=56 d6=0 sols=0 gmp=68035 t=39.84s
+  [ 4600/19216] line=188409 Case 6 d4=4315 d5=22 d6=0 sols=0 gmp=12209 t=4.74s
+  [ 4700/19216] line=189622 Case 6 d4=3653 d5=12 d6=0 sols=0 gmp=13463 t=5.23s
+  [ 4800/19216] line=191414 Case 6 d4=24071 d5=38 d6=0 sols=0 gmp=65519 t=39.36s
+  [ 4900/19216] line=192519 Case 6 d4=2720 d5=9 d6=0 sols=0 gmp=8763 t=2.76s
+  [ 5000/19216] line=194609 Case 6 d4=1142 d5=6 d6=0 sols=0 gmp=4113 t=1.27s
+  [ 5100/19216] line=197038 Case 6 d4=5444 d5=3 d6=0 sols=0 gmp=17594 t=8.00s
+  [ 5200/19216] line=198749 Case 6 d4=11762 d5=6 d6=0 sols=0 gmp=31436 t=16.43s
+  [ 5300/19216] line=200475 Case 7 d4=7078 d5=6 d6=0 sols=0 gmp=26504 t=10.28s
+  [ 5400/19216] line=200956 Case 7 d4=5061 d5=11 d6=0 sols=0 gmp=14605 t=5.29s
+  [ 5500/19216] line=201364 Case 7 d4=4602 d5=6 d6=0 sols=0 gmp=16633 t=6.29s
+  [ 5600/19216] line=201736 Case 7 d4=29760 d5=69 d6=0 sols=0 gmp=78338 t=46.47s
+  [ 5700/19216] line=202314 Case 7 d4=17650 d5=29 d6=0 sols=0 gmp=49026 t=26.61s
+  [ 5800/19216] line=202750 Case 7 d4=10251 d5=14 d6=0 sols=0 gmp=34089 t=14.31s
+  [ 5900/19216] line=203153 Case 7 d4=19707 d5=90 d6=0 sols=0 gmp=56485 t=23.78s
+  [ 6000/19216] line=203780 Case 7 d4=6623 d5=9 d6=0 sols=0 gmp=22512 t=8.71s
+  [ 6100/19216] line=204194 Case 7 d4=1967 d5=3 d6=0 sols=0 gmp=6149 t=2.49s
+  [ 6200/19216] line=205508 Case 7 d4=3665 d5=8 d6=0 sols=0 gmp=11610 t=4.20s
+  [ 6300/19216] line=206764 Case 7 d4=2284 d5=4 d6=0 sols=0 gmp=8143 t=3.80s
+  [ 6400/19216] line=207690 Case 7 d4=5093 d5=6 d6=0 sols=0 gmp=19955 t=7.74s
+  [ 6500/19216] line=209601 Case 7 d4=2240 d5=21 d6=0 sols=0 gmp=7816 t=2.83s
+  [ 6600/19216] line=210624 Case 7 d4=21448 d5=35 d6=0 sols=0 gmp=55230 t=24.39s
+  [ 6700/19216] line=211064 Case 7 d4=4692 d5=2 d6=0 sols=0 gmp=14555 t=7.04s
+  [ 6800/19216] line=212182 Case 7 d4=10031 d5=19 d6=0 sols=0 gmp=25803 t=9.37s
+  [ 6900/19216] line=213583 Case 7 d4=10127 d5=4 d6=0 sols=0 gmp=25118 t=15.20s
+  [ 7000/19216] line=216611 Case 7 d4=2085 d5=4 d6=0 sols=0 gmp=5671 t=2.12s
+  [ 7100/19216] line=217713 Case 7 d4=7455 d5=15 d6=0 sols=0 gmp=23656 t=10.70s
+  [ 7200/19216] line=218789 Case 7 d4=4164 d5=5 d6=0 sols=0 gmp=11807 t=4.98s
+  [ 7300/19216] line=220280 Case 7 d4=5256 d5=5 d6=0 sols=0 gmp=17580 t=6.61s
+  [ 7400/19216] line=222473 Case 7 d4=4564 d5=10 d6=0 sols=0 gmp=15769 t=5.50s
+  [ 7500/19216] line=224304 Case 7 d4=3702 d5=7 d6=0 sols=0 gmp=9219 t=4.22s
+  [ 7600/19216] line=225723 Case 7 d4=3693 d5=13 d6=0 sols=0 gmp=11819 t=3.74s
+  [ 7700/19216] line=226905 Case 7 d4=4509 d5=7 d6=0 sols=0 gmp=14679 t=6.83s
+  [ 7800/19216] line=227771 Case 7 d4=10156 d5=67 d6=0 sols=0 gmp=27277 t=12.16s
+  [ 7900/19216] line=228733 Case 7 d4=16038 d5=14 d6=0 sols=0 gmp=44737 t=22.61s
+  [ 8000/19216] line=231864 Case 7 d4=1711 d5=0 d6=0 sols=0 gmp=6519 t=2.15s
+  [ 8100/19216] line=233488 Case 7 d4=1490 d5=2 d6=0 sols=0 gmp=5925 t=2.10s
+  [ 8200/19216] line=235508 Case 7 d4=10397 d5=15 d6=0 sols=0 gmp=25750 t=10.47s
+  [ 8300/19216] line=237491 Case 7 d4=1457 d5=5 d6=0 sols=0 gmp=5440 t=1.75s
+  [ 8400/19216] line=239359 Case 7 d4=3041 d5=4 d6=0 sols=0 gmp=9230 t=3.72s
+  [ 8500/19216] line=240170 Case 7 d4=10661 d5=31 d6=0 sols=0 gmp=35353 t=16.33s
+  [ 8600/19216] line=243374 Case 7 d4=4653 d5=7 d6=0 sols=0 gmp=12274 t=5.35s
+  [ 8700/19216] line=246154 Case 8 d4=3767 d5=6 d6=0 sols=0 gmp=14653 t=5.53s
+  [ 8800/19216] line=247219 Case 8 d4=8771 d5=17 d6=0 sols=0 gmp=24015 t=11.38s
+  [ 8900/19216] line=248504 Case 8 d4=1116 d5=3 d6=0 sols=0 gmp=4492 t=1.20s
+  [ 9000/19216] line=250445 Case 8 d4=3203 d5=0 d6=0 sols=0 gmp=13166 t=3.88s
+  [ 9100/19216] line=251147 Case 8 d4=8415 d5=4 d6=0 sols=0 gmp=22139 t=9.85s
+  [ 9200/19216] line=252084 Case 8 d4=1883 d5=4 d6=0 sols=0 gmp=6209 t=2.11s
+  [ 9300/19216] line=252965 Case 8 d4=4749 d5=207 d6=0 sols=0 gmp=14549 t=4.87s
+  [ 9400/19216] line=254397 Case 8 d4=5055 d5=2 d6=0 sols=0 gmp=21556 t=8.36s
+  [ 9500/19216] line=258313 Case 8 d4=1645 d5=7 d6=0 sols=0 gmp=5785 t=2.01s
+  [ 9600/19216] line=34172 Case 0 d4=549 d5=1 d6=0 sols=0 gmp=3167 t=0.76s
+  [ 9700/19216] line=35886 Case 1 d4=5805 d5=2 d6=0 sols=0 gmp=19699 t=6.45s
+  [ 9800/19216] line=36326 Case 1 d4=8077 d5=8 d6=0 sols=0 gmp=32662 t=14.20s
+  [ 9900/19216] line=37003 Case 1 d4=11275 d5=8 d6=0 sols=0 gmp=32425 t=10.95s
+  [10000/19216] line=37724 Case 1 d4=8596 d5=12 d6=0 sols=0 gmp=25834 t=9.24s
+  [10100/19216] line=38406 Case 1 d4=2789 d5=3 d6=0 sols=0 gmp=11307 t=3.54s
+  [10200/19216] line=39547 Case 1 d4=9926 d5=8 d6=0 sols=0 gmp=26509 t=11.59s
+  [10300/19216] line=39774 Case 1 d4=45288 d5=75 d6=0 sols=0 gmp=125174 t=76.79s
+  [10400/19216] line=41001 Case 1 d4=2684 d5=3 d6=0 sols=0 gmp=10862 t=4.18s
+  [10500/19216] line=41523 Case 1 d4=21240 d5=31 d6=0 sols=0 gmp=58393 t=32.18s
+  [10600/19216] line=43285 Case 1 d4=1037 d5=4 d6=0 sols=0 gmp=4433 t=1.15s
+  [10700/19216] line=45517 Case 1 d4=1922 d5=0 d6=0 sols=0 gmp=6971 t=1.80s
+  [10800/19216] line=46641 Case 1 d4=16614 d5=12 d6=0 sols=0 gmp=42784 t=22.64s
+  [10900/19216] line=49120 Case 1 d4=5254 d5=47 d6=0 sols=0 gmp=16708 t=6.72s
+  [11000/19216] line=51266 Case 1 d4=18229 d5=17 d6=0 sols=0 gmp=48866 t=28.65s
+  [11100/19216] line=53873 Case 2 d4=8281 d5=0 d6=0 sols=0 gmp=22523 t=7.21s
+  [11200/19216] line=54418 Case 2 d4=3877 d5=4 d6=0 sols=0 gmp=16060 t=6.39s
+  [11300/19216] line=55413 Case 2 d4=13967 d5=6 d6=0 sols=0 gmp=40184 t=15.26s
+  [11400/19216] line=55893 Case 2 d4=9640 d5=9 d6=0 sols=0 gmp=24831 t=10.70s
+  [11500/19216] line=55861 Case 2 d4=66355 d5=49 d6=0 sols=0 gmp=167229 t=138.23s
+  [11600/19216] line=56899 Case 2 d4=7722 d5=12 d6=0 sols=0 gmp=21603 t=9.79s
+  [11700/19216] line=57352 Case 2 d4=58351 d5=49 d6=0 sols=0 gmp=182194 t=155.50s
+  [11800/19216] line=58035 Case 2 d4=1706 d5=0 d6=0 sols=0 gmp=7513 t=1.98s
+  [11900/19216] line=58600 Case 2 d4=13448 d5=14 d6=0 sols=0 gmp=36907 t=24.25s
+  [12000/19216] line=59725 Case 2 d4=35005 d5=45 d6=0 sols=0 gmp=97800 t=59.21s
+  [12100/19216] line=60505 Case 2 d4=10759 d5=21 d6=0 sols=0 gmp=35234 t=22.70s
+  [12200/19216] line=61123 Case 2 d4=11114 d5=3 d6=0 sols=0 gmp=26849 t=12.37s
+  [12300/19216] line=61555 Case 2 d4=7107 d5=19 d6=0 sols=0 gmp=21172 t=8.57s
+  [12400/19216] line=62104 Case 2 d4=3310 d5=7 d6=0 sols=0 gmp=12633 t=5.08s
+  [12500/19216] line=63327 Case 2 d4=3821 d5=0 d6=0 sols=0 gmp=13331 t=5.10s
+  [12600/19216] line=64998 Case 2 d4=5181 d5=11 d6=0 sols=0 gmp=20335 t=11.22s
+  [12700/19216] line=66614 Case 2 d4=5801 d5=33 d6=0 sols=0 gmp=19400 t=7.05s
+  [12800/19216] line=67922 Case 2 d4=2577 d5=11 d6=0 sols=0 gmp=6739 t=3.23s
+  [12900/19216] line=68758 Case 2 d4=2528 d5=1 d6=0 sols=0 gmp=9053 t=3.51s
+  [13000/19216] line=70112 Case 2 d4=6330 d5=3 d6=0 sols=0 gmp=21504 t=6.05s
+  [13100/19216] line=71648 Case 2 d4=3814 d5=3 d6=0 sols=0 gmp=12851 t=4.45s
+  [13200/19216] line=72870 Case 2 d4=2625 d5=3 d6=0 sols=0 gmp=8608 t=3.40s
+  [13300/19216] line=75288 Case 2 d4=5027 d5=3 d6=0 sols=0 gmp=18548 t=6.01s
+  [13400/19216] line=77085 Case 2 d4=3393 d5=6 d6=0 sols=0 gmp=11513 t=4.89s
+  [13500/19216] line=78072 Case 2 d4=47358 d5=24 d6=0 sols=0 gmp=125784 t=48.73s
+  [13600/19216] line=80373 Case 2 d4=7071 d5=12 d6=0 sols=0 gmp=22100 t=10.52s
+  [13700/19216] line=81893 Case 2 d4=5806 d5=13 d6=0 sols=0 gmp=17960 t=7.79s
+  [13800/19216] line=83679 Case 2 d4=1953 d5=11 d6=0 sols=0 gmp=5983 t=2.81s
+  [13900/19216] line=86264 Case 2 d4=1227 d5=46 d6=0 sols=0 gmp=4093 t=0.98s
+  [14000/19216] line=88185 Case 2 d4=3874 d5=14 d6=0 sols=0 gmp=15534 t=5.42s
+  [14100/19216] line=89887 Case 2 d4=835 d5=3 d6=0 sols=0 gmp=3786 t=1.30s
+  [14200/19216] line=92439 Case 3 d4=3387 d5=4 d6=0 sols=0 gmp=13563 t=5.96s
+  [14300/19216] line=93009 Case 3 d4=6540 d5=4 d6=0 sols=0 gmp=19989 t=8.27s
+  [14400/19216] line=93642 Case 3 d4=30726 d5=19 d6=0 sols=0 gmp=111061 t=63.47s
+  [14500/19216] line=93761 Case 3 d4=82179 d5=50 d6=0 sols=0 gmp=202528 t=104.59s
+  [14600/19216] line=95459 Case 3 d4=1295 d5=6 d6=0 sols=0 gmp=5319 t=1.74s
+  [14700/19216] line=96576 Case 3 d4=5421 d5=18 d6=0 sols=0 gmp=14189 t=10.03s
+  [14800/19216] line=98226 Case 3 d4=3561 d5=3 d6=0 sols=0 gmp=12702 t=6.21s
+  [14900/19216] line=98581 Case 3 d4=50713 d5=49 d6=0 sols=0 gmp=123514 t=89.96s
+  [15000/19216] line=98937 Case 3 d4=30862 d5=27 d6=0 sols=0 gmp=100673 t=71.39s
+  [15100/19216] line=99787 Case 3 d4=4575 d5=5 d6=0 sols=0 gmp=24204 t=9.00s
+  [15200/19216] line=100376 Case 3 d4=7787 d5=8 d6=0 sols=0 gmp=21345 t=10.74s
+  [15300/19216] line=100977 Case 3 d4=15419 d5=17 d6=0 sols=0 gmp=47232 t=22.38s
+  [15400/19216] line=102587 Case 3 d4=2377 d5=3 d6=0 sols=0 gmp=7355 t=3.66s
+  [15500/19216] line=104178 Case 3 d4=1934 d5=2 d6=0 sols=0 gmp=6684 t=2.60s
+  [15600/19216] line=105048 Case 3 d4=17540 d5=24 d6=0 sols=0 gmp=65493 t=32.10s
+  [15700/19216] line=107464 Case 3 d4=930 d5=1 d6=0 sols=0 gmp=3621 t=1.08s
+  [15800/19216] line=108581 Case 3 d4=1239 d5=3 d6=0 sols=0 gmp=4958 t=1.87s
+  [15900/19216] line=110008 Case 3 d4=5989 d5=13 d6=0 sols=0 gmp=19490 t=5.95s
+  [16000/19216] line=111067 Case 3 d4=16497 d5=10 d6=0 sols=0 gmp=42491 t=17.62s
+  [16100/19216] line=113156 Case 3 d4=1063 d5=0 d6=0 sols=0 gmp=5005 t=1.44s
+  [16200/19216] line=116278 Case 3 d4=10889 d5=9 d6=0 sols=0 gmp=28974 t=16.43s
+  [16300/19216] line=119372 Case 3 d4=2621 d5=5 d6=0 sols=0 gmp=10574 t=3.19s
+  [16400/19216] line=121534 Case 3 d4=426 d5=0 d6=0 sols=0 gmp=2044 t=0.42s
+  [16500/19216] line=123849 Case 3 d4=2330 d5=8 d6=0 sols=0 gmp=9905 t=3.65s
+  [16600/19216] line=127598 Case 3 d4=5082 d5=12 d6=0 sols=0 gmp=15534 t=7.51s
+  [16700/19216] line=128243 Case 3 d4=33449 d5=27 d6=0 sols=0 gmp=75257 t=57.22s
+  [16800/19216] line=133187 Case 4 d4=38511 d5=38 d6=0 sols=0 gmp=126623 t=86.67s
+  [16900/19216] line=133462 Case 4 d4=58406 d5=12 d6=0 sols=0 gmp=145925 t=70.37s
+  [17000/19216] line=134083 Case 4 d4=3753 d5=5 d6=0 sols=0 gmp=16115 t=4.39s
+  [17100/19216] line=135155 Case 4 d4=2515 d5=6 d6=0 sols=0 gmp=10274 t=4.78s
+  [17200/19216] line=135672 Case 4 d4=5651 d5=11 d6=0 sols=0 gmp=15721 t=7.01s
+  [17300/19216] line=136058 Case 4 d4=13811 d5=31 d6=0 sols=0 gmp=44300 t=23.09s
+  [17400/19216] line=136524 Case 4 d4=4797 d5=9 d6=0 sols=0 gmp=15860 t=5.43s
+  [17500/19216] line=136907 Case 4 d4=18426 d5=13 d6=0 sols=0 gmp=53099 t=21.05s
+  [17600/19216] line=137436 Case 4 d4=12370 d5=39 d6=0 sols=0 gmp=32137 t=12.59s
+  [17700/19216] line=138373 Case 4 d4=5254 d5=22 d6=0 sols=0 gmp=15431 t=7.00s
+  [17800/19216] line=139087 Case 4 d4=45797 d5=79 d6=0 sols=0 gmp=121048 t=72.73s
+  [17900/19216] line=140008 Case 4 d4=11002 d5=5 d6=0 sols=0 gmp=35665 t=16.70s
+  [18000/19216] line=141258 Case 4 d4=4391 d5=8 d6=0 sols=0 gmp=15362 t=4.85s
+  [18100/19216] line=141565 Case 4 d4=31741 d5=95 d6=0 sols=0 gmp=75720 t=73.26s
+  [18200/19216] line=144523 Case 4 d4=3255 d5=9 d6=0 sols=0 gmp=11062 t=4.35s
+  [18300/19216] line=145642 Case 4 d4=14994 d5=16 d6=0 sols=0 gmp=41651 t=18.81s
+  [18400/19216] line=146679 Case 4 d4=3091 d5=3 d6=0 sols=0 gmp=9255 t=3.55s
+  [18500/19216] line=148483 Case 4 d4=31294 d5=15 d6=0 sols=0 gmp=91962 t=54.26s
+  [18600/19216] line=149429 Case 4 d4=4370 d5=26 d6=0 sols=0 gmp=18022 t=6.13s
+  [18700/19216] line=151221 Case 4 d4=924 d5=3 d6=0 sols=0 gmp=6107 t=1.82s
+  [18800/19216] line=153021 Case 4 d4=2287 d5=4 d6=0 sols=0 gmp=8261 t=2.23s
+  [18900/19216] line=154692 Case 4 d4=16186 d5=4 d6=0 sols=0 gmp=53369 t=26.90s
+  [19000/19216] line=157927 Case 4 d4=15505 d5=13 d6=0 sols=0 gmp=41013 t=17.82s
+  [19100/19216] line=160148 Case 4 d4=6083 d5=5 d6=0 sols=0 gmp=18900 t=10.80s
+  [19200/19216] line=161626 Case 4 d4=5410 d5=5 d6=0 sols=0 gmp=17400 t=6.97s
+  [19216/19216] line=149877 Case 4 d4=228242 d5=458 d6=0 sols=0 gmp=595564 t=513.83s
+ENGINE B STAGE 2 COMPLETE: blocks=19216 sols=0 tot_d4=239247056 tot_d5=708943 tot_d6=162 tot_gmp=689404673 elapsed=24399.93s

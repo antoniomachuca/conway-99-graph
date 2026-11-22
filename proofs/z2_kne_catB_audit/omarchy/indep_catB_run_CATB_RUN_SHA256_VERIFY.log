@@ -1,0 +1,14 @@
+../indep_cat_B/geom.json: OK
+../indep_cat_B/cases9.json: OK
+../indep_cat_B/cat_B_bk_a10.txt: OK
+format_catB_for_engineB.py: OK
+catB_9cases.json: OK
+catB_9cases.txt: OK
+catB_catalog.txt: OK
+../indep_engine_B/cd08_exact_13.cpp: OK
+../indep_engine_B/engineB_farkas.py: OK
+../indep_engine_B/engineB_exact_dfs.cpp: OK
+run_engineB_catB.sh: OK
+engineB_catB_stage1.log: OK
+engineB_catB_stage1_survivors.txt: OK
+engineB_catB_stage2.log: OK

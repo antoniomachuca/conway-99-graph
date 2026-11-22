@@ -1,0 +1,4 @@
+date 2026-11-22T20:13:57+01:00
+entries 83
+ENGINE B STAGE 2 COMPLETE: blocks=19216 sols=0 tot_d4=239247056 tot_d5=708943 tot_d6=162 tot_gmp=689404673 elapsed=24399.93s
+COMPLETE range=[0,259111) processed=259111 sols=0 empty=23490 d4=361111942 d5=956107 d6=1752 exact_cert=5149569 cap=0 elapsed=3093.77s
