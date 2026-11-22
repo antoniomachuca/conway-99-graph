@@ -1,0 +1,41 @@
+'Matrix99.Z2CppBridge.Mq_le_two' depends on axioms: [propext]
+'Matrix99.Z2CppBridge.no_r00_of_CppKEmpty_AllKneser' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.exists_wstar' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.exists_u0' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.u0_unique' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_unique' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_sign' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_o_nbr_one' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_w_nbr_one' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_W1' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_partner_cover_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_W2' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_partner_not_T' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_partner_in_D_eq_u0' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2CppBridge.AnchorPair.wstar_partner_mid_of_mate_u0' depends on axioms: [propext, Quot.sound]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/bin/sh",
+    "-c",
+    "cd \"$1\" && shift && exec \"$@\"",
+    "sh",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem",
+    "lake",
+    "env",
+    "lean",
+    "Conway/Z2CppBridge.lean"
+  ],
+  "started_at": "2026-11-22T17:45:22.220227+00:00",
+  "max_seconds": 300,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 851116032,
+  "stop_reason": null,
+  "state": "finished",
+  "deadline_extension": "User explicitly authorized continuation after 11:30",
+  "pid": 55542,
+  "returncode": 0,
+  "elapsed_seconds": 2.0955758749623783,
+  "finished_at": "2026-11-22T17:45:24.315831+00:00"
+}

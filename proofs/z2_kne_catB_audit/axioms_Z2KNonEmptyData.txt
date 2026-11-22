@@ -1,0 +1,44 @@
+'Matrix99.Z2KNonEmptyData.allValidA_length' does not depend on any axioms
+'Matrix99.Z2KNonEmptyData.witnessA_length' does not depend on any axioms
+'Matrix99.Z2KNonEmptyData.witnessA_ok_0' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_1' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_2' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_3' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_4' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_5' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_6' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_7' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_8' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_9' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_10' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_11' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_12' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_13' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_14' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyData.witnessA_ok_15' depends on axioms: [propext]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/bin/sh",
+    "-c",
+    "cd \"$1\" && shift && exec \"$@\"",
+    "sh",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem",
+    "lake",
+    "env",
+    "lean",
+    "Conway/Z2KNonEmptyData.lean"
+  ],
+  "started_at": "2026-11-22T17:44:07.388091+00:00",
+  "max_seconds": 300,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 1877835776,
+  "stop_reason": null,
+  "state": "finished",
+  "deadline_extension": "User explicitly authorized continuation after 11:30",
+  "pid": 53042,
+  "returncode": 0,
+  "elapsed_seconds": 68.72175666701514,
+  "finished_at": "2026-11-22T17:45:16.110457+00:00"
+}

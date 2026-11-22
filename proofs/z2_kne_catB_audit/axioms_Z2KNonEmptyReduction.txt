@@ -1,0 +1,92 @@
+'Matrix99.Z2KNonEmptyReduction.b1_gauge_U22_complete' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.piToBase0_invol' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.piToBase0_tw' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.piToBase0_maps_01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.WLOG_K_edge_to_01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.stab_preserves_case' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.So_B_line' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.b1_gauge_U22' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.sumI_add42' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.sumI_split_bool' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.sumI_le42' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.sumI_even42' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.natCast_sumFin42' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.QS_pointwise' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.pair_bounds_US' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.diag_counts_US' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.Eg_pointwise' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.line_rows_and_pt_bound' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.perms5_bij' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.piOf_left' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.piOf_right' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.piOf_tw' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.orb_pidx_D01' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.rep_D01_pts' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.actOrb_piOf_D01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.actOrb_piOf_01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.degFrom_le_remCap' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.maskFrom_mem_walkA' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.checkZip_sound' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.allValidA_witness' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.eta_ok_2' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.eta_ok_3' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.eta_ok_5' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.eta_ok_7' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.canA_so_0_dead' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.canA_so_1_dead' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.canA_so_2_live' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.canA_so_3_live' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.canA_so_4_dead' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.canA_so_5_live' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.canA_so_6_dead' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.canA_so_7_live' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.canA_so_8_dead' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.b01_geom' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.R_on_01' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.D01_geom' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.lines26_on_01' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.D01_count' does not depend on any axioms
+'Matrix99.Z2KNonEmptyReduction.sumFin_extract' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.Q0_R_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.Q1_R_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.S_eq_zero_of_Q_ne_one' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.Q01_R_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.Q0_Q1_prod_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.Q01_le_one_D01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.sum_Q0_D01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.sum_Q1_D01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.S1_D01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.AB_line_count' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.no_internal_K_edge' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.row_sum_A_Q' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.row_sum_A_S' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.cross_AB_QS' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.cross_R_QS' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyReduction.b1_G_sig_inv' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyReduction.b1_gauge_quad' depends on axioms: [propext, Quot.sound]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/bin/sh",
+    "-c",
+    "cd \"$1\" && shift && exec \"$@\"",
+    "sh",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem",
+    "lake",
+    "env",
+    "lean",
+    "Conway/Z2KNonEmptyReduction.lean"
+  ],
+  "started_at": "2026-11-22T17:45:24.383315+00:00",
+  "max_seconds": 300,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 1776271360,
+  "stop_reason": null,
+  "state": "finished",
+  "deadline_extension": "User explicitly authorized continuation after 11:30",
+  "pid": 55625,
+  "returncode": 0,
+  "elapsed_seconds": 30.47286083298968,
+  "finished_at": "2026-11-22T17:45:54.856462+00:00"
+}

@@ -1,0 +1,48 @@
+'Matrix99.Z2NoIsoTheory.g_sum_lo_hi' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.g_sum_orb' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.S_lo_twice_sum_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.S_lo_sum_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.odd5_pm1_sum_ne_zero' does not depend on any axioms
+'Matrix99.Z2NoIsoTheory.g_prod_lo_hi' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.e0_g0_R0' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.e0_g0_W' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.sumI_g0_eq_R0' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.r0GMq_check' depends on axioms: [propext]
+'Matrix99.Z2NoIsoTheory.wGram_check' depends on axioms: [propext]
+'Matrix99.Z2NoIsoTheory.S_R0_sum_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.G_R0_sum' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.dl_R0_sum' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.MsS_R0_sum_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.MrS_R0_sum_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.Qi_R0_sum' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.MsQ_R0_sum_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.qs_prod_even' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.qs_line_even' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.qs_sq_diff_four' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2NoIsoTheory.hadamard_coupling' depends on axioms: [propext, Quot.sound]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/bin/sh",
+    "-c",
+    "cd \"$1\" && shift && exec \"$@\"",
+    "sh",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem",
+    "lake",
+    "env",
+    "lean",
+    "Conway/Z2NoIsoTheory.lean"
+  ],
+  "started_at": "2026-11-22T17:45:18.998739+00:00",
+  "max_seconds": 300,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 1003061248,
+  "stop_reason": null,
+  "state": "finished",
+  "deadline_extension": "User explicitly authorized continuation after 11:30",
+  "pid": 55340,
+  "returncode": 0,
+  "elapsed_seconds": 3.14520170801552,
+  "finished_at": "2026-11-22T17:45:22.143973+00:00"
+}

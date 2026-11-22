@@ -1,0 +1,13 @@
+=== ENGINE B STAGE 2 (100% ZERO-FLOAT EXACT int64/__int128/GMP BAREISS, SECOND-LINE ORDERING, threads=1, blocks=11) ===
+  [    1/11] line=0 Case 0 d4=2174 d5=5 d6=0 sols=0 gmp=12959 t=0.83s
+  [    2/11] line=18271 Case 0 d4=6019 d5=32 d6=0 sols=0 gmp=19090 t=2.05s
+  [    3/11] line=178410 Case 6 d4=9887 d5=7 d6=0 sols=0 gmp=29836 t=2.83s
+  [    4/11] line=202298 Case 7 d4=5632 d5=1 d6=0 sols=0 gmp=18499 t=1.42s
+  [    5/11] line=225590 Case 7 d4=4649 d5=1 d6=0 sols=0 gmp=13841 t=1.83s
+  [    6/11] line=257923 Case 8 d4=3919 d5=15 d6=0 sols=0 gmp=11794 t=1.23s
+  [    7/11] line=55884 Case 2 d4=2606 d5=3 d6=0 sols=0 gmp=11074 t=1.08s
+  [    8/11] line=75279 Case 2 d4=2001 d5=0 d6=0 sols=0 gmp=9351 t=0.92s
+  [    9/11] line=100376 Case 3 d4=7823 d5=8 d6=0 sols=0 gmp=21612 t=2.54s
+  [   10/11] line=135072 Case 4 d4=3024 d5=7 d6=0 sols=0 gmp=12181 t=0.91s
+  [   11/11] line=158401 Case 4 d4=1161 d5=1 d6=0 sols=0 gmp=6901 t=0.47s
+ENGINE B STAGE 2 COMPLETE: blocks=11 sols=0 tot_d4=48895 tot_d5=80 tot_d6=0 tot_gmp=167138 elapsed=16.12s

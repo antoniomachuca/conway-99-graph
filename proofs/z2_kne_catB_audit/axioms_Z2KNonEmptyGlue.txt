@@ -1,0 +1,65 @@
+Conway/Z2KNonEmptyGlue.lean:88:73: warning: This simp argument is unused:
+  hdb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [degFrom, base5U, base5V, hpair, Nat.add_zero, Nat.zero_add, Nat.reduceMul, Nat.reduceSub,
+    Nat.reduceAdd, Nat.reduceDiv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Conway/Z2KNonEmptyGlue.lean:793:19: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte, Nat.sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Matrix99.Z2KNonEmptyGlue.getD_eq_getElem_cf' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyGlue.E_D01_eq_base5' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.finRange42_split' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.sumFin_D01_eq_20' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.degFrom_eq_sum20' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.maskOf20_bit' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.pair5Base_inj' does not depend on any axioms
+'Matrix99.Z2KNonEmptyGlue.base5UV_inj' does not depend on any axioms
+'Matrix99.Z2KNonEmptyGlue.fastActOrb_inj' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.imageMask_bit' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.exists_canA9' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.mkEtaMask_lt' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.etaValOfMask_mkEtaMask' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.rowSum_mkEta' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.mkEtaMask_bit' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.compl20_bit' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.bit_iff' does not depend on any axioms
+'Matrix99.Z2KNonEmptyGlue.canA9_wf' depends on axioms: [propext]
+'Matrix99.Z2KNonEmptyGlue.isSoValidMask_of_canA9' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.countSoEtas_pos_of_valid' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.checkEtaAllLoop_sound' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.idxInList_sound' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.nodup_sub_len_le' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyGlue.exists_canonical_case9' depends on axioms: [propext, Quot.sound]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/bin/sh",
+    "-c",
+    "cd \"$1\" && shift && exec \"$@\"",
+    "sh",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem",
+    "lake",
+    "env",
+    "lean",
+    "Conway/Z2KNonEmptyGlue.lean"
+  ],
+  "started_at": "2026-11-22T17:45:54.949522+00:00",
+  "max_seconds": 300,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 775094272,
+  "stop_reason": null,
+  "state": "finished",
+  "deadline_extension": "User explicitly authorized continuation after 11:30",
+  "pid": 56596,
+  "returncode": 0,
+  "elapsed_seconds": 3.678652125003282,
+  "finished_at": "2026-11-22T17:45:58.628215+00:00"
+}

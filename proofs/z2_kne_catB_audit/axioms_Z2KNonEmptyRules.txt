@@ -1,0 +1,28 @@
+'Matrix99.Z2KNonEmptyRules.row_sum_B_Q' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyRules.Q_two_B_Mq' depends on axioms: [propext, Quot.sound]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/bin/sh",
+    "-c",
+    "cd \"$1\" && shift && exec \"$@\"",
+    "sh",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem",
+    "lake",
+    "env",
+    "lean",
+    "Conway/Z2KNonEmptyRules.lean"
+  ],
+  "started_at": "2026-11-22T17:45:58.705381+00:00",
+  "max_seconds": 300,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 821706752,
+  "stop_reason": null,
+  "state": "finished",
+  "deadline_extension": "User explicitly authorized continuation after 11:30",
+  "pid": 56716,
+  "returncode": 0,
+  "elapsed_seconds": 2.0908888750127517,
+  "finished_at": "2026-11-22T17:46:00.796294+00:00"
+}

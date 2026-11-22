@@ -1,0 +1,42 @@
+Conway/Z2KNonEmptyStab.lean:127:4: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Conway/Z2KNonEmptyStab.lean:127:9: warning: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Matrix99.Z2KNonEmptyStab.stab_transform' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyStab.stab_ok_c0' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyStab.stab_ok_c5' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2KNonEmptyStab.stabData_eq' depends on axioms: [propext]
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/bin/sh",
+    "-c",
+    "cd \"$1\" && shift && exec \"$@\"",
+    "sh",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem",
+    "lake",
+    "env",
+    "lean",
+    "Conway/Z2KNonEmptyStab.lean"
+  ],
+  "started_at": "2026-11-22T17:46:00.880645+00:00",
+  "max_seconds": 300,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 1724383232,
+  "stop_reason": null,
+  "state": "finished",
+  "deadline_extension": "User explicitly authorized continuation after 11:30",
+  "pid": 56802,
+  "returncode": 0,
+  "elapsed_seconds": 11.562159749970306,
+  "finished_at": "2026-11-22T17:46:12.442949+00:00"
+}

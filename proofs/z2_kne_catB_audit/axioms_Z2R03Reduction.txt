@@ -1,0 +1,53 @@
+'Matrix99.Z2R03Reduction.E_lo_eq_hi' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.lo_ne_hi' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.bk_coords' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.bk_disjoint' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.zbk_shares_both' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r4base_ne_K' does not depend on any axioms
+'Matrix99.Z2R03Reduction.r4_disj_01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r4_disj_23' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.Q_zero_on_shared_line' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.S_zero_of_Q_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.S_pm1_of_Q_one' depends on axioms: [propext]
+'Matrix99.Z2R03Reduction.K_share_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r03_BK_S1' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r03_BK_perm_cases' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r03_unmatched_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r03_ZBK_zero' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r03_R4_no_twin2' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r03_R4_S1_01' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r03_R4_S1_23' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r03_CD08_idempotents' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.r03_relabel_preserves' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.flip84_ne_self' depends on axioms: [propext]
+'Matrix99.Z2R03Reduction.rhoP_rep_cases' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.Q_pullX' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.Sg_pullX' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.E_actOrb_of_fixLine' depends on axioms: [propext, Quot.sound]
+'Matrix99.Z2R03Reduction.modP_nonzero_ne_zero' does not depend on any axioms
+
+{
+  "classification": "EXPLORED",
+  "command": [
+    "/bin/sh",
+    "-c",
+    "cd \"$1\" && shift && exec \"$@\"",
+    "sh",
+    "/Users/antoniomachuca/Documents/Conway's 99-Graph Problem",
+    "lake",
+    "env",
+    "lean",
+    "Conway/Z2R03Reduction.lean"
+  ],
+  "started_at": "2026-11-22T17:45:17.892823+00:00",
+  "max_seconds": 300,
+  "max_rss_bytes": 2147483648,
+  "peak_rss_bytes": 627195904,
+  "stop_reason": null,
+  "state": "finished",
+  "deadline_extension": "User explicitly authorized continuation after 11:30",
+  "pid": 55300,
+  "returncode": 0,
+  "elapsed_seconds": 1.041115166968666,
+  "finished_at": "2026-11-22T17:45:18.933954+00:00"
+}
