@@ -335,7 +335,9 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    `exists_canonical_case9`), `noInvolution_of_noKEdge_cnfKE` and `noInvolution_of_cases9_cnfKE`
    (hZ2 from `NoKEdge` and the 12 K = ∅ subcase CNFs), PROVED (choice-free) as implications,
    axioms [propext, Quot.sound]. `NoKEdge` itself is COMPUTATIONALLY VERIFIED, not PROVED, so at
-   Lean level r01–r05 stay open. hZ2 reduces to r00 (K = ∅), which is PENDING. Building the chain
+   Lean level r01–r05 stay open. hZ2 reduces to r00 (K = ∅), which is PENDING. Planned (2026-11-22, not
+   started): make `NoKEdge` PROVED by kernel-checking catalog, Farkas certificates and Stage 2
+   search; first a local pilot to measure kernel cost (note 77 §7a). Building the chain
    on the Mac: `Conway.Z2CnfCuts2` and `Conway.Z2KTypeChunks.C16` exceed the 2 GiB wrapper
    (C16 peak 2.14 GiB); build them with a plain one-target `lake build` at nice 10.
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:

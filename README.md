@@ -36,7 +36,7 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
 | **hLit** | Literature restrictions on prime orders $p \notin \{2, 3\}$ and fixed points | **PROVED** (choice-free) | Fully formalized in Lean 4 kernel (`conway_literature_bounds`). Axioms: `[propext, Quot.sound]`. |
 | **hP11** | No fixed-point-free automorphism of order 11 | **PROVED** (CNF scope) | Lean-exported $9 \times 9$ orbit matrix CNF (`cnfZ11`). Verified `s UNSATISFIABLE` by CaDiCaL and Kissat; DRAT proof verified by `drat-trim`. |
 | **hT27** | No fixed-point-free automorphism of order 3 with trace $T = 27$ | **PROVED** (CNF scope) | Six Lean-exported CNFs (`cnfB 6/7/8/9/11`, `cnfS10`): `s UNSATISFIABLE` by CaDiCaL 1.9.5, DRAT proofs `s VERIFIED` by `drat-trim` (`proofs/z3_fpf_t27/audit_manifest.json`). Also covered by `conway_no_z3_fpf`, **PROVED** (classical). |
-| **hZ2** | No involution with one fixed point | **PENDING** | No twin matching edge: **PROVED** (choice-free) on 23 October 2026 (`noTwinEdge`, Theorem P, Section 2). Theorem P′ (`noKDeg3`): no matching edge has three distinct kind-2 edge-pairs, **PROVED** (choice-free). `noInvolution_iff_kdeg2` reduces hZ2 to residuals whose kind-2 graph has maximum degree at most 2. hZ2 is equivalent to case q0, no residual with all seven edges non-twin (`noInvolution_iff_q0`). Case q0 is open. The reduction to 12 CNF instances (`noInvolution_of_cnf12`) still holds. K-type route: r08–r28, r07 and r06 refuted (CNF scope, Sections 2.4–2.5); r00 (K = ∅) and r01–r05 **PENDING**. |
+| **hZ2** | No involution with one fixed point | **PENDING** | No twin matching edge: **PROVED** (choice-free) on 23 October 2026 (`noTwinEdge`, Theorem P, Section 2). Theorem P′ (`noKDeg3`): no matching edge has three distinct kind-2 edge-pairs, **PROVED** (choice-free). `noInvolution_iff_kdeg2` reduces hZ2 to residuals whose kind-2 graph has maximum degree at most 2. hZ2 is equivalent to case q0, no residual with all seven edges non-twin (`noInvolution_iff_q0`). Case q0 is open. The reduction to 12 CNF instances (`noInvolution_of_cnf12`) still holds. K-type route: r08–r28, r07 and r06 refuted (CNF scope, Sections 2.4–2.5). K ≠ ∅ (all of r01–r28 at once, claim `NoKEdge`): **COMPUTATIONALLY VERIFIED** on 22 November 2026, not PROVED (Section 2.6); in Lean r01–r05 stay open. r00 (K = ∅) **PENDING**. |
 | **hF3** | No automorphism of order 3 with three fixed points | **Not needed** (superseded) | Covered by `conway_no_z3_fixed3`, **PROVED** (classical). The SAT route (24 case CNFs, normal-form CNF) never reached a verdict. |
 | **hT6** | No fixed-point-free automorphism of order 3 with trace $T = 6$ | **Not needed** (superseded) | Covered by `conway_no_z3_fpf` and `noZ3FpfT6_holds`, **PROVED** (classical). The SAT route (11 open $\sigma$ cases of `cnfT6S n b`) never reached a verdict. |
 
@@ -72,7 +72,13 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
 * `R06Cert.no_r06`: no flip-invariant Conway residual has K-type r06 (K = {0, 6, 15}), given the refutation of the 151 cubes `r06Cubes` (26 levels, 217 reps). **PROVED** (choice-free) as an implication. Axioms: `[propext, Quot.sound]`. `noInvolution_of_ktype_mixed_r06_r07` reduces hZ2 to r00 (K = ∅, 12 subcases) and r01–r05, using the v1 certificates of r08–r28. **PROVED** (choice-free) as an implication. Axioms: `[propext, Quot.sound]`.
 * The 151 cube refutations: **PROVED** at CNF scope (CaDiCaL 2.1.3 `s UNSATISFIABLE`, drat-trim `s VERIFIED`; `proofs/z2_r06_sym/`). The Lean cube export equals the solved set; kernel negative controls reject mutated certificates. hZ2 stays **PENDING**: r00–r05 have no certificate. Note: `docs/hz2_paths/76_r06_levelled_certificate.md`.
 
-### 2.6 Research Log
+### 2.6 K ≠ ∅ for All K-Types (22 November 2026, `Conway/Z2KNonEmpty*.lean`, note 77)
+* **Claim `NoKEdge`:** no flip-invariant Conway residual has a kind-2 base, so the K-types r01–r28 admit no residual. **COMPUTATIONALLY VERIFIED** (AGENTS.md §2, criterion 2/3 by the judgement of note 77 §5), **not PROVED**.
+* **Computation:** after relabelling, 9 canonical cases and 259,111 canonical blocks (catalog B, generated independently of catalog A). Two independent engines with exact arithmetic (Engine A: certified intervals + GMP Bareiss; Engine B: exact Farkas certificates + GMP DFS) give 0 solutions on every block; Engine A `cap=0`. Final SHA-256 manifest: 83 entries, all OK. Logs: `proofs/z2_kne_catB_audit/`.
+* **Lean, PROVED (choice-free), axioms `[propext, Quot.sound]`:** the reduction (`Z2KNonEmptyReduction`), every residual with K ≠ ∅ is a relabelling into one of the 9 cases (`Z2KNonEmptyGlue.exists_canonical_case9`), the Stab actions (`Z2KNonEmptyStab.stab_transform`), the row rules (`Z2KNonEmptyRules`). Hook `Z2KNonEmptyHook`: `noKEdge_of_cases9` and `noInvolution_of_noKEdge_cnfKE` (hZ2 from `NoKEdge` and the 12 K = ∅ subcase CNFs), as implications. So hZ2 reduces to `NoKEdge` (COMPUTATIONALLY VERIFIED) and r00 (PENDING).
+* **Not in Lean:** the block catalog, the Farkas certificates and the Stage 2 search. **Planned:** an attempt to make `NoKEdge` **PROVED** by kernel-checking these three pieces, starting with a local pilot that measures the kernel cost on one catalog slice and one surviving block. Not started.
+
+### 2.7 Research Log
 * `docs/hz2_paths/01`–`14`: the hZ2 notes of 20–23 October 2026 (twin property, local census, spectra, literature, twin-edge count split, sparse cubes, Theorem P, Theorem P′). Probes: `scripts/z2_*.py`; control graphs: `data/controls/`. Their solver results are **EXPLORED**.
 
 ---
@@ -232,6 +238,8 @@ python3 -m pytest tests/test_z2_cubes_level3.py -q
   * `Z2Cubes12.lean`, `Z2CubesLevel3.lean`: Cube trees for the 12 remaining hZ2 subcases.
   * `Z2SymTree.lean`, `Z2R07Sym*.lean`: Symmetry-folded cube trees; K-type r07 bridge.
   * `Z2SymCert.lean`, `Z2R06Cert*.lean`, `Z2R06R07Hook.lean`: Levelled symmetry certificates; K-type r06 bridge; hZ2 hook without r06 and r07.
+  * `Z2KNonEmptyData.lean`, `Z2KNonEmptyReduction.lean`, `Z2KNonEmptyGlue.lean`, `Z2KNonEmptyStab.lean`, `Z2KNonEmptyRules.lean`, `Z2R02Reduction.lean`, `Z2R03Reduction.lean`, `Z2CppBridge.lean`, `Z2NoIsoTheory.lean`: K ≠ ∅ reduction to 9 canonical cases and search rules.
+  * `Z2KNonEmptyHook.lean`: hZ2 from `NoKEdge` and the K = ∅ subcase CNFs.
   * `Z2QuotientEven.lean`, `Z2QuotientMate.lean`, `Z2QuotientMod7.lean`, `Z2QuotientSpectrum.lean`: Identities of the 42-orbit quotient.
   * `CnfCube.lean`: Soundness of Cube-and-Conquer in Lean 4.
   * `Z7FinalClosure.lean`: Kernel proof of order-7 automorphism nonexistence.
@@ -251,7 +259,7 @@ python3 -m pytest tests/test_z2_cubes_level3.py -q
 * `data/controls/`: srg(243, 22, 1, 2) control graphs for the hZ2 screens (third-party copies; see `PROVENANCE.md`).
 * `docs/`: Technical reports, mathematical proofs, and literature audits.
   * `docs/hT6_discriminant_route.md`: The discriminant route and its formalization.
-  * `docs/hz2_paths/`: hZ2 research log of 20–23 October 2026 (notes 01–14).
+  * `docs/hz2_paths/`: hZ2 research log (notes 01–77; note 77: K ≠ ∅ dossier, COMPUTATIONALLY VERIFIED).
   * `docs/hZ2_plan.md`: Plan to close hZ2 (21 October 2026).
   * `docs/audit_directive_20261018.md`: Integration directive for October 18 work.
   * `docs/hZ2_literature.md`: Exhaustive audit of published literature on involutions.

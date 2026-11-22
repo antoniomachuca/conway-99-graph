@@ -361,6 +361,25 @@ K = ∅ subcase CNFs), PROVED (choice-free) as implications, axioms [propext, Qu
 hypothesis `NoKEdge` is what this note verifies computationally; it is not proved in Lean.
 Not done: r00 (K = ∅).
 
+## 7a. Plan: from COMPUTATIONALLY VERIFIED to PROVED (agreed 2026-11-22, not started)
+
+The aim is to make `NoKEdge` PROVED in Lean, so that r01–r05 close in the kernel and hZ2 rests on
+r00 alone. Three pieces have to be checked by the kernel:
+
+1. The catalog: a Lean enumerator of the canonical blocks per case, with a proof that it lists
+   every block allowed by the proved rules (gap (a) of §2.1). The C++ generator took 3,877 s and
+   tested about 2.3·10⁸ Q candidates and 4.0·10⁸ S candidates, most with a CD08 test.
+2. The 220,125 Farkas refutations: integer certificates yᵀA ≥ 0, yᵀb < 0, with the LP rows
+   derived in Lean.
+3. The 19,216 Stage 2 blocks: a search tree of about 2.4·10⁸ nodes (`tot_d4`) with exact PSD and
+   rank tests; each PSD failure needs a checkable witness (e.g. v with vᵀMv < 0).
+
+First step: a local pilot (Mac or omarchy) that kernel-checks one catalog slice (one A, one η of
+one case) and one surviving block, to measure the kernel cost against the C++ run. The guessed
+slowdown of 100–1000× is not measured. Only after that: whether a large cloud machine is needed.
+The main cost is expected to be the formalization of a verified enumerator and checker, not the
+compute.
+
 ## 8. Reproduction commands
 
 ```bash
