@@ -1,0 +1,45 @@
+import Conway.Z11Kernel
+import Conway.Z11Kernel.L6088
+import Conway.Z11Kernel.E6089
+
+namespace Matrix99.Z11Kernel
+
+set_option maxHeartbeats 800000000
+set_option maxRecDepth 10000
+set_option Elab.async false
+set_option linter.unusedVariables false
+
+theorem open_6087 : rowOpen [2015584] 8 407378 1 1 [1] = true := by
+  decide +kernel
+
+theorem step_6087_0 : step 0 [2015584] 8 407378 1 1 5 [1] = some (9, 407378, 1, 1, 5, [1]) := by
+  decide +kernel
+
+theorem step_6087_1 : step 1 [2015584] 8 407378 1 1 5 [1] = some (9, 2086994, 0, 0, 5, [0]) := by
+  decide +kernel
+
+theorem step_6087_2 : step 2 [2015584] 8 407378 1 1 5 [1] = none := by
+  decide +kernel
+
+theorem step_6087_3 : step 3 [2015584] 8 407378 1 1 5 [1] = none := by
+  decide +kernel
+
+theorem step_6087_4 : step 4 [2015584] 8 407378 1 1 5 [1] = none := by
+  decide +kernel
+
+theorem step_6087_5 : step 5 [2015584] 8 407378 1 1 5 [1] = none := by
+  decide +kernel
+
+theorem shape_6087 : search 183 [2015584] 8 407378 1 1 5 9 [1] =
+    (((((search 182 [2015584] 9 407378 1 1 5 9 [1] ++ search 182 [2015584] 9 2086994 0 0 5 9 [0]) ++ []) ++ []) ++ []) ++ []) := by
+  rw [search.eq_2]
+  rw [if_neg (by decide : ¬ (8 : Nat) ≥ 9)]
+  conv => lhs; zeta
+  rw [open_6087]
+  rw [if_neg (by decide : ¬ ((true : Bool) = false))]
+  rw [step_6087_0, step_6087_1, step_6087_2, step_6087_3, step_6087_4, step_6087_5]
+
+theorem empty_6087 : search 183 [2015584] 8 407378 1 1 5 9 [1] = [] := by
+  rw [shape_6087]
+  rw [leaf_6088, empty_6089]
+  rfl

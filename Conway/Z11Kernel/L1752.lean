@@ -1,0 +1,10 @@
+import Conway.Z11Kernel
+
+namespace Matrix99.Z11Kernel
+
+set_option maxHeartbeats 800000000
+set_option maxRecDepth 10000
+set_option Elab.async false
+set_option linter.unusedVariables false
+theorem leaf_1752 : search 185 [57584] 6 25095 4 10 5 9 [1] = [] := by
+  decide +kernel

@@ -8,3 +8,4 @@ import ConwayLattice.Bridge
 import ConwayLattice.Fixed3Disc
 import ConwayLattice.Fixed3Bridge
 import ConwayLattice.GrandClassificationDisc
+import ConwayLattice.GrandClassificationOrder11
