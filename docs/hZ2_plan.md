@@ -2,7 +2,9 @@
 
 hZ2 (`NoInvolutionOneFixed`) is the last hypothesis of `conway_aut_trivial_of_hZ2_hP11`
 (ConwayLattice/GrandClassificationDisc.lean; hP11 is PROVED at CNF scope, hT6/hT27/hF3 are
-superseded). Status: **PENDING**. Closing it means proving that a Conway 99-graph has no
+superseded). Since 2026-11-24 it is the only hypothesis of `conway_aut_trivial_of_hZ2`
+(ConwayLattice/GrandClassificationOrder11.lean): order 11 is excluded in the kernel
+(`no_rowZeroSorted`, PROVED (choice-free); AGENTS.md §7). Status: **PENDING**. Closing it means proving that a Conway 99-graph has no
 involution. That is open in the refereed literature: Cesarz–Woldar give |G| even ⇒ |G| | 6, and
 with order 3 now excluded, Aut(G) ∈ {1, Z₂}.
 

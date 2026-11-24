@@ -15,7 +15,7 @@ The same question with no involution: every triangle of an $\operatorname{srg}(9
 
 ## Why it matters
 
-hZ2 ("no involution of $G$ has exactly one fixed vertex") together with the order-11 exclusion hP11 gives $\mathrm{Aut}(G) = \{1\}$ (`conway_aut_trivial_of_hZ2_hP11`).
+hZ2 ("no involution of $G$ has exactly one fixed vertex") together with the order-11 exclusion hP11 gives $\mathrm{Aut}(G) = \{1\}$ (`conway_aut_trivial_of_hZ2_hP11`). Since 2026-11-24 order 11 is excluded in the kernel, and hZ2 alone gives it (`conway_aut_trivial_of_hZ2`).
 
 Theorem P′ gives $K$ maximum degree at most 2. On 7 vertices, minimum degree at least 1 then forces the degree sum to be even and at least 7, hence at least 8, so $|K| \ge 4$ (note 47). The converse is false. Eleven types have $|K| \ge 4$ and an isolated vertex: r08, r09, r10, r11, r12, r14, r16, r17, r18, r21, r25.
 

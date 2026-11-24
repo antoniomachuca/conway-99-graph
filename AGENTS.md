@@ -74,7 +74,7 @@ far vertices (AND variables a(y, k, flip84 y)); bridges `z2_c2_s2_of_cubes1/2` P
 
 ## 5. Verification Notes for Lean 4.33.1
 - The `by_cases` macro opens `Classical`. `Classical.choice` is accepted (see Section 2), but a proof that depends on it must be labelled PROVED (classical). Prefer constructive case splits where they cost nothing, and always inspect the final theorem's transitive axioms.
-- Library simplification lemmas can introduce `Classical.choice` even when the source contains no explicit classical command. This was observed for `Int.natCast_eq_zero`; use the axiom output, not a source-text scan, to record the axiom set. `grind` also introduces `Classical.choice` (observed 2026-10-16). `omega` closing a goal like `0 = ys.length + 1` obtained by `rw … at` also pulled `Classical.choice` (Conway/Z11Relabel.lean, `sorted_insDesc`); `Nat.succ_ne_zero` avoids it. A kernel-checked search over 9x9 orbit matrices (`decide +kernel`) was measured infeasible: certifying the candidate-row domains did not finish (details in Conway/Z11Relabel.lean history).
+- Library simplification lemmas can introduce `Classical.choice` even when the source contains no explicit classical command. This was observed for `Int.natCast_eq_zero`; use the axiom output, not a source-text scan, to record the axiom set. `grind` also introduces `Classical.choice` (observed 2026-10-16). `omega` closing a goal like `0 = ys.length + 1` obtained by `rw … at` also pulled `Classical.choice` (Conway/Z11Relabel.lean, `sorted_insDesc`); `Nat.succ_ne_zero` avoids it. A kernel-checked search over 9x9 orbit matrices (`decide +kernel`) was measured infeasible: certifying the candidate-row domains did not finish (details in Conway/Z11Relabel.lean history). (2026-11-24) It became feasible once split into 8809 modules, one `decide +kernel` leaf or one rewrite step per state (§7, order 11 paragraph).
 - Targeted checks for the root coverage and root-26 bridge are `lake build Conway.Z7RootCoverage Conway.Z7Root26Bridge`, followed by `lake env lean -M1536 -j1 Conway/Z7RootCoverage.lean` and the analogous command for `Conway/Z7Root26Bridge.lean`. Coverage does not certify all root refutations, and a root-specific bridge does not certify the entire Python encoder.
 - For Z7 row-norm work, verify `lake build Conway.Z7Root22Arithmetic Conway.TestZ7RootNorm`. Keep closed finite arithmetic certificate checks kernel-based (`decide +kernel`). If `omega` treats `Fin` projections and their Nat values as unrelated atoms, expose a Nat-typed lemma before changing resource limits or mathematical constraints.
 - Parity checks: `lake build Conway.Z7ComplementParity Conway.TestZ7RootParity Conway.TestZ7ComplementParity`. Write bang lookups as `xs[i]! = ...` with a space; `xs[i]!=...` parses as Boolean inequality, not a bang lookup followed by equality.
@@ -154,6 +154,34 @@ bridge from `enumerateZ3Fixed3Orbits` through the bijection Fin 3 ⊕ (Fin 32 ×
 `conway_aut_trivial_of_hZ2_hP11` (ConwayLattice/GrandClassificationDisc.lean) states the
 classification with hZ2 and hP11 only. Item 3 below is history.
 
+(2026-11-24) hP11 is no longer needed. `Matrix99.no_rowZeroSorted` (no row-0-sorted
+`Z11OrbitMatrix`) and `conway_literature_bounds_kernel` (`ConwayLiteratureBounds` without hP11)
+are PROVED (choice-free), axioms [propext, Quot.sound]. `Matrix99.conway_aut_trivial_of_hZ2`
+(ConwayLattice/GrandClassificationOrder11.lean) is PROVED (classical), axioms [propext,
+Classical.choice, Quot.sound]: the classification with hZ2 only, same conclusion as
+`conway_aut_trivial_of_hZ2_hP11`. Certificate: the search `Z11Kernel.search` over 9x9 orbit
+matrices (Conway/Z11Kernel.lean: base-6 row codes, row sums 14, B² + B = 12I + 22J, diagonal in
+{0, 2, 4}, entries ≤ 5, row 0 non-increasing on columns 1..8); bridge `Z11Kernel.search_hits`
+(Conway/Z11KernelHit.lean: every row-0-sorted matrix is returned by the search, from
+`entry_le_five`, `diag_cases` and `RowZeroSorted`), [propext, Quot.sound]; emptiness
+`Z11Kernel.empty_0` (Conway/Z11Kernel/E0.lean), [propext], assembled from 8809 generated modules
+under Conway/Z11Kernel/ (6309 `decide +kernel` leaves of at most 2000 search nodes, 2169 branch
+and 331 row-completion rewrite steps; 26,492 theorems, no defs). Positive control
+`Z11Kernel.row0_enum` (Conway/Z11KernelRow0.lean): the same search stopped after row 0 returns
+the 7 sorted row-0 codes, [propext]. Generator: scripts/gen_z11_kernel.py (regenerated
+2026-11-24 into a scratch dir: byte-identical to Conway/Z11Kernel/; it also writes the build
+order). An independent Python enumeration from the `Z11OrbitMatrix` fields (entries ≤ 11, no
+shared code) finds the same 7 row-0 codes and 0 matrices (EXPLORED, cross-check only). Build:
+the certificate one `lake build Conway.Z11Kernel.<M>` per module in build order (children first;
+under 2 h on the Mac on 2026-11-23, scratch/z11_kernel_20261123/build_all.log), then
+`lake build ConwayLattice.GrandClassificationOrder11` inside ConwayLattice/ (2.4 h on the Mac on
+2026-11-23, most of it the stale Z7 chain). Lake rebuilds stale independent Z7 modules in
+parallel even for one target; such a rebuild thrashed the 16 GB Mac on 2026-11-23. With stale Z7
+oleans, rebuild the Z7 roots one at a time first (§5). A file importing
+ConwayLattice.GrandClassificationOrder11 reaches 3.7 GB maximum RSS (`/usr/bin/time -l`), so the
+2 GiB `ps`-RSS wrapper stops `lake env lean` on it; the 2026-11-24 audit ran it unwrapped at nice 10.
+The CNF/DRAT certificate of item 1 stays as independent evidence; the hP11 text there is history.
+
 1. (removed 2026-10-16) `hLit`.  Every clause of `ConwayLiteratureBounds` is
    now the theorem `conway_literature_bounds` (given hP11), PROVED
    (choice-free): `involution_fixed` by `InvolutionFixed.conway_involution_fixed`
@@ -164,7 +192,8 @@ classification with hZ2 and hP11 only. Item 3 below is history.
    (α₁ + 4α₀ ≡ 4 mod 7) is PROVED (choice-free).  Sources:
    docs/hLit_source_audit.md (p = 11 is excluded in the literature only by
    the Behbahani–Lam computer search).
-   `hP11 : Z11CnfUnsat` — the Lean-exported 9x9 orbit-matrix CNF `cnfZ11`
+   (superseded 2026-11-24 by `no_rowZeroSorted`, see above; history) `hP11 : Z11CnfUnsat` —
+   the Lean-exported 9x9 orbit-matrix CNF `cnfZ11`
    (`lake exe z11cnf`); bridge `no_order11_fpf_of_cnf` PROVED (choice-free);
    refutation PROVED at CNF scope: CaDiCaL 1.9.5 and Kissat 4.0.4 both
    `s UNSATISFIABLE`, both DRAT proofs `s VERIFIED` by drat-trim

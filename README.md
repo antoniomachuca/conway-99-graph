@@ -25,7 +25,11 @@ Since 21 October 2026, every automorphism of order 3 is excluded by theorems (`M
 
 $$\mathrm{hZ2} \land \mathrm{hP11} \implies \mathrm{Aut}(G) = \{1\}$$
 
-hP11 is **PROVED** at CNF scope (DRAT certificates). hZ2 is **PENDING**.
+Since 24 November 2026, order 11 is excluded in the Lean kernel (Section 1.1), so hP11 is no longer a hypothesis. The variant `Matrix99.conway_aut_trivial_of_hZ2` (`ConwayLattice/GrandClassificationOrder11.lean`) depends on one hypothesis:
+
+$$\mathrm{hZ2} \implies \mathrm{Aut}(G) = \{1\}$$
+
+It is **PROVED** (classical) as an implication, axioms `[propext, Classical.choice, Quot.sound]`. hZ2 is **PENDING** (r00, K = ∅, is open). This is neither a proof that the graph does not exist nor an unconditional proof that it is rigid.
 
 All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` use only the axioms `[propext, Quot.sound]` (choice-free). The modules in `ConwayLattice/` use Mathlib and the axioms `[propext, Classical.choice, Quot.sound]` (classical).
 
@@ -34,11 +38,19 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
 | Hypothesis | Mathematical Description | Status | Validation Scope |
 |---|---|---|---|
 | **hLit** | Literature restrictions on prime orders $p \notin \{2, 3\}$ and fixed points | **PROVED** (choice-free) | Fully formalized in Lean 4 kernel (`conway_literature_bounds`). Axioms: `[propext, Quot.sound]`. |
-| **hP11** | No fixed-point-free automorphism of order 11 | **PROVED** (CNF scope) | Lean-exported $9 \times 9$ orbit matrix CNF (`cnfZ11`). Verified `s UNSATISFIABLE` by CaDiCaL and Kissat; DRAT proof verified by `drat-trim`. |
+| **hP11** | No fixed-point-free automorphism of order 11 | **Not needed** (superseded) | Covered by `Matrix99.no_rowZeroSorted` and `conway_literature_bounds_kernel`, **PROVED** (choice-free), axioms `[propext, Quot.sound]` (Section 1.1). The Lean-exported $9 \times 9$ orbit matrix CNF (`cnfZ11`) stays refuted at CNF scope (CaDiCaL and Kissat `s UNSATISFIABLE`, DRAT `s VERIFIED` by `drat-trim`) as independent evidence. |
 | **hT27** | No fixed-point-free automorphism of order 3 with trace $T = 27$ | **PROVED** (CNF scope) | Six Lean-exported CNFs (`cnfB 6/7/8/9/11`, `cnfS10`): `s UNSATISFIABLE` by CaDiCaL 1.9.5, DRAT proofs `s VERIFIED` by `drat-trim` (`proofs/z3_fpf_t27/audit_manifest.json`). Also covered by `conway_no_z3_fpf`, **PROVED** (classical). |
 | **hZ2** | No involution with one fixed point | **PENDING** | No twin matching edge: **PROVED** (choice-free) on 23 October 2026 (`noTwinEdge`, Theorem P, Section 2). Theorem P′ (`noKDeg3`): no matching edge has three distinct kind-2 edge-pairs, **PROVED** (choice-free). `noInvolution_iff_kdeg2` reduces hZ2 to residuals whose kind-2 graph has maximum degree at most 2. hZ2 is equivalent to case q0, no residual with all seven edges non-twin (`noInvolution_iff_q0`). Case q0 is open. The reduction to 12 CNF instances (`noInvolution_of_cnf12`) still holds. K-type route: r08–r28, r07 and r06 refuted (CNF scope, Sections 2.4–2.5). K ≠ ∅ (all of r01–r28 at once, claim `NoKEdge`): **COMPUTATIONALLY VERIFIED** on 22 November 2026, not PROVED (Section 2.6); in Lean r01–r05 stay open. r00 (K = ∅) **PENDING**. |
 | **hF3** | No automorphism of order 3 with three fixed points | **Not needed** (superseded) | Covered by `conway_no_z3_fixed3`, **PROVED** (classical). The SAT route (24 case CNFs, normal-form CNF) never reached a verdict. |
 | **hT6** | No fixed-point-free automorphism of order 3 with trace $T = 6$ | **Not needed** (superseded) | Covered by `conway_no_z3_fpf` and `noZ3FpfT6_holds`, **PROVED** (classical). The SAT route (11 open $\sigma$ cases of `cnfT6S n b`) never reached a verdict. |
+
+### 1.1 Order 11 in the Kernel (24 November 2026)
+* **Theorem `Matrix99.no_rowZeroSorted`:** no `Z11OrbitMatrix` (the $9 \times 9$ orbit matrix of a fixed-point-free automorphism of order 11) has row 0 non-increasing on columns 1..8. With `conway_no_order11_fpf_of_no_sorted` this excludes order 11. **PROVED** (choice-free). Axioms: `[propext, Quot.sound]`.
+  * **Search:** `Z11Kernel.search` (`Conway/Z11Kernel.lean`) enumerates rows as base-6 codes with row sums 14, $B^2 + B = 12I + 22J$, diagonal in $\{0, 2, 4\}$, entries at most 5 and row 0 sorted.
+  * **Bridge:** `Z11Kernel.search_hits` (`Conway/Z11KernelHit.lean`): every row-0-sorted matrix is returned by the search. Axioms: `[propext, Quot.sound]`.
+  * **Emptiness:** `Z11Kernel.empty_0` (`Conway/Z11Kernel/E0.lean`), assembled from 8809 generated modules under `Conway/Z11Kernel/` (6309 `decide +kernel` leaves, 2500 rewrite steps, 26,492 theorems). Axioms: `[propext]`. Generator: `scripts/gen_z11_kernel.py`.
+  * **Positive control:** `Z11Kernel.row0_enum` (`Conway/Z11KernelRow0.lean`): the same search stopped after row 0 returns the 7 sorted row-0 codes.
+* **Theorem `Matrix99.conway_aut_trivial_of_hZ2`:** $\mathrm{Aut}(G) = \{1\}$ given hZ2. **PROVED** (classical) as an implication. Axioms: `[propext, Classical.choice, Quot.sound]`.
 
 ---
 
@@ -204,7 +216,10 @@ cd ConwayLattice
 lake build                                            # all ConwayLattice modules
 lake env lean ConwayLattice/Discriminant.lean         # prints the axioms of no_QMData
 lake env lean ConwayLattice/GrandClassificationDisc.lean
+lake build ConwayLattice.GrandClassificationOrder11   # classification from hZ2 alone; prints axioms
 ```
+
+The order-11 certificate under `Conway/Z11Kernel/` is built one module per `lake build`, children first (build order written by `scripts/gen_z11_kernel.py`). If the Z7 oleans are stale, rebuild the Z7 modules one heavy target at a time before the last command: Lake runs stale independent modules in parallel, and that exhausted the memory of a 16 GB machine.
 
 ### Deterministic Test Suites
 Execute the Python verification tests:
@@ -243,15 +258,17 @@ python3 -m pytest tests/test_z2_cubes_level3.py -q
   * `Z2QuotientEven.lean`, `Z2QuotientMate.lean`, `Z2QuotientMod7.lean`, `Z2QuotientSpectrum.lean`: Identities of the 42-orbit quotient.
   * `CnfCube.lean`: Soundness of Cube-and-Conquer in Lean 4.
   * `Z7FinalClosure.lean`: Kernel proof of order-7 automorphism nonexistence.
+  * `Z11Kernel.lean`, `Z11Kernel/` (8809 modules), `Z11KernelHit.lean`, `Z11KernelRow0.lean`: Kernel exclusion of order 11 (search, certificate, bridge, positive control).
   * `InvolutionFixed.lean`: Formal proof that involutions have exactly one fixed point.
 * `ConwayLattice/`: Mathlib subproject (requires `conway` at `..`).
   * `Discriminant.lean`: The discriminant obstruction (`no_QMData`).
   * `Bridge.lean`: From the group-ring frame to $(Q, M)$; `conway_no_z3_fpf`.
   * `Fixed3Disc.lean`, `Fixed3Bridge.lean`: Three fixed points (`conway_no_z3_fixed3`).
   * `GrandClassificationDisc.lean`: Classification with hZ2 and hP11 only.
+  * `GrandClassificationOrder11.lean`: Classification with hZ2 only (`conway_aut_trivial_of_hZ2`).
   * `Eisenstein.lean`, `SatKernel.lean`, `Gram.lean`: Supporting algebra.
 * `proofs/`: Verified SAT certificates, logs, and core decoders.
-  * `z11_order11/`: DRAT certificate for $hP11$.
+  * `z11_order11/`: DRAT certificate for $hP11$ (independent evidence; order 11 is now excluded in the kernel).
   * `z3_fpf_t27/`: DRAT certificates for $hT27$.
   * `z3_fpf_t6s/`: DRAT certificate for $hT6$ case $(2, 0)$ (historical).
   * `z2_cubes/`: Cube manifests and certificate logs for $Z_2$.

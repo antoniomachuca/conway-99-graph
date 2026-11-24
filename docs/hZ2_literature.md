@@ -259,7 +259,9 @@ None of these restricts involutions. In Lean the prime cases are
 `PrimeOrbits.prime_order_cases` (`Conway/PrimeOrbits.lean:668`), `NoOrder5.conway_no_order5`
 (`Conway/NoOrder5.lean:246`), the Z7 kernel closure, and for order 11 `PrimeOrbits.order11_fpf`
 (:631) with `no_order11_fpf_of_cnf` (`Conway/Z11CNF.lean:605`). The order-11 case is
-conditional on hP11. All are PROVED (choice-free), the last as an implication.
+conditional on hP11. All are PROVED (choice-free), the last as an implication. (2026-11-24) The
+condition is gone: `no_rowZeroSorted` (ConwayLattice/GrandClassificationOrder11.lean) excludes
+order 11 in the kernel, PROVED (choice-free).
 
 ## 4. Does any published computation exclude p = 2?
 
