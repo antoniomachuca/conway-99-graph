@@ -1,9 +1,16 @@
+> [!CAUTION]
+> **INVALID FOR `h = 8` / SUPERSEDED (audited 2026-11-29).**
+> **The claim below that no $\sigma$-odd $(-4)$-eigenfunction of support $16$ ($h = 8$) exists is false as a consequence of these CNFs according to the current state of the repository.**
+> These 5 CNFs assume $W = -B$ with $B$ **3-regular** on 8 vertices (row sum $-3$ on all 8 active orbits, i.e., $k_e = 8$ internal edges in $N(a)$). Since $N(a)$ contains only **7** orbits ($k_e \le 7$), $k_e = 8$ is vacuous; the real $h = 8$ configurations ($k_e \in \{0, 2, 4, 6\}$, far-orbit row sums $-4$, and potential $+1$ entries in $W$) are **not** covered. The DRAT traces are **PROVED (CNF scope only)** for those 5 files and do **not** establish `h = 8` exclusion or `hZ2`. (Note: for the rank-24 root filter F1, $14 - 8 = 6$ is not a sum of two squares, so $h = 8$ does not affect F1.) Retained as a historical record only.
+
+---
+
 # Forensic Audit Report: Z2 Involution Symmetry Breaking (h=8) SAT/DRAT Verification
 
 - **Execution Timestamp**: 2026-10-15T10:49:41Z
 - **Execution Environment**: Local host (Darwin arm64)
 - **Total Dispatch Time**: 3.02 seconds
-- **Operational State**: **PROVED** (0 false positives, 100% verified)
+- **Operational State**: **INVALID FOR `h = 8` (PROVED at CNF scope only for 5 vacuous $k_e = 8$ instances)** *(historical file originally claimed `PROVED`)*
 
 ## 1. Instance Audit Summary
 

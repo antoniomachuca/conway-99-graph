@@ -369,6 +369,33 @@ The CNF/DRAT certificate of item 1 stays as independent evidence; the hP11 text 
    search; first a local pilot to measure kernel cost (note 77 §7a). Building the chain
    on the Mac: `Conway.Z2CnfCuts2` and `Conway.Z2KTypeChunks.C16` exceed the 2 GiB wrapper
    (C16 peak 2.14 GiB); build them with a plain one-target `lake build` at nice 10.
+   16-direction `r00`/`hZ2` audit and structural modules (2026-11-28/29, note 78,
+   `docs/hz2_paths/78_r00_16directions_audit.md`): 12 non-§8 directions (Batches 1–3) and 4 §8
+   lattice directions (Batch 4) all passed audit without closing `r00` or `hZ2` (both remain
+   PENDING). Four verified Lean modules were integrated:
+   - `Conway/Z2TTSGrid.lean`: `var_zero`, `tts_m7`, `grid_perfect`, `tts_sums_m7`, `conway_deg_14`,
+     `grid_nonadj_diag`, `grid_outside_le_one` PROVED (choice-free), `[propext, Quot.sound]`;
+     `grid_sums_m7`, `grid_var_zero_only_m7` PROVED (choice-free), no axioms; `conway_grid_perfect`
+     (bridged to `ConwayAdj`) PROVED (classical), `[propext, Classical.choice, Quot.sound]`.
+   - `Conway/Z2ApexCycle.lean`: 16 theorems PROVED (choice-free) (`apex_partner_avoids`,
+     `index_exclusive`: no axioms; `sq_mod8`, `sumSq_mod8`: `[propext]`; `conway_apex_partner_avoids`,
+     `conway_index_exclusive`, `mate_not_apex_sys`, `t7_m7`, `c8_m7`, `c8_m7_odd`,
+     `colour_closes_iff_even`, etc.: `[propext, Quot.sound]`).
+   - `Conway/Z2MateBase.lean`: 16 theorems PROVED (choice-free), `[propext, Quot.sound]` (`X_B`/`Z_B`/
+     `Y_B` blocks on `QuotientSystem`, `X_B_diag_mod4`, `cycSign_odd`, `m7_d3_ge`, `m7_d4_ge`).
+   - `ConwayLattice/ConwayLattice/Order2Frame.lean`: `Mp_sys_sq`, `frame_gram_sys`, `dual_eq_eig_sys`,
+     `char_norm_sys_mod8` ($B(w, w) \equiv 2 \pmod 8$ directly on `QuotientSystem`), and
+     `no_polarity_le_one` (tight $t = 7$ core of Theorem B $\min N^* \ge 8/7$) PROVED (classical),
+     `[propext, Classical.choice, Quot.sound]`; 8 finite arithmetic kernels for Theorem R ($d = 2$,
+     $K_2 = \sqrt{7}\mathbb{Z}^2$, `no_root_in_K`, `root_ab_bound`) PROVED (choice-free) (4 none,
+     4 `[propext, Quot.sound]`). Passing to $d = 2$ and Borcherds' 156 odd unimodular lattices cites
+     van der Blij, Conway–Sloane oddity, and Borcherds 1985 (not formalized).
+   Discredited historical reports (bannered 2026-11-29): `proofs/borcherds_lattices/audit_report.md`
+   (wrong rank 24 vs 22; wrong odd-lattice count 132 vs 156; no search run),
+   `proofs/z2_h8/audit_report.md`, and `proofs/z2_h10/audit_report.md` (vacuous 3-regular $k_e = 8, 10 > 7$
+   CNFs; DRAT certifies CNF scope only, not exclusion of $h = 8$ or $h = 10$). Note: for root filter
+   F1 ($a^2 + b^2 = 14 - h$), $h = 8$ ($14 - 8 = 6$) has no two-square solution; only $h \in \{9, 10\}$
+   loosen F1 beyond $|a|, |b| \le 1$.
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

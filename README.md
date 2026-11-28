@@ -3,7 +3,7 @@
 **Author:** Antonio Machuca — Universidad Rey Juan Carlos, Madrid, Spain  
 **Contact:** [am.machuca.2023@alumnos.urjc.es](mailto:am.machuca.2023@alumnos.urjc.es) / [contactoantoniomachuca@gmail.com](mailto:contactoantoniomachuca@gmail.com)  
 **Branch:** `feat/aut-trivial-reduction`  
-**Documentation Date:** 23 October 2026  
+**Documentation Date:** 29 November 2026  
 
 ---
 
@@ -31,7 +31,7 @@ $$\mathrm{hZ2} \implies \mathrm{Aut}(G) = \{1\}$$
 
 It is **PROVED** (classical) as an implication, axioms `[propext, Classical.choice, Quot.sound]`. hZ2 is **PENDING** (r00, K = ∅, is open). This is neither a proof that the graph does not exist nor an unconditional proof that it is rigid.
 
-All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` use only the axioms `[propext, Quot.sound]` (choice-free). The modules in `ConwayLattice/` use Mathlib and the axioms `[propext, Classical.choice, Quot.sound]` (classical).
+All proofs contain **0 `sorry`** and **0 `sorryAx`**. Almost all modules in `Conway/` use only the axioms `[propext, Quot.sound]` (choice-free); `Conway/Z2TTSGrid.lean` (`conway_grid_perfect`) and the Mathlib modules in `ConwayLattice/` use `[propext, Classical.choice, Quot.sound]` (classical).
 
 ### Operational Status of the Hypotheses
 
@@ -90,8 +90,17 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. The modules in `Conway/` u
 * **Lean, PROVED (choice-free), axioms `[propext, Quot.sound]`:** the reduction (`Z2KNonEmptyReduction`), every residual with K ≠ ∅ is a relabelling into one of the 9 cases (`Z2KNonEmptyGlue.exists_canonical_case9`), the Stab actions (`Z2KNonEmptyStab.stab_transform`), the row rules (`Z2KNonEmptyRules`). Hook `Z2KNonEmptyHook`: `noKEdge_of_cases9` and `noInvolution_of_noKEdge_cnfKE` (hZ2 from `NoKEdge` and the 12 K = ∅ subcase CNFs), as implications. So hZ2 reduces to `NoKEdge` (COMPUTATIONALLY VERIFIED) and r00 (PENDING).
 * **Not in Lean:** the block catalog, the Farkas certificates and the Stage 2 search. **Planned:** an attempt to make `NoKEdge` **PROVED** by kernel-checking these three pieces, starting with a local pilot that measures the kernel cost on one catalog slice and one surviving block. Not started.
 
-### 2.7 Research Log
-* `docs/hz2_paths/01`–`14`: the hZ2 notes of 20–23 October 2026 (twin property, local census, spectra, literature, twin-edge count split, sparse cubes, Theorem P, Theorem P′). Probes: `scripts/z2_*.py`; control graphs: `data/controls/`. Their solver results are **EXPLORED**.
+### 2.7 Structural Modules & 16-Direction Audit (28–29 November 2026, Note 78)
+* **16-direction audit (`docs/hz2_paths/78_r00_16directions_audit.md`):** 12 non-§8 directions and 4 lattice (§8) directions were audited on `r00` ($K = \emptyset$) and `hZ2`. None closes `r00` or `hZ2`; both remain **PENDING**.
+* **Integrated Lean 4 modules (0 `sorry`, independently verified):**
+  * `Conway/Z2TTSGrid.lean`: $m = 7$ triangle tight-set law and 3×3 grid perfection (`conway_grid_perfect` bridged to `ConwayAdj`, **PROVED (classical)** `[propext, Classical.choice, Quot.sound]`; 9 supporting theorems **PROVED (choice-free)**, `[propext, Quot.sound]` or no axioms).
+  * `Conway/Z2ApexCycle.lean`: apex partner avoidance `conway_apex_partner_avoids`, `mate_not_apex_sys`, $m = 7$ saturation `t7_m7`, and odd-cycle parity mod 8 `c8_m7_odd` (16 theorems **PROVED (choice-free)**, none / `[propext]` / `[propext, Quot.sound]`).
+  * `Conway/Z2MateBase.lean`: $T_{\text{mate}}$ base blocks (`X_B`, `Z_B`, `Y_B`) on `QuotientSystem`, mod-4 $K$-blindness, cycle sign $(-1)^\ell$, and $m = 7$ mate-odd multiplicity bounds `m7_d3_ge`, `m7_d4_ge` (16 theorems **PROVED (choice-free)**, `[propext, Quot.sound]`).
+  * `ConwayLattice/ConwayLattice/Order2Frame.lean`: rank-22 odd eigenlattice $N$ and exact duality $N^* = L = \ker_{\mathbb{Z}}(C+4I)$ (`Mp_sys_sq`, `frame_gram_sys`, `dual_eq_eig_sys`), characteristic norm congruence $B(w, w) \equiv 2 \pmod 8$ (`char_norm_sys_mod8`) directly on `QuotientSystem`, and the tight $t = 7$ biplane polarity lemma `no_polarity_le_one` (**PROVED (classical)**, `[propext, Classical.choice, Quot.sound]`), plus 8 finite arithmetic kernels for Theorem R ($d = 2$, $K_2 = \sqrt{7}\mathbb{Z}^2$, `no_root_in_K`, `root_ab_bound`, **PROVED (choice-free)**). Passing to $d = 2$ and Borcherds' 156 odd unimodular lattices cites van der Blij, Conway–Sloane oddity, and Borcherds (1985), which are not formalized in Lean.
+* **Discredited historical reports:** `proofs/borcherds_lattices/audit_report.md`, `proofs/z2_h8/audit_report.md`, and `proofs/z2_h10/audit_report.md` carry explicit `INVALID / DISCREDITED` caution banners (wrong rank 24 vs 22, wrong odd-lattice count 132 vs 156, and vacuous 3-regular $k_e \in \{8, 10\} > 7$ CNFs).
+
+### 2.8 Research Log
+* `docs/hz2_paths/01`–`78`: the hZ2 research log (notes 01–14 on twin property, controls, Theorem P/P′; notes 54, 75–77 on K-types and universal $K \ne \emptyset$; note 78 on the 16-direction `r00`/lattice audit). Probes: `scripts/z2_*.py`; control graphs: `data/controls/`. Exploratory solver results are **EXPLORED**.
 
 ---
 
@@ -206,6 +215,9 @@ lake build Conway.Z2NoTwinEdge       # Theorem P; prints the axioms of noTwinEdg
 lake build Conway.TestZ2NoTwinEdge
 lake build Conway.Z2Q0Deg3           # S1 and Theorem P′
 lake build Conway.TestZ2Q0Deg3
+lake build Conway.Z2TTSGrid          # m = 7 TTS & 3×3 grid perfection
+lake build Conway.Z2ApexCycle        # apex avoidance, T7, C8 mod 8
+lake build Conway.Z2MateBase         # T_mate base blocks, m = 7 bounds
 ```
 
 ### Mathlib Subproject (`ConwayLattice/`)
@@ -216,6 +228,7 @@ cd ConwayLattice
 lake build                                            # all ConwayLattice modules
 lake env lean ConwayLattice/Discriminant.lean         # prints the axioms of no_QMData
 lake env lean ConwayLattice/GrandClassificationDisc.lean
+lake build ConwayLattice.Order2Frame                  # rank-22 odd frame & d = 2 kernels
 lake build ConwayLattice.GrandClassificationOrder11   # classification from hZ2 alone; prints axioms
 ```
 
@@ -255,6 +268,7 @@ python3 -m pytest tests/test_z2_cubes_level3.py -q
   * `Z2SymCert.lean`, `Z2R06Cert*.lean`, `Z2R06R07Hook.lean`: Levelled symmetry certificates; K-type r06 bridge; hZ2 hook without r06 and r07.
   * `Z2KNonEmptyData.lean`, `Z2KNonEmptyReduction.lean`, `Z2KNonEmptyGlue.lean`, `Z2KNonEmptyStab.lean`, `Z2KNonEmptyRules.lean`, `Z2R02Reduction.lean`, `Z2R03Reduction.lean`, `Z2CppBridge.lean`, `Z2NoIsoTheory.lean`: K ≠ ∅ reduction to 9 canonical cases and search rules.
   * `Z2KNonEmptyHook.lean`: hZ2 from `NoKEdge` and the K = ∅ subcase CNFs.
+  * `Z2TTSGrid.lean`, `Z2ApexCycle.lean`, `Z2MateBase.lean`: Note 78 structural theorems (3×3 grid perfection, apex partner avoidance & C8 mod 8, $T_{\text{mate}}$ base blocks & $m = 7$ multiplicity bounds).
   * `Z2QuotientEven.lean`, `Z2QuotientMate.lean`, `Z2QuotientMod7.lean`, `Z2QuotientSpectrum.lean`: Identities of the 42-orbit quotient.
   * `CnfCube.lean`: Soundness of Cube-and-Conquer in Lean 4.
   * `Z7FinalClosure.lean`: Kernel proof of order-7 automorphism nonexistence.
@@ -266,6 +280,7 @@ python3 -m pytest tests/test_z2_cubes_level3.py -q
   * `Fixed3Disc.lean`, `Fixed3Bridge.lean`: Three fixed points (`conway_no_z3_fixed3`).
   * `GrandClassificationDisc.lean`: Classification with hZ2 and hP11 only.
   * `GrandClassificationOrder11.lean`: Classification with hZ2 only (`conway_aut_trivial_of_hZ2`).
+  * `Order2Frame.lean`: Rank-22 odd eigenlattice $N$, duality $N^* = L$, $B(w, w) \equiv 2 \pmod 8$, `no_polarity_le_one`, and Theorem-R $d = 2$ arithmetic kernels.
   * `Eisenstein.lean`, `SatKernel.lean`, `Gram.lean`: Supporting algebra.
 * `proofs/`: Verified SAT certificates, logs, and core decoders.
   * `z11_order11/`: DRAT certificate for $hP11$ (independent evidence; order 11 is now excluded in the kernel).
@@ -276,7 +291,7 @@ python3 -m pytest tests/test_z2_cubes_level3.py -q
 * `data/controls/`: srg(243, 22, 1, 2) control graphs for the hZ2 screens (third-party copies; see `PROVENANCE.md`).
 * `docs/`: Technical reports, mathematical proofs, and literature audits.
   * `docs/hT6_discriminant_route.md`: The discriminant route and its formalization.
-  * `docs/hz2_paths/`: hZ2 research log (notes 01–77; note 77: K ≠ ∅ dossier, COMPUTATIONALLY VERIFIED).
+  * `docs/hz2_paths/`: hZ2 research log (notes 01–78; note 77: K ≠ ∅ dossier, COMPUTATIONALLY VERIFIED; note 78: 16-direction `r00`/lattice audit).
   * `docs/hZ2_plan.md`: Plan to close hZ2 (21 October 2026).
   * `docs/audit_directive_20261018.md`: Integration directive for October 18 work.
   * `docs/hZ2_literature.md`: Exhaustive audit of published literature on involutions.

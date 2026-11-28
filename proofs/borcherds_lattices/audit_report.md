@@ -1,9 +1,19 @@
+> [!CAUTION]
+> **INVALID / DISCREDITED HISTORICAL ARTIFACT (audited 2026-10-22, 2026-11-28, and 2026-11-29).**
+> **The claim below (`Operational State: PROVED`) is false according to the current state of the repository.**
+> This file is retained solely as a forensic historical record. Do **not** cite it as evidence for `hZ2` or any lattice exclusion:
+> 1. **Wrong eigenspace rank:** $\dim E(-4)_- = \mathbf{22}$, not $24$ (`docs/hz2_paths/08_literature.md` §Side findings; `ConwayLattice/ConwayLattice/Order2Frame.lean`). Rank $24$ is reached only after gluing $K_2 = \sqrt{7}\mathbb{Z}^2$ onto an anisotropic overlattice $\tilde N \supseteq N$ ($d = 2$).
+> 2. **Wrong lattice count:** Borcherds' classification of rank-24 unimodular lattices with $\min \ge 2$ (OEIS A054907) has **180** lattices (**24 even Niemeier + 156 odd**), not 24 even + 132 odd = 156.
+> 3. **No lattice search & invalid `h = 8, 10` citations:** No lattice/frame search was executed here (only a static metadata table), and the cited SAT certificates in `proofs/z2_h8/` and `proofs/z2_h10/` only tested vacuous 3-regular configurations ($k_e \in \{8, 10\} > 7$). See `docs/hz2_paths/78_r00_16directions_audit.md` §4.
+
+---
+
 # Forensic Audit Report: 24-Dimensional Unimodular Lattices and Z2 Involution Support Bounds
 
 - **Execution Timestamp**: 2026-10-19T08:36:28.507684+00:00
 - **Mathematical Framework**: Borcherds 1993, Conway-Sloane SPLAG Ch. 16 & 17, Djematene Order-2 Reduction
 - **Total Lattices Audited**: 156 (24 Even Niemeier + 132 Odd Unimodular)
-- **Operational State**: **PROVED** (Axiom audit passed, choice-free)
+- **Operational State**: **INVALID / DISCREDITED** *(historical file originally claimed `PROVED`)*
 
 ## 1. Executive Summary
 
@@ -132,4 +142,4 @@ for an involution with f = 1 fixed point is completely and unconditionally exclu
 certified UNSATISFIABLE with verified DRAT proofs, and h=9 is unconditionally refuted by algebraic parity
 and co-neighbor bounds.
 
-**Operational State**: **PROVED**.
+**Operational State**: **INVALID / DISCREDITED** *(historical file originally claimed `PROVED`; see caution banner at top)*.
