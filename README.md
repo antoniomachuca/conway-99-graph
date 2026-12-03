@@ -311,6 +311,7 @@ BibTeX: [`docs/references.bib`](docs/references.bib). Each entry carries a comme
 6. A. Thakkar, S. Severini. *A Forced-Structure Reduction and Verifiable Bounds for Conway's 99-Graph.* arXiv:2608.11211 (v2, 2026).
 7. The mathlib Community. *The Lean mathematical library.* Proceedings of CPP 2020, 367–381. doi:10.1145/3372885.3373824.
 8. L. de Moura, S. Ullrich. *The Lean 4 Theorem Prover and Programming Language.* CADE-28, LNCS (2021), 625–635. doi:10.1007/978-3-030-79876-5_37.
+9. Anthropic. *formal-math: Formalized mathematical results and verification scripts in Lean 4.* GitHub repository, commit `6bb031d7ecd6f25331359cd20e5d4333f389da9b` (2 December 2026), https://github.com/anthropics/formal-math (Apache-2.0). Source of the Palomar-style dual-kernel verification harness (`.github/scripts/comparator-check.sh`: `comparator` + `lean4export` + `nanoda_bin` + `landrun`) and the `Lean.RArray` Farkas certificate pattern (`CryptoMeta/Farkas.lean`).
 
 ---
 

@@ -237,3 +237,24 @@
   doi       = {10.1007/978-3-030-79876-5_37},
   annote    = {Proof assistant and kernel used for all formal results.}
 }
+
+% WHY: source of two verification patterns adapted in this repository (checked against GitHub
+% primary source on 2026-12-03, commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b):
+% (1) the Palomar-style dual-kernel harness `.github/scripts/comparator-check.sh`
+% (`leanprover/comparator` + `lean4export` + `robsimmons/nanoda_lib` + `landrun`), used to
+% independently re-verify `FC99Bridge` and the order-3 exclusions under a pure-Mathlib
+% Challenge TCB on Linux; and (2) the `Lean.RArray` + pure-recursor integer Farkas
+% certificate pattern (`CryptoMeta/Farkas.lean`, `QL/LinAlg/Gram/Sylvester.lean`),
+% benchmarked in the `NoKEdge` kernel-cost pilot (`scratch/kne_kernel_pilot_20261202/`).
+@misc{AnthropicFormalMath2026,
+  author       = {{Anthropic}},
+  title        = {{formal-math}: Formalized mathematical results and verification scripts in {L}ean 4},
+  year         = {2026},
+  month        = dec,
+  howpublished = {GitHub repository, commit \texttt{6bb031d7ecd6f25331359cd20e5d4333f389da9b}},
+  url          = {https://github.com/anthropics/formal-math},
+  note         = {License Apache-2.0. Checked 2026-12-03. Source of \texttt{.github/scripts/comparator-check.sh}
+                  and the \texttt{Lean.RArray} Farkas certificate pattern (\texttt{CryptoMeta/Farkas.lean})},
+  annote       = {Source of the Palomar/comparator+nanoda verification harness and the Lean.RArray
+                  Farkas certificate pattern adapted in our dual-kernel check and NoKEdge kernel pilot.}
+}
