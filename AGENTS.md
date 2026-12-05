@@ -396,6 +396,33 @@ The CNF/DRAT certificate of item 1 stays as independent evidence; the hP11 text 
    CNFs; DRAT certifies CNF scope only, not exclusion of $h = 8$ or $h = 10$). Note: for root filter
    F1 ($a^2 + b^2 = 14 - h$), $h = 8$ ($14 - 8 = 6$) has no two-square solution; only $h \in \{9, 10\}$
    loosen F1 beyond $|a|, |b| \le 1$.
+   `r00` D1 reduction, 7-adic oddity, `M_sS` exact square, and `W15` Hasse–Witt / reciprocity
+   (2026-12-03/05, notes 80–84): `r00`, `hZ2`, and `3K_2` remain PENDING.
+   - Note 80 (`docs/hz2_paths/80_r00_d1_reduction_audit.md`): `Conway/Z2D1Reduction.lean` and
+     `Conway/Z2R00CombCuts.lean` (112 PROVED choice-free `L3–L5` & `sym_d1` theorems), plus
+     `ConwayLattice/ConwayLattice/FC99Bridge.lean` (PROVED classical).
+   - Note 81 (`docs/hz2_paths/81_milgram_vanderblij_r13_formalization.md`): `M1–M9`
+     (`QuadraticGaussSumSign`, `VanDerBlij`, `DiscriminantGroupMilgram`, `R13Bridge`,
+     `R13Downstream`) PROVED (classical), `[propext, Classical.choice, Quot.sound]`.
+   - Note 82 (`docs/hz2_paths/82_corank0_minor_square_sylvester.md`, commit `6270347`):
+     `ConwayLattice/ConwayLattice/Corank0SqBridge.lean` (16 decls, PROVED classical,
+     `[propext, Classical.choice, Quot.sound]`); retracts buggy `check_3k2_on_438.cpp`
+     (`GPROJ[t]` global-overwrite bug; `3K_2` stays PENDING).
+   - Note 83 (`docs/hz2_paths/83_wave5_msS_exact_square_hasse_w15_and_v4.md`, commit `b972318`):
+     `MsSExactSquare.lean` (13 decls), `MsSHasse2Adic.lean` (13 decls), and
+     `MsSHasseW15Bridge.lean` (7 decls) — all 33 PROVED (classical), `[propext, Classical.choice,
+     Quot.sound]`; closes `openai/math` Families `266a` (level-4 coupled $(Q,S)$ moment/PSD
+     feasible on `m=7 kneser0_noC4`) and `173` (symbolic/Edmonds rank $K$-blind) as dead ends
+     (EXPLORED); audits clean-room `engine2_d1_v4` (EXPLORED).
+   - Note 84 (`docs/hz2_paths/84_wave6_hilbert_witt_and_v5.md`, commit `c868ef0`):
+     `BareissTelescoping.lean` (55 decls: 3 choice-free, 52 classical),
+     `HasseWittInvariance.lean` (18 classical: Witt chain equivalence & Hasse–Witt invariance),
+     `HilbertReciprocity.lean` (20 decls: 1 choice-free, 19 classical), and
+     `HilbertReciprocityW15.lean` (9 classical: `pivot15_leadingMinors_hasse`,
+     `pivot14_leadingMinors_hasse` at every prime $p$ on `QuotientSystem Q S`; build/verify
+     bridge at `-M4096 -j1`, 136 MB peak physical footprint). Clean-room `engine2_d1_v5`
+     (EXPLORED, Gate 0 55,737/55,737 vs `qf.py`, 24/24 `cal24` 0 survivors; corank-2 rank-13
+     rule has an auditable hand proof, Lean formalization PENDING).
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

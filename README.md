@@ -3,7 +3,7 @@
 **Author:** Antonio Machuca — Universidad Rey Juan Carlos, Madrid, Spain  
 **Contact:** [am.machuca.2023@alumnos.urjc.es](mailto:am.machuca.2023@alumnos.urjc.es) / [contactoantoniomachuca@gmail.com](mailto:contactoantoniomachuca@gmail.com)  
 **Branch:** `feat/aut-trivial-reduction`  
-**Documentation Date:** 29 November 2026  
+**Documentation Date:** 5 December 2026  
 
 ---
 
@@ -99,8 +99,18 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. Almost all modules in `Con
   * `ConwayLattice/ConwayLattice/Order2Frame.lean`: rank-22 odd eigenlattice $N$ and exact duality $N^* = L = \ker_{\mathbb{Z}}(C+4I)$ (`Mp_sys_sq`, `frame_gram_sys`, `dual_eq_eig_sys`), characteristic norm congruence $B(w, w) \equiv 2 \pmod 8$ (`char_norm_sys_mod8`) directly on `QuotientSystem`, and the tight $t = 7$ biplane polarity lemma `no_polarity_le_one` (**PROVED (classical)**, `[propext, Classical.choice, Quot.sound]`), plus 8 finite arithmetic kernels for Theorem R ($d = 2$, $K_2 = \sqrt{7}\mathbb{Z}^2$, `no_root_in_K`, `root_ab_bound`, **PROVED (choice-free)**). Passing to $d = 2$ and Borcherds' 156 odd unimodular lattices cites van der Blij, Conway–Sloane oddity, and Borcherds (1985), which are not formalized in Lean.
 * **Discredited historical reports:** `proofs/borcherds_lattices/audit_report.md`, `proofs/z2_h8/audit_report.md`, and `proofs/z2_h10/audit_report.md` carry explicit `INVALID / DISCREDITED` caution banners (wrong rank 24 vs 22, wrong odd-lattice count 132 vs 156, and vacuous 3-regular $k_e \in \{8, 10\} > 7$ CNFs).
 
-### 2.8 Research Log
-* `docs/hz2_paths/01`–`78`: the hZ2 research log (notes 01–14 on twin property, controls, Theorem P/P′; notes 54, 75–77 on K-types and universal $K \ne \emptyset$; note 78 on the 16-direction `r00`/lattice audit). Probes: `scripts/z2_*.py`; control graphs: `data/controls/`. Exploratory solver results are **EXPLORED**.
+### 2.8 `r00` D1 Reduction, 7-Adic Oddity, `M_sS` Exact Square, and `W15` Hasse–Witt / Reciprocity (3–5 December 2026, Notes 79–84)
+* **D1 reduction & combinatorial cuts (`Conway/Z2D1Reduction.lean`, `Conway/Z2R00CombCuts.lean`, `ConwayLattice/ConwayLattice/FC99Bridge.lean`, Note 80):** 112 **PROVED (choice-free)** theorems (`L3–L5`, `sym_d1`, line-type hierarchy `star < single_arc < kneser0_C4 < kneser0_noC4`), plus `FC99Bridge` (**PROVED (classical)**).
+* **7-adic oddity / Milgram / van der Blij (`ConwayLattice/ConwayLattice/{QuadraticGaussSumSign,VanDerBlij,DiscriminantGroupMilgram,R13Oddity,R13QuadSumF7,R13Bridge,R13Downstream}.lean`, Note 81):** **PROVED (classical)** `[propext, Classical.choice, Quot.sound]`: unconditional `r13_of_quotientSystem`, `R13+Leg`, `Leg49`, `Rank2_49`, and `Val7_Odd` on `QuotientSystem Q S`.
+* **Rational-projection squares, `M_sS` exact square, and end-to-end `W15` Hasse–Witt / Hilbert reciprocity (Notes 82–84; 8 promoted modules, 151 public declarations, 0 `sorry`, 0 warnings):**
+  * `ConwayLattice/ConwayLattice/Corank0SqBridge.lean` (16 decls, **PROVED (classical)**): prime-to-$\lambda$ square and mate-pair Sylvester laws (`Corank0_Sq`, `Sylvester2_Mate`).
+  * `ConwayLattice/ConwayLattice/MsSExactSquare.lean` (13 decls, **PROVED (classical)**): every $15\times 15$ principal minor of $M_{sS}$ is an exact integer square (`msS_minor_eq`, `msS_minor_isSquare`, `sylvester2_mate_M_sS_exact_sq`).
+  * `ConwayLattice/ConwayLattice/MsSHasse2Adic.lean` + `MsSHasseW15Bridge.lean` (20 decls, **PROVED (classical)**): 2-adic odd unimodular diagonalisation, `hasse2_eq_neg_one`, and rational congruence for corank 0 (`pivot15_hasW15Data`) and corank 1 (`exists_pivot15_extension`, `pivot14_hasW15Data`).
+  * `ConwayLattice/ConwayLattice/{BareissTelescoping,HasseWittInvariance,HilbertReciprocity,HilbertReciprocityW15}.lean` (102 decls: 4 **PROVED (choice-free)**, 98 **PROVED (classical)**): Bareiss leading-minor diagonalisation, explicit Serre `hilbertSym`, Witt chain equivalence (`chainEquiv_iff_isCongr`), rational-congruence Hasse–Witt invariance (`hasse_congr_eq`), Hilbert reciprocity (`hilbert_reciprocity`), and direct bridge from `QuotientSystem Q S` to the exact Bareiss-telescoped `W15` Hasse equations at **every prime $p$** (`pivot15_leadingMinors_hasse`, `pivot14_leadingMinors_hasse`).
+* **Exploratory clean-room search & closed non-search dead ends (Notes 83–84, EXPLORED):** `engine2_d1_v5` (exact GMP, 0 FP, Gate 0 55,737/55,737 vs `qf.py`, 24/24 `cal24` blocks 0 survivors, $46.3\times$ fewer nodes on `star` + `single_arc` vs `omarchy` `engine1_d1_gcc`; corank-2 rank-13 cut has an auditable hand proof, Lean formalization PENDING). Bounded probes of `openai/math` Families `266a` (level-4 coupled $(Q,S)$ moment/PSD) and `173` (symbolic/Edmonds rank) are closed as dead ends. `r00`, `hZ2`, and `3K_2` remain **PENDING**.
+
+### 2.9 Research Log
+* `docs/hz2_paths/01`–`84`: the hZ2 research log (notes 01–14 on twin property, controls, Theorem P/P′; notes 54, 75–77 on K-types and universal $K \ne \emptyset$; notes 78–84 on the 16-direction audit, Batch 5, D1 reduction, `M1–M9` 7-adic formalization, `Corank0_Sq`/`MsSExactSquare`, and the `W15` Hilbert/Hasse–Witt Lean chain + `engine2_d1_v4`/`v5`). Probes: `scripts/z2_*.py`; control graphs: `data/controls/`. Exploratory solver results are **EXPLORED**.
 
 ---
 
