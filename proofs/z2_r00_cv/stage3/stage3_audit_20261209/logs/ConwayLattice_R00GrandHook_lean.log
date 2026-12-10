@@ -1,0 +1,6 @@
+'Matrix99.noInvolutionOneFixed_of_noKEdge_noR00' depends on axioms: [propext, Quot.sound]
+'Matrix99.noInvolutionOneFixed_of_noKEdge_noR00Line0Min' depends on axioms: [propext, Quot.sound]
+'Matrix99.noInvolutionOneFixed_of_cases9_noR00Line0Min' depends on axioms: [propext, Quot.sound]
+'Matrix99.conway_aut_trivial_of_noKEdge_noR00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matrix99.conway_aut_trivial_of_noKEdge_noR00Line0Min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matrix99.conway_aut_trivial_of_cases9_noR00Line0Min' depends on axioms: [propext, Classical.choice, Quot.sound]

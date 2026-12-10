@@ -1,0 +1,6 @@
+N1_choice_vs_choicefree_allowlist expect=1 rc=1 nanoda=0 lean=0 last=uncaught exception: Illegal axiom detected: 'Classical.choice'
+N2_project_axiom expect=1 rc=1 nanoda=0 lean=0 last=uncaught exception: Illegal axiom detected: 'bad'
+N3_statement_mismatch expect=1 rc=1 nanoda=0 lean=0 last=uncaught exception: Challenge and solution theorem statement do not match: 't'
+N4_sorry_solution expect=1 rc=1 nanoda=0 lean=0 last=uncaught exception: Illegal axiom detected: 'sorryAx'
+P1_choicefree_decide_nanoda expect=0 rc=0 nanoda=1 lean=1 last=Your solution is okay!
+P2_classical_nanoda expect=0 rc=0 nanoda=1 lean=1 last=Your solution is okay!

@@ -1,0 +1,35 @@
+{
+  "challenge_module": "ConwayLattice.R00CVSchurBridge",
+  "solution_module": "ConwayLattice.R00CVSchurBridge",
+  "theorem_names": [
+    "ConwayLattice.R00CVSchurBridge.det_map_cast",
+    "ConwayLattice.R00CVSchurBridge.not_dvd_of_det_ne",
+    "ConwayLattice.R00CVSchurBridge.cast_eq_of_dvd_sub",
+    "ConwayLattice.R00CVSchurBridge.mod7_class",
+    "ConwayLattice.R00CVSchurBridge.schurEntry_congr",
+    "ConwayLattice.R00CVSchurBridge.schurEntry12_congr",
+    "ConwayLattice.R00CVSchurBridge.div7_cast",
+    "ConwayLattice.R00CVSchurBridge.code_r13_entry",
+    "ConwayLattice.R00CVSchurBridge.code_leg49_r13",
+    "ConwayLattice.R00CVSchurBridge.code_rank2_49_r13",
+    "ConwayLattice.R00CVSchurBridge.code_val7_diag_r13",
+    "ConwayLattice.R00CVSchurBridge.code_val7_pair_r13",
+    "ConwayLattice.R00CVSchurBridge.code_r12_entry",
+    "ConwayLattice.R00CVSchurBridge.code_leg49_r12",
+    "ConwayLattice.R00CVSchurBridge.code_rank2_49_r12",
+    "ConwayLattice.R00CVSchurBridge.no_nonsingular_principal",
+    "ConwayLattice.R00CVSchurBridge.border_blocks",
+    "ConwayLattice.R00CVSchurBridge.det_bordM",
+    "ConwayLattice.R00CVSchurBridge.r11_border_reject",
+    "ConwayLattice.R00CVSchurBridge.r12_border_reject_nonsq",
+    "ConwayLattice.R00CVSchurBridge.kernel_reject",
+    "ConwayLattice.R00CVSchurBridge.r13_schur_nonzero_reject",
+    "ConwayLattice.R00CVSchurBridge.r13_parent_nonsq_reject"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

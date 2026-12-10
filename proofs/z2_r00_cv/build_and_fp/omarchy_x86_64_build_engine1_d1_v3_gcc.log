@@ -1,0 +1,21 @@
+# 20261206T224128Z g++ (GCC) 16.2.1 20260810
+# g++ -O3 -std=c++20 -Wall -Wextra -fno-fast-math -ffp-contract=off -frounding-math -o /home/antoniomachuca/conway_kit/r00_phase7_20261130/build/engine1_d1_v3_gcc /home/antoniomachuca/conway_kit/r00_phase7_20261130/code/engine1_d1_v3.cpp -lgmp
+/home/antoniomachuca/conway_kit/r00_phase7_20261130/code/engine1_d1_v3.cpp: In instantiation of 'void St<M>::reset() [with int M = 7]':
+/home/antoniomachuca/conway_kit/r00_phase7_20261130/code/engine1_d1_v3.cpp:2923:9:   required from 'void St<M>::load_dense(const int*, int, const int*, const int*) [with int M = 7]'
+ 2923 |         reset();
+      |         ^~~~~
+/home/antoniomachuca/conway_kit/r00_phase7_20261130/code/engine1_d1_v3.cpp:4748:20:   required from 'Walk search_root(const Root&, int, const std::string&, const std::vector<int>&, int, uint64_t) [with int M = 7; std::string = std::__cxx11::basic_string<char>; uint64_t = long unsigned int]'
+ 4748 |     root.load_dense(rt.orbits.data(), rt.n, rt.Q.data(), rt.S.data());
+      |     ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/antoniomachuca/conway_kit/r00_phase7_20261130/code/engine1_d1_v3.cpp:5641:32:   required from here
+ 5641 |         Walk w = search_root<7>(rt, mode_id, order_name, ord, max_depth, node_cap);
+      |                  ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/antoniomachuca/conway_kit/r00_phase7_20261130/code/engine1_d1_v3.cpp:2860:20: warning: 'void* memset(void*, int, size_t)' clearing an object of non-trivial type 'struct St<7>'; use assignment or value-initialization instead [-Wclass-memaccess]
+ 2860 |         std::memset(this, 0, sizeof(*this));
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+/home/antoniomachuca/conway_kit/r00_phase7_20261130/code/engine1_d1_v3.cpp:2843:8: note: 'struct St<7>' declared here
+ 2843 | struct St {
+      |        ^~
+BUILD_RC 0
+fd7391afcfac3647acb73f6ac00623f5d7814027935365b43c06a80da640f01c  /home/antoniomachuca/conway_kit/r00_phase7_20261130/code/engine1_d1_v3.cpp
+766e8f82c2d7361f4f2a7b347dfc8da538789958a1c8b0e9257cc617a7aa9972  /home/antoniomachuca/conway_kit/r00_phase7_20261130/build/engine1_d1_v3_gcc

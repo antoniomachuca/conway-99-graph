@@ -1,0 +1,42 @@
+=== Clean-Room Criterion 3 R_0 Catalog Regenerator ===
+Geometry: line 0 (12 orbits, 6 bases), K = empty, |G_0| = 92160, |G_0_eff| = 46080
+
+[Step 1] Exhaustive Q Enumeration (before pairwise/CD08):
+  Search leaves visited            : 22691
+  Unique canonical Q classes       : 1464
+  Orbit-Stabilizer labelled Q sum  : 42903835
+  Analytical inclusion-excl count  : 42903835
+  EXHAUSTIVENESS PROOF             : EXACT MATCH (0 missing labelled Q)
+
+[Step 2] Symmetry Group Cross-Check (92,160 vs 46,080):
+  Verified 20 blocks: identical canonical keys, exact stab92 == 2 * stab46080.
+
+[Step 3] Exact Clean-Room Regeneration Summary:
+  Q classes passing CD08 (sQ, rQ)  : 1464
+  Alternating (Q,S) tried          : 3954
+    failed line-0 / pairwise       : 594
+    failed CD08 (sS, rS)           : 0
+  Valid (Q,S) BEFORE bu3           : 2903 classes  (labelled = 97742440)
+    strata BEFORE bu3 (star/1arc/k0): (1116, 1203, 584)
+  Killed by bu3                    : 55 classes  (labelled = 309760)
+  Surviving bu3 (R_0 catalog)      : 2848 classes  (labelled = 97432680)
+    strata AFTER bu3 (star/1arc/k0): (1089, 1178, 581)
+
+[Step 4] Bijective 1-to-1 Verification Against 'data/r00_all_2848.txt':
+  Declared N in file               : 2848
+  Blocks parsed from file          : 2848
+  File blocks failing constraints  : 0
+  File duplicate canonical classes : 0
+  File stratum header mismatches   : 0
+  File strata (star/1arc/k0)       : (1089, 1178, 581)
+  File Orbit-Stabilizer labelled   : 97432680
+  Exact canonical set intersection : 2848 / 2848
+  Missing from file (in regen only): 0
+  Extra in file (not in regen)     : 0
+  BIJECTIVE VERDICT                : PASS (EXACT 1-TO-1 BIJECTION, 2848/2848)
+
+[Runtime & Arithmetic Audit]
+  Bareiss max |minor| observed     : 552911216400000000
+  Bareiss 256-bit fallbacks used   : 0
+  Floating-point operations        : 0
+  Elapsed wall time                : 4.727 s

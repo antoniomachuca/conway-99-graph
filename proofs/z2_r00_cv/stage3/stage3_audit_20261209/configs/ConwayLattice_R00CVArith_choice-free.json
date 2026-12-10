@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ConwayLattice.R00CVArith",
+  "solution_module": "ConwayLattice.R00CVArith",
+  "theorem_names": [
+    "ConwayLattice.R00CVArith.newton_ring",
+    "ConwayLattice.R00CVArith.div7_congr",
+    "ConwayLattice.R00CVArith.minor2_scale"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

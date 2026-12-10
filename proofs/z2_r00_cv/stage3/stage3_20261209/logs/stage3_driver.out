@@ -1,0 +1,26 @@
+[Conway.R00CVQuotient] print_axioms decls=7 rc=0 wall=0.3s problems=[]
+[Conway.R00CVQuotient] comparator choice-free decls=7 rc=0 ok=True wall=2.9s
+[Conway.R00CVReduce] print_axioms decls=14 rc=0 wall=0.3s problems=[]
+[Conway.R00CVReduce] comparator choice-free decls=14 rc=0 ok=True wall=1.4s
+[Conway.Z2KNonEmptyHook] print_axioms decls=4 rc=0 wall=0.2s problems=[]
+[Conway.Z2KNonEmptyHook] comparator choice-free decls=4 rc=0 ok=True wall=363.0s
+[Conway.Z2R00Hook] print_axioms decls=7 rc=0 wall=0.2s problems=[]
+[Conway.Z2R00Hook] comparator choice-free decls=7 rc=0 ok=True wall=246.7s
+[ConwayLattice.R00CVArith] print_axioms decls=17 rc=0 wall=1.8s problems=[]
+[ConwayLattice.R00CVArith] comparator choice-free decls=3 rc=0 ok=True wall=5.1s
+[ConwayLattice.R00CVArith] comparator classical decls=14 rc=0 ok=True wall=16.7s
+[ConwayLattice.R00CVCert] print_axioms decls=6 rc=0 wall=1.7s problems=[]
+[ConwayLattice.R00CVCert] comparator classical decls=6 rc=0 ok=True wall=11.5s
+[ConwayLattice.R00CVQuadIndex] print_axioms decls=19 rc=0 wall=1.6s problems=[]
+[ConwayLattice.R00CVQuadIndex] comparator classical decls=19 rc=0 ok=True wall=20.5s
+[ConwayLattice.R00CVSchurBridge] print_axioms decls=23 rc=0 wall=2.7s problems=[]
+[ConwayLattice.R00CVSchurBridge] comparator classical decls=23 rc=0 ok=True wall=143.3s
+[ConwayLattice.HilbertReciprocityW15Corank2] print_axioms decls=20 rc=0 wall=3.1s problems=[]
+[ConwayLattice.HilbertReciprocityW15Corank2] comparator classical decls=20 rc=0 ok=True wall=184.6s
+[ConwayLattice.GrandClassificationOrder11] print_axioms decls=3 rc=0 wall=3.2s problems=[]
+[ConwayLattice.GrandClassificationOrder11] comparator choice-free decls=2 rc=0 ok=True wall=3037.8s
+[ConwayLattice.GrandClassificationOrder11] comparator classical decls=1 rc=0 ok=True wall=13001.4s
+[ConwayLattice.R00GrandHook] print_axioms decls=6 rc=0 wall=3.2s problems=[]
+[ConwayLattice.R00GrandHook] comparator choice-free decls=3 rc=0 ok=True wall=252.9s
+[ConwayLattice.R00GrandHook] comparator classical decls=3 rc=0 ok=True wall=13320.5s
+STAGE3_STATUS PASS

@@ -199,7 +199,8 @@ The CNF/DRAT certificate of item 1 stays as independent evidence; the hP11 text 
    `s UNSATISFIABLE`, both DRAT proofs `s VERIFIED` by drat-trim
    (proofs/z11_order11/).
 2. `hZ2 : NoInvolutionOneFixed` — no involution with exactly one fixed point.
-   PENDING.  With `conway_involution_fixed` this is equivalent to "no
+   COMPUTATIONALLY VERIFIED since 2026-12-10 (`NoKEdge` + `r00`, see the note 85 paragraph
+   below); not PROVED.  With `conway_involution_fixed` this is equivalent to "no
    involution at all".  Block form PROVED (choice-free) in Conway/Z2Block.lean:
    `alpha1_eq_14` (x ~ t x iff x ~ a), `t_swaps` (t swaps each matching edge of
    N(a)), `t_comm` (in any block labelling rooted at a, t = σ ∘ tau0 ∘ σ⁻¹ for
@@ -423,6 +424,27 @@ The CNF/DRAT certificate of item 1 stays as independent evidence; the hP11 text 
      bridge at `-M4096 -j1`, 136 MB peak physical footprint). Clean-room `engine2_d1_v5`
      (EXPLORED, Gate 0 55,737/55,737 vs `qf.py`, 24/24 `cal24` 0 survivors; corank-2 rank-13
      rule has an auditable hand proof, Lean formalization PENDING).
+   `r00` COMPUTATIONALLY VERIFIED (2026-12-10, note 85,
+   `docs/hz2_paths/85_r00_computational_verification.md`): `NoR00Line0Min` (K = ∅, line 0
+   of minimal tier) is COMPUTATIONALLY VERIFIED, not PROVED.
+   - Runs: Run 2 (`engine2_d1_v5b`, 2,848 blocks) and Run 1 (`engine1_d1_v2` Part A, 462;
+     `engine1_d1_v3` Part B, 2,386), 0 survivors each; `FULL_2848_AUDIT_STATUS PASS`.
+   - Criterion 2: accepted by the user on 2026-12-10. 542 blocks differ only at depth 3
+     (Engine 1 keeps extra leaves with no children); depths 4–7 and the verdicts agree.
+   - Criterion 5: bundle `proofs/z2_r00_cv/` (274 files, master `SHA256SUMS.txt` 273/273 OK; the
+     builder's manifest is kept as `SHA256SUMS_builder.txt`). The coordinator built it because
+     the builder hashes the Engine 2 source, which clean-room agents may not touch.
+   - Stage 3 (comparator + nanoda + Lean kernel in landrun, omarchy
+     `~/conway_kit/stage3_audit_20261209/`) passes on 11 modules and 126 declarations. The
+     kit's `run_stage3_check.sh` was defective; its replacement is `stage3_driver.py`.
+   - Hooks: `Z2R00Hook.noInvolution_of_noKEdge_noR00Line0Min` (PROVED (choice-free),
+     [propext, Quot.sound]) and `R00GrandHook.conway_aut_trivial_of_noKEdge_noR00Line0Min`
+     (PROVED (classical), [propext, Classical.choice, Quot.sound]), as implications.
+   - Consequence: hZ2 and Aut(G) = {1} are COMPUTATIONALLY VERIFIED, never PROVED by this
+     route; the existence of the 99-graph remains open.
+   - Caveat: the Mac launchd agent `com.conway.r00.mac.overnight` still writes into
+     omarchy `run1_e1_d1/blocks/`; the 462 Part A summary logs match `SNAPSHOT_20261205.sha256`.
+   - The `/egm` + `unslop` review of note 85 is pending.
 3. (superseded 2026-10-21 by `conway_no_z3_fixed3`; history) `hF3 : Z3Fixed3CnfUnsat` — any ONE of three Lean-exported routes is refuted:
    (1) `cnfFixed3 4` (`lake exe z3fixed3cnf`, fixed3_tr04.cnf);
    (2) `cnfFixed3NF` (normal form, fixed3_nf.cnf);

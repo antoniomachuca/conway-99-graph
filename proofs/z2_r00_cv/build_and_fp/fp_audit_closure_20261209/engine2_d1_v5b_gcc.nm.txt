@@ -1,0 +1,245 @@
+0000000000064318 V DW.ref.__gxx_personality_v0
+0000000000063d88 d _DYNAMIC
+0000000000063fe8 d _GLOBAL_OFFSET_TABLE_
+000000000000a300 t _GLOBAL__sub_I_main
+000000000005e000 R _IO_stdin_used
+000000000001d5a0 t bool cd08_block<11>(Geom<11> const&, int const*, int, signed char const*, signed char const*, bool) [clone .constprop.0]
+00000000000038db t bool cd08_block<11>(Geom<11> const&, int const*, int, signed char const*, signed char const*, bool) [clone .constprop.0] [clone .cold]
+000000000001b2d0 t bool cd08_block<2>(Geom<2> const&, int const*, int, signed char const*, signed char const*, bool) [clone .constprop.0]
+00000000000037d6 t bool cd08_block<2>(Geom<2> const&, int const*, int, signed char const*, signed char const*, bool) [clone .constprop.0] [clone .cold]
+000000000001c940 t bool cd08_block<7>(Geom<7> const&, int const*, int, signed char const*, signed char const*, bool) [clone .constprop.0]
+0000000000003874 t bool cd08_block<7>(Geom<7> const&, int const*, int, signed char const*, signed char const*, bool) [clone .constprop.0] [clone .cold]
+0000000000035e90 t bool rule_allows<7>(Geom<7> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int const*, int, signed char const*)
+000000000005b500 W Geom<11> const& geom<11>()
+000000000005d710 W Geom<2> const& geom<2>()
+0000000000059380 W Geom<7> const& geom<7>()
+000000000001bf20 t bool frame_ok<2>(Geom<2> const&, int const*, int, int const*, int const*, SearchMode, bool) [clone .isra.0]
+000000000000383d t bool frame_ok<2>(Geom<2> const&, int const*, int, int const*, int const*, SearchMode, bool) [clone .isra.0] [clone .cold]
+0000000000037510 t bool frame_ok<7>(Geom<7> const&, int const*, int, int const*, int const*, SearchMode, bool)
+0000000000003d7d t bool frame_ok<7>(Geom<7> const&, int const*, int, int const*, int const*, SearchMode, bool) [clone .cold]
+0000000000064c90 u guard variable for geom<11>()::g
+0000000000064b80 u guard variable for geom<2>()::g
+000000000007f7a8 u guard variable for geom<7>()::g
+000000000000dcd0 t apply_quot(__int128, __int128, __int128, __int128, __int128, __int128&) [clone .part.0]
+0000000000064ae0 b g_fast_gmp
+0000000000064310 d g_node_cap
+0000000000034320 t proj_match(long const*, int, int, ParentProj&, ParentProj&, bool)
+00000000000140a0 t r13_accept(int const (*) [80], int)
+0000000000021210 t w15_chain2()
+0000000000020cb0 t w15_chain7()
+000000000000dd00 t bitlen_i128(__int128) [clone .part.0]
+00000000000111b0 t det_mod7_pp(int const (*) [80], int const*, int) [clone .part.0] [clone .constprop.0]
+00000000000648d0 b g_d2_visits
+0000000000064360 b g_fact_memo
+0000000000064889 b g_hasse_p27
+0000000000064300 d g_lazy_rsrq
+0000000000028450 t w15_last_m1(unsigned long)
+000000000001ec20 t w15_last_m1(unsigned long) [clone .part.0]
+0000000000028a70 t w15_verdict()
+0000000000048650 t dfs_fixed_r4(State<7>&, int const*, int, int, int, SearchMode, HierInfo const&, RootOut&, std::vector<Child<42>, std::allocator<Child<42> > > const*)
+00000000000044f5 t dfs_fixed_r4(State<7>&, int const*, int, int, int, SearchMode, HierInfo const&, RootOut&, std::vector<Child<42>, std::allocator<Child<42> > > const*) [clone .cold]
+000000000004b520 t dfs_fixed_r4(State<7>&, int const*, int, int, int, SearchMode, HierInfo const&, RootOut&, std::vector<Child<42>, std::allocator<Child<42> > > const*) [clone .constprop.0]
+000000000000477d t dfs_fixed_r4(State<7>&, int const*, int, int, int, SearchMode, HierInfo const&, RootOut&, std::vector<Child<42>, std::allocator<Child<42> > > const*) [clone .constprop.0] [clone .cold]
+0000000000049630 t dfs_fixed_r4(State<7>&, int const*, int, int, int, SearchMode, HierInfo const&, RootOut&, std::vector<Child<42>, std::allocator<Child<42> > > const*) [clone .constprop.2]
+00000000000045db t dfs_fixed_r4(State<7>&, int const*, int, int, int, SearchMode, HierInfo const&, RootOut&, std::vector<Child<42>, std::allocator<Child<42> > > const*) [clone .constprop.2] [clone .cold]
+0000000000064af0 b g_arith_mode
+0000000000064301 d g_carry_mate
+0000000000064888 b g_hasse_full
+0000000000064920 b g_psd_pivots
+0000000000064b00 b g_verify_r13
+000000000000bfe0 t i256_mul_i64(I256, long)
+000000000000da70 t is_prime_u64(unsigned long)
+000000000000d8d0 t is_prime_u64(unsigned long) [clone .part.0]
+000000000000deb0 t mpz_set_i128(__mpz_struct*, __int128)
+0000000000051660 t run_controls(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+0000000000004e56 t run_controls(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .cold]
+0000000000029470 t w15_child_ok(ParentProj const&, __mpz_struct const*, __int128 const*, int*) [clone .constprop.0]
+0000000000014ad0 t dyn_tri_after(Geom<7> const&, int)
+00000000000036da t dyn_tri_after(Geom<7> const&, int) [clone .cold]
+0000000000064ad8 b g_fast_reject
+00000000000648d8 b g_inline_zker
+0000000000064b08 b g_nodes_total
+00000000000642f0 d g_w15_corank2
+000000000000c360 t hensel_border(F7Info const&, Child<42> const&) [clone .part.0]
+000000000000be50 t i256_mul_i128(__int128, __int128)
+000000000000e050 t invert_pp_det(int const (*) [80], int const*, int, int (*) [16], int*) [clone .part.0]
+00000000000129e0 t principal_det(int const (*) [80], int const*, int) [clone .part.0] [clone .constprop.1]
+000000000001e200 t w15_chain_odd(unsigned long)
+0000000000029100 t w15_parent_ok(ParentProj const&, int*)
+000000000003ca20 t expand_node_r4(State<7> const&, int, SearchMode, HierInfo const&, bool*, int, std::vector<Child<42>, std::allocator<Child<42> > >&, bool, F7Info*, bool, std::vector<PreX, std::allocator<PreX> >*, std::vector<PreM, std::allocator<PreM> >*)
+0000000000003e09 t expand_node_r4(State<7> const&, int, SearchMode, HierInfo const&, bool*, int, std::vector<Child<42>, std::allocator<Child<42> > >&, bool, F7Info*, bool, std::vector<PreX, std::allocator<PreX> >*, std::vector<PreM, std::allocator<PreM> >*) [clone .cold]
+000000000003ddb0 t expand_node_r4(State<7> const&, int, SearchMode, HierInfo const&, bool*, int, std::vector<Child<42>, std::allocator<Child<42> > >&, bool, F7Info*, bool, std::vector<PreX, std::allocator<PreX> >*, std::vector<PreM, std::allocator<PreM> >*) [clone .constprop.0]
+0000000000003ee3 t expand_node_r4(State<7> const&, int, SearchMode, HierInfo const&, bool*, int, std::vector<Child<42>, std::allocator<Child<42> > >&, bool, F7Info*, bool, std::vector<PreX, std::allocator<PreX> >*, std::vector<PreM, std::allocator<PreM> >*) [clone .constprop.0] [clone .cold]
+0000000000064830 b g_hasse_checks
+0000000000064309 d g_use_r11_rref
+0000000000012070 t i256_div_exact(I256, __int128, __int128&) [clone .constprop.0]
+000000000000dcb0 t legendre7_unit(int) [clone .part.0]
+00000000000197f0 t r13_border_ref(F7Info const&, Child<42> const&)
+000000000000dc50 t w15_count_kill(int)
+00000000000642f8 d g_max_d2_visits
+000000000000b200 t hensel_lift_inv(int const (*) [16], int const (*) [16], int, int (*) [16], bool, int (*) [16])
+000000000000bb20 t make_group_elem(Geom<7> const&, int const*, int)
+000000000001a5a0 t r13_border_fast(F7Info const&, Child<42> const&)
+0000000000064304 d g_mate_sylv_mode
+0000000000064898 b g_progress_every
+0000000000064308 d g_use_corank0_sq
+000000000000dd40 t is_exact_sq_u128(unsigned __int128)
+000000000000b980 t rank2_49_fast_ok(F7Info const&, int const*, int)
+00000000000317f0 t selftest_r5_impl()
+0000000000003c80 t selftest_r5_impl() [clone .cold]
+000000000002f450 t check_border_wide(ParentProj const&, long const*, long)
+0000000000029840 t enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&) [clone .constprop.0] [clone .isra.0]
+0000000000003c31 t enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&) [clone .constprop.0] [clone .isra.0] [clone .cold]
+0000000000064878 b g_killed_hasse_p2
+0000000000064870 b g_killed_hasse_p7
+0000000000064860 b g_killed_hasse_sq
+0000000000064302 d g_sylv_all_strata
+00000000000154b0 t odd_primes_of_mpz(__mpz_struct const*, OddPrimeSet&)
+0000000000054d00 t prepare_i128_impl(ParentProj&, long const*) [clone .constprop.0]
+00000000000648b0 b g_carried_d3_nodes
+0000000000064840 b g_hasse_pair_kills
+0000000000064868 b g_killed_hasse_odd
+00000000000648c0 b g_killed_mate_sylv
+00000000000648a8 b g_use_msS_exact_sq
+0000000000064af8 b g_verify_r13_calls
+0000000000034d00 t selftest_i128_proj()
+0000000000003d23 t selftest_i128_proj() [clone .cold]
+0000000000039560 t check_child_proj_r4(ParentProj&, State<7> const&, int, Child<42> const&, int, __int128*, long*)
+000000000003b150 t check_child_proj_r4(ParentProj&, State<7> const&, int, Child<42> const&, int, __int128*, long*) [clone .constprop.0]
+000000000003edb0 t expand_from_carried(State<7> const&, int, SearchMode, HierInfo const&, std::vector<Child<42>, std::allocator<Child<42> > > const&, std::vector<Child<42>, std::allocator<Child<42> > >&)
+0000000000003f7d t expand_from_carried(State<7> const&, int, SearchMode, HierInfo const&, std::vector<Child<42>, std::allocator<Child<42> > > const&, std::vector<Child<42>, std::allocator<Child<42> > >&) [clone .cold]
+0000000000064838 b g_hasse_block_kills
+0000000000064848 b g_hasse_child_kills
+00000000000648c8 b g_killed_corank0_sq
+00000000000648b8 b g_skipped_rsrq_prep
+000000000001e540 t mpz_dx_from_i128_pp(ParentProj const&, long const*, long)
+0000000000030bf0 t prepare_parent_proj(ParentProj&, State<7> const&, int)
+0000000000030ec0 t prepare_parent_proj(ParentProj&, State<7> const&, int) [clone .constprop.0]
+000000000000f5e0 t raw_mod7adic_accept(long const*, int, bool) [clone .part.0]
+00000000000194b0 t w15_odd_primes_last(OddPrimeSet&) [clone .constprop.0]
+0000000000064850 b g_hasse_parent_kills
+00000000000337a0 t selftest_parent_proj()
+0000000000003cf6 t selftest_parent_proj() [clone .cold]
+00000000000648a0 b g_killed_msS_exact_sq
+000000000001e840 t w15_negs_local_square(unsigned long)
+000000000002ff80 t check_border_i128_impl(ParentProj&, long const*, long)
+0000000000064880 b g_w15_r13_kill_verdicts
+0000000000045110 t filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*)
+000000000000423e t filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*) [clone .cold]
+0000000000064858 b g_unfactored_large_cofactors
+0000000000027ae0 t is_prime_to_lam_sq_u128_fast(unsigned __int128, int)
+0000000000064900 b GB
+00000000000643a0 b HW
+0000000000064890 b GSYL
+00000000000648e0 b GPROJ
+0000000000064b20 b gstat
+000000000005eb40 r kInv7
+000000000000a680 t ge_mod7(int const (*) [80], int)
+00000000000231a0 t laws_ok(State<7> const&, int, Child<42> const&, bool, HierInfo const&)
+0000000000017450 t build_f7(State<7> const&, int, bool, F7Info&)
+000000000000c2a0 t hil2_mpz(__mpz_struct const*, __mpz_struct const*)
+00000000000146f0 t hil7_mpz(__mpz_struct const*, __mpz_struct const*)
+0000000000041c60 t selftest()
+00000000000040c0 t selftest() [clone .cold]
+0000000000050b90 t tokenize(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+0000000000004bf9 t tokenize(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .cold]
+000000000004d370 t dfs_d1_r4(State<7>&, SearchMode, HierInfo const&, int, RootOut&)
+0000000000004917 t dfs_d1_r4(State<7>&, SearchMode, HierInfo const&, int, RootOut&) [clone .cold]
+0000000000064ae8 b g_fast_ok
+000000000000bc90 t hash_node(int, int, bool, int, std::vector<Child<42>, std::allocator<Child<42> > > const&, RootOut&)
+00000000000141e0 t hil7_i128(__int128, __int128)
+0000000000016560 t hil_p_mpz(__mpz_struct const*, __mpz_struct const*, unsigned long)
+0000000000014890 t note_i128(__int128) [clone .part.0]
+0000000000025820 t reduce_by(std::vector<Child<42>, std::allocator<Child<42> > > const&, std::vector<GroupElem, std::allocator<GroupElem> > const&, int const*, int, int)
+0000000000003966 t reduce_by(std::vector<Child<42>, std::allocator<Child<42> > > const&, std::vector<GroupElem, std::allocator<GroupElem> > const&, int const*, int, int) [clone .cold]
+0000000000026700 t tri_order(Geom<7> const&)
+00000000000039d1 t tri_order(Geom<7> const&) [clone .cold]
+0000000000058be0 W ParentProj::check_border(long const*, long)
+0000000000057e00 W ParentProj::prepare_matrix(long const*, int, int)
+00000000000578c0 W ParentProj::ParentProj()
+00000000000578c0 W ParentProj::ParentProj()
+0000000000057bf0 W ParentProj::~ParentProj()
+0000000000057bf0 W ParentProj::~ParentProj()
+0000000000059150 W SylScratch::is_prime_to_lam_sq_mpz(__mpz_struct const*, int)
+0000000000014120 t SylScratch::set_i128(__mpz_struct*, __int128) [clone .isra.0]
+0000000000054be0 W W15Ctx::~W15Ctx()
+0000000000054be0 W W15Ctx::~W15Ctx()
+0000000000057380 W Bareiss::psd_rank(long const*, int, int, int*)
+0000000000054bb0 W FactMemo::~FactMemo()
+0000000000054bb0 W FactMemo::~FactMemo()
+0000000000012950 t int __gnu_cxx::__stoa<long, int, char, int>(long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) [clone .constprop.0]
+0000000000003667 t int __gnu_cxx::__stoa<long, int, char, int>(long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) [clone .constprop.0] [clone .cold]
+0000000000011130 t long long __gnu_cxx::__stoa<long long, long long, char, int>(long long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) [clone .constprop.0]
+0000000000003600 t long long __gnu_cxx::__stoa<long long, long long, char, int>(long long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) [clone .constprop.0] [clone .cold]
+0000000000054ba0 W std::ctype<char>::do_widen(char) const
+00000000000592f0 W std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~vector()
+00000000000592f0 W std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~vector()
+000000000005d930 W std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >::~vector()
+000000000005d930 W std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >::~vector()
+000000000005d880 W std::vector<int, std::allocator<int> >::vector(unsigned long, std::allocator<int> const&)
+000000000005d880 W std::vector<int, std::allocator<int> >::vector(unsigned long, std::allocator<int> const&)
+000000000005d9b0 W void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<true>(char const*, unsigned long)
+00000000000148e0 t std::_Rb_tree<std::array<signed char, 84ul>, std::array<signed char, 84ul>, std::_Identity<std::array<signed char, 84ul> >, std::less<std::array<signed char, 84ul> >, std::allocator<std::array<signed char, 84ul> > >::_M_erase(std::_Rb_tree_node<std::array<signed char, 84ul> >*) [clone .isra.0]
+00000000000219d0 t void std::__introsort_loop<__gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, long, sort_rows(std::vector<Child<42>, std::allocator<Child<42> > >&, int)::{lambda(Child<42> const&, Child<42> const&)#1}>(__gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, __gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, long, sort_rows(std::vector<Child<42>, std::allocator<Child<42> > >&, int)::{lambda(Child<42> const&, Child<42> const&)#1})
+0000000000026000 t void std::__introsort_loop<__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*)::{lambda(unsigned long, unsigned long)#1}>(__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, __gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*)::{lambda(unsigned long, unsigned long)#1})
+0000000000016ee0 t void std::__introsort_loop<int*, long, enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&)::{lambda(int, int)#1}>(int*, int*, long, enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&)::{lambda(int, int)#1})
+0000000000022790 t void std::__sort<__gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, sort_rows(std::vector<Child<42>, std::allocator<Child<42> > >&, int)::{lambda(Child<42> const&, Child<42> const&)#1}>(__gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, __gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, sort_rows(std::vector<Child<42>, std::allocator<Child<42> > >&, int)::{lambda(Child<42> const&, Child<42> const&)#1})
+0000000000059100 W bool std::operator==<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)
+0000000000063ac0 V VTT for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >@GLIBCXX_3.4.21
+0000000000063cd8 V VTT for std::basic_ifstream<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000063cf8 V vtable for std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >@GLIBCXX_3.4.21
+0000000000063be0 V vtable for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >@GLIBCXX_3.4.21
+0000000000063c58 V vtable for std::basic_filebuf<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000063b90 V vtable for std::basic_ifstream<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000063b10 V vtable for std::basic_streambuf<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000063aa0 V vtable for std::basic_ios<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000064ca0 u geom<11>()::g
+0000000000064ba0 u geom<2>()::g
+000000000007f7c0 u geom<7>()::g
+0000000000014640 t main::{lambda(char const*)#1}::operator()(char const*) const [clone .isra.0]
+00000000000036ce t main::{lambda(char const*)#1}::operator()(char const*) const [clone .isra.0] [clone .cold]
+00000000000412f0 t auto main::{lambda<int $N0>()#1}::operator()<11>() const
+0000000000004036 t auto main::{lambda<int $N0>()#1}::operator()<11>() const [clone .cold]
+00000000000447c0 t auto main::{lambda<int $N0>()#1}::operator()<2>() const
+00000000000041b8 t auto main::{lambda<int $N0>()#1}::operator()<2>() const [clone .cold]
+00000000000407e0 t auto main::{lambda<int $N0>()#1}::operator()<7>() const
+0000000000003fa8 t auto main::{lambda<int $N0>()#1}::operator()<7>() const [clone .cold]
+000000000001ef90 t main::{lambda()#1}::operator()() const [clone .isra.0]
+000000000005eb00 r is_prime_u64(unsigned long)::kMRBases
+000000000000e020 t run_controls(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda(unsigned long)#1}::operator()(unsigned long) const [clone .part.0]
+000000000005eaa0 r selftest_r5_impl()::prs
+000000000005ea20 r selftest_r5_impl()::kComps
+000000000005ea60 r selftest_r5_impl()::kPrimes
+0000000000031170 t selftest_r5_impl()::{lambda(long const*, int, int, bool, bool, int)#1}::operator()(long const*, int, int, bool, bool, int) const [clone .isra.0]
+0000000000003c56 t selftest_r5_impl()::{lambda(long const*, int, int, bool, bool, int)#1}::operator()(long const*, int, int, bool, bool, int) const [clone .isra.0] [clone .cold]
+0000000000016930 t selftest_r5_impl()::{lambda(int, int const*)#1}::operator()(int, int const*) const [clone .constprop.0] [clone .isra.0]
+000000000001f2d0 t enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&)::Gen::rec(int)
+0000000000003942 t enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&)::Gen::rec(int) [clone .cold]
+0000000000033170 t selftest_parent_proj()::{lambda(long const*, int, int, long const*, long)#1}::operator()(long const*, int, int, long const*, long) const
+0000000000003cda t selftest_parent_proj()::{lambda(long const*, int, int, long const*, long)#1}::operator()(long const*, int, int, long const*, long) const [clone .cold]
+000000000003f600 t filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*)::{lambda(ParentProj const&, int, int, int, __int128, __int128, __int128, bool, bool)#1}::operator()(ParentProj const&, int, int, int, __int128, __int128, __int128, bool, bool) const [clone .isra.0]
+0000000000003fa2 t filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*)::{lambda(ParentProj const&, int, int, int, __int128, __int128, __int128, bool, bool)#1}::operator()(ParentProj const&, int, int, int, __int128, __int128, __int128, bool, bool) const [clone .isra.0] [clone .cold]
+000000000006205c r __FRAME_END__
+000000000005eee8 r __GNU_EH_FRAME_HDR
+0000000000064320 D __TMC_END__
+0000000000062a38 r __abi_tag
+0000000000064320 B __bss_start
+00000000000642e0 D __data_start
+000000000000a5f0 t __do_global_dtors_aux
+0000000000063a98 d __do_global_dtors_aux_fini_array_entry
+00000000000642e8 D __dso_handle
+0000000000063a88 d __frame_dummy_init_array_entry
+0000000000064320 D _edata
+0000000000083ca8 B _end
+000000000005da38 T _fini
+0000000000003000 T _init
+000000000000a550 T _start
+0000000000064348 b completed.0
+00000000000642e0 W data_start
+000000000000a580 t deregister_tm_clones
+000000000000a640 t frame_dummy
+0000000000005ca0 T main
+00000000000056ae t main.cold
+000000000000a5b0 t register_tm_clones
+0000000000064340 B stderr@GLIBC_2.2.5
+0000000000064320 B stdout@GLIBC_2.2.5

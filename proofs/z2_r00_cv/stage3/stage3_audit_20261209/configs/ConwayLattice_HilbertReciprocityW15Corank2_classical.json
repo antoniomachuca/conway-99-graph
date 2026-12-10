@@ -1,0 +1,32 @@
+{
+  "challenge_module": "ConwayLattice.HilbertReciprocityW15Corank2",
+  "solution_module": "ConwayLattice.HilbertReciprocityW15Corank2",
+  "theorem_names": [
+    "ConwayLattice.HilbertWitt.padicValInt_neg_eq",
+    "ConwayLattice.HilbertWitt.unitPart_neg_eq",
+    "ConwayLattice.HilbertWitt.isPadicSquareInt_iff_exists",
+    "ConwayLattice.HilbertWitt.isPadicSquareInt_neg_iff",
+    "ConwayLattice.HilbertWitt.isPadicSquare_intCast",
+    "ConwayLattice.HilbertWitt.isPadicSquareInt_mul_sq",
+    "ConwayLattice.HilbertWitt.isPadicSquare_mul_sq",
+    "ConwayLattice.HilbertWitt.hilInt_eq_one_of_isPadicSquareInt",
+    "ConwayLattice.HilbertWitt.hilbertSym_eq_one_of_isPadicSquare",
+    "ConwayLattice.HilbertWitt.hilbertSym_eq_one_of_isPadicSquare_right",
+    "ConwayLattice.HilbertWitt.isPadicSquare_iff_forall_hilbertSym_eq_one",
+    "ConwayLattice.HilbertWitt.hasse_corank_two",
+    "ConwayLattice.HilbertWitt.hasse_corank_two_of_isPadicSquare",
+    "ConwayLattice.HilbertWitt.saturated_W_posQ",
+    "ConwayLattice.HilbertWitt.exists_pivot_succ_extension",
+    "ConwayLattice.HilbertWitt.exists_pivot14_extension",
+    "ConwayLattice.HilbertWitt.rank22_congr_pivot13",
+    "ConwayLattice.HilbertWitt.pivot13_leadingMinors_hasse",
+    "ConwayLattice.HilbertWitt.pivot13_hasse",
+    "ConwayLattice.HilbertWitt.pivot13_leadingMinors_hasse_explicit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

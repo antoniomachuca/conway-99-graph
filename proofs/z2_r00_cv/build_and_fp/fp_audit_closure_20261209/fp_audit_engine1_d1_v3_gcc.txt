@@ -1,0 +1,156 @@
+FUNCTIONS 297 INSTRUCTIONS 89509 FP_ARITH_FAIL_INSTRUCTIONS 250 FP_ARITH_FAIL_FUNCTIONS 9 XMM_NON_FP_MEM_OPS 15046
+
+=== FP_ARITH_FAIL_BY_FUNCTION ===
+FP_ARITH_FAIL     49 /     318  finish_interval(Fact&) [clone .isra.0]
+FP_ARITH_FAIL     42 /     431  interval_random_test()
+FP_ARITH_FAIL     35 /     291  decide_iv(Fact const&, int const*, int, int, int&) [clone .part.0] [clone .constprop.0]
+FP_ARITH_FAIL     33 /    1886  std::vector<ChildRow, std::allocator<ChildRow> > expand_orbit<7>(St<7> const&, int, int, HierCfg const&, unsigned long)
+FP_ARITH_FAIL     27 /    2461  main
+FP_ARITH_FAIL     18 /      41  iv_mul(Iv, Iv) [clone .isra.0]
+FP_ARITH_FAIL     18 /      92  iv_sqrt(Iv) [clone .constprop.0] [clone .isra.0]
+FP_ARITH_FAIL     15 /    2842  border_self_test()
+FP_ARITH_FAIL     13 /     115  try_interval_cholesky_pd(int const*, int, int, Fact&) [clone .part.0] [clone .constprop.0]
+
+=== XMM_NON_FP_MEM_OPS ===
+TOTAL_XMM_NON_FP_MEM_OPS 15046 across 94 functions
+XMM_MEM   3744 /    6482  f7_extend(F7 const&, int const*, int, int, bool, F7&) [clone .constprop.0]  [movdqa:960, pmuludq:496, psrad:305, paddq:240, pshufd:203, psubd:180, paddd:172, movaps:160, psrlq:154, psllq:120, punpckldq:92, pand:80]
+XMM_MEM   1365 /    3547  void enumerate_rows<7>(St<7> const&, int, int, HierCfg const&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&)  [movdqa:339, pmuludq:192, psrad:121, paddq:96, movaps:86, psubd:85, pshufd:76, psrlq:50, psllq:48, paddd:48, movups:29, punpckldq:28]
+XMM_MEM   1154 /    1708  rank_f7(int const (*) [48], int)  [movdqa:256, pmuludq:168, psrad:122, paddq:96, psubd:84, movdqu:60, pshufd:50, psllq:48, paddd:48, psrlq:37, movups:36, shufps:24]
+XMM_MEM    821 /    2227  Geo<7>::init()  [movdqa:125, pshufd:101, movd:79, punpckldq:74, pmuludq:68, paddd:54, psrlq:50, movups:46, movdqu:36, pcmpeqd:32, pand:31, movaps:29]
+XMM_MEM    680 /    3828  factor_mpz(__mpz_struct const*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >&, bool*)  [movups:310, movdqu:308, movaps:28, movdqa:26, movq:4, movhps:4]
+XMM_MEM    642 /    2842  border_self_test()  [movdqa:177, movaps:116, pshufd:46, pmuludq:42, movups:40, psrlq:37, paddd:34, movdqu:31, psrldq:28, movd:21, punpckldq:20, pxor:15]
+XMM_MEM    559 /    2125  Geo<11>::init()  [movdqa:98, pshufd:95, movd:61, movaps:53, psrlq:48, pmuludq:48, punpckldq:42, paddd:30, movq:22, movups:14, movdqu:13, punpcklqdq:12]
+XMM_MEM    525 /    2507  rule_fire(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::vector<int, std::allocator<int> > const&, std::vector<int, std::allocator<int> > const&)  [movdqa:156, pand:58, pandn:51, por:51, psrldq:34, pcmpgtd:34, movd:32, pcmpeqd:30, movaps:27, pshufd:15, pxor:12, movdqu:10]
+XMM_MEM    508 /     722  r13_raw(int const*, int)  [movdqa:124, pmuludq:72, psrad:61, paddq:48, psubd:36, psllq:24, paddd:24, pshufd:13, movaps:13, movdqu:12, psrlq:12, shufps:12]
+XMM_MEM    504 /     715  raw_mod49_343(int const*, int, bool)  [movdqa:125, pmuludq:72, psrad:61, paddq:48, psubd:36, psllq:24, paddd:24, pshufd:13, movaps:13, movdqu:12, psrlq:12, shufps:12]
+XMM_MEM    293 /    2837  std::vector<ChildRow, std::allocator<ChildRow> > sylv_filter<7>(St<7> const&, int, std::vector<ChildRow, std::allocator<ChildRow> >, int, HierCfg const&, unsigned long) [clone .constprop.0]  [movdqa:61, pmuludq:40, psrlq:40, pshufd:40, punpckldq:22, paddd:22, movdqu:21, movaps:14, pxor:10, movd:6, movups:4, movq:4]
+XMM_MEM    263 /     895  mod49_343_self_test()  [movdqa:65, pmuludq:36, psrad:31, paddq:24, psubd:18, psllq:12, paddd:12, movaps:10, pshufd:7, movdqu:6, psrlq:6, shufps:6]
+XMM_MEM    235 /     608  bool a3_viol<11>(int const*, int, int const*)  [movdqa:84, pand:28, pandn:24, por:24, psrldq:16, pcmpgtd:16, pcmpeqd:13, movd:13, pshufd:5, movdqu:4, paddd:4, movaps:3]
+XMM_MEM    213 /    1172  bool laws_extend<7>(St<7> const&, int, int const*, int, HierCfg const&)  [pcmpeqd:44, movdqa:35, por:30, movaps:28, movd:25, pshufd:12, pand:7, punpckldq:6, pxor:3, punpcklqdq:3, pcmpgtd:3, pandn:3]
+XMM_MEM    176 /    4022  Walk search_root<7>(Root const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<int, std::allocator<int> > const&, int, unsigned long)  [movups:40, movdqa:25, movaps:24, movd:12, movq:10, pshufd:9, pmuludq:8, pxor:6, punpckldq:6, psrad:6, paddq:4, pcmpeqd:3]
+XMM_MEM    174 /     497  bool arc_viol<11>(int const*, int, int const*)  [movdqa:57, pand:20, pandn:18, por:18, psrldq:12, pcmpgtd:12, movd:10, pcmpeqd:9, movaps:6, pshufd:4, movdqu:3, paddd:3]
+XMM_MEM    172 /    1756  parent_factor_big(int const*, int, int, Fact&)  [movups:79, movdqu:68, movdqa:11, movaps:8, pxor:6]
+XMM_MEM    170 /     495  bool arc_viol<7>(int const*, int, int const*)  [movdqa:57, pand:20, pandn:18, por:18, psrldq:12, pcmpgtd:12, movd:10, pcmpeqd:9, pshufd:4, movdqu:3, paddd:3, movaps:2]
+XMM_MEM    168 /     495  bool arc_viol<2>(int const*, int, int const*)  [movdqa:58, pand:20, pandn:18, por:18, psrldq:12, pcmpgtd:12, movd:10, pcmpeqd:9, pshufd:4, movdqu:3, paddd:3, pxor:1]
+XMM_MEM    168 /    1808  void std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, std::less<void> >(__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, __gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, std::less<void>) [clone .isra.0]  [movdqu:84, movups:84]
+XMM_MEM    150 /    2544  bareiss_self_test()  [movaps:112, movdqa:32, pxor:6]
+XMM_MEM    135 /     300  r13_raw(int const*, int) [clone .constprop.0]  [movdqa:31, pmuludq:18, psrad:16, paddq:12, psubd:9, psllq:6, paddd:6, movd:4, pshufd:4, movaps:4, movdqu:3, psrlq:3]
+XMM_MEM    132 /    2930  run_controls(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)  [movups:44, movaps:32, movdqu:28, pxor:16, movdqa:8, movq:2, movhps:2]
+XMM_MEM    124 /     732  parent_factor(int const*, int, int, Fact&)  [movdqu:48, movups:48, movaps:13, movdqa:10, movq:3, punpcklqdq:1, movhps:1]
+XMM_MEM    112 /    1886  std::vector<ChildRow, std::allocator<ChildRow> > expand_orbit<7>(St<7> const&, int, int, HierCfg const&, unsigned long)  [movaps:17, movups:17, pxor:16, movdqa:16, movapd:16, movq:12, movsd:10, movhps:5, movd:1, pshufd:1, punpcklqdq:1]
+XMM_MEM    102 /    1807  load_roots(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)  [movups:39, movdqu:28, movaps:18, pxor:9, movdqa:6, movq:1, movhps:1]
+XMM_MEM     78 /     597  reduce_by(std::vector<ChildRow, std::allocator<ChildRow> > const&, std::vector<SymElem const*, std::allocator<SymElem const*> > const&, int const*, int, int)  [movaps:34, movdqa:25, movups:11, pxor:7, movhps:1]
+XMM_MEM     76 /     315  bool odd_viol<11>(int const*, int, int const*)  [movaps:16, movdqa:16, pand:7, pandn:6, por:6, movd:5, pcmpeqd:5, psrldq:4, pcmpgtd:4, pshufd:3, pxor:1, movups:1]
+XMM_MEM     75 /     943  xpiv_build(int const*, int, int, XPiv&)  [movups:29, movdqu:27, movdqa:9, movaps:9, pxor:1]
+XMM_MEM     72 /     254  St<7>::extend_f7_copy_ok(int, int const*) const  [movdqa:13, movd:10, pmuludq:8, psrad:6, pshufd:5, punpckldq:5, paddq:4, psrlq:3, paddd:3, psubd:3, punpcklqdq:2, psllq:2]
+XMM_MEM     72 /     311  bool odd_viol<7>(int const*, int, int const*)  [movdqa:16, movaps:12, pand:7, pandn:6, por:6, movd:5, pcmpeqd:5, psrldq:4, pcmpgtd:4, pshufd:3, pxor:1, movups:1]
+XMM_MEM     69 /     336  bool odd_viol<2>(int const*, int, int const*)  [movdqa:16, movaps:10, pand:7, pandn:6, por:6, movd:5, pcmpeqd:5, psrldq:4, pcmpgtd:4, pshufd:3, pxor:1, movdqu:1]
+XMM_MEM     68 /     318  finish_interval(Fact&) [clone .isra.0]  [movapd:23, movsd:23, pxor:13, movups:5, unpcklpd:3, movdqa:1]
+XMM_MEM     67 /     362  bool bu3_viol<7>(int const*, int, int const*)  [movdqa:16, movaps:8, pand:7, pandn:6, por:6, movd:5, pcmpeqd:5, psrldq:4, pcmpgtd:4, pshufd:3, pxor:1, movdqu:1]
+XMM_MEM     62 /     242  bool star_cross_viol<7>(int const*, int, int const*)  [movdqa:15, pand:7, pandn:6, por:6, movd:5, pcmpeqd:5, psrldq:4, pcmpgtd:4, pshufd:3, pxor:2, movaps:2, movups:1]
+XMM_MEM     61 /    2461  main  [movsd:15, movq:14, pxor:11, movapd:7, pshufd:4, movdqa:3, movaps:3, movdqu:2, movups:2]
+XMM_MEM     61 /    1038  w15_matrix_verdict_mpz(int const*, int, int*, bool*) [clone .constprop.0]  [movdqu:19, movups:18, movdqa:5, pand:4, pcmpeqd:3, shufps:3, pxor:2, movd:2, psrldq:2, movaps:2, psrld:1]
+XMM_MEM     60 /     928  Gen<7>::rec(int)  [movups:44, movdqu:10, pxor:6]
+XMM_MEM     58 /     228  bool arc_partner_viol<7>(int const*, int, int const*)  [movdqa:15, pand:6, pandn:6, por:6, movd:5, psrldq:4, pcmpgtd:4, pshufd:3, pcmpeqd:3, movaps:2, pxor:1, movups:1]
+XMM_MEM     54 /     149  int qblock<11>(int const*, int, int const*, int, int) [clone .part.0]  [movdqa:15, pand:6, pandn:6, por:6, movd:5, psrldq:4, pcmpgtd:4, pcmpeqd:3, pshufd:3, movdqu:1, paddd:1]
+XMM_MEM     39 /     291  decide_iv(Fact const&, int const*, int, int, int&) [clone .part.0] [clone .constprop.0]  [movapd:18, movsd:10, pxor:9, movdqa:1, movups:1]
+XMM_MEM     37 /     222  bool lines_ok<11>(int const*, int, int const*, int const*, bool) [clone .constprop.0]  [movdqa:7, movaps:6, movd:3, pand:3, pandn:3, por:3, pshufd:2, pcmpeqd:2, psrldq:2, pcmpgtd:2, pxor:1, movups:1]
+XMM_MEM     37 /    1514  build_exact_kernel(Fact&, __int128 const (*) [48])  [movaps:15, movdqa:8, pxor:6, movups:5, movdqu:2, movq:1]
+XMM_MEM     37 /     431  interval_random_test()  [movapd:20, pxor:9, movsd:7, movq:1]
+XMM_MEM     36 /     468  static_tri_order()  [movdqa:14, movaps:7, paddd:4, movd:3, pxor:2, pshufd:2, psrldq:2, movups:1, psubd:1]
+XMM_MEM     34 /     888  factor64(unsigned long, std::vector<std::pair<unsigned long, int>, std::allocator<std::pair<unsigned long, int> > >&)  [movdqu:17, movups:17]
+XMM_MEM     33 /     988  bareiss_big(int const*, int, int, int&)  [movups:11, movdqa:7, movaps:6, pxor:5, movdqu:4]
+XMM_MEM     33 /     222  bool lines_ok<7>(int const*, int, int const*, int const*, bool) [clone .constprop.0]  [movdqa:7, movd:3, pand:3, pandn:3, por:3, movaps:2, pshufd:2, pcmpeqd:2, psrldq:2, pcmpgtd:2, pxor:1, movups:1]
+XMM_MEM     31 /     256  build_sym_elem(int const*, int)  [movdqa:10, paddd:8, movd:4, psrldq:4, pshufd:2, psubd:2, pxor:1]
+XMM_MEM     31 /     451  void std::__insertion_sort<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::less<void> >(__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, __gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::less<void>) [clone .isra.0]  [movups:15, movdqu:14, movq:1, movhps:1]
+XMM_MEM     30 /     526  number_theory_self_test()  [movaps:14, movdqa:13, pxor:2, movups:1]
+XMM_MEM     29 /     822  bool frame_accept<2>(int, bool, int const*, int, int const*, int const*)  [movdqa:7, movd:3, pand:3, pandn:3, por:3, pshufd:2, pcmpeqd:2, psrldq:2, pcmpgtd:2, movdqu:1, paddd:1]
+XMM_MEM     29 /     115  try_interval_cholesky_pd(int const*, int, int, Fact&) [clone .part.0] [clone .constprop.0]  [movapd:10, movsd:8, pxor:5, movdqa:3, movups:3]
+XMM_MEM     27 /    1470  build_mod49_state(F7 const&, int const*, int, int, Mod49State&)  [movq:5, movdqa:5, punpcklwd:4, movaps:3, pshufd:3, pxor:2, punpcklbw:2, psraw:2, pcmpgtb:1]
+XMM_MEM     26 /      92  iv_sqrt(Iv) [clone .constprop.0] [clone .isra.0]  [movsd:10, movapd:6, pxor:6, movups:3, unpcklpd:1]
+XMM_MEM     26 /     156  std::__cxx11::to_string(int)  [movdqa:13, movaps:12, movups:1]
+XMM_MEM     23 /     550  elim_ff_u256(__int128, __int128, __int128, __int128, __int128, __int128&) [clone .part.0]  [movaps:14, movdqa:8, pxor:1]
+XMM_MEM     20 /     560  run_gate0(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .constprop.0] [clone .isra.0]  [movaps:16, pxor:2, movups:2]
+XMM_MEM     17 /     148  Geo<2>::init()  [movaps:9, movdqa:3, pcmpeqd:1, psrld:1, movd:1, pshufd:1, pxor:1]
+XMM_MEM     16 /     242  big_gcd(Big, Big)  [movups:6, pxor:3, movaps:3, movdqa:2, movdqu:2]
+XMM_MEM     16 /     631  sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*)  [movdqa:4, movaps:4, movups:3, pxor:2, movq:2, punpcklqdq:1]
+XMM_MEM     15 /     825  build_exact_kernel_big(Fact&, std::vector<std::vector<Big, std::allocator<Big> >, std::allocator<std::vector<Big, std::allocator<Big> > > > const&)  [pxor:6, movups:4, movaps:3, movq:1, movhps:1]
+XMM_MEM     13 /     299  bareiss_i128(int const*, int, int, int&) [clone .constprop.0]  [movaps:7, movdqa:6]
+XMM_MEM     12 /     128  bool b1_viol<11>(int const*, int, int const*)  [movaps:8, pxor:1, movups:1, pcmpeqd:1, pslld:1]
+XMM_MEM     12 /     262  fr_cmp(Fr, Fr)  [movdqa:6, movaps:6]
+XMM_MEM     11 /     288  big_sub(Big const&, Big const&)  [movups:7, pxor:2, movdqu:2]
+XMM_MEM     11 /      41  iv_mul(Iv, Iv) [clone .isra.0]  [movapd:7, movups:2, pxor:1, unpcklpd:1]
+XMM_MEM     10 /     707  void std::__introsort_loop<__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, long, expand_orbit<7>(St<7> const&, int, int, HierCfg const&, unsigned long)::{lambda(int, int)#1}>(__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, __gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, long, expand_orbit<7>(St<7> const&, int, int, HierCfg const&, unsigned long)::{lambda(int, int)#1})  [movd:4, punpckldq:2, movq:2, movdqu:1, movups:1]
+XMM_MEM     10 /     391  void std::__introsort_loop<int*, long, enumerate_rows<7>(St<7> const&, int, int, HierCfg const&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&)::{lambda(int, int)#1}>(int*, int*, long, enumerate_rows<7>(St<7> const&, int, int, HierCfg const&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&)::{lambda(int, int)#1})  [movd:6, punpckldq:2, movq:2]
+XMM_MEM      8 /     124  bool b1_viol<7>(int const*, int, int const*)  [movaps:4, pxor:1, movups:1, pcmpeqd:1, pslld:1]
+XMM_MEM      8 /     751  bool frame_accept<11>(int, bool, int const*, int, int const*, int const*)  [movaps:6, pxor:1, movups:1]
+XMM_MEM      8 /     227  elim_ff(__int128, __int128, __int128, __int128, __int128, __int128&) [clone .part.0]  [movdqa:4, movaps:4]
+XMM_MEM      8 /      81  parent_factor(int const*, int, int, Fact&) [clone .constprop.0]  [movq:4, punpcklqdq:2, movaps:2]
+XMM_MEM      7 /     284  void std::__introsort_loop<__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, std::less<void> >(__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, __gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, std::less<void>) [clone .isra.0]  [movq:2, movdqu:1, movhlps:1, movdqa:1, shufpd:1, movups:1]
+XMM_MEM      6 /     237  adj_i128(__int128 const (*) [48], int, __int128 (*) [48], __int128&)  [movaps:3, movq:1, movdqa:1, pxor:1]
+XMM_MEM      6 /     585  big_divmod(Big const&, Big const&, Big&, Big&)  [movups:3, pxor:2, movdqu:1]
+XMM_MEM      6 /     154  big_mul(Big const&, Big const&)  [movups:4, pxor:2]
+XMM_MEM      6 /     486  bool frame_v3_ok<11>(int const*, int, int const*, int const*, int*)  [movups:3, movdqa:2, movdqu:1]
+XMM_MEM      6 /     488  bool frame_v3_ok<2>(int const*, int, int const*, int const*, int*)  [movups:3, movdqa:2, movdqu:1]
+XMM_MEM      6 /     526  bool frame_v3_ok<7>(int const*, int, int const*, int const*, int*)  [movups:3, movdqa:2, movdqu:1]
+XMM_MEM      6 /     284  border_minor_mpz(XPiv const&, int const*, int, __mpz_struct*)  [movups:3, movdqa:2, movdqu:1]
+XMM_MEM      6 /     153  verify_exact_kernel(Fact&)  [movdqa:3, movups:3]
+XMM_MEM      5 /     174  w15_matrix_verdict(int const*, int, int*, bool*)  [movaps:4, pxor:1]
+XMM_MEM      4 /     144  bool b1_viol<2>(int const*, int, int const*)  [movaps:2, pcmpeqd:1, pslld:1]
+XMM_MEM      4 /     794  bool frame_accept<7>(int, bool, int const*, int, int const*, int const*)  [movaps:2, pxor:1, movups:1]
+XMM_MEM      4 /     196  border_minor_i128(XPiv const&, int const*, int, __int128&)  [movdqa:2, movaps:2]
+XMM_MEM      4 /     537  w15_parent(XPiv const&, W15Par&)  [pxor:2, movups:2]
+XMM_MEM      3 /     130  Big::from_i128(__int128)  [movups:2, pxor:1]
+XMM_MEM      3 /     119  big_sub_abs(Big const&, Big const&)  [movups:2, pxor:1]
+XMM_MEM      2 /     306  bool v3_exact_row<7>(St<7> const&, int, int const*, int const*, unsigned long)  [pxor:1, movaps:1]
+XMM_MEM      2 /     243  dotA(SylvProj const&, int const*, int const*, __int128&) [clone .constprop.0]  [movdqa:1, movaps:1]
+XMM_MEM      2 /     288  sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*)::{lambda(long)#1}::operator()(long) const  [pxor:1, movaps:1]
+XMM_MEM      2 /     281  w15_child(W15Par const&, long)  [pxor:1, movaps:1]
+XMM_MEM      1 /     144  cmp_rat_double(__int128, __int128, double) [clone .part.0]  [movq:1]
+
+=== V3_EXACT_AUDIT ===
+EXACT is_prime64: is_prime64(unsigned long) instructions 200 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT factor64: factor64(unsigned long, std::vector<std::pair<unsigned long, int>, std::allocator<std::pair<unsigned long, int> > >&) instructions 888 fp_fail 0 xmm_non_fp 34 status PASS xmm_ops=[movdqu:17, movups:17]
+EXACT factor64: factor64(unsigned long, std::vector<std::pair<unsigned long, int>, std::allocator<std::pair<unsigned long, int> > >&) [clone .cold] instructions 32 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT hilb: hilb(long, long, unsigned long) instructions 300 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT xpiv_build: xpiv_build(int const*, int, int, XPiv&) instructions 943 fp_fail 0 xmm_non_fp 75 status PASS xmm_ops=[movups:29, movdqu:27, movdqa:9, movaps:9, pxor:1]
+EXACT xpiv_build: xpiv_build(int const*, int, int, XPiv&) [clone .cold] instructions 16 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT border_minor_mpz: border_minor_mpz(XPiv const&, int const*, int, __mpz_struct*) instructions 284 fp_fail 0 xmm_non_fp 6 status PASS xmm_ops=[movups:3, movdqa:2, movdqu:1]
+EXACT border_minor_mpz: border_minor_mpz(XPiv const&, int const*, int, __mpz_struct*) [clone .cold] instructions 21 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT border_minor_i128: border_minor_i128(XPiv const&, int const*, int, __int128&) instructions 196 fp_fail 0 xmm_non_fp 4 status PASS xmm_ops=[movdqa:2, movaps:2]
+EXACT border_minor: border_minor(XPiv const&, int const*, int, __mpz_struct*) instructions 73 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT corank0_sq_ok: corank0_sq_ok(__mpz_struct const*, int, bool) instructions 94 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT corank0_sq_ok: corank0_sq_ok(__mpz_struct const*, int, bool) [clone .cold] instructions 8 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT w15_parent: w15_parent(XPiv const&, W15Par&) instructions 537 fp_fail 0 xmm_non_fp 4 status PASS xmm_ops=[pxor:2, movups:2]
+EXACT w15_parent: w15_parent(XPiv const&, W15Par&) [clone .cold] instructions 51 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT w15_child: w15_child(W15Par const&, long) instructions 281 fp_fail 0 xmm_non_fp 2 status PASS xmm_ops=[pxor:1, movaps:1]
+EXACT w15_child: w15_child(W15Par const&, long) [clone .cold] instructions 13 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT w15_matrix_verdict: w15_matrix_verdict(int const*, int, int*, bool*) instructions 174 fp_fail 0 xmm_non_fp 5 status PASS xmm_ops=[movaps:4, pxor:1]
+EXACT w15_matrix_verdict: w15_matrix_verdict(int const*, int, int*, bool*) [clone .cold] instructions 15 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT adj_i128: adj_i128(__int128 const (*) [48], int, __int128 (*) [48], __int128&) instructions 237 fp_fail 0 xmm_non_fp 6 status PASS xmm_ops=[movaps:3, movq:1, movdqa:1, pxor:1]
+EXACT adj_i128: adj_i128(__int128 const (*) [48], int, __int128 (*) [48], __int128&) [clone .cold] instructions 8 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT dotA: dotA(SylvProj const&, int const*, int const*, __int128&) [clone .constprop.0] instructions 243 fp_fail 0 xmm_non_fp 2 status PASS xmm_ops=[movdqa:1, movaps:1]
+EXACT sylv_pair_ok: sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*) instructions 631 fp_fail 0 xmm_non_fp 16 status PASS xmm_ops=[movdqa:4, movaps:4, movups:3, pxor:2, movq:2, punpcklqdq:1]
+EXACT sylv_pair_ok: sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*) [clone .cold] instructions 33 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT sylv_pair_ok: sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*)::{lambda(long)#1}::operator()(long) const instructions 288 fp_fail 0 xmm_non_fp 2 status PASS xmm_ops=[pxor:1, movaps:1]
+EXACT sylv_pair_ok: sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*)::{lambda(long)#1}::operator()(long) const [clone .cold] instructions 27 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT run_gate0: run_gate0(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .constprop.0] [clone .isra.0] instructions 560 fp_fail 0 xmm_non_fp 20 status PASS xmm_ops=[movaps:16, pxor:2, movups:2]
+EXACT run_gate0: run_gate0(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .constprop.0] [clone .isra.0] [clone .cold] instructions 59 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT v3_exact_row: bool v3_exact_row<7>(St<7> const&, int, int const*, int const*, unsigned long) instructions 306 fp_fail 0 xmm_non_fp 2 status PASS xmm_ops=[pxor:1, movaps:1]
+EXACT v3_exact_row: bool v3_exact_row<7>(St<7> const&, int, int const*, int const*, unsigned long) [clone .cold] instructions 8 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT sylv_filter: std::vector<ChildRow, std::allocator<ChildRow> > sylv_filter<7>(St<7> const&, int, std::vector<ChildRow, std::allocator<ChildRow> >, int, HierCfg const&, unsigned long) [clone .constprop.0] instructions 2837 fp_fail 0 xmm_non_fp 293 status PASS xmm_ops=[movdqa:61, pmuludq:40, psrlq:40, pshufd:40, punpckldq:22, paddd:22, movdqu:21, movaps:14, pxor:10, movd:6]
+EXACT sylv_filter: std::vector<ChildRow, std::allocator<ChildRow> > sylv_filter<7>(St<7> const&, int, std::vector<ChildRow, std::allocator<ChildRow> >, int, HierCfg const&, unsigned long) [clone .constprop.0] [clone .cold] instructions 126 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT frame_v3_ok: bool frame_v3_ok<11>(int const*, int, int const*, int const*, int*) instructions 486 fp_fail 0 xmm_non_fp 6 status PASS xmm_ops=[movups:3, movdqa:2, movdqu:1]
+EXACT frame_v3_ok: bool frame_v3_ok<11>(int const*, int, int const*, int const*, int*) [clone .cold] instructions 34 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT frame_v3_ok: bool frame_v3_ok<2>(int const*, int, int const*, int const*, int*) instructions 488 fp_fail 0 xmm_non_fp 6 status PASS xmm_ops=[movups:3, movdqa:2, movdqu:1]
+EXACT frame_v3_ok: bool frame_v3_ok<2>(int const*, int, int const*, int const*, int*) [clone .cold] instructions 34 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT frame_v3_ok: bool frame_v3_ok<7>(int const*, int, int const*, int const*, int*) instructions 526 fp_fail 0 xmm_non_fp 6 status PASS xmm_ops=[movups:3, movdqa:2, movdqu:1]
+EXACT frame_v3_ok: bool frame_v3_ok<7>(int const*, int, int const*, int const*, int*) [clone .cold] instructions 34 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT factor_mpz: factor_mpz(__mpz_struct const*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >&, bool*) instructions 3828 fp_fail 0 xmm_non_fp 680 status PASS xmm_ops=[movups:310, movdqu:308, movaps:28, movdqa:26, movq:4, movhps:4]
+EXACT factor_mpz: factor_mpz(__mpz_struct const*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >&, bool*) [clone .cold] instructions 169 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT hilb_mpz: hilb_mpz(__mpz_struct const*, __mpz_struct const*, __mpz_struct const*) instructions 108 fp_fail 0 xmm_non_fp 0 status PASS
+EXACT w15_matrix_verdict_mpz: w15_matrix_verdict_mpz(int const*, int, int*, bool*) [clone .constprop.0] instructions 1038 fp_fail 0 xmm_non_fp 61 status PASS xmm_ops=[movdqu:19, movups:18, movdqa:5, pand:4, pcmpeqd:3, shufps:3, pxor:2, movd:2, psrldq:2, movaps:2]
+EXACT w15_matrix_verdict_mpz: w15_matrix_verdict_mpz(int const*, int, int*, bool*) [clone .constprop.0] [clone .cold] instructions 92 fp_fail 0 xmm_non_fp 0 status PASS
+
+EXACT_PATH_FP_FREE YES
+fp_audit_rc=0

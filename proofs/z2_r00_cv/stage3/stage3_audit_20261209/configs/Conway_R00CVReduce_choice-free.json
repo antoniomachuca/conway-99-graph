@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Conway.R00CVReduce",
+  "solution_module": "Conway.R00CVReduce",
+  "theorem_names": [
+    "Matrix99.R00CVReduce.dedupKeep_sub",
+    "Matrix99.R00CVReduce.dedupKeep_cover_aux",
+    "Matrix99.R00CVReduce.dedupKeep_cover",
+    "Matrix99.R00CVReduce.bestAux_mem",
+    "Matrix99.R00CVReduce.bestOf_mem",
+    "Matrix99.R00CVReduce.bestOf_isSome",
+    "Matrix99.R00CVReduce.reduceBy_cover",
+    "Matrix99.R00CVReduce.codeKey_eq_pointwise",
+    "Matrix99.R00CVReduce.presI_inv",
+    "Matrix99.R00CVReduce.keyEq_of_codeKey",
+    "Matrix99.R00CVReduce.codeKey_congr",
+    "Matrix99.R00CVReduce.hcov_of_reduceBy",
+    "Matrix99.R00CVReduce.reduceRows_sub",
+    "Matrix99.R00CVReduce.presI_of_inStab"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

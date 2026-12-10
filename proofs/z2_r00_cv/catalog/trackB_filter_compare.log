@@ -1,0 +1,17 @@
+QS_orbits orbits=3132 labelled=102858880
+fail_pairwise orbits=229 labelled=5116440
+fail_psd_sQ_rQ orbits=0 labelled=0
+fail_psd_sS_rS orbits=0 labelled=0
+pre_bu3 orbits=2903 labelled=97742440
+fail_bu3 orbits=55 labelled=309760
+final orbits=2848 labelled=97432680
+strata_pre_bu3 {'kneser0': 584, 'single_arc': 1203, 'star': 1116}
+strata_final {'kneser0': 581, 'single_arc': 1178, 'star': 1089}
+strata_final_labelled {'kneser0': 18900480, 'single_arc': 40648320, 'star': 37883880}
+distinct_Q_orbits_with_S 1464 in_final 1304
+catalog_blocks 2848 distinct_canonical 2848
+catalog_minus_mine 0
+mine_minus_catalog 0
+meta_columns ['bid', 'orig_idx', 'stratum', 'hier_tier', 'no_c4', 'c4_cnt', 'sha256_block']
+meta_rows 2848 bid_mismatch 0 stratum_mismatch 0 tier_or_noc4_mismatch 0
+rc=0

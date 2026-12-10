@@ -1,0 +1,7 @@
+'Matrix99.R00CVQuotient.a3_half' depends on axioms: [propext, Quot.sound]
+'Matrix99.R00CVQuotient.a3_quot' depends on axioms: [propext, Quot.sound]
+'Matrix99.R00CVQuotient.g_pm_E' depends on axioms: [propext, Quot.sound]
+'Matrix99.R00CVQuotient.pm_mul3' does not depend on any axioms
+'Matrix99.R00CVQuotient.line_step' depends on axioms: [propext, Quot.sound]
+'Matrix99.R00CVQuotient.line_cycle_even' depends on axioms: [propext, Quot.sound]
+'Matrix99.R00CVQuotient.no_odd_line_cycle' depends on axioms: [propext, Quot.sound]

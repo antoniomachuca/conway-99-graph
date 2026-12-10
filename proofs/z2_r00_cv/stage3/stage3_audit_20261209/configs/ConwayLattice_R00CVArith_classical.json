@@ -1,0 +1,26 @@
+{
+  "challenge_module": "ConwayLattice.R00CVArith",
+  "solution_module": "ConwayLattice.R00CVArith",
+  "theorem_names": [
+    "ConwayLattice.R00CVArith.newton_step_reduced",
+    "ConwayLattice.R00CVArith.right_inv_of_left_inv_mod",
+    "ConwayLattice.R00CVArith.adjugate_congr",
+    "ConwayLattice.R00CVArith.schur_congr",
+    "ConwayLattice.R00CVArith.prime_seven_int",
+    "ConwayLattice.R00CVArith.coprime_pow_seven",
+    "ConwayLattice.R00CVArith.dvd_pow_iff_of_congr",
+    "ConwayLattice.R00CVArith.qr_scale_zmod7",
+    "ConwayLattice.R00CVArith.det3_scale",
+    "ConwayLattice.R00CVArith.det_border",
+    "ConwayLattice.R00CVArith.schur00_zero_of_det1_zero",
+    "ConwayLattice.R00CVArith.det_border2_isotropic",
+    "ConwayLattice.R00CVArith.neg_sq_mul_qr_nonsquare",
+    "ConwayLattice.R00CVArith.det_border1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

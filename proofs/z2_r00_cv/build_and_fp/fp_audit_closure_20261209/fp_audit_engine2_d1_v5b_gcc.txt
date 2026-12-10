@@ -1,0 +1,102 @@
+FUNCTIONS 248 INSTRUCTIONS 79337 FP_ARITH_FAIL_INSTRUCTIONS 0 FP_ARITH_FAIL_FUNCTIONS 0 XMM_NON_FP_MEM_OPS 9013
+
+=== FP_ARITH_FAIL_BY_FUNCTION ===
+
+=== XMM_NON_FP_MEM_OPS ===
+TOTAL_XMM_NON_FP_MEM_OPS 9013 across 70 functions
+XMM_MEM   1362 /    5046  enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&) [clone .constprop.0] [clone .isra.0]  [movdqa:281, pmuludq:180, psrad:101, pshufd:84, movdqu:81, paddq:80, psubd:71, movups:70, movaps:68, psrlq:62, paddd:51, psllq:40]
+XMM_MEM    871 /    1520  Geom<7> const& geom<7>()  [movdqa:137, movd:128, punpckldq:104, pshufd:99, pmuludq:68, psrlq:59, paddq:40, paddd:37, movdqu:34, movups:30, movaps:30, punpcklqdq:27]
+XMM_MEM    594 /    1450  Geom<11> const& geom<11>()  [pshufd:93, movdqa:82, movd:76, movups:61, psrlq:48, pmuludq:48, punpckldq:45, movaps:32, paddd:30, movdqu:24, movq:20, punpcklqdq:13]
+XMM_MEM    566 /    1242  invert_pp_det(int const (*) [80], int const*, int, int (*) [16], int*) [clone .part.0]  [movdqa:105, pmuludq:66, psubd:51, pshufd:46, movdqu:44, movups:41, psrlq:29, psrld:27, paddd:24, movd:19, punpckldq:18, psrad:16]
+XMM_MEM    451 /    1831  bool frame_ok<7>(Geom<7> const&, int const*, int, int const*, int const*, SearchMode, bool)  [movdqa:107, pmuludq:64, paddq:48, psrad:26, punpckldq:25, pshufd:22, movups:19, punpckhdq:17, paddd:16, psllq:16, movaps:14, movdqu:13]
+XMM_MEM    403 /    2839  dfs_d1_r4(State<7>&, SearchMode, HierInfo const&, int, RootOut&)  [movdqa:100, movups:36, punpcklwd:32, paddd:30, por:30, movdqu:26, pshufd:17, punpcklbw:16, punpckhwd:16, pxor:13, psraw:12, movaps:10]
+XMM_MEM    360 /    1616  dfs_fixed_r4(State<7>&, int const*, int, int, int, SearchMode, HierInfo const&, RootOut&, std::vector<Child<42>, std::allocator<Child<42> > > const*) [clone .constprop.2]  [movdqa:93, punpcklwd:32, paddd:30, por:30, pxor:20, movaps:17, punpcklbw:16, punpckhwd:16, movq:16, pshufd:13, psraw:12, movd:9]
+XMM_MEM    358 /    1599  dfs_fixed_r4(State<7>&, int const*, int, int, int, SearchMode, HierInfo const&, RootOut&, std::vector<Child<42>, std::allocator<Child<42> > > const*) [clone .constprop.0]  [movdqa:93, punpcklwd:32, paddd:30, por:30, pxor:19, movaps:16, punpcklbw:16, punpckhwd:16, movq:16, pshufd:13, psraw:12, movd:9]
+XMM_MEM    305 /    3643  main  [movdqa:66, punpcklwd:52, punpckhwd:24, movq:18, movdqu:16, movaps:15, pand:15, paddd:15, por:15, pshufd:13, punpcklbw:8, packuswb:6]
+XMM_MEM    286 /    2095  laws_ok(State<7> const&, int, Child<42> const&, bool, HierInfo const&)  [movaps:66, pcmpeqd:43, movdqa:43, por:30, movd:25, pshufd:12, pand:10, pxor:8, movups:6, movdqu:6, punpckldq:6, pcmpeqb:6]
+XMM_MEM    277 /     906  selftest_i128_proj()  [movdqa:78, movaps:54, pshufd:40, pmuludq:32, psrlq:24, punpckldq:18, paddd:14, movd:8, movups:3, pxor:2, psrad:2, punpckhdq:2]
+XMM_MEM    269 /     749  void std::__introsort_loop<__gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, long, sort_rows(std::vector<Child<42>, std::allocator<Child<42> > >&, int)::{lambda(Child<42> const&, Child<42> const&)#1}>(__gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, __gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, long, sort_rows(std::vector<Child<42>, std::allocator<Child<42> > >&, int)::{lambda(Child<42> const&, Child<42> const&)#1})  [movups:90, movdqu:85, movaps:60, movdqa:34]
+XMM_MEM    259 /     787  r13_border_ref(F7Info const&, Child<42> const&)  [movdqa:60, pmuludq:32, pshufd:22, psrad:21, movd:18, paddq:16, paddd:12, psubd:12, psrlq:9, psllq:8, movdqu:5, punpckldq:4]
+XMM_MEM    222 /    2841  run_controls(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)  [movdqa:51, pmuludq:32, paddq:24, psrad:14, pshufd:13, punpckldq:13, paddd:12, punpckhdq:9, psllq:8, movups:8, movd:5, movaps:5]
+XMM_MEM    210 /     558  void std::__sort<__gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, sort_rows(std::vector<Child<42>, std::allocator<Child<42> > >&, int)::{lambda(Child<42> const&, Child<42> const&)#1}>(__gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, __gnu_cxx::__normal_iterator<Child<42>*, std::vector<Child<42>, std::allocator<Child<42> > > >, sort_rows(std::vector<Child<42>, std::allocator<Child<42> > >&, int)::{lambda(Child<42> const&, Child<42> const&)#1})  [movdqu:70, movups:70, movaps:35, movdqa:35]
+XMM_MEM    206 /    1338  principal_det(int const (*) [80], int const*, int) [clone .part.0] [clone .constprop.1]  [movdqa:31, pmuludq:24, pshufd:22, psubd:21, movd:16, movdqu:15, psrlq:14, punpckldq:12, psrld:12, movups:12, paddd:9, shufps:6]
+XMM_MEM    194 /    1630  raw_mod7adic_accept(long const*, int, bool) [clone .part.0]  [movdqa:48, pmuludq:36, paddq:30, psrad:25, psllq:12, psrlq:9, psubd:6, pslld:6, paddd:6, movaps:5, pshufd:4, shufps:3]
+XMM_MEM    171 /    2793  filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*)  [movups:76, movdqu:67, movdqa:12, movaps:8, pxor:5, movq:1, punpcklqdq:1, paddq:1]
+XMM_MEM    165 /     840  dfs_fixed_r4(State<7>&, int const*, int, int, int, SearchMode, HierInfo const&, RootOut&, std::vector<Child<42>, std::allocator<Child<42> > > const*)  [movdqa:41, punpcklwd:16, paddd:15, por:15, pxor:10, punpcklbw:8, punpckhwd:8, pshufd:7, movaps:6, psraw:6, movd:5, punpckhbw:4]
+XMM_MEM    157 /    1370  enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&)::Gen::rec(int)  [movdqa:38, punpcklwd:36, movups:17, punpckhwd:16, pand:12, movq:11, movaps:7, packuswb:6, pshufd:6, movdqu:5, pxor:1, pcmpeqd:1]
+XMM_MEM    117 /     699  ge_mod7(int const (*) [80], int)  [movdqa:24, pmuludq:14, pshufd:12, psubd:10, psrlq:7, psrad:6, movdqu:6, movd:5, psrld:5, paddd:5, movups:5, paddq:4]
+XMM_MEM     92 /     881  odd_primes_of_mpz(__mpz_struct const*, OddPrimeSet&)  [movdqu:42, movups:42, movaps:6, movdqa:1, pxor:1]
+XMM_MEM     81 /     817  r13_border_fast(F7Info const&, Child<42> const&)  [movdqa:16, psrlq:12, pmuludq:12, pshufd:12, movdqu:9, paddd:8, punpckldq:6, psrldq:4, movd:2]
+XMM_MEM     79 /    2226  prepare_i128_impl(ParentProj&, long const*) [clone .constprop.0]  [movaps:29, movdqa:24, pxor:13, movups:12, movq:1]
+XMM_MEM     75 /    2381  selftest()  [movaps:40, movdqa:26, pxor:3, movd:2, movdqu:1, punpckldq:1, movq:1, movups:1]
+XMM_MEM     74 /     985  filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*)::{lambda(ParentProj const&, int, int, int, __int128, __int128, __int128, bool, bool)#1}::operator()(ParentProj const&, int, int, int, __int128, __int128, __int128, bool, bool) const [clone .isra.0]  [movdqa:34, movaps:34, movups:4, pxor:2]
+XMM_MEM     73 /     411  reduce_by(std::vector<Child<42>, std::allocator<Child<42> > > const&, std::vector<GroupElem, std::allocator<GroupElem> > const&, int const*, int, int)  [movaps:21, movups:20, movdqu:15, movdqa:10, pxor:5, movq:1, movhps:1]
+XMM_MEM     71 /     950  det_mod7_pp(int const (*) [80], int const*, int) [clone .part.0] [clone .constprop.0]  [movdqa:10, pshufd:9, movdqu:8, pmuludq:8, psubd:8, movups:6, psrlq:5, paddd:4, psrld:4, movd:3, punpckldq:2, shufps:2]
+XMM_MEM     60 /    1296  bool rule_allows<7>(Geom<7> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int const*, int, signed char const*)  [movaps:32, movdqa:6, pcmpeqd:4, por:4, movups:3, movdqu:3, movd:2, psrldq:2, pxor:1, psrld:1, pshufd:1, pand:1]
+XMM_MEM     49 /     553  selftest_parent_proj()  [movaps:25, movdqa:14, movups:6, pxor:4]
+XMM_MEM     46 /    1021  expand_node_r4(State<7> const&, int, SearchMode, HierInfo const&, bool*, int, std::vector<Child<42>, std::allocator<Child<42> > >&, bool, F7Info*, bool, std::vector<PreX, std::allocator<PreX> >*, std::vector<PreM, std::allocator<PreM> >*)  [movups:21, movdqu:20, movdqa:2, movaps:2, pxor:1]
+XMM_MEM     46 /     825  expand_node_r4(State<7> const&, int, SearchMode, HierInfo const&, bool*, int, std::vector<Child<42>, std::allocator<Child<42> > >&, bool, F7Info*, bool, std::vector<PreX, std::allocator<PreX> >*, std::vector<PreM, std::allocator<PreM> >*) [clone .constprop.0]  [movups:21, movdqu:20, movdqa:2, movaps:2, pxor:1]
+XMM_MEM     45 /     549  tokenize(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)  [movups:19, movdqu:14, movaps:5, pxor:4, movq:1, movhps:1, movdqa:1]
+XMM_MEM     44 /     478  expand_from_carried(State<7> const&, int, SearchMode, HierInfo const&, std::vector<Child<42>, std::allocator<Child<42> > > const&, std::vector<Child<42>, std::allocator<Child<42> > >&)  [movups:21, movdqu:20, movdqa:2, movaps:1]
+XMM_MEM     39 /     206  w15_child_ok(ParentProj const&, __mpz_struct const*, __int128 const*, int*) [clone .constprop.0]  [movdqa:18, movaps:18, movups:2, pxor:1]
+XMM_MEM     37 /     195  w15_parent_ok(ParentProj const&, int*)  [movdqa:17, movaps:17, movups:2, pxor:1]
+XMM_MEM     28 /     366  selftest_parent_proj()::{lambda(long const*, int, int, long const*, long)#1}::operator()(long const*, int, int, long const*, long) const  [movdqu:14, movups:14]
+XMM_MEM     27 /     167  i256_mul_i64(I256, long)  [movdqa:7, movups:6, movq:5, movdqu:2, por:2, movaps:2, psrldq:1, pxor:1, movhlps:1]
+XMM_MEM     26 /    1579  check_child_proj_r4(ParentProj&, State<7> const&, int, Child<42> const&, int, __int128*, long*)  [movdqa:13, movaps:13]
+XMM_MEM     23 /      61  Geom<2> const& geom<2>()  [movups:14, movdqa:4, pxor:1, pcmpeqd:1, psrld:1, movd:1, pshufd:1]
+XMM_MEM     20 /     601  check_border_wide(ParentProj const&, long const*, long)  [movdqa:10, movups:10]
+XMM_MEM     17 /     585  proj_match(long const*, int, int, ParentProj&, ParentProj&, bool)  [movaps:10, movdqu:4, movdqa:2, pxor:1]
+XMM_MEM     16 /     120  _GLOBAL__sub_I_main  [movaps:9, pxor:3, movups:3, movdqa:1]
+XMM_MEM     16 /    1409  check_child_proj_r4(ParentProj&, State<7> const&, int, Child<42> const&, int, __int128*, long*) [clone .constprop.0]  [movdqa:8, movaps:8]
+XMM_MEM     14 /     158  ParentProj::ParentProj()  [movaps:7, movups:6, pxor:1]
+XMM_MEM     14 /     331  selftest_r5_impl()::{lambda(long const*, int, int, bool, bool, int)#1}::operator()(long const*, int, int, bool, bool, int) const [clone .isra.0]  [movaps:7, movups:6, pxor:1]
+XMM_MEM     12 /     739  check_border_i128_impl(ParentProj&, long const*, long)  [movdqa:6, movaps:6]
+XMM_MEM     11 /     506  i256_div_exact(I256, __int128, __int128&) [clone .constprop.0]  [movdqu:2, movaps:2, movdqa:2, movq:2, movhlps:1, psrldq:1, por:1]
+XMM_MEM     10 /     371  void std::__introsort_loop<int*, long, enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&)::{lambda(int, int)#1}>(int*, int*, long, enumerate_rows_r4(State<7> const&, int, bool, bool, F7Info const*, HierInfo const&, ParentProj const*, ParentProj const*, std::vector<Child<42>, std::allocator<Child<42> > >&)::{lambda(int, int)#1})  [movd:6, punpckldq:2, movq:2]
+XMM_MEM      7 /    1410  selftest_r5_impl()  [movaps:5, movdqa:2]
+XMM_MEM      6 /     112  make_group_elem(Geom<7> const&, int const*, int)  [movups:5, pxor:1]
+XMM_MEM      4 /    1901  build_f7(State<7> const&, int, bool, F7Info&)  [movd:2, punpckldq:1, movq:1]
+XMM_MEM      4 /     590  dyn_tri_after(Geom<7> const&, int)  [pxor:2, movups:1, movaps:1]
+XMM_MEM      4 /     122  i256_mul_i128(__int128, __int128)  [movdqa:2, movups:2]
+XMM_MEM      4 /     358  w15_last_m1(unsigned long)  [movdqa:2, movaps:2]
+XMM_MEM      3 /     763  ParentProj::prepare_matrix(long const*, int, int)  [movd:1, pshufd:1, movups:1]
+XMM_MEM      3 /     569  auto main::{lambda<int $N0>()#1}::operator()<7>() const  [movups:2, pxor:1]
+XMM_MEM      3 /     289  main.cold  [movq:1, movhps:1, movaps:1]
+XMM_MEM      3 /     388  run_controls(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .cold]  [movq:1, movhps:1, movaps:1]
+XMM_MEM      3 /    1179  tri_order(Geom<7> const&)  [pxor:1, movaps:1, movups:1]
+XMM_MEM      3 /     486  void std::__introsort_loop<__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*)::{lambda(unsigned long, unsigned long)#1}>(__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, __gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, filter_mate_sylvester_r4(State<7> const&, int, int, SearchMode, HierInfo const&, bool*, F7Info*, bool, std::vector<Child<42>, std::allocator<Child<42> > >&, std::vector<PreX, std::allocator<PreX> >&, std::vector<std::vector<Child<42>, std::allocator<Child<42> > >, std::allocator<std::vector<Child<42>, std::allocator<Child<42> > > > >*)::{lambda(unsigned long, unsigned long)#1})  [movq:1, movhps:1, movups:1]
+XMM_MEM      2 /     317  hil7_i128(__int128, __int128)  [movdqa:1, movaps:1]
+XMM_MEM      2 /      93  mpz_set_i128(__mpz_struct*, __int128)  [movdqa:1, movaps:1]
+XMM_MEM      2 /     494  w15_chain2()  [movdqa:1, movaps:1]
+XMM_MEM      2 /     299  w15_chain7()  [movdqa:1, movaps:1]
+XMM_MEM      2 /     187  w15_chain_odd(unsigned long)  [movdqa:1, movaps:1]
+XMM_MEM      2 /     199  w15_last_m1(unsigned long) [clone .part.0]  [movdqa:1, movaps:1]
+XMM_MEM      2 /     246  w15_negs_local_square(unsigned long)  [movdqa:1, movaps:1]
+XMM_MEM      2 /     184  w15_odd_primes_last(OddPrimeSet&) [clone .constprop.0]  [movdqa:1, movaps:1]
+XMM_MEM      2 /     352  w15_verdict()  [movdqa:1, movaps:1]
+
+=== V3_EXACT_AUDIT ===
+EXACT is_prime64: MISSING (symbol not found in disassembly; inlined?)
+EXACT factor64: MISSING (symbol not found in disassembly; inlined?)
+EXACT hilb: MISSING (symbol not found in disassembly; inlined?)
+EXACT xpiv_build: MISSING (symbol not found in disassembly; inlined?)
+EXACT border_minor_mpz: MISSING (symbol not found in disassembly; inlined?)
+EXACT border_minor_i128: MISSING (symbol not found in disassembly; inlined?)
+EXACT border_minor: MISSING (symbol not found in disassembly; inlined?)
+EXACT corank0_sq_ok: MISSING (symbol not found in disassembly; inlined?)
+EXACT w15_parent: MISSING (symbol not found in disassembly; inlined?)
+EXACT w15_child: MISSING (symbol not found in disassembly; inlined?)
+EXACT w15_matrix_verdict: MISSING (symbol not found in disassembly; inlined?)
+EXACT adj_i128: MISSING (symbol not found in disassembly; inlined?)
+EXACT dotA: MISSING (symbol not found in disassembly; inlined?)
+EXACT sylv_pair_ok: MISSING (symbol not found in disassembly; inlined?)
+EXACT run_gate0: MISSING (symbol not found in disassembly; inlined?)
+EXACT v3_exact_row: MISSING (symbol not found in disassembly; inlined?)
+EXACT sylv_filter: MISSING (symbol not found in disassembly; inlined?)
+EXACT frame_v3_ok: MISSING (symbol not found in disassembly; inlined?)
+EXACT factor_mpz: MISSING (symbol not found in disassembly; inlined?)
+EXACT hilb_mpz: MISSING (symbol not found in disassembly; inlined?)
+EXACT w15_matrix_verdict_mpz: MISSING (symbol not found in disassembly; inlined?)
+
+EXACT_PATH_FP_FREE NO (21)
+fp_audit_rc=1

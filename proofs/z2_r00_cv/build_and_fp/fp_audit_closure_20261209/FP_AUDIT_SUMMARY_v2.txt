@@ -1,0 +1,23 @@
+## engine1_d1_v2_gcc a98d279cd0760c9e4926dd43fcd6233ffb1d9c6faf0c47596d6ba84a61967b8c total_insns=79646
+    143 shufps
+     49 xorpd
+     40 mulsd
+     38 comisd
+     30 maxsd
+     26 addsd
+     21 divsd
+     20 ucomisd
+     10 cvtsi2sd
+      8 sqrtsd
+      5 unpcklpd
+      1 subsd
+FMA/vex-FP instructions (vfmadd*/vfmsub*/v*sd/v*ss): 0
+functions containing non-shuffle FP arithmetic:
+62 00000000000068e0 <main>:
+39 0000000000013640 <finish_interval(Fact&) [clone .isra.0]>:
+27 0000000000015e00 <decide_iv(Fact const&, int const*, int, int, int&) [clone .part.0] [clone .constprop.0]>:
+26 00000000000456a0 <std::vector<ChildRow, std::allocator<ChildRow> > expand_orbit<7>(St<7> const&, int, int, HierCfg const&, unsigned long)>:
+14 000000000000fc90 <iv_mul(Iv, Iv) [clone .isra.0]>:
+14 000000000000f4d0 <iv_sqrt(Iv) [clone .constprop.0] [clone .isra.0]>:
+12 000000000003df10 <border_self_test()>:
+10 0000000000013420 <try_interval_cholesky_pd(int const*, int, int, Fact&) [clone .part.0] [clone .constprop.0]>:

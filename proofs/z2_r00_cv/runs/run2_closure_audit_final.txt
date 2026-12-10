@@ -1,0 +1,36 @@
+=== RUN 2 CLOSURE AUDIT & RUN 1 CROSS-CHECK ===
+run2_dir: /home/antoniomachuca/conway_kit/r00_phase7_20261130/runs/run2_e2v5b_d1
+run1_dir: /home/antoniomachuca/conway_kit/r00_phase7_20261130/runs/run1_e1_d1
+meta:     /home/antoniomachuca/conway_kit/r00_phase7_20261130/data/r00_all_2848_meta.tsv (2848 blocks)
+run2_blocks_verified: 2848 / 2848
+run1_blocks_verified: 462 (summary rows=462)
+run1_snapshot_verified: 646 files (/home/antoniomachuca/conway_kit/r00_phase7_20261130/runs/run1_e1_d1/SNAPSHOT_20261205.sha256)
+run2_totals: nodes=490,861,203 survivors=0 cpu_s=1108914.25 (308.03 cpu-h) unfactored_large_cofactors=0 w15_r13_kill_verdicts=0
+run1_totals: nodes=7,138,632,645 survivors=0 cpu_s=5462598.41 (1517.39 cpu-h) uncertified_float_rejects=0
+overlap_cross_check (462 blocks): both_zero_surv=462 D012_exact_match=462 D012_diff=0 v2_nodes_ge_v5b=462 v2_nodes_lt_v5b=0
+
+=== PER-STRATUM BREAKDOWN ===
+stratum      r2_blks   r2_cpu_h r1_done   r1_cpu_h  ovlp_r2_h  r1/r2_t rem_blks   rem_r2_h
+star            1089      97.08       8      10.68       0.59   18.06x     1081      96.49
+single_arc      1178     111.54       8      12.99       0.78   16.71x     1170     110.76
+kneser0          581      99.41     446    1493.72      84.11   17.76x      135      15.30
+
+remaining_blocks: 2386 (disjoint from 462 Run 1 blocks; union=2848 == 2848)
+remaining_run2_cpu_h: 222.55 h | projected v3 wall-h on 16 workers: 2.5x=34.8h, 3.0x=41.7h, 3.5x=48.7h
+top_10_slowest_remaining_lpt:
+  bid=1612 (single_arc) r2_time_s= 1464.11 r2_nodes=   567876
+  bid=1441 (single_arc) r2_time_s= 1359.74 r2_nodes=   542363
+  bid=2821 (kneser0   ) r2_time_s= 1356.58 r2_nodes=   554029
+  bid=2820 (kneser0   ) r2_time_s= 1326.06 r2_nodes=   550959
+  bid=2809 (kneser0   ) r2_time_s= 1318.79 r2_nodes=   544349
+  bid=2216 (single_arc) r2_time_s= 1281.62 r2_nodes=   534122
+  bid=1514 (single_arc) r2_time_s= 1277.03 r2_nodes=   502679
+  bid=1604 (single_arc) r2_time_s= 1254.98 r2_nodes=   504518
+  bid=1649 (single_arc) r2_time_s= 1250.71 r2_nodes=   503048
+  bid= 492 (star      ) r2_time_s= 1246.91 r2_nodes=   484528
+NOTE: RUN1: 205 blocks/*.log files omitted from summary.tsv (e.g. [1090, 1091, 1092, 1093, 1094, 1095, 1096, 1097, 1098, 1099]) (ignored for run1_done; will be re-run cleanly in remaining_lpt)
+
+WROTE_RUN2_SNAPSHOT /home/antoniomachuca/conway_kit/r00_phase7_20261130/runs/run2_e2v5b_d1/RUN2_SNAPSHOT.sha256 (2849 entries)
+WROTE_REMAINING_LPT /home/antoniomachuca/conway_kit/r00_phase7_20261130/data/run1_remaining_lpt_bids.txt (2386 bids)
+
+RUN2_AUDIT_STATUS PASS

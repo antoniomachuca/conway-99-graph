@@ -1,0 +1,8 @@
+ℹ [1553/1553] Built ConwayLattice.R00CVCert (1.3s)
+info: ConwayLattice/R00CVCert.lean:124:0: 'ConwayLattice.R00CVCert.bord_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVCert.lean:125:0: 'ConwayLattice.R00CVCert.quad_bord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVCert.lean:126:0: 'ConwayLattice.R00CVCert.quad_border_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVCert.lean:127:0: 'ConwayLattice.R00CVCert.quad_border_adj_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVCert.lean:128:0: 'ConwayLattice.R00CVCert.quad_border_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVCert.lean:129:0: 'ConwayLattice.R00CVCert.quad_border_ker_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1553 jobs).

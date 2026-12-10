@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Conway.R00CVQuotient",
+  "solution_module": "Conway.R00CVQuotient",
+  "theorem_names": [
+    "Matrix99.R00CVQuotient.a3_half",
+    "Matrix99.R00CVQuotient.a3_quot",
+    "Matrix99.R00CVQuotient.g_pm_E",
+    "Matrix99.R00CVQuotient.pm_mul3",
+    "Matrix99.R00CVQuotient.line_step",
+    "Matrix99.R00CVQuotient.line_cycle_even",
+    "Matrix99.R00CVQuotient.no_odd_line_cycle"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

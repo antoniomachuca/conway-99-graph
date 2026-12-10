@@ -1,0 +1,18 @@
+{
+  "challenge_module": "ConwayLattice.R00CVCert",
+  "solution_module": "ConwayLattice.R00CVCert",
+  "theorem_names": [
+    "ConwayLattice.R00CVCert.bord_mulVec",
+    "ConwayLattice.R00CVCert.quad_bord",
+    "ConwayLattice.R00CVCert.quad_border_adj",
+    "ConwayLattice.R00CVCert.quad_border_adj_neg",
+    "ConwayLattice.R00CVCert.quad_border_ker",
+    "ConwayLattice.R00CVCert.quad_border_ker_neg"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

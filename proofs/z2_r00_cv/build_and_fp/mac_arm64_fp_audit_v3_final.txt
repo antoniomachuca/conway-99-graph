@@ -1,0 +1,50 @@
+FUNCTIONS 176 INSTRUCTIONS 81578 FP_INSTRUCTIONS 477 FP_FUNCTIONS 8
+FP    112 /    9045  _main
+FP     92 /     504  __ZL9decide_ivRK4FactPKiiiRi
+FP     84 /     322  __ZL24try_interval_cholesky_pdPKiiiR4Fact
+FP     83 /     294  __ZL15finish_intervalR4Fact
+FP     48 /    2893  __ZL13parent_factorPKiiiR4Fact
+FP     33 /      49  __ZL6iv_div2IvS_
+FP     24 /     342  __ZN4FactC2Ev
+FP      1 /    2054  __ZL14enumerate_rowsILi7EEvRK2StIXT_EEiiRK7HierCfgRNSt3__16vectorINS8_IiNS7_9allocatorIiEEEENS9_ISB_EEEESE_
+GPR_SIMD_BIT_MOVES 48 (fmov to/from x/w registers, not FP ops)
+BITMOVE     11  _main
+BITMOVE      8  __ZL17build_mod49_stateRK2F7PKiiiR10Mod49State
+BITMOVE      4  __ZL9f7_extendRK2F7PKiiibRS_
+BITMOVE      4  __ZL12expand_orbitILi7EENSt3__16vectorI8ChildRowNS0_9allocatorIS2_EEEERK2StIXT_EEiiRK7HierCfgy
+BITMOVE      4  __ZL11sylv_filterILi7EENSt3__16vectorI8ChildRowNS0_9allocatorIS2_EEEERK2StIXT_EEiS5_iRK7HierCfgy
+BITMOVE      3  __ZN3GeoILi7EE4initEv
+BITMOVE      3  __ZL11search_rootILi7EE4WalkRK4RootiRKNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEERKNS4_6vectorIiNS8_IiEEEEiy
+BITMOVE      3  __ZL14enumerate_rowsILi7EEvRK2StIXT_EEiiRK7HierCfgRNSt3__16vectorINS8_IiNS7_9allocatorIiEEEENS9_ISB_EEEESE_
+BITMOVE      2  __ZN3GeoILi11EE4initEv
+BITMOVE      1  __ZL24try_interval_cholesky_pdPKiiiR4Fact
+BITMOVE      1  __ZZL13parent_factorPKiiiR4FactENK3$_0clEib
+BITMOVE      1  __ZL15finish_intervalR4Fact
+BITMOVE      1  __ZZL17parent_factor_bigPKiiiR4FactENK3$_0clEib
+BITMOVE      1  __ZL9w15_childRK6W15Parx
+BITMOVE      1  __ZNSt3__16vectorI4RootNS_9allocatorIS1_EEE24__emplace_back_slow_pathIJS1_EEEPS1_DpOT_
+EXACT is_prime64: __ZL10is_prime64y instructions 241 fp 0
+EXACT factor64: __ZL8factor64yRNSt3__16vectorINS_4pairIyiEENS_9allocatorIS2_EEEE instructions 567 fp 0
+EXACT hilb: __ZL4hilbxxy instructions 152 fp 0
+EXACT xpiv_build: __ZL10xpiv_buildPKiiiR4XPiv instructions 861 fp 0
+EXACT border_minor_mpz: __ZL16border_minor_mpzRK4XPivPKiiP12__mpz_struct instructions 278 fp 0
+EXACT border_minor_i128: __ZL17border_minor_i128RK4XPivPKiiRn instructions 425 fp 0
+EXACT border_minor: __ZL12border_minorRK4XPivPKiiP12__mpz_struct instructions 54 fp 0
+EXACT corank0_sq_ok: __ZL13corank0_sq_okPK12__mpz_structib instructions 89 fp 0
+EXACT w15_parent: __ZL10w15_parentRK4XPivR6W15Par instructions 454 fp 0
+EXACT w15_child: __ZL9w15_childRK6W15Parx instructions 200 fp 0
+EXACT w15_matrix_verdict: __ZL18w15_matrix_verdictPKiiPiPb instructions 230 fp 0
+EXACT adj_i128: __ZL8adj_i128PA48_KniPA48_nRn instructions 338 fp 0
+EXACT dotA: __ZL4dotARK8SylvProjPKiS3_Rn instructions 135 fp 0
+EXACT sylv_pair_ok: __ZL12sylv_pair_okR8SylvProjPKinPKnniP12__mpz_structS6_S6_ instructions 513 fp 0
+EXACT sylv_pair_ok: __ZZL12sylv_pair_okR8SylvProjPKinPKnniP12__mpz_structS6_S6_ENK3$_0clEx instructions 204 fp 0
+EXACT run_gate0: __ZL9run_gate0RKNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE instructions 616 fp 0
+EXACT v3_exact_row: __ZL12v3_exact_rowILi7EEbRK2StIXT_EEiPKiS5_y instructions 556 fp 0
+EXACT sylv_filter: __ZL11sylv_filterILi7EENSt3__16vectorI8ChildRowNS0_9allocatorIS2_EEEERK2StIXT_EEiS5_iRK7HierCfgy instructions 3702 fp 0
+EXACT frame_v3_ok: __ZL11frame_v3_okILi2EEbPKiiS1_S1_Pi instructions 446 fp 0
+EXACT frame_v3_ok: __ZL11frame_v3_okILi7EEbPKiiS1_S1_Pi instructions 493 fp 0
+EXACT frame_v3_ok: __ZL11frame_v3_okILi11EEbPKiiS1_S1_Pi instructions 449 fp 0
+EXACT factor_mpz: __ZL10factor_mpzPK12__mpz_structRNSt3__16vectorINS2_4pairINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEiEENS8_ISB_EEEEPb instructions 1478 fp 0
+EXACT hilb_mpz: __ZL8hilb_mpzPK12__mpz_structS1_S1_ instructions 90 fp 0
+EXACT w15_matrix_verdict_mpz: __ZL22w15_matrix_verdict_mpzPKiiPiPb instructions 682 fp 0
+EXACT_PATH_FP_FREE YES

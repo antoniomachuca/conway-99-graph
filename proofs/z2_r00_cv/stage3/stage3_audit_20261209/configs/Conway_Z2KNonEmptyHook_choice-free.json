@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Conway.Z2KNonEmptyHook",
+  "solution_module": "Conway.Z2KNonEmptyHook",
+  "theorem_names": [
+    "Matrix99.Z2KNonEmptyHook.noKEdge_of_cases9",
+    "Matrix99.Z2KNonEmptyHook.noInvolution_of_noKEdge_noKE",
+    "Matrix99.Z2KNonEmptyHook.noInvolution_of_noKEdge_cnfKE",
+    "Matrix99.Z2KNonEmptyHook.noInvolution_of_cases9_cnfKE"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ConwayLattice.R00GrandHook",
+  "solution_module": "ConwayLattice.R00GrandHook",
+  "theorem_names": [
+    "Matrix99.noInvolutionOneFixed_of_noKEdge_noR00",
+    "Matrix99.noInvolutionOneFixed_of_noKEdge_noR00Line0Min",
+    "Matrix99.noInvolutionOneFixed_of_cases9_noR00Line0Min"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

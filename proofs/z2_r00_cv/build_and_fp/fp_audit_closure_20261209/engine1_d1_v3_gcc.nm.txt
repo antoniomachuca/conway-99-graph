@@ -1,0 +1,341 @@
+0000000000072a80 d C.679.0
+00000000000a13a0 V DW.ref.__gxx_personality_v0
+0000000000072d88 d _DYNAMIC
+0000000000072fe8 d _GLOBAL_OFFSET_TABLE_
+000000000000add0 t _GLOBAL__sub_I_main
+000000000006b000 R _IO_stdin_used
+0000000000027280 t XPiv const& xnode_proj<7>(St<7> const&, XNode&, int) [clone .constprop.0]
+00000000000040d3 t XPiv const& xnode_proj<7>(St<7> const&, XNode&, int) [clone .constprop.0] [clone .cold]
+0000000000023340 t bool frame_v3_ok<11>(int const*, int, int const*, int const*, int*)
+0000000000003bd1 t bool frame_v3_ok<11>(int const*, int, int const*, int const*, int*) [clone .cold]
+0000000000022a50 t bool frame_v3_ok<2>(int const*, int, int const*, int const*, int*)
+0000000000003b1d t bool frame_v3_ok<2>(int const*, int, int const*, int const*, int*) [clone .cold]
+0000000000033000 t bool frame_v3_ok<7>(int const*, int, int const*, int const*, int*)
+000000000000431d t bool frame_v3_ok<7>(int const*, int, int const*, int const*, int*) [clone .cold]
+000000000000db20 t bool laws_extend<7>(St<7> const&, int, int const*, int, HierCfg const&)
+000000000005e070 t Walk search_root<7>(Root const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<int, std::allocator<int> > const&, int, unsigned long)
+0000000000007149 t Walk search_root<7>(Root const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<int, std::allocator<int> > const&, int, unsigned long) [clone .cold]
+000000000005a7c0 t std::vector<ChildRow, std::allocator<ChildRow> > sylv_filter<7>(St<7> const&, int, std::vector<ChildRow, std::allocator<ChildRow> >, int, HierCfg const&, unsigned long) [clone .constprop.0]
+0000000000006e68 t std::vector<ChildRow, std::allocator<ChildRow> > sylv_filter<7>(St<7> const&, int, std::vector<ChildRow, std::allocator<ChildRow> >, int, HierCfg const&, unsigned long) [clone .constprop.0] [clone .cold]
+00000000000584c0 t std::vector<ChildRow, std::allocator<ChildRow> > expand_orbit<7>(St<7> const&, int, int, HierCfg const&, unsigned long)
+0000000000006d1f t std::vector<ChildRow, std::allocator<ChildRow> > expand_orbit<7>(St<7> const&, int, int, HierCfg const&, unsigned long) [clone .cold]
+0000000000043c90 t bool frame_accept<11>(int, bool, int const*, int, int const*, int const*)
+0000000000005c0d t bool frame_accept<11>(int, bool, int const*, int, int const*, int const*) [clone .cold]
+00000000000458a0 t bool frame_accept<2>(int, bool, int const*, int, int const*, int const*)
+0000000000005dff t bool frame_accept<2>(int, bool, int const*, int, int const*, int const*) [clone .cold]
+00000000000449c0 t bool frame_accept<7>(int, bool, int const*, int, int const*, int const*)
+0000000000005d1e t bool frame_accept<7>(int, bool, int const*, int, int const*, int const*) [clone .cold]
+0000000000032720 t bool v3_exact_row<7>(St<7> const&, int, int const*, int const*, unsigned long)
+000000000000429f t bool v3_exact_row<7>(St<7> const&, int, int const*, int const*, unsigned long) [clone .cold]
+0000000000021680 t int mod49_343_row<7>(St<7> const&, int, int const*, unsigned long)
+0000000000054500 t void enumerate_rows<7>(St<7> const&, int, int, HierCfg const&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&)
+0000000000015340 t bool star_cross_viol<7>(int const*, int, int const*)
+0000000000015790 t bool arc_partner_viol<7>(int const*, int, int const*)
+000000000000f8d0 t int qblock<11>(int const*, int, int const*, int, int) [clone .part.0]
+000000000000f8d0 t int qblock<2>(int const*, int, int const*, int, int) [clone .part.0]
+000000000000f8d0 t int qblock<7>(int const*, int, int const*, int, int) [clone .part.0]
+0000000000018070 t bool a3_viol<11>(int const*, int, int const*)
+0000000000018070 t bool a3_viol<2>(int const*, int, int const*)
+0000000000018070 t bool a3_viol<7>(int const*, int, int const*)
+000000000000d900 t bool b1_viol<11>(int const*, int, int const*)
+000000000000d6a0 t bool b1_viol<2>(int const*, int, int const*)
+000000000000d4a0 t bool b1_viol<7>(int const*, int, int const*)
+0000000000016c30 t bool arc_viol<11>(int const*, int, int const*)
+0000000000015b30 t bool arc_viol<2>(int const*, int, int const*)
+0000000000016390 t bool arc_viol<7>(int const*, int, int const*)
+0000000000011850 t bool bu3_viol<7>(int const*, int, int const*)
+0000000000010410 t bool lines_ok<11>(int const*, int, int const*, int const*, bool) [clone .constprop.0]
+0000000000010020 t bool lines_ok<7>(int const*, int, int const*, int const*, bool) [clone .constprop.0]
+0000000000012850 t bool odd_viol<11>(int const*, int, int const*)
+0000000000019690 t bool odd_viol<2>(int const*, int, int const*)
+0000000000012f90 t bool odd_viol<7>(int const*, int, int const*)
+00000000000a1400 b guard variable for v3_exact_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::xn
+00000000000248d0 t big_divmod(Big const&, Big const&, Big&, Big&)
+0000000000003d62 t big_divmod(Big const&, Big const&, Big&, Big&) [clone .cold]
+00000000000395e0 t factor_mpz(__mpz_struct const*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >&, bool*)
+0000000000004a9b t factor_mpz(__mpz_struct const*, std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, int> > >&, bool*) [clone .cold]
+0000000000102728 b g_dbg_node
+0000000000102ab0 b g_k_w15_p2
+0000000000102aa8 b g_k_w15_p7
+0000000000102b58 b g_max_bits
+0000000000102710 b g_v3f_pass
+0000000000102a80 b g_xpiv_mpz
+000000000000cd90 t is_prime64(unsigned long)
+000000000006c580 r kEvalOrder
+000000000003f8b0 t load_roots(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+0000000000005158 t load_roots(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .cold]
+00000000000195c0 t parse_mode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+0000000000003855 t parse_mode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .cold]
+0000000000031e30 t w15_parent(XPiv const&, W15Par&)
+0000000000004197 t w15_parent(XPiv const&, W15Par&) [clone .cold]
+000000000001a5a0 t xpiv_build(int const*, int, int, XPiv&)
+00000000000038d3 t xpiv_build(int const*, int, int, XPiv&) [clone .cold]
+0000000000042990 t bareiss_big(int const*, int, int, int&)
+0000000000005a36 t bareiss_big(int const*, int, int, int&) [clone .cold]
+0000000000012db0 t big_sub_abs(Big const&, Big const&)
+00000000000037fe t big_sub_abs(Big const&, Big const&) [clone .cold]
+0000000000102ac0 b g_k_corank0
+0000000000102ac8 b g_k_w15_det
+0000000000102aa0 b g_k_w15_odd
+0000000000102b48 b g_killed_f7
+00000000000a1358 d g_mate_sylv
+0000000000102ad4 b g_msS_exact
+0000000000102b08 b g_raw_cands
+0000000000102ae8 b g_rec_calls
+00000000000a1350 d g_sylv_mask
+0000000000102718 b g_v3f_total
+0000000000014dd0 t bareiss_i128(int const*, int, int, int&) [clone .constprop.0]
+0000000000025c20 t border_minor(XPiv const&, int const*, int, __mpz_struct*)
+0000000000010f90 t elim_ff_u256(__int128, __int128, __int128, __int128, __int128, __int128&) [clone .part.0]
+0000000000102af0 b g_cd08_epoch
+0000000000102b10 b g_fb_bareiss
+00000000000a1380 d g_gate0_file
+0000000000102a78 b g_mpz_border
+0000000000102af8 b g_self_audit
+0000000000102a60 b g_sylv_pairs
+0000000000102a68 b g_unfactored
+0000000000102a98 b g_w15_checks
+0000000000010850 t mpz_get_i128(__mpz_struct const*, __int128&) [clone .constprop.0]
+000000000000fae0 t mpz_set_i128(__mpz_struct*, __int128)
+000000000004cc70 t run_controls(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+0000000000006201 t run_controls(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .cold]
+00000000000266b0 t sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*)
+0000000000004028 t sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*) [clone .cold]
+0000000000022910 t corank0_sq_ok(__mpz_struct const*, int, bool)
+0000000000003af6 t corank0_sq_ok(__mpz_struct const*, int, bool) [clone .cold]
+0000000000102730 b g_expand_skip
+0000000000102b50 b g_killed_laws
+0000000000102b38 b g_killed_val7
+0000000000102700 b g_v3f_corank0
+0000000000102a88 b g_xpiv_builds
+000000000004bd70 t parent_factor(int const*, int, int, Fact&)
+000000000004cb10 t parent_factor(int const*, int, int, Fact&) [clone .constprop.0]
+0000000000030540 t raw_mod49_343(int const*, int, bool)
+0000000000023cc0 t require_round(int, char const*)
+0000000000003cac t require_round(int, char const*) [clone .cold]
+000000000000d130 t build_sym_elem(int const*, int)
+000000000000f5c0 t cmp_rat_double(__int128, __int128, double) [clone .part.0]
+0000000000102a70 b g_factor_calls
+0000000000102b40 b g_killed_leg49
+00000000000140a0 t finish_interval(Fact&) [clone .isra.0]
+0000000000102708 b g_v3f_with_rule
+0000000000025710 t border_minor_mpz(XPiv const&, int const*, int, __mpz_struct*)
+0000000000003e95 t border_minor_mpz(XPiv const&, int const*, int, __mpz_struct*) [clone .cold]
+00000000000509d0 t border_self_test()
+0000000000006ca3 t border_self_test() [clone .cold]
+0000000000102b20 b g_killed_iv_free
+0000000000102b28 b g_killed_iv_rank
+0000000000011e70 t static_tri_order()
+0000000000003732 t static_tri_order() [clone .cold]
+0000000000046640 t bareiss_self_test()
+0000000000005ee1 t bareiss_self_test() [clone .cold]
+0000000000014a30 t border_minor_i128(XPiv const&, int const*, int, __int128&)
+000000000001fd50 t build_mod49_state(F7 const&, int const*, int, int, Mod49State&)
+0000000000003ac9 t build_mod49_state(F7 const&, int const*, int, int, Mod49State&) [clone .cold]
+0000000000102b60 b g_fallback_bigint
+0000000000102b30 b g_killed_iv_schur
+0000000000049cc0 t parent_factor_big(int const*, int, int, Fact&)
+0000000000005f73 t parent_factor_big(int const*, int, int, Fact&) [clone .cold]
+0000000000037730 t build_exact_kernel(Fact&, __int128 const (*) [48])
+0000000000004710 t build_exact_kernel(Fact&, __int128 const (*) [48]) [clone .cold]
+0000000000102b18 b g_accepted_iv_fast
+0000000000032cb0 t w15_matrix_verdict(int const*, int, int*, bool*)
+00000000000042c9 t w15_matrix_verdict(int const*, int, int*, bool*) [clone .cold]
+000000000002f4a0 t mod49_343_self_test()
+000000000000414a t mod49_343_self_test() [clone .cold]
+000000000001fa50 t verify_exact_kernel(Fact&)
+0000000000003a71 t verify_exact_kernel(Fact&) [clone .cold]
+0000000000023dc0 t interval_random_test()
+0000000000003d04 t interval_random_test() [clone .cold]
+0000000000036690 t build_exact_kernel_big(Fact&, std::vector<std::vector<Big, std::allocator<Big> >, std::allocator<std::vector<Big, std::allocator<Big> > > > const&)
+0000000000004470 t build_exact_kernel_big(Fact&, std::vector<std::vector<Big, std::allocator<Big> >, std::allocator<std::vector<Big, std::allocator<Big> > > > const&) [clone .cold]
+000000000000fb80 t check_mod49_343_matrix(Mod49State const&, bool) [clone .part.0]
+000000000003dae0 t w15_matrix_verdict_mpz(int const*, int, int*, bool*) [clone .constprop.0]
+0000000000004e5d t w15_matrix_verdict_mpz(int const*, int, int*, bool*) [clone .constprop.0] [clone .cold]
+0000000000025d40 t number_theory_self_test()
+0000000000003f07 t number_theory_self_test() [clone .cold]
+0000000000013e80 t try_interval_cholesky_pd(int const*, int, int, Fact&) [clone .part.0] [clone .constprop.0]
+0000000000010c10 t die(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .isra.0]
+0000000000019ca0 t dotA(SylvProj const&, int const*, int const*, __int128&) [clone .constprop.0]
+00000000000134d0 t hilb(long, long, unsigned long)
+0000000000102720 b g_dbg
+00000000000a1360 d g_rng
+000000000006c590 r kInv7
+000000000000f7e0 t mul_i(__int128, __int128, __int128&) [clone .part.0]
+000000000000f000 t fr_cmp(Fr, Fr)
+0000000000010990 t fr_cmp(Fr, Fr) [clone .constprop.0]
+0000000000010b60 t iv_mul(Iv, Iv) [clone .isra.0]
+0000000000025330 t big_gcd(Big, Big)
+0000000000003e44 t big_gcd(Big, Big) [clone .cold]
+0000000000010c40 t big_mul(Big const&, Big const&)
+0000000000003726 t big_mul(Big const&, Big const&) [clone .cold]
+000000000001a0e0 t big_sub(Big const&, Big const&)
+000000000000387a t big_sub(Big const&, Big const&) [clone .cold]
+00000000000146a0 t elim_ff(__int128, __int128, __int128, __int128, __int128, __int128&) [clone .part.0]
+0000000000102ad0 b g_hasse
+0000000000102ab8 b g_k_msS
+00000000000109d0 t iv_sqrt(Iv) [clone .constprop.0] [clone .isra.0]
+00000000000311b0 t r13_raw(int const*, int)
+000000000002efe0 t r13_raw(int const*, int) [clone .constprop.0]
+000000000000af00 t rank_f7(int const (*) [48], int)
+00000000000244d0 t adj_i128(__int128 const (*) [48], int, __int128 (*) [48], __int128&)
+0000000000003d35 t adj_i128(__int128 const (*) [48], int, __int128 (*) [48], __int128&) [clone .cold]
+0000000000023c20 t d_as_i64(__int128)
+0000000000003c85 t d_as_i64(__int128) [clone .cold]
+000000000001c2c0 t factor64(unsigned long, std::vector<std::pair<unsigned long, int>, std::allocator<std::pair<unsigned long, int> > >&)
+0000000000003931 t factor64(unsigned long, std::vector<std::pair<unsigned long, int>, std::allocator<std::pair<unsigned long, int> > >&) [clone .cold]
+0000000000102a90 b g_k_sylv
+000000000000f440 t hilb_mpz(__mpz_struct const*, __mpz_struct const*, __mpz_struct const*)
+0000000000043c40 t psd_rank(int const*, int, int, int&) [clone .part.0] [clone .constprop.0]
+0000000000017ae0 t decide_iv(Fact const&, int const*, int, int, int&) [clone .part.0] [clone .constprop.0]
+0000000000027580 t f7_extend(F7 const&, int const*, int, int, bool, F7&) [clone .constprop.0]
+000000000000411d t f7_extend(F7 const&, int const*, int, int, bool, F7&) [clone .constprop.0] [clone .cold]
+0000000000102b00 b g_audit_n
+00000000000a1354 d g_corank0
+0000000000102ae0 b g_us_enum
+0000000000102ad8 b g_us_filt
+00000000001026f8 b g_v3f_msS
+00000000001026f0 b g_v3f_w15
+0000000000041e60 t reduce_by(std::vector<ChildRow, std::allocator<ChildRow> > const&, std::vector<SymElem const*, std::allocator<SymElem const*> > const&, int const*, int, int)
+00000000000058e6 t reduce_by(std::vector<ChildRow, std::allocator<ChildRow> > const&, std::vector<SymElem const*, std::allocator<SymElem const*> > const&, int const*, int, int) [clone .cold]
+00000000000339b0 t rule_fire(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::vector<int, std::allocator<int> > const&, std::vector<int, std::allocator<int> > const&)
+00000000000043d1 t rule_fire(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::vector<int, std::allocator<int> > const&, std::vector<int, std::allocator<int> > const&) [clone .cold]
+000000000003ece0 t run_gate0(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .constprop.0] [clone .isra.0]
+000000000000501f t run_gate0(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .constprop.0] [clone .isra.0] [clone .cold]
+000000000001d100 t w15_child(W15Par const&, long)
+00000000000039c3 t w15_child(W15Par const&, long) [clone .cold]
+0000000000068e00 W St<7>::apply(int, int const*, int const*)
+0000000000062fa0 W Big::from_i128(__int128)
+0000000000069900 W Gen<7>::rec(int)
+0000000000102bc0 u Geo<11>::C
+000000000014c400 u Geo<11>::E
+00000000001336c0 u Geo<11>::GM
+000000000014b100 u Geo<11>::GV
+000000000013f3e0 u Geo<11>::MQ
+0000000000102b90 u Geo<11>::LAM
+0000000000132040 u Geo<11>::ONL
+0000000000133340 u Geo<11>::EDGE
+0000000000102b70 u Geo<11>::KIND
+0000000000132000 u Geo<11>::NONL
+0000000000102b80 u Geo<11>::RMAX
+0000000000066380 W Geo<11>::init()
+0000000000102ba0 u Geo<11>::COEFF
+0000000000102b68 u Geo<11>::ready
+000000000014d740 u Geo<2>::C
+000000000014d7e0 u Geo<2>::E
+000000000014d7b0 u Geo<2>::GM
+000000000014d7d0 u Geo<2>::GV
+000000000014d7c0 u Geo<2>::MQ
+000000000014d710 u Geo<2>::LAM
+000000000014d790 u Geo<2>::ONL
+000000000014d7a0 u Geo<2>::EDGE
+000000000014d6f0 u Geo<2>::KIND
+000000000014d780 u Geo<2>::NONL
+000000000014d700 u Geo<2>::RMAX
+0000000000066090 W Geo<2>::init()
+000000000014d720 u Geo<2>::COEFF
+000000000014d6e8 u Geo<2>::ready
+000000000014d840 u Geo<7>::C
+0000000000158880 u Geo<7>::E
+0000000000154ca0 u Geo<7>::GM
+00000000001583e0 u Geo<7>::GV
+0000000000156840 u Geo<7>::MQ
+000000000014d820 u Geo<7>::LAM
+00000000001546a0 u Geo<7>::ONL
+0000000000154b40 u Geo<7>::EDGE
+000000000014d800 u Geo<7>::KIND
+0000000000154680 u Geo<7>::NONL
+000000000014d810 u Geo<7>::RMAX
+0000000000063500 W Geo<7>::init()
+000000000014d830 u Geo<7>::COEFF
+000000000014d7f0 u Geo<7>::ready
+0000000000062b80 W XNode::~XNode()
+0000000000062b80 W XNode::~XNode()
+0000000000063180 W W15Par::~W15Par()
+0000000000063180 W W15Par::~W15Par()
+0000000000068d80 W ChildRow::~ChildRow()
+0000000000068d80 W ChildRow::~ChildRow()
+00000000000107c0 t int __gnu_cxx::__stoa<long, int, char, int>(long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) [clone .constprop.0]
+00000000000036c0 t int __gnu_cxx::__stoa<long, int, char, int>(long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) [clone .constprop.0] [clone .cold]
+0000000000069450 W St<7>::extend_f7_copy_ok(int, int const*) const
+0000000000062b70 W std::ctype<char>::do_widen(char) const
+0000000000063240 W std::vector<Big, std::allocator<Big> >::~vector()
+0000000000063240 W std::vector<Big, std::allocator<Big> >::~vector()
+0000000000063430 W std::vector<Root, std::allocator<Root> >::~vector()
+0000000000063430 W std::vector<Root, std::allocator<Root> >::~vector()
+0000000000065f50 W std::vector<ChildRow, std::allocator<ChildRow> >::~vector()
+0000000000065f50 W std::vector<ChildRow, std::allocator<ChildRow> >::~vector()
+00000000000633c0 W std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~vector()
+00000000000633c0 W std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~vector()
+00000000000632c0 W std::vector<std::vector<Big, std::allocator<Big> >, std::allocator<std::vector<Big, std::allocator<Big> > > >::~vector()
+00000000000632c0 W std::vector<std::vector<Big, std::allocator<Big> >, std::allocator<std::vector<Big, std::allocator<Big> > > >::~vector()
+00000000000693d0 W std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >::~vector()
+00000000000693d0 W std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >::~vector()
+0000000000068cb0 W void std::vector<int, std::allocator<int> >::_M_realloc_append<int const&>(int const&)
+0000000000065fe0 W std::vector<int, std::allocator<int> >::vector(unsigned long, std::allocator<int> const&)
+0000000000065fe0 W std::vector<int, std::allocator<int> >::vector(unsigned long, std::allocator<int> const&)
+0000000000062f00 W std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+0000000000062f00 W std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >(char const*, std::allocator<char> const&)
+0000000000010e80 t std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&) [clone .isra.0]
+0000000000062c00 W std::__cxx11::to_string(int)
+0000000000012660 t std::_Rb_tree<std::array<signed char, 84ul>, std::array<signed char, 84ul>, std::_Identity<std::array<signed char, 84ul> >, std::less<std::array<signed char, 84ul> >, std::allocator<std::array<signed char, 84ul> > >::_M_erase(std::_Rb_tree_node<std::array<signed char, 84ul> >*) [clone .isra.0]
+0000000000018ad0 t void std::__insertion_sort<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::less<void> >(__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, __gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::less<void>) [clone .isra.0]
+000000000001dad0 t void std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, std::less<void> >(__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, __gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, std::less<void>) [clone .isra.0]
+000000000001b790 t void std::__introsort_loop<__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, long, expand_orbit<7>(St<7> const&, int, int, HierCfg const&, unsigned long)::{lambda(int, int)#1}>(__gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, __gnu_cxx::__normal_iterator<int*, std::vector<int, std::allocator<int> > >, long, expand_orbit<7>(St<7> const&, int, int, HierCfg const&, unsigned long)::{lambda(int, int)#1})
+0000000000013a00 t void std::__introsort_loop<__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, std::less<void> >(__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, __gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, std::less<void>) [clone .isra.0]
+0000000000017500 t void std::__introsort_loop<int*, long, enumerate_rows<7>(St<7> const&, int, int, HierCfg const&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&)::{lambda(int, int)#1}>(int*, int*, long, enumerate_rows<7>(St<7> const&, int, int, HierCfg const&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&, std::vector<std::vector<int, std::allocator<int> >, std::allocator<std::vector<int, std::allocator<int> > > >&)::{lambda(int, int)#1})
+0000000000069370 W void std::_Destroy<Big*>(Big*, Big*)
+00000000000631f0 W bool std::operator==<char, std::char_traits<char>, std::allocator<char> >(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, char const*)
+0000000000019260 t std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .isra.0]
+000000000000382a t std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > std::operator+<char, std::char_traits<char>, std::allocator<char> >(char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) [clone .isra.0] [clone .cold]
+0000000000072ac0 V VTT for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >@GLIBCXX_3.4.21
+0000000000072cd8 V VTT for std::basic_ifstream<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000072cf8 V vtable for std::__cxx11::basic_stringbuf<char, std::char_traits<char>, std::allocator<char> >@GLIBCXX_3.4.21
+0000000000072be0 V vtable for std::__cxx11::basic_stringstream<char, std::char_traits<char>, std::allocator<char> >@GLIBCXX_3.4.21
+0000000000072c58 V vtable for std::basic_filebuf<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000072b90 V vtable for std::basic_ifstream<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000072b10 V vtable for std::basic_streambuf<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000072aa0 V vtable for std::basic_ios<char, std::char_traits<char> >@GLIBCXX_3.4
+0000000000073360 d v3_exact_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::xn
+00000000000fbd60 b mod49_343_row<7>(St<7> const&, int, int const*, unsigned long)::cms
+00000000000a1348 d mod49_343_row<7>(St<7> const&, int, int const*, unsigned long)::mep
+00000000000a1420 b cd08_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::cA
+00000000000aa420 b cd08_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::cf
+00000000000a1340 d cd08_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::cep
+00000000000a140c b cd08_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::cpsd
+00000000000a1408 b cd08_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::cover
+00000000000a1410 b cd08_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::cbuilt
+00000000000a1414 b cd08_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::cprepared
+0000000000049a80 t cd08_row<7>(St<7> const&, int, int const*, int const*, unsigned long)::{lambda(int, int const*, int)#1}::operator()(int, int const*, int) const [clone .isra.0]
+000000000006c520 r is_prime64(unsigned long)::bases
+000000000006c4a0 r mr_det_mpz(__mpz_struct const*)::bases
+00000000000138d0 t run_controls(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)::{lambda()#1}::operator()() const [clone .isra.0]
+0000000000102734 b small_primes(int&)::np
+0000000000102740 b small_primes(int&)::ps
+000000000001d5c0 t sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*)::{lambda(long)#1}::operator()(long) const
+00000000000039f8 t sylv_pair_ok(SylvProj&, int const*, __int128, __int128 const*, __int128, int, __mpz_struct*, __mpz_struct*, __mpz_struct*)::{lambda(long)#1}::operator()(long) const [clone .cold]
+0000000000039540 t parent_factor(int const*, int, int, Fact&)::{lambda(int, bool)#1}::operator()(int, bool) const
+00000000000704ec r __FRAME_END__
+000000000006ca38 r __GNU_EH_FRAME_HDR
+00000000000a13a8 D __TMC_END__
+0000000000071c00 r __abi_tag
+00000000000a13c0 B __bss_start
+0000000000073340 D __data_start
+000000000000ae90 t __do_global_dtors_aux
+0000000000072a78 d __do_global_dtors_aux_fini_array_entry
+0000000000073348 D __dso_handle
+0000000000072a68 d __frame_dummy_init_array_entry
+00000000000a13a8 D _edata
+0000000000158d18 B _end
+000000000006aa90 T _fini
+0000000000003000 T _init
+000000000000adf0 T _start
+00000000000a13e8 b completed.0
+0000000000073340 W data_start
+000000000000ae20 t deregister_tm_clones
+000000000000aee0 t frame_dummy
+0000000000007c30 T main
+00000000000076a0 t main.cold
+000000000000ae50 t register_tm_clones
+00000000000a13e0 B stderr@GLIBC_2.2.5
+00000000000a13c0 B stdout@GLIBC_2.2.5

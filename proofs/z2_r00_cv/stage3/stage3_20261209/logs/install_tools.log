@@ -1,0 +1,96 @@
++ date -u
+Wed Dec  9 12:32:19 UTC 2026
++ curl -sSfL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
++ sha256sum /tmp/elan-init.sh
+a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  /tmp/elan-init.sh
++ sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.33.1 --no-modify-path
+info: downloading installer
+info: default toolchain set to 'leanprover/lean4:v4.33.1'
++ export PATH=/home/antoniomachuca/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/home/antoniomachuca/.local/share/mise/shims:/home/antoniomachuca/.local/bin
++ PATH=/home/antoniomachuca/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/home/antoniomachuca/.local/share/mise/shims:/home/antoniomachuca/.local/bin
++ lean --version
+warning: could not canonicalize path: '/home/antoniomachuca/.elan/toolchains'
+warning: could not canonicalize path: '/home/antoniomachuca/.elan/toolchains'
+warning: could not canonicalize path: '/home/antoniomachuca/.elan/toolchains'
+warning: could not canonicalize path: '/home/antoniomachuca/.elan/toolchains'
+warning: could not canonicalize path: '/home/antoniomachuca/.elan/toolchains'
+info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+info: installing /home/antoniomachuca/.elan/toolchains/leanprover--lean4---v4.33.1
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ lake --version
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
++ curl -sSf https://sh.rustup.rs -o /tmp/rustup-init.sh
++ sha256sum /tmp/rustup-init.sh
+d890e2fef6fa991b19cde2e608199bc1dca4e37f41f884edf8849ff693048de6  /tmp/rustup-init.sh
++ sh /tmp/rustup-init.sh -y --no-modify-path --profile minimal
+info: downloading installer
+info: profile set to minimal
+info: default host tuple is x86_64-unknown-linux-gnu
+info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+info: downloading 3 components
+info: default toolchain set to stable-x86_64-unknown-linux-gnu
+
+  stable-x86_64-unknown-linux-gnu installed - rustc 1.100.1 (20ddd0171 2026-11-25)
+
+
+Rust is installed now. Great!
+
+To get started you need Cargo's bin directory ($HOME/.cargo/bin) in your PATH
+environment variable. This has not been done automatically.
+
+To configure your current shell, you need to source
+the corresponding env file under $HOME/.cargo.
+
+Consider running the right command for your shell (note the leading DOT):
+. "$HOME/.cargo/env" # For sh/ash/dash/pdksh/bash
+cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+CC_x86_64-unknown-linux-gnu = None
+cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+CC_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=HOST_CC
+HOST_CC = None
+cargo:rerun-if-env-changed=CC
+CC = None
+cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+cargo:rerun-if-env-changed=CPATH
+cargo:rerun-if-env-changed=C_INCLUDE_PATH
+cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=COMPILER_PATH
+cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+CRATE_CC_NO_DEFAULTS = None
+cargo:rerun-if-env-changed=CFLAGS
+CFLAGS = None
+cargo:rerun-if-env-changed=HOST_CFLAGS
+HOST_CFLAGS = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+CFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+CFLAGS_x86_64-unknown-linux-gnu = None
++ export PATH=/home/antoniomachuca/.cargo/bin:/home/antoniomachuca/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/home/antoniomachuca/.local/share/mise/shims:/home/antoniomachuca/.local/bin
++ PATH=/home/antoniomachuca/.cargo/bin:/home/antoniomachuca/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/home/antoniomachuca/.local/share/mise/shims:/home/antoniomachuca/.local/bin
++ rustc --version
+rustc 1.100.1 (20ddd0171 2026-11-25)
++ cargo --version
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+++ curl -sSf 'https://go.dev/VERSION?m=text'
+++ head -1
++ GOV=go1.27.5
++ echo GO_VERSION=go1.27.5
+GO_VERSION=go1.27.5
++ mkdir -p /home/antoniomachuca/opt
++ curl -sSfL https://go.dev/dl/go1.27.5.linux-amd64.tar.gz -o /tmp/go.tgz
++ sha256sum /tmp/go.tgz
+174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91  /tmp/go.tgz
++ rm -rf /home/antoniomachuca/opt/go
++ tar -C /home/antoniomachuca/opt -xzf /tmp/go.tgz
++ /home/antoniomachuca/opt/go/bin/go version
+go version go1.27.5 linux/amd64
++ date -u
+Wed Dec  9 12:32:57 UTC 2026
++ echo INSTALL_DONE
+INSTALL_DONE

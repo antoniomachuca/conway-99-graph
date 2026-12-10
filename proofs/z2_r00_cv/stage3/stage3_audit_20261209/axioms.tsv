@@ -1,0 +1,127 @@
+module	decl	axioms	class
+Conway.R00CVQuotient	Matrix99.R00CVQuotient.a3_half	[propext, Quot.sound]	choice-free
+Conway.R00CVQuotient	Matrix99.R00CVQuotient.a3_quot	[propext, Quot.sound]	choice-free
+Conway.R00CVQuotient	Matrix99.R00CVQuotient.g_pm_E	[propext, Quot.sound]	choice-free
+Conway.R00CVQuotient	Matrix99.R00CVQuotient.pm_mul3	[]	choice-free
+Conway.R00CVQuotient	Matrix99.R00CVQuotient.line_step	[propext, Quot.sound]	choice-free
+Conway.R00CVQuotient	Matrix99.R00CVQuotient.line_cycle_even	[propext, Quot.sound]	choice-free
+Conway.R00CVQuotient	Matrix99.R00CVQuotient.no_odd_line_cycle	[propext, Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.dedupKeep_sub	[propext]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.dedupKeep_cover_aux	[propext, Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.dedupKeep_cover	[propext, Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.bestAux_mem	[Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.bestOf_mem	[propext, Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.bestOf_isSome	[]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.reduceBy_cover	[propext, Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.codeKey_eq_pointwise	[propext, Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.presI_inv	[propext]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.keyEq_of_codeKey	[propext, Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.codeKey_congr	[propext, Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.hcov_of_reduceBy	[propext, Quot.sound]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.reduceRows_sub	[propext]	choice-free
+Conway.R00CVReduce	Matrix99.R00CVReduce.presI_of_inStab	[propext]	choice-free
+Conway.Z2KNonEmptyHook	Matrix99.Z2KNonEmptyHook.noKEdge_of_cases9	[propext, Quot.sound]	choice-free
+Conway.Z2KNonEmptyHook	Matrix99.Z2KNonEmptyHook.noInvolution_of_noKEdge_noKE	[propext, Quot.sound]	choice-free
+Conway.Z2KNonEmptyHook	Matrix99.Z2KNonEmptyHook.noInvolution_of_noKEdge_cnfKE	[propext, Quot.sound]	choice-free
+Conway.Z2KNonEmptyHook	Matrix99.Z2KNonEmptyHook.noInvolution_of_cases9_cnfKE	[propext, Quot.sound]	choice-free
+Conway.Z2R00Hook	Matrix99.Z2R00Hook.mate_eq_mt	[propext, Quot.sound]	choice-free
+Conway.Z2R00Hook	Matrix99.Z2R00Hook.ke_imp_kEmptyQ	[propext, Quot.sound]	choice-free
+Conway.Z2R00Hook	Matrix99.Z2R00Hook.noR00_of_noR00Line0Min	[propext, Quot.sound]	choice-free
+Conway.Z2R00Hook	Matrix99.Z2R00Hook.noKE_of_noR00	[propext, Quot.sound]	choice-free
+Conway.Z2R00Hook	Matrix99.Z2R00Hook.noInvolution_of_noKEdge_noR00	[propext, Quot.sound]	choice-free
+Conway.Z2R00Hook	Matrix99.Z2R00Hook.noInvolution_of_noKEdge_noR00Line0Min	[propext, Quot.sound]	choice-free
+Conway.Z2R00Hook	Matrix99.Z2R00Hook.noInvolution_of_cases9_noR00Line0Min	[propext, Quot.sound]	choice-free
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.newton_ring	[propext]	choice-free
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.newton_step_reduced	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.right_inv_of_left_inv_mod	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.adjugate_congr	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.schur_congr	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.prime_seven_int	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.coprime_pow_seven	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.dvd_pow_iff_of_congr	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.div7_congr	[propext, Quot.sound]	choice-free
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.qr_scale_zmod7	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.minor2_scale	[propext, Quot.sound]	choice-free
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.det3_scale	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.det_border	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.schur00_zero_of_det1_zero	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.det_border2_isotropic	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.neg_sq_mul_qr_nonsquare	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVArith	ConwayLattice.R00CVArith.det_border1	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVCert	ConwayLattice.R00CVCert.bord_mulVec	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVCert	ConwayLattice.R00CVCert.quad_bord	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVCert	ConwayLattice.R00CVCert.quad_border_adj	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVCert	ConwayLattice.R00CVCert.quad_border_adj_neg	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVCert	ConwayLattice.R00CVCert.quad_border_ker	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVCert	ConwayLattice.R00CVCert.quad_border_ker_neg	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.sumI_eq_sum	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.quad_eq_dot	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.quad_eq_bord	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.exists_quad_neg_of_dx	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.exists_quad_neg_of_ker	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.adj_cert	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.adj_symm	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_dx_sS	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_ker_sS	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_dx_rS	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_ker_rS	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_dx_sQ	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_ker_sQ	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_dx_rQ	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_ker_rQ	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_det_sS	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_det_sQ	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_det_rS	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVQuadIndex	ConwayLattice.R00CVQuadIndex.no_sys_of_det_rQ	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.det_map_cast	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.not_dvd_of_det_ne	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.cast_eq_of_dvd_sub	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.mod7_class	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.schurEntry_congr	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.schurEntry12_congr	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.div7_cast	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.code_r13_entry	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.code_leg49_r13	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.code_rank2_49_r13	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.code_val7_diag_r13	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.code_val7_pair_r13	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.code_r12_entry	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.code_leg49_r12	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.code_rank2_49_r12	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.no_nonsingular_principal	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.border_blocks	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.det_bordM	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.r11_border_reject	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.r12_border_reject_nonsq	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.kernel_reject	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.r13_schur_nonzero_reject	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00CVSchurBridge	ConwayLattice.R00CVSchurBridge.r13_parent_nonsq_reject	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.padicValInt_neg_eq	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.unitPart_neg_eq	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.isPadicSquareInt_iff_exists	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.isPadicSquareInt_neg_iff	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.isPadicSquare_intCast	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.isPadicSquareInt_mul_sq	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.isPadicSquare_mul_sq	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.hilInt_eq_one_of_isPadicSquareInt	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.hilbertSym_eq_one_of_isPadicSquare	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.hilbertSym_eq_one_of_isPadicSquare_right	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.isPadicSquare_iff_forall_hilbertSym_eq_one	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.hasse_corank_two	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.hasse_corank_two_of_isPadicSquare	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.saturated_W_posQ	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.exists_pivot_succ_extension	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.exists_pivot14_extension	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.rank22_congr_pivot13	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.pivot13_leadingMinors_hasse	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.pivot13_hasse	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.HilbertReciprocityW15Corank2	ConwayLattice.HilbertWitt.pivot13_leadingMinors_hasse_explicit	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.GrandClassificationOrder11	Matrix99.no_rowZeroSorted	[propext, Quot.sound]	choice-free
+ConwayLattice.GrandClassificationOrder11	Matrix99.conway_literature_bounds_kernel	[propext, Quot.sound]	choice-free
+ConwayLattice.GrandClassificationOrder11	Matrix99.conway_aut_trivial_of_hZ2	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00GrandHook	Matrix99.noInvolutionOneFixed_of_noKEdge_noR00	[propext, Quot.sound]	choice-free
+ConwayLattice.R00GrandHook	Matrix99.noInvolutionOneFixed_of_noKEdge_noR00Line0Min	[propext, Quot.sound]	choice-free
+ConwayLattice.R00GrandHook	Matrix99.noInvolutionOneFixed_of_cases9_noR00Line0Min	[propext, Quot.sound]	choice-free
+ConwayLattice.R00GrandHook	Matrix99.conway_aut_trivial_of_noKEdge_noR00	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00GrandHook	Matrix99.conway_aut_trivial_of_noKEdge_noR00Line0Min	[propext, Classical.choice, Quot.sound]	classical
+ConwayLattice.R00GrandHook	Matrix99.conway_aut_trivial_of_cases9_noR00Line0Min	[propext, Classical.choice, Quot.sound]	classical

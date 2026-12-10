@@ -1,0 +1,47 @@
+Building ConwayLattice.R00CVArith
+ℹ [1703/1703] Replayed ConwayLattice.R00CVArith
+info: ConwayLattice/R00CVArith.lean:228:0: 'ConwayLattice.R00CVArith.newton_ring' depends on axioms: [propext]
+info: ConwayLattice/R00CVArith.lean:229:0: 'ConwayLattice.R00CVArith.newton_step_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:230:0: 'ConwayLattice.R00CVArith.right_inv_of_left_inv_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:231:0: 'ConwayLattice.R00CVArith.adjugate_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:232:0: 'ConwayLattice.R00CVArith.schur_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:233:0: 'ConwayLattice.R00CVArith.prime_seven_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:234:0: 'ConwayLattice.R00CVArith.coprime_pow_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:235:0: 'ConwayLattice.R00CVArith.dvd_pow_iff_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:236:0: 'ConwayLattice.R00CVArith.div7_congr' depends on axioms: [propext, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:237:0: 'ConwayLattice.R00CVArith.qr_scale_zmod7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:238:0: 'ConwayLattice.R00CVArith.minor2_scale' depends on axioms: [propext, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:239:0: 'ConwayLattice.R00CVArith.det3_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:240:0: 'ConwayLattice.R00CVArith.det_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:241:0: 'ConwayLattice.R00CVArith.schur00_zero_of_det1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:242:0: 'ConwayLattice.R00CVArith.det_border2_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:243:0: 'ConwayLattice.R00CVArith.neg_sq_mul_qr_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:244:0: 'ConwayLattice.R00CVArith.det_border1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1703 jobs).
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, ConwayLattice.R00CVArith.newton_step_reduced, ConwayLattice.R00CVArith.right_inv_of_left_inv_mod, ConwayLattice.R00CVArith.adjugate_congr, ConwayLattice.R00CVArith.schur_congr, ConwayLattice.R00CVArith.prime_seven_int, ConwayLattice.R00CVArith.coprime_pow_seven, ConwayLattice.R00CVArith.dvd_pow_iff_of_congr, ConwayLattice.R00CVArith.qr_scale_zmod7, ConwayLattice.R00CVArith.det3_scale, ConwayLattice.R00CVArith.det_border, ConwayLattice.R00CVArith.schur00_zero_of_det1_zero, ConwayLattice.R00CVArith.det_border2_isotropic, ConwayLattice.R00CVArith.neg_sq_mul_qr_nonsquare, ConwayLattice.R00CVArith.det_border1, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from ConwayLattice.R00CVArith
+Building ConwayLattice.R00CVArith
+ℹ [1703/1703] Replayed ConwayLattice.R00CVArith
+info: ConwayLattice/R00CVArith.lean:228:0: 'ConwayLattice.R00CVArith.newton_ring' depends on axioms: [propext]
+info: ConwayLattice/R00CVArith.lean:229:0: 'ConwayLattice.R00CVArith.newton_step_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:230:0: 'ConwayLattice.R00CVArith.right_inv_of_left_inv_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:231:0: 'ConwayLattice.R00CVArith.adjugate_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:232:0: 'ConwayLattice.R00CVArith.schur_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:233:0: 'ConwayLattice.R00CVArith.prime_seven_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:234:0: 'ConwayLattice.R00CVArith.coprime_pow_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:235:0: 'ConwayLattice.R00CVArith.dvd_pow_iff_of_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:236:0: 'ConwayLattice.R00CVArith.div7_congr' depends on axioms: [propext, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:237:0: 'ConwayLattice.R00CVArith.qr_scale_zmod7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:238:0: 'ConwayLattice.R00CVArith.minor2_scale' depends on axioms: [propext, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:239:0: 'ConwayLattice.R00CVArith.det3_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:240:0: 'ConwayLattice.R00CVArith.det_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:241:0: 'ConwayLattice.R00CVArith.schur00_zero_of_det1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:242:0: 'ConwayLattice.R00CVArith.det_border2_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:243:0: 'ConwayLattice.R00CVArith.neg_sq_mul_qr_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ConwayLattice/R00CVArith.lean:244:0: 'ConwayLattice.R00CVArith.det_border1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1703 jobs).
+Exporting #[Nat, String, String.mk, Char, Quot, Quot.mk, Quot.lift, Quot.ind, ConwayLattice.R00CVArith.newton_step_reduced, ConwayLattice.R00CVArith.right_inv_of_left_inv_mod, ConwayLattice.R00CVArith.adjugate_congr, ConwayLattice.R00CVArith.schur_congr, ConwayLattice.R00CVArith.prime_seven_int, ConwayLattice.R00CVArith.coprime_pow_seven, ConwayLattice.R00CVArith.dvd_pow_iff_of_congr, ConwayLattice.R00CVArith.qr_scale_zmod7, ConwayLattice.R00CVArith.det3_scale, ConwayLattice.R00CVArith.det_border, ConwayLattice.R00CVArith.schur00_zero_of_det1_zero, ConwayLattice.R00CVArith.det_border2_isotropic, ConwayLattice.R00CVArith.neg_sq_mul_qr_nonsquare, ConwayLattice.R00CVArith.det_border1, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from ConwayLattice.R00CVArith
+Running nanoda kernel on solution
+Nanoda kernel accepts the solution
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

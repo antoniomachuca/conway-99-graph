@@ -1,0 +1,3 @@
+'Matrix99.no_rowZeroSorted' depends on axioms: [propext, Quot.sound]
+'Matrix99.conway_literature_bounds_kernel' depends on axioms: [propext, Quot.sound]
+'Matrix99.conway_aut_trivial_of_hZ2' depends on axioms: [propext, Classical.choice, Quot.sound]

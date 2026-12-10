@@ -1,0 +1,5 @@
+# 2026-12-06T10:39:25Z Apple clang version 17.0.0 (clang-1700.6.3.2)
+# clang++ -O3 -std=c++20 -Wall -Wextra -fno-fast-math -ffp-contract=off -frounding-math engine1_d1_v3.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -lgmp
+BUILD_RC 0
+fd7391afcfac3647acb73f6ac00623f5d7814027935365b43c06a80da640f01c  engine1_d1_v3.cpp
+8ba0e56957a4426444f9d6835a45785bf65b5a7dc6cd23841b6fa357bea3a04d  build/engine1_d1_v3

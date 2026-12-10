@@ -1,0 +1,455 @@
+ℹ [4/22] Replayed Conway.CauchyReduction
+info: Conway/CauchyReduction.lean:580:0: 'Matrix99.isPrimeNat_of_minimal_divisor' depends on axioms: [propext, Quot.sound]
+info: Conway/CauchyReduction.lean:581:0: 'Matrix99.conway_cauchy_prime_reduction' depends on axioms: [propext, Quot.sound]
+⚠ [5/22] Replayed Conway.SquareZeroTrace
+warning: Conway/SquareZeroTrace.lean:245:26: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.mul_sub, Int.sub_mul, Int.mul_one, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:245:52: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.mul_one, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:246:4: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul, Int.mul_one, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:253:26: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.mul_sub, Int.sub_mul, Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm,
+    Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:253:52: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.mul_one, Int.one_mul, Int.mul_assoc, Int.mul_comm,
+    Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:253:78: This simp argument is unused:
+  Int.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul, Int.mul_one, Int.mul_assoc, Int.mul_comm,
+    Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:254:4: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul, Int.mul_one, Int.one_mul, Int.mul_comm,
+    Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:261:13: This simp argument is unused:
+  Int.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.add_mul, Int.mul_sub, Int.sub_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:261:26: This simp argument is unused:
+  Int.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.mul_sub, Int.sub_mul, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:261:52: This simp argument is unused:
+  Int.sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/SquareZeroTrace.lean:262:4: This simp argument is unused:
+  Int.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul, Int.mul_comm, Int.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Conway/SquareZeroTrace.lean:434:0: 'SquareZero.lsum_single' depends on axioms: [propext]
+info: Conway/SquareZeroTrace.lean:435:0: 'SquareZero.msum_split' depends on axioms: [propext, Quot.sound]
+info: Conway/SquareZeroTrace.lean:436:0: 'SquareZero.poly_square' depends on axioms: [propext, Quot.sound]
+info: Conway/SquareZeroTrace.lean:437:0: 'SquareZero.inv7_spec' depends on axioms: [propext, Quot.sound]
+info: Conway/SquareZeroTrace.lean:438:0: 'SquareZero.pivot_or_zero' depends on axioms: [propext, Quot.sound]
+info: Conway/SquareZeroTrace.lean:439:0: 'SquareZero.sqzero_trace' depends on axioms: [propext, Quot.sound]
+⚠ [7/22] Replayed Conway.OrbitQuotient
+warning: Conway/OrbitQuotient.lean:539:15: This simp argument is unused:
+  sumFin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hui, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:557:21: This simp argument is unused:
+  huv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hui, hvi, hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:558:21: This simp argument is unused:
+  huv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hui, hvi, hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:561:16: This simp argument is unused:
+  hui
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [huv, huj, hij, hsym u v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:561:31: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hui, huv, huj, hsym u v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:562:16: This simp argument is unused:
+  hui
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [huv, huj, hij, hsym u v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:562:31: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hui, huv, huj, hsym u v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:562:36: This simp argument is unused:
+  hsym u v
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hui, huv, huj, hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:564:16: This simp argument is unused:
+  hui
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [huv, hvi, huj, hij, hsym u v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:564:21: This simp argument is unused:
+  huv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hui, hvi, huj, hij, hsym u v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/OrbitQuotient.lean:564:36: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hui, huv, hvi, huj, hsym u v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9/22] Replayed Conway.Z3FpfOrbitMatrix
+info: Conway/Z3FpfOrbitMatrix.lean:96:0: 'Matrix99.z3_fpf_orbit_sizes_sum' does not depend on any axioms
+info: Conway/Z3FpfOrbitMatrix.lean:97:0: 'Matrix99.foldl33_even' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfOrbitMatrix.lean:98:0: 'Matrix99.topologicalTrace33_even' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfOrbitMatrix.lean:99:0: 'Matrix99.spectral_trace33_eq' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfOrbitMatrix.lean:100:0: 'Matrix99.z3_fpf_orbit_spectrum_trace_equation' depends on axioms: [propext, Quot.sound]
+ℹ [10/22] Replayed Conway.Z3FpfCounting
+info: Conway/Z3FpfCounting.lean:893:0: 'Matrix99.Z3FpfOrbitMatrix.row_sq_sum' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCounting.lean:894:0: 'Matrix99.Z3FpfOrbitMatrix.tri_offdiag_le_one' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCounting.lean:895:0: 'Matrix99.Z3FpfOrbitMatrix.tri_ones' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCounting.lean:896:0: 'Matrix99.Z3FpfOrbitMatrix.non_le_two' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCounting.lean:897:0: 'Matrix99.Z3FpfOrbitMatrix.non_twos' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCounting.lean:898:0: 'Matrix99.Z3FpfOrbitMatrix.non_ones' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCounting.lean:899:0: 'Matrix99.Z3FpfOrbitMatrix.two_entry_non' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCounting.lean:900:0: 'Matrix99.Z3FpfOrbitMatrix.linear_count' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCounting.lean:901:0: 'Matrix99.Z3FpfOrbitMatrix.counting_identity' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3FpfCounting.lean:902:0: 'Matrix99.Z3FpfOrbitMatrix.t27_forces' depends on axioms: [propext, Quot.sound]
+⚠ [11/22] Replayed Conway.CharIntegrality
+warning: Conway/CharIntegrality.lean:40:13: This simp argument is unused:
+  Nat.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.mul_add, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/CharIntegrality.lean:40:39: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Conway/CharIntegrality.lean:194:0: 'Matrix99.CharInt.H_sq' depends on axioms: [propext, Quot.sound]
+info: Conway/CharIntegrality.lean:195:0: 'Matrix99.CharInt.X_sq' depends on axioms: [propext, Quot.sound]
+info: Conway/CharIntegrality.lean:196:0: 'Matrix99.CharInt.char_integrality' depends on axioms: [propext, Quot.sound]
+ℹ [12/22] Replayed Conway.OrbitReindex
+info: Conway/OrbitReindex.lean:201:0: 'ConwayOrbit.OrbitIndexing' does not depend on any axioms
+info: Conway/OrbitReindex.lean:202:0: 'ConwayOrbit.OrbitIndexing.matrix' does not depend on any axioms
+info: Conway/OrbitReindex.lean:203:0: 'ConwayOrbit.OrbitIndexing.sizes' does not depend on any axioms
+info: Conway/OrbitReindex.lean:204:0: 'ConwayOrbit.EquitableData.entry_inactive_column' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:205:0: 'ConwayOrbit.sumFin_swap_rect' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:206:0: 'ConwayOrbit.sumFin_indicator_value' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:207:0: 'ConwayOrbit.sumFin_reindex_support' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:208:0: 'ConwayOrbit.OrbitIndexing.inactive_of_omitted' does not depend on any axioms
+info: Conway/OrbitReindex.lean:209:0: 'ConwayOrbit.OrbitIndexing.row_sum' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:210:0: 'ConwayOrbit.OrbitIndexing.weighted_symmetry' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:211:0: 'ConwayOrbit.OrbitIndexing.quotient_equation' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:212:0: 'ConwayOrbit.sum_map_le_of_pointwise' does not depend on any axioms
+info: Conway/OrbitReindex.lean:213:0: 'ConwayOrbit.sumFin_mono' does not depend on any axioms
+info: Conway/OrbitReindex.lean:214:0: 'ConwayOrbit.EquitableData.entry_le_size' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:215:0: 'ConwayOrbit.sum_map_double_even' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:216:0: 'ConwayOrbit.sumFin_double_even' depends on axioms: [propext, Quot.sound]
+info: Conway/OrbitReindex.lean:217:0: 'ConwayOrbit.EquitableData.diagonal_even_of_odd_size' depends on axioms: [propext, Quot.sound]
+ℹ [13/22] Replayed Conway.PrimeOrbits
+info: Conway/PrimeOrbits.lean:694:0: 'Matrix99.PrimeOrbits.orbit_count' depends on axioms: [propext, Quot.sound]
+info: Conway/PrimeOrbits.lean:695:0: 'Matrix99.PrimeOrbits.fixed_count_eq' depends on axioms: [propext, Quot.sound]
+info: Conway/PrimeOrbits.lean:696:0: 'Matrix99.PrimeOrbits.fixed_nbr_count_eq' depends on axioms: [propext, Quot.sound]
+info: Conway/PrimeOrbits.lean:697:0: 'Matrix99.PrimeOrbits.fixed_nbr_even' depends on axioms: [propext, Quot.sound]
+info: Conway/PrimeOrbits.lean:698:0: 'Matrix99.PrimeOrbits.prime_ge11_fixed_id' depends on axioms: [propext, Quot.sound]
+info: Conway/PrimeOrbits.lean:699:0: 'Matrix99.PrimeOrbits.order11_fpf' depends on axioms: [propext, Quot.sound]
+info: Conway/PrimeOrbits.lean:700:0: 'Matrix99.PrimeOrbits.prime_ge11_eq_11' depends on axioms: [propext, Quot.sound]
+info: Conway/PrimeOrbits.lean:701:0: 'Matrix99.PrimeOrbits.prime_order_cases' depends on axioms: [propext, Quot.sound]
+ℹ [14/22] Replayed Conway.Z7Cycles
+info: Conway/Z7Cycles.lean:454:0: 'ConwayOrbit.list_nodup_length_le' depends on axioms: [propext]
+info: Conway/Z7Cycles.lean:455:0: 'ConwayOrbit.countSet_eq_length_filter' depends on axioms: [propext]
+info: Conway/Z7Cycles.lean:456:0: 'ConwayOrbit.countSet_mem_list' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:457:0: 'ConwayOrbit.countSet_cycle_lower_bound' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:458:0: 'ConwayOrbit.orbit7_fiber_size' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:459:0: 'ConwayOrbit.countSet_mod_seven' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:460:0: 'ConwayOrbit.period7_has_fixed_on_99' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:461:0: 'ConwayOrbit.cycle7' does not depend on any axioms
+info: Conway/Z7Cycles.lean:462:0: 'ConwayOrbit.countSet' does not depend on any axioms
+info: Conway/Z7Cycles.lean:463:0: 'ConwayOrbit.fixedIn' does not depend on any axioms
+info: Conway/Z7Cycles.lean:464:0: 'ConwayOrbit.cycle7_short_return' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:465:0: 'ConwayOrbit.cycle7_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7Cycles.lean:466:0: 'ConwayOrbit.mem_cycle7_iff' depends on axioms: [propext, Quot.sound]
+ℹ [15/22] Replayed Conway.Z3Cycles
+info: Conway/Z3Cycles.lean:185:0: 'ConwayOrbit.cycle3_short_return' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:186:0: 'ConwayOrbit.cycle3_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:187:0: 'ConwayOrbit.mem_cycle3_iff_pre' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:188:0: 'ConwayOrbit.orbit3_fiber_size' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:189:0: 'ConwayOrbit.orbit3_fiber_size_inactive' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:190:0: 'ConwayOrbit.active3Labels_member_iff' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:191:0: 'ConwayOrbit.active3Labels_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Cycles.lean:192:0: 'ConwayOrbit.orbitLabel3_eq_self_of_fixed' depends on axioms: [propext, Quot.sound]
+ℹ [16/22] Replayed Conway.Z3Fixed3OrbitMatrix
+info: Conway/Z3Fixed3OrbitMatrix.lean:98:0: 'Matrix99.z3_fixed3_orbit_sizes_sum' does not depend on any axioms
+info: Conway/Z3Fixed3OrbitMatrix.lean:99:0: 'Matrix99.topologicalTrace35_eq_diagSumGamma32' depends on axioms: [propext]
+info: Conway/Z3Fixed3OrbitMatrix.lean:100:0: 'Matrix99.foldl35_even' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Fixed3OrbitMatrix.lean:101:0: 'Matrix99.diagSumGamma32_even' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3Fixed3OrbitMatrix.lean:102:0: 'Matrix99.spectral_trace35_eq' depends on axioms: [propext, Quot.sound]
+ℹ [18/22] Replayed Conway.Z7OrbitEnumeration
+info: Conway/Z7OrbitEnumeration.lean:160:0: 'ConwayOrbit.active7Labels' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:161:0: 'ConwayOrbit.rooted7Labels' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:162:0: 'ConwayOrbit.active7Labels_member_iff' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:163:0: 'ConwayOrbit.active7Labels_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:164:0: 'ConwayOrbit.orbit7_fiber_size_inactive' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:165:0: 'ConwayOrbit.active7Labels_length' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:166:0: 'ConwayOrbit.perm_cons_erase_local' depends on axioms: [propext]
+info: Conway/Z7OrbitEnumeration.lean:167:0: 'ConwayOrbit.rooted7Labels_perm' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:168:0: 'ConwayOrbit.rooted7Labels_length' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:169:0: 'ConwayOrbit.rooted7Labels_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:170:0: 'ConwayOrbit.rooted7Labels_member_iff' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:171:0: 'ConwayOrbit.enumerateZ7Orbits' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:172:0: 'ConwayOrbit.Z7OrbitEnumeration' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:173:0: 'ConwayOrbit.Z7OrbitEnumeration.rep' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:174:0: 'ConwayOrbit.Z7OrbitEnumeration.injective' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:175:0: 'ConwayOrbit.Z7OrbitEnumeration.active' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:176:0: 'ConwayOrbit.Z7OrbitEnumeration.complete' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:177:0: 'ConwayOrbit.Z7OrbitEnumeration.root' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:178:0: 'ConwayOrbit.Z7OrbitEnumeration.left' depends on axioms: [propext, Quot.sound]
+info: Conway/Z7OrbitEnumeration.lean:179:0: 'ConwayOrbit.Z7OrbitEnumeration.right' depends on axioms: [propext, Quot.sound]
+ℹ [19/22] Replayed Conway.Z3OrbitEnumeration
+info: Conway/Z3OrbitEnumeration.lean:328:0: 'ConwayOrbit.active3Labels_length_fpf' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:329:0: 'ConwayOrbit.enumerateZ3FpfOrbits' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:330:0: 'ConwayOrbit.z3FpfOrbitIndexing' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:331:0: 'ConwayOrbit.z3Fpf_orbit_sizes' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:332:0: 'ConwayOrbit.active3Labels_length_fixed3' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:333:0: 'ConwayOrbit.enumerateZ3Fixed3Orbits' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:334:0: 'ConwayOrbit.z3Fixed3OrbitIndexing' depends on axioms: [propext, Quot.sound]
+info: Conway/Z3OrbitEnumeration.lean:335:0: 'ConwayOrbit.z3Fixed3_orbit_sizes' depends on axioms: [propext, Quot.sound]
+ℹ [20/22] Replayed Conway.Z11OrbitMatrix
+info: Conway/Z11OrbitMatrix.lean:356:0: 'ConwayOrbit.orbitP_fiber_size' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11OrbitMatrix.lean:357:0: 'ConwayOrbit.activePLabels_length_fpf' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11OrbitMatrix.lean:358:0: 'ConwayOrbit.enumerateZ11FpfOrbits' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11OrbitMatrix.lean:359:0: 'ConwayOrbit.z11Fpf_orbit_sizes' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11OrbitMatrix.lean:360:0: 'Matrix99.order11_fpf_induces_orbit_matrix' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11OrbitMatrix.lean:361:0: 'Matrix99.Z11OrbitMatrix.entry_le_five' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11OrbitMatrix.lean:362:0: 'Matrix99.Z11OrbitMatrix.diag_cases' depends on axioms: [propext, Quot.sound]
+ℹ [21/22] Replayed Conway.Z11Relabel
+info: Conway/Z11Relabel.lean:325:0: 'Matrix99.Z11OrbitMatrix.relabel' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11Relabel.lean:326:0: 'Matrix99.Z11Sort.mem_insDesc' depends on axioms: [propext]
+info: Conway/Z11Relabel.lean:327:0: 'Matrix99.Z11Sort.sorted_insDesc' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11Relabel.lean:328:0: 'Matrix99.Z11Sort.nodup_sortDesc' depends on axioms: [propext]
+info: Conway/Z11Relabel.lean:329:0: 'Matrix99.Z11Sort.sorted_getElem' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11Relabel.lean:330:0: 'Matrix99.Z11Sort.getElem_inj_of_nodup' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11Relabel.lean:331:0: 'Matrix99.Z11OrbitMatrix.tail8_nodup' depends on axioms: [propext]
+info: Conway/Z11Relabel.lean:332:0: 'Matrix99.Z11OrbitMatrix.mem_tail8' depends on axioms: [propext]
+info: Conway/Z11Relabel.lean:333:0: 'Matrix99.Z11OrbitMatrix.exists_rowZeroSorted' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11Relabel.lean:334:0: 'Matrix99.Z11OrbitMatrix.no_z11_of_no_sorted' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11Relabel.lean:335:0: 'Matrix99.conway_no_order11_fpf_of_no_sorted' depends on axioms: [propext, Quot.sound]
+⚠ [22/22] Built Conway.Z11KernelHit (8.2s)
+warning: Conway/Z11KernelHit.lean:361:16: This simp argument is unused:
+  hlt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hnext, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:361:21: This simp argument is unused:
+  hnext
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hlt, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:375:8: This simp argument is unused:
+  hge
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hlt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:498:63: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Conway/Z11KernelHit.lean:513:15: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:589:29: This simp argument is unused:
+  match_arm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:593:29: This simp argument is unused:
+  match_arm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:597:29: This simp argument is unused:
+  match_arm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:600:29: This simp argument is unused:
+  match_arm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:603:29: This simp argument is unused:
+  match_arm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:606:29: This simp argument is unused:
+  match_arm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:794:16: This simp argument is unused:
+  List.zipWith
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.take]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:794:30: This simp argument is unused:
+  List.take
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.zipWith]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:847:67: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Conway/Z11KernelHit.lean:863:15: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:929:15: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:1356:54: Variable name `hrow` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hrow
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Conway/Z11KernelHit.lean:1375:23: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.getD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conway/Z11KernelHit.lean:1557:54: This simp argument is unused:
+  Nat.add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sub, Nat.add_comm, Nat.add_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Conway/Z11KernelHit.lean:1750:0: 'Matrix99.Z11Kernel.search_hits' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1751:0: 'Matrix99.Z11Kernel.search_along' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1752:0: 'Matrix99.Z11Kernel.search_before_end' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1753:0: 'Matrix99.Z11Kernel.search_at_end' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1754:0: 'Matrix99.Z11Kernel.step_accepts' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1755:0: 'Matrix99.Z11Kernel.rowOpen_along' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1756:0: 'Matrix99.Z11Kernel.prep_fuel_step' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1757:0: 'Matrix99.Z11Kernel.getOpt_getD' depends on axioms: [propext]
+info: Conway/Z11KernelHit.lean:1758:0: 'Matrix99.Z11Kernel.prep_hcode' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1759:0: 'Matrix99.Z11Kernel.prepGo_unfold' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1760:0: 'Matrix99.Z11Kernel.prepGo_complete' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1761:0: 'Matrix99.Z11Kernel.along_sq' depends on axioms: [propext, Quot.sound]
+info: Conway/Z11KernelHit.lean:1762:0: 'Matrix99.Z11Kernel.along_need' depends on axioms: [propext, Quot.sound]
+Build completed successfully (22 jobs).

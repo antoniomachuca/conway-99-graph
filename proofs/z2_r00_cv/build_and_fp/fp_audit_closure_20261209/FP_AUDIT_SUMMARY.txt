@@ -1,0 +1,22 @@
+# Independent raw-mnemonic FP grep (closure audit 2026-12-09), regex below; classifier: code/deploy_run1_kit/fp_audit_x86.py sha256 da7e4789...edee9
+# REGEX: \s(f(add|sub|mul|div|ld|st|stp|ild|ist|istp|isttp|com|comp|ucom|ucomi|comi|sqrt|abs|chs|cmov[a-z]*|xch|ldz|ld1|rndint|scale|prem|sin|cos|ptan|patan|ldcw|nstcw|stcw)[a-z]*|v?(add|sub|mul|div|min|max|sqrt|rcp|rsqrt|round|cmp[a-z]*|u?comi|cvt[a-z0-9]*|and|andn|or|xor|hadd|hsub|dp|blendv?|shuf|unpck[lh])(s|p)[sd]|vfn?m(add|sub)[0-9a-z]*|v?(ld|st)mxcsr)\s
+## engine1_d1_v3_gcc 766e8f82c2d7361f4f2a7b347dfc8da538789958a1c8b0e9257cc617a7aa9972 total_insns=100885
+    146 shufps
+     49 xorpd
+     40 mulsd
+     38 comisd
+     30 maxsd
+     26 addsd
+     21 divsd
+     19 ucomisd
+     10 cvtsi2sd
+      6 sqrtsd
+      5 unpcklpd
+      1 subsd
+      1 shufpd
+classifier: EXACT_PATH_FP_FREE YES fp_audit_rc=0 
+classifier FP_ARITH_FAIL functions: 9
+## engine2_d1_v5b_gcc 0b81d3ba48faf41ebbadc194b8565b303579d6c0f912e3549ff797fdaf86bf4d total_insns=87600
+     53 shufps
+classifier: EXACT_PATH_FP_FREE NO (21) fp_audit_rc=1 
+classifier FP_ARITH_FAIL functions: 0

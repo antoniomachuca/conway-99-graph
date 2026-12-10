@@ -1,0 +1,30 @@
+=== CONWAY r00 FULL 2,848/2,848 CLOSURE VERIFICATION (STRICT FULL CLOSURE) ===
+meta:           /home/antoniomachuca/conway_kit/r00_phase7_20261130/data/r00_all_2848_meta.tsv (2848 blocks)
+run1_parta_dir: /home/antoniomachuca/conway_kit/r00_phase7_20261130/runs/run1_e1_d1
+run1_partb_dir: /home/antoniomachuca/conway_kit/r00_phase7_20261130/runs/run1_e1v3_d1
+run2_dir:       /home/antoniomachuca/conway_kit/r00_phase7_20261130/runs/run2_e2v5b_d1
+partb_bids:     /home/antoniomachuca/conway_kit/r00_phase7_20261130/data/run1_remaining_lpt_bids.txt (2386 expected bids)
+counts:         run2=2848/2848 run1_partA=462 run1_partB=2386/2386 run1_union=2848/2848
+parta_snapshot_verified: 646 files (runs/run1_e1_d1/SNAPSHOT_20261205.sha256)
+run2_snapshot_verified:  2849 files (runs/run2_e2v5b_d1/RUN2_SNAPSHOT.sha256)
+run2_totals:       nodes=490,861,203 survivors=0 cpu_s=1108914.25 (308.03 cpu-h) unfactored_large_cofactors=0 w15_r13_kill_verdicts=0
+run1_partA_totals: nodes=7,138,632,645 survivors=0 cpu_s=5462598.41 (1517.39 cpu-h) uncertified_float_rejects=0
+run1_partB_totals: nodes=361,028,990 survivors=0 cpu_s=3194886.43 (887.47 cpu-h) uncertified_float_rejects=0 unfactored=0
+
+=== CROSS-POOL VERIFICATION ===
+Part A (v2 vs v5b, 462 blocks): both_zero_surv=462 D012_exact_match=462/462 v2_nodes_ge_v5b=462/462
+Part B (v3 vs v5b, 2386/2386 blocks): exact_match=1844 conservative_d3=542 total_d3_delta=+34816 max_d3_delta=+9571 (bid=2826) v3/v5b_cpu_ratio=3.99x
+
+=== PER-STRATUM BREAKDOWN ===
+stratum        meta     r2  r1A_v2 r1B_exp  r1B_ok  r1_tot   r2_cpu_h   r1_cpu_h
+star           1089   1089       8    1081    1081    1089      97.08     410.14
+single_arc     1178   1178       8    1170    1170    1178     111.54     441.63
+kneser0         581    581     446     135     135     581      99.41    1553.09
+
+=== NOTES ===
+NOTE (RUN1_PARTA): 2 archived leftover .tmp files (not in summary.tsv)
+NOTE (RUN1_PARTA): 296 archived blocks/*.log files omitted from summary.tsv (e.g. [1090, 1091, 1092, 1093, 1094, 1095, 1096, 1097, 1098, 1099]; excluded from Part A summary)
+
+WROTE_PARTB_SNAPSHOT /home/antoniomachuca/conway_kit/r00_phase7_20261130/runs/run1_e1v3_d1/RUN1_V3_SNAPSHOT.sha256 (2387 entries)
+
+FULL_2848_AUDIT_STATUS PASS

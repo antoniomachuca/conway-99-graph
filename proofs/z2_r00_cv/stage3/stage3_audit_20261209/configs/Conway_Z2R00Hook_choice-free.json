@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Conway.Z2R00Hook",
+  "solution_module": "Conway.Z2R00Hook",
+  "theorem_names": [
+    "Matrix99.Z2R00Hook.mate_eq_mt",
+    "Matrix99.Z2R00Hook.ke_imp_kEmptyQ",
+    "Matrix99.Z2R00Hook.noR00_of_noR00Line0Min",
+    "Matrix99.Z2R00Hook.noKE_of_noR00",
+    "Matrix99.Z2R00Hook.noInvolution_of_noKEdge_noR00",
+    "Matrix99.Z2R00Hook.noInvolution_of_noKEdge_noR00Line0Min",
+    "Matrix99.Z2R00Hook.noInvolution_of_cases9_noR00Line0Min"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

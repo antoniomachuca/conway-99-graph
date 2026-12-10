@@ -1,0 +1,28 @@
+'ConwayLattice.HilbertWitt.padicValInt_neg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.unitPart_neg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.isPadicSquareInt_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.isPadicSquareInt_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.isPadicSquare_intCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.isPadicSquareInt_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.isPadicSquare_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.hilInt_eq_one_of_isPadicSquareInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.hilbertSym_eq_one_of_isPadicSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConwayLattice.HilbertWitt.hilbertSym_eq_one_of_isPadicSquare_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConwayLattice.HilbertWitt.isPadicSquare_iff_forall_hilbertSym_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConwayLattice.HilbertWitt.hasse_corank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.hasse_corank_two_of_isPadicSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.saturated_W_posQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.exists_pivot_succ_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.exists_pivot14_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.rank22_congr_pivot13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.pivot13_leadingMinors_hasse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.pivot13_hasse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.HilbertWitt.pivot13_leadingMinors_hasse_explicit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

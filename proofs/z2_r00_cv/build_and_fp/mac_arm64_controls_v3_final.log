@@ -1,0 +1,121 @@
+ENGINE 1
+SELFTEST ok max_bits 29 bigint 0
+CONTROLS_FILE inputs/controls_suite_v2.txt
+V3FRAME paley9_full m 2 n 2 rules_applied 4 PASS
+CASE paley9_full PASS
+V3FRAME paley9_prefix1 m 2 n 1 rules_applied 4 PASS
+CASE paley9_prefix1 PASS
+V3FRAME bvls_full_0_a0 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_0_a0 PASS
+V3FRAME bvls_prefix20_0_a0 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_0_a0 PASS
+V3FRAME bvls_ext21_0_a0 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_0_a0 PASS
+V3FRAME bvls_full_1_a1 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_1_a1 PASS
+V3FRAME bvls_prefix20_1_a1 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_1_a1 PASS
+V3FRAME bvls_ext21_1_a1 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_1_a1 PASS
+V3FRAME bvls_full_2_a2 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_2_a2 PASS
+V3FRAME bvls_prefix20_2_a2 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_2_a2 PASS
+V3FRAME bvls_ext21_2_a2 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_2_a2 PASS
+V3FRAME bvls_full_3_a3 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_3_a3 PASS
+V3FRAME bvls_prefix20_3_a3 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_3_a3 PASS
+V3FRAME bvls_ext21_3_a3 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_3_a3 PASS
+V3FRAME bvls_full_4_a4 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_4_a4 PASS
+V3FRAME bvls_prefix20_4_a4 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_4_a4 PASS
+V3FRAME bvls_ext21_4_a4 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_4_a4 PASS
+V3FRAME bvls_full_5_a5 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_5_a5 PASS
+V3FRAME bvls_prefix20_5_a5 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_5_a5 PASS
+V3FRAME bvls_ext21_5_a5 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_5_a5 PASS
+V3FRAME bvls_full_6_a6 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_6_a6 PASS
+V3FRAME bvls_prefix20_6_a6 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_6_a6 PASS
+V3FRAME bvls_ext21_6_a6 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_6_a6 PASS
+V3FRAME bvls_full_7_a7 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_7_a7 PASS
+V3FRAME bvls_prefix20_7_a7 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_7_a7 PASS
+V3FRAME bvls_ext21_7_a7 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_7_a7 PASS
+V3FRAME bvls_full_8_a8 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_8_a8 PASS
+V3FRAME bvls_prefix20_8_a8 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_8_a8 PASS
+V3FRAME bvls_ext21_8_a8 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_8_a8 PASS
+V3FRAME bvls_full_9_a9 m 11 n 110 rules_applied 4 PASS
+CASE bvls_full_9_a9 PASS
+V3FRAME bvls_prefix20_9_a9 m 11 n 20 rules_applied 0 PASS
+CASE bvls_prefix20_9_a9 PASS
+V3FRAME bvls_ext21_9_a9 m 11 n 21 rules_applied 0 PASS
+CASE bvls_ext21_9_a9 PASS
+V3FRAME k3_root0 m 7 n 14 rules_applied 0 PASS
+CASE k3_root0 PASS
+V3FRAME r0_star_trackI m 7 n 12 rules_applied 0 PASS
+CASE r0_star_trackI PASS
+V3FRAME r0_star_trackII m 7 n 12 rules_applied 0 PASS
+CASE r0_star_trackII PASS
+CASE fault_k3_q3 PASS
+CASE fault_bvls_q3 PASS
+CASE fault_bvls_pm1 PASS
+CASE cd08_psd_rank15 PASS
+CASE cd08_psd_rank16_sS PASS
+CASE cd08_psd_rank16_sQ PASS
+CASE cd08_indef_schur PASS
+CASE cd08_not_in_col PASS
+CASE cd08_schur0_exact PASS
+CASE r13_rank12_pass PASS
+CASE r13_rank13_qr_pass PASS
+CASE r13_rank13_nqr_reject PASS
+CASE r13_rank14_reject PASS
+CASE r13_rank12_to_14_jump PASS
+CASE parity_even_pass PASS
+CASE parity_odd_reject PASS
+CASE oddcycle_tri_reject PASS
+CASE oddcycle_none_pass PASS
+CASE b1_off2_reject PASS
+CASE b1_clean_pass PASS
+CASE bu3_closed_reject PASS
+CASE a3_reject PASS
+CASE a3_clean_pass PASS
+CASE arc_reject PASS
+CASE arc_clean_pass PASS
+CASE leg49_rk13_aniso_pass PASS
+CASE leg49_rk13_rk15_pass PASS
+CASE leg49_rk12_inside_rk13_pass PASS
+CASE leg49_rk13_hyperbolic_reject PASS
+CASE rank2_49_rk3_reject PASS
+CASE leg49_rk12_hyperbolic_reject PASS
+CASE val7_rk13_v7_1_pass PASS
+CASE val7_rk13_v7_inf_pass PASS
+CASE val7_rk13_v7_3_pass PASS
+CASE val7_rk13_v7_2_49_reject PASS
+CASE val7_rk13_v7_2_98_reject PASS
+CASE val7_rk13_v7_2_245_reject PASS
+CASE val7_rk13_deg2x2_v7_2_reject PASS
+CASE val7_rk12_v7_2_must_pass PASS
+CASE arc_partner_reject PASS
+CASE arc_partner_pass PASS
+CASE a1_star_cross_reject PASS
+CASE a1_star_cross_pass PASS
+CASE hier_noc4_reject PASS
+CASE hier_noc4_pass PASS
+CONTROLS_PASS 80 80
+POSITIVE_FRAMES_V3_PASS 35 35 with_rule 12 corank0_checks 48 msS_checks 0 w15_checks 0
+EXIT 0

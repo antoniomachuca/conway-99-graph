@@ -1,0 +1,6 @@
+'ConwayLattice.R00CVCert.bord_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.R00CVCert.quad_bord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.R00CVCert.quad_border_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.R00CVCert.quad_border_adj_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.R00CVCert.quad_border_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayLattice.R00CVCert.quad_border_ker_neg' depends on axioms: [propext, Classical.choice, Quot.sound]

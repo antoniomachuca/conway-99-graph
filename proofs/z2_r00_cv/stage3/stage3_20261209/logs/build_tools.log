@@ -1,0 +1,122 @@
++ export PATH=/home/antoniomachuca/.elan/bin:/home/antoniomachuca/.cargo/bin:/home/antoniomachuca/opt/go/bin:/home/antoniomachuca/go/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/home/antoniomachuca/.local/share/mise/shims:/home/antoniomachuca/.local/bin
++ PATH=/home/antoniomachuca/.elan/bin:/home/antoniomachuca/.cargo/bin:/home/antoniomachuca/opt/go/bin:/home/antoniomachuca/go/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/home/antoniomachuca/.local/share/mise/shims:/home/antoniomachuca/.local/bin
++ T=/home/antoniomachuca/conway_kit/stage3_tools
++ date -u
+Wed Dec  9 12:34:02 UTC 2026
++ cd /home/antoniomachuca/conway_kit/stage3_tools/lean4export
++ git rev-parse HEAD
+15f6055e299ad5b89345e533cc2192f4cc00f659
++ echo leanprover/lean4:v4.33.1
++ lake build lean4export
+✔ [2/6] Built Export (1.6s)
+✔ [3/6] Built Main (652ms)
+✔ [4/6] Built Main:c.o (158ms)
+✔ [5/6] Built Export:c.o (1.0s)
+✔ [6/6] Built lean4export:exe (1.7s)
+Build completed successfully (6 jobs).
++ ls -l .lake/build/bin/lean4export
+-rwxr-xr-x 1 antoniomachuca antoniomachuca 231168568 Dec  9 13:34 .lake/build/bin/lean4export
++ cd /home/antoniomachuca/conway_kit/stage3_tools/comparator
++ git rev-parse HEAD
+3927ad383f208ae977c340a91c48ac9b497d2097
++ echo leanprover/lean4:v4.33.1
++ lake build comparator
+info: lean4export: cloning https://github.com/leanprover/lean4export
+info: lean4export: checking out revision '15f6055e299ad5b89345e533cc2192f4cc00f659'
+✔ [1/4] Built Comparator.Util (191ms)
+✔ [5/16] Built Comparator.Util:c.o (102ms)
+✔ [6/16] Built Export.Parse (1.1s)
+✔ [7/16] Built Comparator.Axioms (346ms)
+✔ [8/16] Built Comparator.Axioms:c.o (262ms)
+✔ [9/16] Built Comparator.Compare (385ms)
+✔ [10/16] Built Comparator (198ms)
+✔ [11/16] Built Comparator:c.o (50ms)
+✔ [12/16] Built Comparator.Compare:c.o (355ms)
+✔ [13/16] Built Main (968ms)
+✔ [14/16] Built Main:c.o (547ms)
+✔ [15/16] Built Export.Parse:c.o (2.9s)
+✔ [16/16] Built comparator:exe (497ms)
+Build completed successfully (16 jobs).
++ ls -l .lake/build/bin/comparator
+-rwxr-xr-x 1 antoniomachuca antoniomachuca 120899824 Dec  9 13:34 .lake/build/bin/comparator
++ cd /home/antoniomachuca/conway_kit/stage3_tools/comparator/.lake/packages/lean4export
++ git rev-parse HEAD
+15f6055e299ad5b89345e533cc2192f4cc00f659
++ cat lean-toolchain
+leanprover/lean4:v4.33.0
++ cd /home/antoniomachuca/conway_kit/stage3_tools/nanoda_lib
++ git rev-parse HEAD
+7aa17cf6d5aca6a298db935f5a317076db2d1e25
++ cargo build --release
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded semver v1.0.27
+  Downloaded rustc-hash v1.1.0
+  Downloaded num-traits v0.2.19
+  Downloaded itoa v1.0.15
+  Downloaded autocfg v1.1.0
+  Downloaded cpufeatures v0.3.1
+  Downloaded equivalent v1.0.1
+  Downloaded cfg-if v1.0.0
+  Downloaded rand_core v0.10.1
+  Downloaded quote v1.0.35
+  Downloaded num-integer v0.1.47
+  Downloaded chacha20 v0.10.2
+  Downloaded ryu v1.0.20
+  Downloaded unicode-ident v1.0.12
+  Downloaded proc-macro2 v1.0.103
+  Downloaded getrandom v0.4.3
+  Downloaded serde_derive v1.0.228
+  Downloaded serde_core v1.0.228
+  Downloaded memchr v2.7.6
+  Downloaded serde v1.0.228
+  Downloaded indexmap v2.13.0
+  Downloaded num-bigint v0.5.1
+  Downloaded rand v0.10.2
+  Downloaded hashbrown v0.16.1
+  Downloaded serde_json v1.0.145
+  Downloaded syn v2.0.111
+  Downloaded libc v0.2.180
+   Compiling proc-macro2 v1.0.103
+   Compiling unicode-ident v1.0.12
+   Compiling serde_core v1.0.228
+   Compiling autocfg v1.1.0
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.145
+   Compiling memchr v2.7.6
+   Compiling itoa v1.0.15
+   Compiling equivalent v1.0.1
+   Compiling hashbrown v0.16.1
+   Compiling ryu v1.0.20
+   Compiling semver v1.0.27
+   Compiling rustc-hash v1.1.0
+   Compiling num-traits v0.2.19
+   Compiling quote v1.0.35
+   Compiling indexmap v2.13.0
+   Compiling syn v2.0.111
+   Compiling num-integer v0.1.47
+   Compiling serde_derive v1.0.228
+   Compiling num-bigint v0.5.1
+   Compiling nanoda_lib v0.4.33 (/home/antoniomachuca/conway_kit/stage3_tools/nanoda_lib)
+    Finished `release` profile [optimized] target(s) in 13.91s
++ ls -l target/release/nanoda_bin
+-rwxr-xr-x 2 antoniomachuca antoniomachuca 1378472 Dec  9 13:34 target/release/nanoda_bin
++ cd /home/antoniomachuca/conway_kit/stage3_tools/landrun
++ git rev-parse HEAD
+573aa723afb16bb1da2dbe24fc00df46cd0ad13b
++ go build -o /home/antoniomachuca/conway_kit/stage3_tools/bin/landrun ./cmd/landrun
+go: downloading github.com/urfave/cli/v3 v3.14.0
+go: downloading github.com/landlock-lsm/go-landlock v0.11.2
+go: downloading kernel.org/pub/linux/libs/security/libcap/psx v1.2.78
+go: downloading golang.org/x/sys v0.49.0
++ /home/antoniomachuca/conway_kit/stage3_tools/bin/landrun --version
+landrun version 0.2.0
++ sha256sum /home/antoniomachuca/conway_kit/stage3_tools/lean4export/.lake/build/bin/lean4export /home/antoniomachuca/conway_kit/stage3_tools/comparator/.lake/build/bin/comparator /home/antoniomachuca/conway_kit/stage3_tools/nanoda_lib/target/release/nanoda_bin /home/antoniomachuca/conway_kit/stage3_tools/bin/landrun
+805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5  /home/antoniomachuca/conway_kit/stage3_tools/lean4export/.lake/build/bin/lean4export
+2606a0c6b5209ac522ae51f8f530c56b58ee70fb5f53245e3cc24a98cf55c697  /home/antoniomachuca/conway_kit/stage3_tools/comparator/.lake/build/bin/comparator
+fd0d1efc8219b5293b098b5ce83af5ed457a3e34410db09e8d0e392f5aca003f  /home/antoniomachuca/conway_kit/stage3_tools/nanoda_lib/target/release/nanoda_bin
+545a8e37ae8163bcbf76f113939c3244f3887f7d17e0ab298df8d28120303007  /home/antoniomachuca/conway_kit/stage3_tools/bin/landrun
++ date -u
+Wed Dec  9 12:34:33 UTC 2026
++ echo TOOLS_DONE
+TOOLS_DONE

@@ -1,0 +1,31 @@
+{
+  "challenge_module": "ConwayLattice.R00CVQuadIndex",
+  "solution_module": "ConwayLattice.R00CVQuadIndex",
+  "theorem_names": [
+    "ConwayLattice.R00CVQuadIndex.sumI_eq_sum",
+    "ConwayLattice.R00CVQuadIndex.quad_eq_dot",
+    "ConwayLattice.R00CVQuadIndex.quad_eq_bord",
+    "ConwayLattice.R00CVQuadIndex.exists_quad_neg_of_dx",
+    "ConwayLattice.R00CVQuadIndex.exists_quad_neg_of_ker",
+    "ConwayLattice.R00CVQuadIndex.adj_cert",
+    "ConwayLattice.R00CVQuadIndex.adj_symm",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_dx_sS",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_ker_sS",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_dx_rS",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_ker_rS",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_dx_sQ",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_ker_sQ",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_dx_rQ",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_ker_rQ",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_det_sS",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_det_sQ",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_det_rS",
+    "ConwayLattice.R00CVQuadIndex.no_sys_of_det_rQ"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

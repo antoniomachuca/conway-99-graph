@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ConwayLattice.GrandClassificationOrder11",
+  "solution_module": "ConwayLattice.GrandClassificationOrder11",
+  "theorem_names": [
+    "Matrix99.no_rowZeroSorted",
+    "Matrix99.conway_literature_bounds_kernel"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ConwayLattice.GrandClassificationOrder11",
+  "solution_module": "ConwayLattice.GrandClassificationOrder11",
+  "theorem_names": [
+    "Matrix99.conway_aut_trivial_of_hZ2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
