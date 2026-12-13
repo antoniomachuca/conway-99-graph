@@ -3,7 +3,7 @@
 **Author:** Antonio Machuca — Universidad Rey Juan Carlos, Madrid, Spain  
 **Contact:** [am.machuca.2023@alumnos.urjc.es](mailto:am.machuca.2023@alumnos.urjc.es) / [contactoantoniomachuca@gmail.com](mailto:contactoantoniomachuca@gmail.com)  
 **Branch:** `feat/aut-trivial-reduction`  
-**Documentation Date:** 5 December 2026  
+**Documentation Date:** 13 December 2026  
 
 ---
 
@@ -55,6 +55,8 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. Almost all modules in `Con
 ---
 
 ## 2. Results Added on 22–23 October 2026: hZ2
+
+Subsections 2.1–2.8 are dated records: where they call hZ2 or r00 **PENDING**, that was the state on their date. The current status is in Section 1 and Section 2.9.
 
 ### 2.1 No Twin Matching Edge (`Conway/Z2NoTwinEdge.lean`)
 * **Theorem `Matrix99.Z2NoTwinEdge.noTwinEdge` (Theorem P):** No flip-invariant Conway residual has a matching edge whose six edge-pairs are all of kind 2:
@@ -115,7 +117,14 @@ All proofs contain **0 `sorry`** and **0 `sorryAx`**. Almost all modules in `Con
 * **Lean hooks**, PROVED as implications: `Z2R00Hook.noInvolution_of_noKEdge_noR00Line0Min` (choice-free, `[propext, Quot.sound]`) and `R00GrandHook.conway_aut_trivial_of_noKEdge_noR00Line0Min` (classical, `[propext, Classical.choice, Quot.sound]`). Stage 3 (comparator, nanoda and the Lean kernel in landrun, on omarchy) accepts every declaration of the 11 modules under exact axiom allowlists.
 * **Consequence:** hZ2 and $\mathrm{Aut}(G) = \{1\}$ are COMPUTATIONALLY VERIFIED, not PROVED. Formal PROVED requires `NoKEdge` and `r00` certified in Lean or with DRAT. The existence of the 99-graph remains open.
 
-### 2.10 Research Log
+### 2.10 Modules Added on 13 December 2026
+The axiom sets below were printed with `#print axioms` on 13 December 2026. None of these results excludes a graph or changes the status of hZ2.
+
+* **`Conway/Z84Symmetry.lean`, `conway_exists_iff_branch11`:** a Conway adjacency matrix exists iff some 84-vertex residual exists whose matching on the first fiber is one of 11 canonical forms (reduction by $C_2 \wr S_7$). **PROVED** (choice-free), axioms `[propext, Quot.sound]`. It is an equivalence; none of the 11 branches is excluded.
+* **`Conway/Z2SymDAG.lean`, `dag_kill`, `none_of_dag`, `none_of_dag_pure`:** soundness of chunked DAG symmetry certificates with bit-packed cubes. **PROVED** (choice-free) as implications, axioms `[propext, Quot.sound]`. The leaf refutations are hypotheses, and no other module uses it yet.
+* **`ConwayLattice/ConwayLattice/Full99MilgramW44.lean`:** necessary conditions on every `ConwayAdj A`, with no automorphism hypothesis: $b = \mathrm{rank}_{\mathbb{F}_7}(3I - A)$ on $\mathbf{1}^\perp$ is even with $2 \le b \le 42$ (`full99_double_sided_milgram`), and the Gram determinant and Hasse invariants of the rank-44 eigenlattice are fixed (`full99_eigenlattice_w44`, `full99_pivot44_det_isSquare`, `full99_pivot44_leadingMinors_hasse`). **PROVED** (classical), axioms `[propext, Classical.choice, Quot.sound]`.
+
+### 2.11 Research Log
 * `docs/hz2_paths/01`–`85`: the hZ2 research log (notes 01–14 on twin property, controls, Theorem P/P′; notes 54, 75–77 on K-types and universal $K \ne \emptyset$; notes 78–84 on the 16-direction audit, Batch 5, D1 reduction, `M1–M9` 7-adic formalization, `Corank0_Sq`/`MsSExactSquare`, and the `W15` Hilbert/Hasse–Witt Lean chain + `engine2_d1_v4`/`v5`). Probes: `scripts/z2_*.py`; control graphs: `data/controls/`. Exploratory solver results are **EXPLORED**.
 
 ---
@@ -185,7 +194,7 @@ Every result in this project conforms to the five-state taxonomy defined in `AGE
    - `#eval` checks in Lean and exploratory Python/SMT scripts without certified resolution proofs.
    - Exhaustive computational searches that miss a criterion of COMPUTATIONALLY VERIFIED.
 5. **PENDING:**
-   - Open mathematical hypotheses or unrefuted instances ($hZ2$).
+   - Open mathematical hypotheses or unrefuted instances (for example, the existence of the graph).
 
 ---
 
@@ -195,7 +204,7 @@ Hardware: 16 physical cores, 32 GB RAM, NVIDIA GPU.
 
 Since 21 October 2026, no hT6, hT27 or hF3 search is needed for the classification (Section 3). The list below is the state of 18 October 2026, kept as a record.
 
-### Active Searches (as of 18 October 2026, 14:15 CEST)
+### Searches Running on 18 October 2026, 14:15 CEST (historical record)
 * **`fixed3_nf_lean_20261017` (hF3):** Kissat, ParaFROST GPU, and CaDiCaL running on `fixed3_nf.cnf` (48 h budget, running 26+ h). Status: **EXPLORED**.
 * **`t6s_lean_20261017` (hT6):** CaDiCaL running on 6 cases: $(0,0), (1,1), (2,2), (3,1), (3,3), (4,0)$ (48 h budget, running 23+ h). Status: **EXPLORED**.
 * **`t6s_triage_20261018` (hT6):** CaDiCaL running on the 5 remaining cases: $(4,2), (4,4), (5,1), (5,3), (5,5)$ (6 h triage budget, started 14:15 CEST). Status: **EXPLORED**.
@@ -234,6 +243,8 @@ lake build Conway.TestZ2Q0Deg3
 lake build Conway.Z2TTSGrid          # m = 7 TTS & 3×3 grid perfection
 lake build Conway.Z2ApexCycle        # apex avoidance, T7, C8 mod 8
 lake build Conway.Z2MateBase         # T_mate base blocks, m = 7 bounds
+lake build Conway.Z84Symmetry        # 11-branch reduction; prints axioms
+lake build Conway.Z2SymDAG           # DAG symmetry certificates; prints axioms
 ```
 
 ### Mathlib Subproject (`ConwayLattice/`)
@@ -246,6 +257,7 @@ lake env lean ConwayLattice/Discriminant.lean         # prints the axioms of no_
 lake env lean ConwayLattice/GrandClassificationDisc.lean
 lake build ConwayLattice.Order2Frame                  # rank-22 odd frame & d = 2 kernels
 lake build ConwayLattice.GrandClassificationOrder11   # classification from hZ2 alone; prints axioms
+lake build ConwayLattice.Full99MilgramW44             # global rank-44 lattice conditions; prints axioms
 ```
 
 The order-11 certificate under `Conway/Z11Kernel/` is built one module per `lake build`, children first (build order written by `scripts/gen_z11_kernel.py`). If the Z7 oleans are stale, rebuild the Z7 modules one heavy target at a time before the last command: Lake runs stale independent modules in parallel, and that exhausted the memory of a 16 GB machine.
@@ -263,8 +275,6 @@ python3 -m pytest tests/test_grand_classification_axioms.py -q
 # Level-3 cube exporter for hZ2
 python3 -m pytest tests/test_z2_cubes_level3.py -q
 ```
-
-*Note: SAT solver execution on local macOS hardware is strictly forbidden by repository directives. All SAT runs occur on the remote compute cluster.*
 
 ---
 
@@ -307,7 +317,7 @@ python3 -m pytest tests/test_z2_cubes_level3.py -q
 * `data/controls/`: srg(243, 22, 1, 2) control graphs for the hZ2 screens (third-party copies; see `PROVENANCE.md`).
 * `docs/`: Technical reports, mathematical proofs, and literature audits.
   * `docs/hT6_discriminant_route.md`: The discriminant route and its formalization.
-  * `docs/hz2_paths/`: hZ2 research log (notes 01–78; note 77: K ≠ ∅ dossier, COMPUTATIONALLY VERIFIED; note 78: 16-direction `r00`/lattice audit).
+  * `docs/hz2_paths/`: hZ2 research log (notes 01–85; note 77: K ≠ ∅ dossier; note 85: `r00`; both COMPUTATIONALLY VERIFIED).
   * `docs/hZ2_plan.md`: Plan to close hZ2 (21 October 2026).
   * `docs/audit_directive_20261018.md`: Integration directive for October 18 work.
   * `docs/hZ2_literature.md`: Exhaustive audit of published literature on involutions.
@@ -331,7 +341,13 @@ BibTeX: [`docs/references.bib`](docs/references.bib). Each entry carries a comme
 
 ---
 
-## 10. License and Attribution
+## 10. How to Cite
+
+Citation metadata is in [`CITATION.cff`](CITATION.cff). No Zenodo DOI has been assigned to this version yet; when one is, cite the DOI of the release you used. Please keep the verification states (PROVED, COMPUTATIONALLY VERIFIED) as given here, and note that the existence of the graph is open.
+
+---
+
+## 11. License and Attribution
 
 * This repository is licensed under the [Apache License 2.0](LICENSE).
 * Mathematical and formal results conform strictly to the epistemological directives of `AGENTS.md`.

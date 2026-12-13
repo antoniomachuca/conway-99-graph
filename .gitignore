@@ -115,3 +115,24 @@ docs/*_prompt.md
 docs/*_prompts.md
 **/helper_spec_*.md
 **/SPEC_*.md
+
+# Local agent/editor tool configuration (machine specific)
+/.antigravity/
+/.claude/
+/.cursor/
+/.opencode/
+/.worktrees/
+
+# Local environment files
+.env
+.env.*
+
+# Personal files kept in the working tree but never published
+/correo_tutores_TFG.txt
+/untitled.md
+/untitled-*.md
+/informe_agente.md
+/limpieza_organizacion_repo.md
+/OFFLOADED_*.txt
+# Local PDF render of the tracked docs/hz2_paths/problem_r00_K_empty.md
+/docs/hz2_paths/problem_r00_K_empty.pdf

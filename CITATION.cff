@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+title: "Conway's 99-Graph Problem: Formalization and Symmetry-Restricted Search"
+type: software
+authors:
+  - family-names: Machuca
+    given-names: Antonio
+    affiliation: "Universidad Rey Juan Carlos, Madrid, Spain"
+abstract: >-
+  Lean 4 formalization and computer searches on the automorphism group of a
+  putative strongly regular graph srg(99,14,1,2) (Conway's 99-graph problem).
+  Results are labelled by verification state. PROVED in Lean 4: the exclusion of
+  automorphisms of orders 3, 5, 7 and 11 (orders 5, 7 and 11 without
+  Classical.choice; order 3 with it), and the conditional theorem
+  conway_aut_trivial_of_hZ2, which states that Aut(G) is trivial given the
+  hypothesis hZ2 (no involution with exactly one fixed point). Several of these
+  exclusions were already known in the literature. COMPUTATIONALLY VERIFIED, not
+  PROVED: hZ2, through the two claims NoKEdge and r00 (NoR00Line0Min), and
+  therefore Aut(G) = {1}. OPEN: whether an srg(99,14,1,2) exists.
+version: "1.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/antoniomachuca/conway-99-graph"
+url: "https://github.com/antoniomachuca/conway-99-graph"
+keywords:
+  - "Conway's 99-graph problem"
+  - strongly regular graphs
+  - graph automorphisms
+  - Lean 4
+  - formal verification
+  - computer-assisted proof
+  - SAT solving
