@@ -1327,4 +1327,1079 @@ theorem fiber_matchings_length : FiberMatchings.length = 10395 := by
   rw [chunk0_len, chunk1_len, chunk2_len, chunk3_len, chunk4_len,
       chunk5_len, chunk6_len, chunk7_len, chunk8_len, chunk9_len, chunk10_len]
 
+/-! ### 5. Bridge from IsResidual84 to the 11 Canonical Matching Branches (Task T2) -/
+
+/-- Predicate asserting that the induced subgraph of X on fiber0 (vertices 0..11)
+    coincides with the matching edge list m. -/
+def HasFiber0Matching (X : Matrix 84 84) (m : List (Nat × Nat)) : Prop :=
+  ∀ u v : Fin 12,
+    X ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ = 1 ↔
+      (u.val, v.val) ∈ m ∨ (v.val, u.val) ∈ m
+
+/-- Kernel check: the first 12 vertices of Fin 84 are the pairs (0, v + 2). -/
+theorem nePair_first12_check :
+    (List.finRange 12).all (fun v =>
+      let p := nePair ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩
+      (p.1 == 0) && (p.2 == v.val + 2)) = true := by
+  decide +kernel
+
+/-- Kernel check: B_val 0 k is 1 iff k < 12. -/
+theorem B_val_0_check :
+    (List.finRange 84).all (fun k =>
+      B_val ⟨0, by decide⟩ k == if decide (k.val < 12) then 1 else 0) = true := by
+  decide +kernel
+
+/-- Kernel check: (M_val * B_val) 0 j = 0 for every j in fiber0 (j < 12). -/
+theorem MB_val_0_first12_check :
+    (List.finRange 12).all (fun j =>
+      (List.finRange 14).foldl
+        (fun acc k => acc + M_val ⟨0, by decide⟩ k * B_val k ⟨j.val, Nat.lt_trans j.isLt (by decide)⟩) 0 == 0) = true := by
+  decide +kernel
+
+/-- Kernel check: filtering List.finRange 84 to k < 12 yields the embedded List.finRange 12. -/
+theorem finRange84_filter_lt12 :
+    (List.finRange 84).filter (fun k => decide (k.val < 12)) =
+      (List.finRange 12).map (fun k => ⟨k.val, Nat.lt_trans k.isLt (by decide)⟩) := by
+  decide +kernel
+
+private theorem foldl_add_shift {α : Type} (f : α → Nat) :
+    ∀ (l : List α) (a : Nat),
+      l.foldl (fun acc x => acc + f x) a = a + l.foldl (fun acc x => acc + f x) 0
+  | [], a => by simp
+  | x :: xs, a => by
+    simp only [List.foldl]
+    rw [foldl_add_shift f xs (a + f x), foldl_add_shift f xs (0 + f x), Nat.zero_add, Nat.add_assoc]
+
+private theorem foldl_add_congr {α : Type} {f g : α → Nat} :
+    ∀ (l : List α), (∀ x ∈ l, f x = g x) →
+      l.foldl (fun acc x => acc + f x) 0 = l.foldl (fun acc x => acc + g x) 0
+  | [], _ => rfl
+  | x :: xs, h => by
+    simp only [List.foldl, Nat.zero_add]
+    rw [foldl_add_shift f xs, foldl_add_shift g xs,
+        h x (List.Mem.head _), foldl_add_congr xs (fun y hy => h y (List.Mem.tail _ hy))]
+
+private theorem foldl_add_filter {α : Type} (p : α → Bool) (f : α → Nat) :
+    ∀ (l : List α),
+      l.foldl (fun acc x => acc + (if p x then 1 else 0) * f x) 0 =
+        (l.filter p).foldl (fun acc x => acc + f x) 0
+  | [] => rfl
+  | x :: xs => by
+    simp only [List.foldl, List.filter, Nat.zero_add]
+    cases hp : p x
+    · simp only [Bool.false_eq_true, ↓reduceIte, Nat.zero_mul]
+      exact foldl_add_filter p f xs
+    · simp only [↓reduceIte, Nat.one_mul, List.foldl, Nat.zero_add]
+      rw [foldl_add_shift (fun y => (if p y then 1 else 0) * f y) xs,
+          foldl_add_shift f (xs.filter p), foldl_add_filter p f xs]
+
+private theorem foldl_add_map {α β : Type} (g : α → β) (f : β → Nat) :
+    ∀ (l : List α),
+      (l.map g).foldl (fun acc y => acc + f y) 0 =
+        l.foldl (fun acc x => acc + f (g x)) 0
+  | [] => rfl
+  | x :: xs => by
+    simp only [List.map, List.foldl, Nat.zero_add]
+    rw [foldl_add_shift f (xs.map g), foldl_add_shift (fun y => f (g y)) xs,
+        foldl_add_map g f xs]
+
+private theorem foldl_add_eq_zero {α : Type} {f : α → Nat} :
+    ∀ (l : List α), l.foldl (fun acc x => acc + f x) 0 = 0 → ∀ x ∈ l, f x = 0
+  | [], _, _, h => nomatch h
+  | x :: xs, hsum, y, hy => by
+    simp only [List.foldl, Nat.zero_add] at hsum
+    rw [foldl_add_shift f xs] at hsum
+    have hx0 : f x = 0 := Nat.eq_zero_of_add_eq_zero_right hsum
+    have hxs0 : xs.foldl (fun acc z => acc + f z) 0 = 0 := Nat.eq_zero_of_add_eq_zero_left hsum
+    cases hy with
+    | head => exact hx0
+    | tail _ hy' => exact foldl_add_eq_zero xs hxs0 y hy'
+
+private theorem foldl_add_eq_one_unique {α : Type} {f : α → Nat} :
+    ∀ (l : List α), l.Nodup → (∀ x ∈ l, f x = 0 ∨ f x = 1) →
+      l.foldl (fun acc x => acc + f x) 0 = 1 →
+      ∃ y, y ∈ l ∧ f y = 1 ∧ ∀ z ∈ l, f z = 1 → z = y
+  | [], _, _, hsum => by simp at hsum
+  | x :: xs, hnd, h01, hsum => by
+    have hnd' := List.nodup_cons.mp hnd
+    simp only [List.foldl, Nat.zero_add] at hsum
+    rw [foldl_add_shift f xs] at hsum
+    rcases h01 x (List.Mem.head _) with hx0 | hx1
+    · rw [hx0, Nat.zero_add] at hsum
+      obtain ⟨y, hy, hfy, huniq⟩ :=
+        foldl_add_eq_one_unique xs hnd'.2 (fun z hz => h01 z (List.Mem.tail _ hz)) hsum
+      refine ⟨y, List.Mem.tail _ hy, hfy, fun z hz hfz => ?_⟩
+      cases hz with
+      | head => rw [hx0] at hfz; exact absurd hfz (by decide)
+      | tail _ hz' => exact huniq z hz' hfz
+    · rw [hx1] at hsum
+      have hxs0 : xs.foldl (fun acc z => acc + f z) 0 = 0 := by omega
+      have hall0 := foldl_add_eq_zero xs hxs0
+      refine ⟨x, List.Mem.head _, hx1, fun z hz hfz => ?_⟩
+      cases hz with
+      | head => rfl
+      | tail _ hz' =>
+        rw [hall0 z hz'] at hfz
+        exact absurd hfz (by decide)
+
+/-- Every vertex in fiber0 has degree exactly 1 inside fiber0 for any residual X. -/
+theorem residual84_fiber0_deg_one (X : Matrix 84 84) (hX : IsResidual84 X) (u : Fin 12) :
+    (List.finRange 12).foldl
+      (fun acc v => acc + X ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩
+        ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩) 0 = 1 := by
+  have h6 := hX.2.2.2.2.2 ⟨0, by decide⟩ ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩
+  have hMB_b := all_of_mem MB_val_0_first12_check (List.mem_finRange u)
+  have hMB : (List.finRange 14).foldl
+      (fun acc k => acc + M_val ⟨0, by decide⟩ k * B_val k ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩) 0 = 0 :=
+    beq_iff_eq.mp hMB_b
+  have hB0 : ∀ k : Fin 84, B_val ⟨0, by decide⟩ k = if decide (k.val < 12) then 1 else 0 := fun k => by
+    have hb := all_of_mem B_val_0_check (List.mem_finRange k)
+    exact beq_iff_eq.mp hb
+  have hBu : B_val ⟨0, by decide⟩ ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ = 1 := by
+    rw [hB0]; simp [u.isLt]
+  rw [hMB, hBu, Nat.zero_add] at h6
+  have h1 : (List.finRange 84).foldl
+      (fun acc k => acc + B_val ⟨0, by decide⟩ k * X k ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩) 0 =
+      (List.finRange 84).foldl
+        (fun acc k => acc + (if decide (k.val < 12) then 1 else 0) *
+          X ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ k) 0 := by
+    apply foldl_add_congr
+    intro k _
+    rw [hB0 k, hX.2.1 k ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩]
+  rw [h1, foldl_add_filter (fun k : Fin 84 => decide (k.val < 12)),
+      finRange84_filter_lt12, foldl_add_map] at h6
+  exact h6
+
+/-- Constructive partner function on fiber0 (vertices 0..11) induced by X. -/
+def fiber0Partner (X : Matrix 84 84) (u : Nat) : Nat :=
+  if h : u < 12 then
+    match (List.finRange 12).find? (fun v =>
+      X ⟨u, Nat.lt_trans h (by decide)⟩ ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ == 1) with
+    | some v => v.val
+    | none => 0
+  else u
+
+private theorem find?_eq_some_of_mem {α : Type} (p : α → Bool) :
+    ∀ (l : List α) {y : α}, y ∈ l → p y = true → ∃ z, l.find? p = some z ∧ p z = true ∧ z ∈ l
+  | [], _, hy, _ => nomatch hy
+  | a :: as, y, hy, hpy => by
+    simp only [List.find?]
+    cases hpa : p a
+    · cases hy with
+      | head => rw [hpa] at hpy; exact absurd hpy Bool.false_ne_true
+      | tail _ hy' =>
+        obtain ⟨z, hz, hpz, hzm⟩ := find?_eq_some_of_mem p as hy' hpy
+        exact ⟨z, hz, hpz, List.Mem.tail _ hzm⟩
+    · exact ⟨a, rfl, hpa, List.Mem.head _⟩
+
+private theorem find?_some_prop {α : Type} (p : α → Bool) :
+    ∀ (l : List α) {z : α}, l.find? p = some z → p z = true ∧ z ∈ l
+  | [], _, h => nomatch h
+  | a :: as, z, h => by
+    simp only [List.find?] at h
+    cases hpa : p a
+    · rw [hpa] at h
+      obtain ⟨hpz, hzm⟩ := find?_some_prop p as h
+      exact ⟨hpz, List.Mem.tail _ hzm⟩
+    · rw [hpa] at h
+      injection h with heq
+      subst heq
+      exact ⟨hpa, List.Mem.head _⟩
+
+private theorem finRange12_nodup : (List.finRange 12).Nodup := by decide +kernel
+private theorem finRange14_nodup : (List.finRange 14).Nodup := by decide +kernel
+private theorem range12_nodup : (List.range 12).Nodup := by decide +kernel
+
+theorem fiber0Partner_spec (X : Matrix 84 84) (hX : IsResidual84 X) (u : Fin 12) :
+    fiber0Partner X u.val < 12 ∧
+    ∀ v : Fin 12,
+      X ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ = 1 ↔
+        v.val = fiber0Partner X u.val := by
+  have hdeg := residual84_fiber0_deg_one X hX u
+  have h01 : ∀ v ∈ List.finRange 12,
+      X ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ = 0 ∨
+      X ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ = 1 :=
+    fun v _ => hX.2.2.1 _ _
+  obtain ⟨y, hy_mem, hfy, huniq⟩ :=
+    foldl_add_eq_one_unique (List.finRange 12) finRange12_nodup h01 hdeg
+  let pred : Fin 12 → Bool := fun v =>
+    X ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ == 1
+  have hpy : pred y = true := beq_iff_eq.mpr hfy
+  obtain ⟨z, hz_find, hfz_b, hz_mem⟩ := find?_eq_some_of_mem pred (List.finRange 12) hy_mem hpy
+  have hfz : X ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ ⟨z.val, Nat.lt_trans z.isLt (by decide)⟩ = 1 :=
+    beq_iff_eq.mp hfz_b
+  have hzy : z = y := huniq z hz_mem hfz
+  have hw_eq : fiber0Partner X u.val = z.val := by
+    unfold fiber0Partner
+    rw [dif_pos u.isLt]
+    change (match (List.finRange 12).find? pred with | some v => v.val | none => 0) = z.val
+    rw [hz_find]
+  refine ⟨by rw [hw_eq]; exact z.isLt, fun v => ?_⟩
+  rw [hw_eq, hzy]
+  constructor
+  · intro hv; exact congrArg Fin.val (huniq v (List.mem_finRange v) hv)
+  · intro hv; have : v = y := Fin.ext hv; rw [this]; exact hfy
+
+theorem fiber0Partner_involution (X : Matrix 84 84) (hX : IsResidual84 X) {u : Nat} (hu : u < 12) :
+    fiber0Partner X u < 12 ∧ fiber0Partner X u ≠ u ∧ fiber0Partner X (fiber0Partner X u) = u := by
+  have hs := fiber0Partner_spec X hX ⟨u, hu⟩
+  have hlt : fiber0Partner X u < 12 := hs.1
+  have hne : fiber0Partner X u ≠ u := by
+    intro heq
+    have h1 := (hs.2 ⟨u, hu⟩).mpr heq.symm
+    have h0 := hX.1 ⟨u, Nat.lt_trans hu (by decide)⟩
+    rw [h0] at h1
+    exact absurd h1 (by decide)
+  have hsym : X ⟨fiber0Partner X u, Nat.lt_trans hlt (by decide)⟩
+      ⟨u, Nat.lt_trans hu (by decide)⟩ = 1 := by
+    rw [hX.2.1]
+    exact (hs.2 ⟨fiber0Partner X u, hlt⟩).mpr rfl
+  have hinv := ((fiber0Partner_spec X hX ⟨fiber0Partner X u, hlt⟩).2 ⟨u, hu⟩).mp hsym
+  exact ⟨hlt, hne, hinv.symm⟩
+
+/-- Deterministic extraction of the matching edge list in the exact recursive order of `enumMatchings`. -/
+def extractMatching (fuel : Nat) (vs : List Nat) (p : Nat → Nat) : List (Nat × Nat) :=
+  match fuel, vs with
+  | _, [] => []
+  | 0, _ => []
+  | f + 1, x :: xs =>
+    let y := p x
+    (x, y) :: extractMatching f (xs.filter (fun z => z != y)) p
+
+private theorem filter_eq_self_of_all {α : Type} (q : α → Bool) :
+    ∀ (l : List α), (∀ z ∈ l, q z = true) → l.filter q = l
+  | [], _ => rfl
+  | a :: as, h => by
+    simp only [List.filter, h a (List.Mem.head _)]
+    exact congrArg (a :: ·) (filter_eq_self_of_all q as (fun z hz => h z (List.Mem.tail _ hz)))
+
+private theorem nodup_filter {α : Type} (q : α → Bool) :
+    ∀ {l : List α}, l.Nodup → (l.filter q).Nodup
+  | [], _ => List.nodup_nil
+  | a :: as, hnd => by
+    have hnd' := List.nodup_cons.mp hnd
+    simp only [List.filter]
+    cases hqa : q a
+    · exact nodup_filter q hnd'.2
+    · exact List.nodup_cons.mpr ⟨fun hm => hnd'.1 (List.mem_filter.mp hm).1, nodup_filter q hnd'.2⟩
+
+private theorem filter_ne_length_succ {α : Type} [BEq α] [LawfulBEq α] :
+    ∀ (xs : List α) {y : α}, xs.Nodup → y ∈ xs →
+      (xs.filter (fun z => z != y)).length + 1 = xs.length
+  | [], _, _, hy => nomatch hy
+  | a :: as, y, hnd, hy => by
+    have hnd' := List.nodup_cons.mp hnd
+    simp only [List.filter, List.length]
+    cases heq : (a != y)
+    · have hay : a = y := by
+        cases h2 : (a == y)
+        · rw [bne, h2] at heq; exact Bool.noConfusion heq
+        · exact beq_iff_eq.mp h2
+      subst hay
+      have hfilt : as.filter (fun z => z != a) = as :=
+        filter_eq_self_of_all _ as fun z hz => by
+          cases h2 : (z == a)
+          · rw [bne, h2]; rfl
+          · exact absurd (beq_iff_eq.mp h2 ▸ hz) hnd'.1
+      rw [hfilt]
+    · have hne : a ≠ y := by
+        intro h; subst h
+        have htr : (a == a) = true := beq_iff_eq.mpr rfl
+        have hfl : (a != a) = false := by rw [bne, htr]; rfl
+        rw [hfl] at heq
+        exact Bool.noConfusion heq
+      cases hy with
+      | head => exact absurd rfl hne
+      | tail _ hy' =>
+        simp only [List.length]
+        have ih := filter_ne_length_succ as hnd'.2 hy'
+        omega
+
+private theorem extractMatching_mem_enumMatchings :
+    ∀ (fuel : Nat) (vs : List Nat) (p : Nat → Nat),
+      vs.Nodup → vs.length = 2 * fuel →
+      (∀ x ∈ vs, p x ∈ vs ∧ p x ≠ x ∧ p (p x) = x) →
+      extractMatching fuel vs p ∈ enumMatchings fuel vs
+  | 0, vs, p, _, hlen, _ => by
+    cases vs with
+    | nil => exact List.Mem.head _
+    | cons _ _ => exact absurd hlen (Nat.succ_ne_zero _)
+  | f + 1, vs, p, hnd, hlen, hp => by
+    cases vs with
+    | nil => exact absurd hlen.symm (Nat.succ_ne_zero _)
+    | cons x xs =>
+      have hnd' := List.nodup_cons.mp hnd
+      have hpx := hp x (List.Mem.head _)
+      have hy_xs : p x ∈ xs := by
+        rcases List.mem_cons.mp hpx.1 with heq | h
+        · exact absurd heq hpx.2.1
+        · exact h
+      have hrest_nd : (xs.filter (fun z => z != p x)).Nodup := nodup_filter _ hnd'.2
+      have hrest_len : (xs.filter (fun z => z != p x)).length = 2 * f := by
+        have hfl := filter_ne_length_succ xs hnd'.2 hy_xs
+        simp only [List.length] at hlen
+        omega
+      have hrest_hp : ∀ z ∈ xs.filter (fun z => z != p x),
+          p z ∈ xs.filter (fun z => z != p x) ∧ p z ≠ z ∧ p (p z) = z := by
+        intro z hz
+        have hzm := List.mem_filter.mp hz
+        have hpz := hp z (List.Mem.tail _ hzm.1)
+        have hz_ne_px : z ≠ p x := by
+          intro heq; subst heq
+          have htr : (p x == p x) = true := beq_iff_eq.mpr rfl
+          have hfl : (p x != p x) = false := by rw [bne, htr]; rfl
+          rw [hfl] at hzm
+          exact Bool.noConfusion hzm.2
+        have hpz_ne_x : p z ≠ x := by
+          intro heq
+          have h1 := congrArg p heq
+          rw [hpz.2.2] at h1
+          exact hz_ne_px h1
+        have hpz_xs : p z ∈ xs := by
+          rcases List.mem_cons.mp hpz.1 with heq | h
+          · exact absurd heq hpz_ne_x
+          · exact h
+        have hpz_ne_px : p z ≠ p x := by
+          intro heq
+          have h1 := congrArg p heq
+          rw [hpz.2.2, hpx.2.2] at h1
+          exact hnd'.1 (h1 ▸ hzm.1)
+        refine ⟨List.mem_filter.mpr ⟨hpz_xs, ?_⟩, hpz.2.1, hpz.2.2⟩
+        cases hb : (p z == p x)
+        · rw [bne, hb]; rfl
+        · exact absurd (beq_iff_eq.mp hb) hpz_ne_px
+      have ih := extractMatching_mem_enumMatchings f (xs.filter (fun z => z != p x)) p
+        hrest_nd hrest_len hrest_hp
+      dsimp only [extractMatching, enumMatchings]
+      exact List.mem_flatMap.mpr ⟨p x, hy_xs, List.mem_map.mpr ⟨_, ih, rfl⟩⟩
+
+private theorem extractMatching_edge_iff :
+    ∀ (fuel : Nat) (vs : List Nat) (p : Nat → Nat),
+      vs.Nodup → vs.length = 2 * fuel →
+      (∀ x ∈ vs, p x ∈ vs ∧ p x ≠ x ∧ p (p x) = x) →
+      ∀ u v : Nat,
+        ((u, v) ∈ extractMatching fuel vs p ∨ (v, u) ∈ extractMatching fuel vs p) ↔
+          (u ∈ vs ∧ v ∈ vs ∧ p u = v)
+  | 0, vs, p, _, hlen, _, u, v => by
+    cases vs with
+    | nil =>
+      constructor
+      · rintro (h | h) <;> nomatch h
+      · rintro ⟨hu, _, _⟩; nomatch hu
+    | cons _ _ => exact absurd hlen (Nat.succ_ne_zero _)
+  | f + 1, vs, p, hnd, hlen, hp, u, v => by
+    cases vs with
+    | nil => exact absurd hlen.symm (Nat.succ_ne_zero _)
+    | cons x xs =>
+      have hnd' := List.nodup_cons.mp hnd
+      have hpx := hp x (List.Mem.head _)
+      have hy_xs : p x ∈ xs := by
+        rcases List.mem_cons.mp hpx.1 with heq | h
+        · exact absurd heq hpx.2.1
+        · exact h
+      have hrest_nd : (xs.filter (fun z => z != p x)).Nodup := nodup_filter _ hnd'.2
+      have hrest_len : (xs.filter (fun z => z != p x)).length = 2 * f := by
+        have hfl := filter_ne_length_succ xs hnd'.2 hy_xs
+        simp only [List.length] at hlen
+        omega
+      have hrest_hp : ∀ z ∈ xs.filter (fun z => z != p x),
+          p z ∈ xs.filter (fun z => z != p x) ∧ p z ≠ z ∧ p (p z) = z := by
+        intro z hz
+        have hzm := List.mem_filter.mp hz
+        have hpz := hp z (List.Mem.tail _ hzm.1)
+        have hz_ne_px : z ≠ p x := by
+          intro heq; subst heq
+          have htr : (p x == p x) = true := beq_iff_eq.mpr rfl
+          have hfl : (p x != p x) = false := by rw [bne, htr]; rfl
+          rw [hfl] at hzm
+          exact Bool.noConfusion hzm.2
+        have hpz_ne_x : p z ≠ x := fun heq => hz_ne_px (by rw [← hpz.2.2, heq])
+        have hpz_xs : p z ∈ xs := by
+          rcases List.mem_cons.mp hpz.1 with heq | h
+          · exact absurd heq hpz_ne_x
+          · exact h
+        have hpz_ne_px : p z ≠ p x := fun heq =>
+          hnd'.1 (by have h1 := congrArg p heq; rw [hpz.2.2, hpx.2.2] at h1; exact h1 ▸ hzm.1)
+        refine ⟨List.mem_filter.mpr ⟨hpz_xs, ?_⟩, hpz.2.1, hpz.2.2⟩
+        cases hb : (p z == p x)
+        · simp [bne, hb]
+        · exact absurd (beq_iff_eq.mp hb) hpz_ne_px
+      have ih := extractMatching_edge_iff f (xs.filter (fun z => z != p x)) p
+        hrest_nd hrest_len hrest_hp u v
+      dsimp only [extractMatching]
+      constructor
+      · intro hor
+        rcases hor with h | h
+        · rcases List.mem_cons.mp h with heq | ht
+          · injection heq with h1 h2; subst h1; subst h2
+            exact ⟨List.Mem.head _, hpx.1, rfl⟩
+          · obtain ⟨hu, hv, huv⟩ := ih.mp (Or.inl ht)
+            exact ⟨List.Mem.tail _ (List.mem_filter.mp hu).1,
+                   List.Mem.tail _ (List.mem_filter.mp hv).1, huv⟩
+        · rcases List.mem_cons.mp h with heq | ht
+          · injection heq with h1 h2; subst h1; subst h2
+            exact ⟨hpx.1, List.Mem.head _, hpx.2.2⟩
+          · obtain ⟨hu, hv, huv⟩ := ih.mp (Or.inr ht)
+            exact ⟨List.Mem.tail _ (List.mem_filter.mp hu).1,
+                   List.Mem.tail _ (List.mem_filter.mp hv).1, huv⟩
+      · rintro ⟨hu, hv, huv⟩
+        rcases List.mem_cons.mp hu with rfl | hu_xs
+        · rw [← huv]
+          exact Or.inl (List.Mem.head _)
+        · rcases List.mem_cons.mp hv with rfl | hv_xs
+          · have hupx : u = p v := by rw [← huv, (hp u (List.Mem.tail _ hu_xs)).2.2]
+            rw [hupx]
+            exact Or.inr (List.Mem.head _)
+          · have hu_ne_px : u ≠ p x := fun heq => by
+              rw [heq, hpx.2.2] at huv
+              exact hnd'.1 (huv ▸ hv_xs)
+            have hv_ne_px : v ≠ p x := fun heq => by
+              rw [heq] at huv
+              have h1 := congrArg p huv
+              rw [(hp u (List.Mem.tail _ hu_xs)).2.2, hpx.2.2] at h1
+              exact hnd'.1 (h1 ▸ hu_xs)
+            have hu_r : u ∈ xs.filter (fun z => z != p x) :=
+              List.mem_filter.mpr ⟨hu_xs, bne_iff_ne.mpr hu_ne_px⟩
+            have hv_r : v ∈ xs.filter (fun z => z != p x) :=
+              List.mem_filter.mpr ⟨hv_xs, bne_iff_ne.mpr hv_ne_px⟩
+            rcases ih.mpr ⟨hu_r, hv_r, huv⟩ with h1 | h2
+            · exact Or.inl (List.Mem.tail _ h1)
+            · exact Or.inr (List.Mem.tail _ h2)
+
+private theorem mem_chunk_of_parts {y2 : Nat} {a b c : List Nat}
+    {f : Nat → List (List (Nat × Nat))} {m : List (Nat × Nat)}
+    (hmem : y2 ∈ a ++ (b ++ c)) (hm : m ∈ f y2) :
+    m ∈ a.flatMap f ++ (b.flatMap f ++ c.flatMap f) := by
+  rcases List.mem_append.mp hmem with h0 | h12
+  · exact List.mem_append_left _ (List.mem_flatMap.mpr ⟨y2, h0, hm⟩)
+  · rcases List.mem_append.mp h12 with h1 | h2
+    · exact List.mem_append_right _ (List.mem_append_left _ (List.mem_flatMap.mpr ⟨y2, h1, hm⟩))
+    · exact List.mem_append_right _ (List.mem_append_right _ (List.mem_flatMap.mpr ⟨y2, h2, hm⟩))
+
+/-- Every matching produced by `enumMatchings 6 (List.range 12)` lies in `FiberMatchings`. -/
+theorem enumMatchings6_subset_FiberMatchings {m : List (Nat × Nat)}
+    (hm : m ∈ enumMatchings 6 (List.range 12)) : m ∈ FiberMatchings := by
+  change m ∈ [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].flatMap (fun y1 =>
+    let rest1 := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter (fun z => z != y1)
+    (enumMatchings 5 rest1).map (fun m1 => (0, y1) :: m1)) at hm
+  rcases List.mem_flatMap.mp hm with ⟨y1, hy1, hm1⟩
+  rcases List.mem_map.mp hm1 with ⟨m1, hm1_mem, rfl⟩
+  dsimp [FiberMatchings]
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 1 -> chunk0
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_left _
+      (mem_chunk_of_parts (a := [3, 4, 5]) (b := [6, 7, 8]) (c := [9, 10, 11])
+        (f := fun y2 => (enumMatchings 4 ([3, 4, 5, 6, 7, 8, 9, 10, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 1) :: (2, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 2 -> chunk1
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_left _
+      (mem_chunk_of_parts (a := [3, 4, 5]) (b := [6, 7, 8]) (c := [9, 10, 11])
+        (f := fun y2 => (enumMatchings 4 ([3, 4, 5, 6, 7, 8, 9, 10, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 2) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩)))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 3 -> chunk2
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_right _ (List.mem_append_left _
+      (mem_chunk_of_parts (a := [2, 4, 5]) (b := [6, 7, 8]) (c := [9, 10, 11])
+        (f := fun y2 => (enumMatchings 4 ([2, 4, 5, 6, 7, 8, 9, 10, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 3) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩))))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 4 -> chunk3
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_left _
+      (mem_chunk_of_parts (a := [2, 3, 5]) (b := [6, 7, 8]) (c := [9, 10, 11])
+        (f := fun y2 => (enumMatchings 4 ([2, 3, 5, 6, 7, 8, 9, 10, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 4) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩)))))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 5 -> chunk4
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_left _
+      (mem_chunk_of_parts (a := [2, 3, 4]) (b := [6, 7, 8]) (c := [9, 10, 11])
+        (f := fun y2 => (enumMatchings 4 ([2, 3, 4, 6, 7, 8, 9, 10, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 5) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩))))))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 6 -> chunk5
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_left _
+      (mem_chunk_of_parts (a := [2, 3, 4]) (b := [5, 7, 8]) (c := [9, 10, 11])
+        (f := fun y2 => (enumMatchings 4 ([2, 3, 4, 5, 7, 8, 9, 10, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 6) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩)))))))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 7 -> chunk6
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_left _
+      (mem_chunk_of_parts (a := [2, 3, 4]) (b := [5, 6, 8]) (c := [9, 10, 11])
+        (f := fun y2 => (enumMatchings 4 ([2, 3, 4, 5, 6, 8, 9, 10, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 7) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩))))))))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 8 -> chunk7
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_left _
+      (mem_chunk_of_parts (a := [2, 3, 4]) (b := [5, 6, 7]) (c := [9, 10, 11])
+        (f := fun y2 => (enumMatchings 4 ([2, 3, 4, 5, 6, 7, 9, 10, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 8) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩)))))))))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 9 -> chunk8
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_left _
+      (mem_chunk_of_parts (a := [2, 3, 4]) (b := [5, 6, 7]) (c := [8, 10, 11])
+        (f := fun y2 => (enumMatchings 4 ([2, 3, 4, 5, 6, 7, 8, 10, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 9) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩))))))))))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 10 -> chunk9
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_left _
+      (mem_chunk_of_parts (a := [2, 3, 4]) (b := [5, 6, 7]) (c := [8, 9, 11])
+        (f := fun y2 => (enumMatchings 4 ([2, 3, 4, 5, 6, 7, 8, 9, 11].filter (fun z => z != y2))).map
+          (fun m => (0, 10) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩)))))))))))
+  rcases List.mem_cons.mp hy1 with rfl | hy1
+  · -- y1 = 11 -> chunk10
+    rcases List.mem_flatMap.mp hm1_mem with ⟨y2, hy2, hm2⟩
+    rcases List.mem_map.mp hm2 with ⟨m2, hm2_mem, rfl⟩
+    exact List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _ (List.mem_append_right _
+      (mem_chunk_of_parts (a := [2, 3, 4]) (b := [5, 6, 7]) (c := [8, 9, 10])
+        (f := fun y2 => (enumMatchings 4 ([2, 3, 4, 5, 6, 7, 8, 9, 10].filter (fun z => z != y2))).map
+          (fun m => (0, 11) :: (1, y2) :: m)) hy2 (List.mem_map.mpr ⟨m2, hm2_mem, rfl⟩)))))))))))
+  · nomatch hy1
+
+/-- Embed `g ∈ C₂ ≀ S₆` into `Aut(7K₂)` fixing vertices 0 and 1 pointwise. -/
+def nbrAutOfC2wrS6 (g : C2wrS6) (u : Fin 14) : Fin 14 :=
+  if h : u.val < 2 then u
+  else
+    let v := c2wrS6_act g (u.val - 2)
+    if hv : v < 12 then ⟨v + 2, by omega⟩ else u
+
+private theorem getD_eq_getElem {l : List Nat} {i : Nat} (hi : i < l.length) :
+    l.getD i 0 = l[i] := by
+  simp [List.getD, List.getElem?_eq_getElem hi]
+
+private theorem isC2wrS6_parts {g : C2wrS6} (hg : isC2wrS6 g = true) :
+    g.perm.length = 6 ∧ g.perm.Nodup ∧ (∀ b ∈ g.perm, b < 6) ∧
+    g.flips.length = 6 ∧ (∀ s ∈ g.flips, s < 2) := by
+  unfold isC2wrS6 at hg
+  rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true] at hg
+  refine ⟨beq_iff_eq.mp hg.1.1.1.1, of_decide_eq_true hg.1.1.1.2,
+    fun b hb => ?_, beq_iff_eq.mp hg.1.2, fun s hs => ?_⟩
+  · have h1 := all_of_mem hg.1.1.2 hb; exact of_decide_eq_true h1
+  · have h2 := all_of_mem hg.2 hs; exact of_decide_eq_true h2
+
+private theorem nodup_getElem_inj {α : Type} :
+    ∀ {l : List α}, l.Nodup → ∀ {i j : Nat} (hi : i < l.length) (hj : j < l.length),
+      l[i] = l[j] → i = j
+  | [], _, _, _, hi, _, _ => absurd hi (Nat.not_lt_zero _)
+  | a :: as, hnd, i, j, hi, hj, heq => by
+    have hnd' := List.nodup_cons.mp hnd
+    cases i with
+    | zero =>
+      cases j with
+      | zero => rfl
+      | succ j' =>
+        simp only [List.getElem_cons_zero, List.getElem_cons_succ] at heq
+        exact absurd (heq ▸ List.getElem_mem _) hnd'.1
+    | succ i' =>
+      cases j with
+      | zero =>
+        simp only [List.getElem_cons_zero, List.getElem_cons_succ] at heq
+        exact absurd (heq.symm ▸ List.getElem_mem _) hnd'.1
+      | succ j' =>
+        simp only [List.getElem_cons_succ] at heq
+        exact congrArg Nat.succ (nodup_getElem_inj hnd'.2 (Nat.lt_of_succ_lt_succ hi)
+          (Nat.lt_of_succ_lt_succ hj) heq)
+
+private theorem nodup_getD_inj {l : List Nat} (hnd : l.Nodup) {i j : Nat}
+    (hi : i < l.length) (hj : j < l.length) (heq : l.getD i 0 = l.getD j 0) : i = j := by
+  rw [getD_eq_getElem hi, getD_eq_getElem hj] at heq
+  exact nodup_getElem_inj hnd hi hj heq
+
+theorem c2wrS6_act_lt {g : C2wrS6} (hg : isC2wrS6 g = true) {v : Nat} (hv : v < 12) :
+    c2wrS6_act g v < 12 := by
+  obtain ⟨hlen, _, hlt, _, _⟩ := isC2wrS6_parts hg
+  dsimp only [c2wrS6_act]
+  have hb : v / 2 < g.perm.length := by omega
+  rw [getD_eq_getElem hb]
+  have h1 : g.perm[v / 2] < 6 := hlt _ (List.getElem_mem hb)
+  omega
+
+theorem c2wrS6_act_inj {g : C2wrS6} (hg : isC2wrS6 g = true) {v1 v2 : Nat}
+    (h1 : v1 < 12) (h2 : v2 < 12) (heq : c2wrS6_act g v1 = c2wrS6_act g v2) : v1 = v2 := by
+  obtain ⟨hlen, hnd, _, _, _⟩ := isC2wrS6_parts hg
+  dsimp only [c2wrS6_act] at heq
+  have hb1 : v1 / 2 < g.perm.length := by omega
+  have hb2 : v2 / 2 < g.perm.length := by omega
+  have hblk_eq : g.perm.getD (v1 / 2) 0 = g.perm.getD (v2 / 2) 0 := by omega
+  have hdiv : v1 / 2 = v2 / 2 := nodup_getD_inj hnd hb1 hb2 hblk_eq
+  rw [hdiv] at heq
+  have hrem : (v1 % 2 + g.flips.getD (v2 / 2) 0) % 2 = (v2 % 2 + g.flips.getD (v2 / 2) 0) % 2 := by
+    omega
+  have hmod : v1 % 2 = v2 % 2 := by omega
+  omega
+
+private theorem nodup_subset_length_le {α : Type} [BEq α] [LawfulBEq α] :
+    ∀ (l1 l2 : List α), l1.Nodup → (∀ x ∈ l1, x ∈ l2) → l1.length ≤ l2.length
+  | [], _, _, _ => Nat.zero_le _
+  | a :: as, l2, hnd, hsub => by
+    have hnd' := List.nodup_cons.mp hnd
+    have ha : a ∈ l2 := hsub a (List.Mem.head _)
+    let l2' := l2.filter (fun z => z != a)
+    have hsub' : ∀ x ∈ as, x ∈ l2' := by
+      intro x hx
+      refine List.mem_filter.mpr ⟨hsub x (List.Mem.tail _ hx), ?_⟩
+      cases hb : (x == a)
+      · simp [bne, hb]
+      · exact absurd (beq_iff_eq.mp hb ▸ hx) hnd'.1
+    have ih := nodup_subset_length_le as l2' hnd'.2 hsub'
+    have hlt : l2'.length + 1 ≤ l2.length := by
+      clear ih hsub' hsub hnd' hnd as
+      induction l2 with
+      | nil => nomatch ha
+      | cons b bs ihb =>
+        simp only [l2', List.filter, List.length]
+        cases hba : (b != a)
+        · dsimp only
+          have : (bs.filter (fun z => z != a)).length ≤ bs.length := List.length_filter_le _ _
+          omega
+        · have hne : b ≠ a := by
+            intro h; subst h
+            have htr : (b == b) = true := beq_iff_eq.mpr rfl
+            have hfl : (b != b) = false := by rw [bne, htr]; rfl
+            rw [hfl] at hba
+            exact Bool.noConfusion hba
+          cases ha with
+          | head => exact absurd rfl hne
+          | tail _ ha' =>
+            have h1 := ihb ha'
+            dsimp only [List.length]
+            omega
+    simp only [List.length]
+    omega
+
+private theorem nodup_map_of_inj {α β : Type} {f : α → β} (hinj : ∀ x y, f x = f y → x = y) :
+    ∀ {l : List α}, l.Nodup → (l.map f).Nodup
+  | [], _ => List.nodup_nil
+  | a :: as, hnd => by
+    have hnd' := List.nodup_cons.mp hnd
+    apply List.nodup_cons.mpr
+    refine ⟨fun hmem => ?_, nodup_map_of_inj hinj hnd'.2⟩
+    rcases List.mem_map.mp hmem with ⟨x, hx, hfx⟩
+    exact hnd'.1 (hinj x a hfx ▸ hx)
+
+private theorem inj_fin14_surj {π : Fin 14 → Fin 14}
+    (hinj : ∀ a b : Fin 14, π a = π b → a = b) (b : Fin 14) : ∃ a : Fin 14, π a = b := by
+  let img := (List.finRange 14).map π
+  let pred : Fin 14 → Bool := fun x => x == b
+  cases hfind : img.find? pred with
+  | some y =>
+    obtain ⟨hpy, hmem⟩ := find?_some_prop pred img hfind
+    have hyb : y = b := beq_iff_eq.mp hpy
+    rcases List.mem_map.mp hmem with ⟨a, _, ha⟩
+    exact ⟨a, ha.trans hyb⟩
+  | none =>
+    exfalso
+    have hnotmem : b ∉ img := by
+      intro hm
+      have hpb : pred b = true := beq_iff_eq.mpr rfl
+      obtain ⟨z, hz, _, _⟩ := find?_eq_some_of_mem pred img hm hpb
+      rw [hfind] at hz
+      cases hz
+    have himg_nd : img.Nodup := nodup_map_of_inj hinj finRange14_nodup
+    have hsub : ∀ x ∈ img, x ∈ (List.finRange 14).filter (fun z => z != b) := by
+      intro x hx
+      refine List.mem_filter.mpr ⟨List.mem_finRange x, ?_⟩
+      cases hb : (x == b)
+      · simp [bne, hb]
+      · exact absurd (beq_iff_eq.mp hb ▸ hx) hnotmem
+    have hle := nodup_subset_length_le img ((List.finRange 14).filter (fun z => z != b)) himg_nd hsub
+    have hfl := filter_ne_length_succ (List.finRange 14) finRange14_nodup (List.mem_finRange b)
+    have hlen1 : img.length = 14 := by simp [img]
+    have hlen2 : (List.finRange 14).length = 14 := by simp
+    omega
+
+private theorem inv14_left_of_inj {π : Fin 14 → Fin 14}
+    (hinj : ∀ a b : Fin 14, π a = π b → a = b) (a : Fin 14) : inv14 π (π a) = a := by
+  unfold inv14
+  let pred : Fin 14 → Bool := fun x => π x == π a
+  have hpa : pred a = true := beq_iff_eq.mpr rfl
+  obtain ⟨z, hz, hpz, _⟩ := find?_eq_some_of_mem pred (List.finRange 14) (List.mem_finRange a) hpa
+  change ((List.finRange 14).find? pred).getD (π a) = a
+  rw [hz]
+  exact hinj z a (beq_iff_eq.mp hpz)
+
+private theorem inv14_right_of_inj {π : Fin 14 → Fin 14}
+    (hinj : ∀ a b : Fin 14, π a = π b → a = b) (b : Fin 14) : π (inv14 π b) = b := by
+  obtain ⟨a, rfl⟩ := inj_fin14_surj hinj b
+  rw [inv14_left_of_inj hinj a]
+
+theorem isNbrAut_nbrAutOfC2wrS6 {g : C2wrS6} (hg : isC2wrS6 g = true) :
+    isNbrAut (nbrAutOfC2wrS6 g) = true := by
+  have hinj : ∀ a b : Fin 14, nbrAutOfC2wrS6 g a = nbrAutOfC2wrS6 g b → a = b := by
+    intro a b heq
+    unfold nbrAutOfC2wrS6 at heq
+    cases ha : decide (a.val < 2) <;> cases hb : decide (b.val < 2)
+    · have ha' : ¬ a.val < 2 := of_decide_eq_false ha
+      have hb' : ¬ b.val < 2 := of_decide_eq_false hb
+      have hva : c2wrS6_act g (a.val - 2) < 12 := c2wrS6_act_lt hg (by omega)
+      have hvb : c2wrS6_act g (b.val - 2) < 12 := c2wrS6_act_lt hg (by omega)
+      rw [dif_neg ha', dif_neg hb', dif_pos hva, dif_pos hvb] at heq
+      have hval_eq := congrArg Fin.val heq
+      dsimp only at hval_eq
+      have hval : c2wrS6_act g (a.val - 2) = c2wrS6_act g (b.val - 2) := by omega
+      have hsub := c2wrS6_act_inj hg (by omega) (by omega) hval
+      exact Fin.ext (by omega)
+    · have ha' : ¬ a.val < 2 := of_decide_eq_false ha
+      have hb' : b.val < 2 := of_decide_eq_true hb
+      have hva : c2wrS6_act g (a.val - 2) < 12 := c2wrS6_act_lt hg (by omega)
+      rw [dif_neg ha', dif_pos hb', dif_pos hva] at heq
+      have hval_eq := congrArg Fin.val heq
+      dsimp only at hval_eq
+      omega
+    · have ha' : a.val < 2 := of_decide_eq_true ha
+      have hb' : ¬ b.val < 2 := of_decide_eq_false hb
+      have hvb : c2wrS6_act g (b.val - 2) < 12 := c2wrS6_act_lt hg (by omega)
+      rw [dif_pos ha', dif_neg hb', dif_pos hvb] at heq
+      have hval_eq := congrArg Fin.val heq
+      dsimp only at hval_eq
+      omega
+    · have ha' : a.val < 2 := of_decide_eq_true ha
+      have hb' : b.val < 2 := of_decide_eq_true hb
+      rw [dif_pos ha', dif_pos hb'] at heq
+      exact heq
+  have hM : ∀ a b : Fin 14, M_val (nbrAutOfC2wrS6 g a) (nbrAutOfC2wrS6 g b) = M_val a b := by
+    intro a b
+    obtain ⟨hlen, hnd, _, _, _⟩ := isC2wrS6_parts hg
+    rw [M_val_eq, M_val_eq]
+    have hdiv : ((nbrAutOfC2wrS6 g a).val / 2 == (nbrAutOfC2wrS6 g b).val / 2) =
+        (a.val / 2 == b.val / 2) := by
+      unfold nbrAutOfC2wrS6
+      cases ha : decide (a.val < 2) <;> cases hb : decide (b.val < 2)
+      · have ha' : ¬ a.val < 2 := of_decide_eq_false ha
+        have hb' : ¬ b.val < 2 := of_decide_eq_false hb
+        have hva : c2wrS6_act g (a.val - 2) < 12 := c2wrS6_act_lt hg (by omega)
+        have hvb : c2wrS6_act g (b.val - 2) < 12 := c2wrS6_act_lt hg (by omega)
+        rw [dif_neg ha', dif_neg hb', dif_pos hva, dif_pos hvb]
+        have hd1 : (c2wrS6_act g (a.val - 2) + 2) / 2 = g.perm.getD ((a.val - 2) / 2) 0 + 1 := by
+          dsimp only [c2wrS6_act]; omega
+        have hd2 : (c2wrS6_act g (b.val - 2) + 2) / 2 = g.perm.getD ((b.val - 2) / 2) 0 + 1 := by
+          dsimp only [c2wrS6_act]; omega
+        dsimp only
+        rw [hd1, hd2]
+        cases e1 : (g.perm.getD ((a.val - 2) / 2) 0 + 1 == g.perm.getD ((b.val - 2) / 2) 0 + 1) <;>
+        cases e2 : (a.val / 2 == b.val / 2)
+        · rfl
+        · have heq := beq_iff_eq.mp e2
+          have hsub : (a.val - 2) / 2 = (b.val - 2) / 2 := by omega
+          have ht : (g.perm.getD ((a.val - 2) / 2) 0 + 1 == g.perm.getD ((b.val - 2) / 2) 0 + 1) = true :=
+            beq_iff_eq.mpr (by rw [hsub])
+          rw [ht] at e1; exact Bool.noConfusion e1
+        · have heq := beq_iff_eq.mp e1
+          have hsub := nodup_getD_inj hnd (by omega) (by omega)
+            (by omega : g.perm.getD ((a.val - 2) / 2) 0 = g.perm.getD ((b.val - 2) / 2) 0)
+          have ht : (a.val / 2 == b.val / 2) = true := beq_iff_eq.mpr (by omega)
+          rw [ht] at e2; exact Bool.noConfusion e2
+        · rfl
+      · have ha' : ¬ a.val < 2 := of_decide_eq_false ha
+        have hb' : b.val < 2 := of_decide_eq_true hb
+        have hva : c2wrS6_act g (a.val - 2) < 12 := c2wrS6_act_lt hg (by omega)
+        rw [dif_neg ha', dif_pos hb', dif_pos hva]
+        have h1 : ((c2wrS6_act g (a.val - 2) + 2) / 2 == b.val / 2) = false := by
+          cases e : ((c2wrS6_act g (a.val - 2) + 2) / 2 == b.val / 2)
+          · rfl
+          · have := beq_iff_eq.mp e; omega
+        have h2 : (a.val / 2 == b.val / 2) = false := by
+          cases e : (a.val / 2 == b.val / 2)
+          · rfl
+          · have := beq_iff_eq.mp e; omega
+        dsimp only; rw [h1, h2]
+      · have ha' : a.val < 2 := of_decide_eq_true ha
+        have hb' : ¬ b.val < 2 := of_decide_eq_false hb
+        have hvb : c2wrS6_act g (b.val - 2) < 12 := c2wrS6_act_lt hg (by omega)
+        rw [dif_pos ha', dif_neg hb', dif_pos hvb]
+        have h1 : (a.val / 2 == (c2wrS6_act g (b.val - 2) + 2) / 2) = false := by
+          cases e : (a.val / 2 == (c2wrS6_act g (b.val - 2) + 2) / 2)
+          · rfl
+          · have := beq_iff_eq.mp e; omega
+        have h2 : (a.val / 2 == b.val / 2) = false := by
+          cases e : (a.val / 2 == b.val / 2)
+          · rfl
+          · have := beq_iff_eq.mp e; omega
+        dsimp only; rw [h1, h2]
+      · have ha' : a.val < 2 := of_decide_eq_true ha
+        have hb' : b.val < 2 := of_decide_eq_true hb
+        rw [dif_pos ha', dif_pos hb']
+    have hne : ((nbrAutOfC2wrS6 g a).val != (nbrAutOfC2wrS6 g b).val) = (a.val != b.val) := by
+      cases e1 : ((nbrAutOfC2wrS6 g a).val != (nbrAutOfC2wrS6 g b).val) <;>
+      cases e2 : (a.val != b.val)
+      · rfl
+      · have hneq : a.val ≠ b.val := bne_iff_ne.mp e2
+        have hfeq : nbrAutOfC2wrS6 g a = nbrAutOfC2wrS6 g b :=
+          Fin.ext (by
+            cases hb : ((nbrAutOfC2wrS6 g a).val == (nbrAutOfC2wrS6 g b).val)
+            · simp [bne, hb] at e1
+            · exact beq_iff_eq.mp hb)
+        exact absurd (congrArg Fin.val (hinj a b hfeq)) hneq
+      · have hneq : (nbrAutOfC2wrS6 g a).val ≠ (nbrAutOfC2wrS6 g b).val := bne_iff_ne.mp e1
+        have hfeq : a = b := Fin.ext (by
+          cases hb : (a.val == b.val)
+          · simp [bne, hb] at e2
+          · exact beq_iff_eq.mp hb)
+        exact absurd (congrArg (fun x => (nbrAutOfC2wrS6 g x).val) hfeq) hneq
+      · rfl
+    rw [hne, hdiv]
+  unfold isNbrAut
+  rw [Bool.and_eq_true]
+  constructor
+  · apply List.all_eq_true.mpr
+    intro a _
+    rw [Bool.and_eq_true]
+    exact ⟨beq_iff_eq.mpr (inv14_left_of_inj hinj a), beq_iff_eq.mpr (inv14_right_of_inj hinj a)⟩
+  · apply List.all_eq_true.mpr
+    intro a _
+    apply List.all_eq_true.mpr
+    intro b _
+    exact beq_iff_eq.mpr (hM a b)
+
+/-- The inverse of a neighborhood automorphism is also a neighborhood automorphism. -/
+theorem isNbrAut_inv14 {π : Fin 14 → Fin 14} (hπ : isNbrAut π = true) :
+    isNbrAut (inv14 π) = true := by
+  have hinj : ∀ a b : Fin 14, inv14 π a = inv14 π b → a = b := fun a b h => by
+    have := congrArg π h
+    rwa [isNbrAut_right_inv hπ, isNbrAut_right_inv hπ] at this
+  unfold isNbrAut
+  rw [Bool.and_eq_true]
+  constructor
+  · apply List.all_eq_true.mpr
+    intro a _
+    rw [Bool.and_eq_true]
+    exact ⟨beq_iff_eq.mpr (inv14_left_of_inj hinj a), beq_iff_eq.mpr (inv14_right_of_inj hinj a)⟩
+  · apply List.all_eq_true.mpr
+    intro a _
+    apply List.all_eq_true.mpr
+    intro b _
+    have h1 := isNbrAut_M hπ (inv14 π a) (inv14 π b)
+    rw [isNbrAut_right_inv hπ a, isNbrAut_right_inv hπ b] at h1
+    exact beq_iff_eq.mpr h1.symm
+
+theorem liftPerm84_nbrAutOfC2wrS6_first12 {g : C2wrS6} (hg : isC2wrS6 g = true) (v : Fin 12) :
+    liftPerm84 (nbrAutOfC2wrS6 g) ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ =
+      ⟨c2wrS6_act g v.val, Nat.lt_trans (c2wrS6_act_lt hg v.isLt) (by decide)⟩ := by
+  have h12 := all_of_mem nePair_first12_check (List.mem_finRange v)
+  rw [Bool.and_eq_true] at h12
+  have hfst : fst84 ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ = ⟨0, by decide⟩ :=
+    Fin.ext (beq_iff_eq.mp h12.1)
+  have hsnd : snd84 ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ = ⟨v.val + 2, by omega⟩ :=
+    Fin.ext (beq_iff_eq.mp h12.2)
+  have hlt : c2wrS6_act g v.val < 12 := c2wrS6_act_lt hg v.isLt
+  have h12' := all_of_mem nePair_first12_check (List.mem_finRange ⟨c2wrS6_act g v.val, hlt⟩)
+  rw [Bool.and_eq_true] at h12'
+  have hfst' : fst84 ⟨c2wrS6_act g v.val, Nat.lt_trans hlt (by decide)⟩ = ⟨0, by decide⟩ :=
+    Fin.ext (beq_iff_eq.mp h12'.1)
+  have hsnd' : snd84 ⟨c2wrS6_act g v.val, Nat.lt_trans hlt (by decide)⟩ = ⟨c2wrS6_act g v.val + 2, by omega⟩ :=
+    Fin.ext (beq_iff_eq.mp h12'.2)
+  unfold liftPerm84
+  rw [hfst, hsnd]
+  have hp0 : nbrAutOfC2wrS6 g ⟨0, by decide⟩ = ⟨0, by decide⟩ := rfl
+  have hpv : nbrAutOfC2wrS6 g ⟨v.val + 2, by omega⟩ = ⟨c2wrS6_act g v.val + 2, by omega⟩ := by
+    apply Fin.ext
+    unfold nbrAutOfC2wrS6
+    have hge : ¬ (⟨v.val + 2, by omega⟩ : Fin 14).val < 2 := by dsimp only; omega
+    have hsub : (⟨v.val + 2, by omega⟩ : Fin 14).val - 2 = v.val := by dsimp only; omega
+    rw [dif_neg hge]
+    dsimp only
+    have hlt' : c2wrS6_act g ((⟨v.val + 2, by omega⟩ : Fin 14).val - 2) < 12 := by
+      rw [hsub]; exact hlt
+    rw [dif_pos hlt']
+    dsimp only
+    rw [hsub]
+  rw [hp0, hpv, ← hfst', ← hsnd', mkPair84_fst84_snd84]
+
+private theorem mem_insEdge_iff (y : Nat × Nat) :
+    ∀ (l : List (Nat × Nat)) (e : Nat × Nat), e ∈ insEdge y l ↔ e = y ∨ e ∈ l
+  | [], e => by simp [insEdge]
+  | z :: zs, e => by
+    unfold insEdge
+    cases h : (y.1 < z.1 || (y.1 == z.1 && y.2 ≤ z.2))
+    · simp only [Bool.false_eq_true, ↓reduceIte, List.mem_cons]
+      rw [mem_insEdge_iff y zs e]
+      constructor
+      · rintro (rfl | rfl | hm)
+        · exact Or.inr (Or.inl rfl)
+        · exact Or.inl rfl
+        · exact Or.inr (Or.inr hm)
+      · rintro (rfl | rfl | hm)
+        · exact Or.inr (Or.inl rfl)
+        · exact Or.inl rfl
+        · exact Or.inr (Or.inr hm)
+    · simp only [↓reduceIte, List.mem_cons]
+
+private theorem mem_sortEdges_iff :
+    ∀ (l : List (Nat × Nat)) (e : Nat × Nat), e ∈ sortEdges l ↔ e ∈ l
+  | [], e => by simp [sortEdges]
+  | x :: xs, e => by
+    unfold sortEdges
+    rw [mem_insEdge_iff, mem_sortEdges_iff xs e, List.mem_cons]
+
+private theorem normEdge_or_iff (p : Nat × Nat) (u v : Nat) :
+    (normEdge p = (u, v) ∨ normEdge p = (v, u)) ↔ (p = (u, v) ∨ p = (v, u)) := by
+  unfold normEdge
+  cases h : decide (p.1 ≤ p.2)
+  · have h' : ¬ p.1 ≤ p.2 := of_decide_eq_false h
+    rw [if_neg h']
+    rcases p with ⟨a, b⟩
+    constructor
+    · rintro (h1 | h1)
+      · injection h1 with hb ha; subst hb; subst ha; exact Or.inr rfl
+      · injection h1 with hb ha; subst hb; subst ha; exact Or.inl rfl
+    · rintro (h1 | h1)
+      · injection h1 with ha hb; subst ha; subst hb; exact Or.inr rfl
+      · injection h1 with ha hb; subst ha; subst hb; exact Or.inl rfl
+  · have h' : p.1 ≤ p.2 := of_decide_eq_true h
+    rw [if_pos h']
+
+private theorem mem_actMatching_symm (g : C2wrS6) (m : List (Nat × Nat)) (u v : Nat) :
+    ((u, v) ∈ actMatching g m ∨ (v, u) ∈ actMatching g m) ↔
+      ∃ a b, ((a, b) ∈ m ∨ (b, a) ∈ m) ∧ c2wrS6_act g a = u ∧ c2wrS6_act g b = v := by
+  unfold actMatching
+  rw [mem_sortEdges_iff, mem_sortEdges_iff, List.mem_map, List.mem_map]
+  constructor
+  · rintro (⟨p, hp, heq⟩ | ⟨p, hp, heq⟩)
+    · rcases (normEdge_or_iff (c2wrS6_act g p.1, c2wrS6_act g p.2) u v).mp (Or.inl heq) with h1 | h2
+      · injection h1 with h1a h1b
+        exact ⟨p.1, p.2, Or.inl hp, h1a, h1b⟩
+      · injection h2 with h2a h2b
+        exact ⟨p.2, p.1, Or.inr hp, h2b, h2a⟩
+    · rcases (normEdge_or_iff (c2wrS6_act g p.1, c2wrS6_act g p.2) u v).mp (Or.inr heq) with h1 | h2
+      · injection h1 with h1a h1b
+        exact ⟨p.1, p.2, Or.inl hp, h1a, h1b⟩
+      · injection h2 with h2a h2b
+        exact ⟨p.2, p.1, Or.inr hp, h2b, h2a⟩
+  · rintro ⟨a, b, hab, hau, hbv⟩
+    rcases hab with h1 | h2
+    · rcases (normEdge_or_iff (c2wrS6_act g a, c2wrS6_act g b) u v).mpr (Or.inl (by rw [hau, hbv])) with heq | heq
+      · exact Or.inl ⟨(a, b), h1, heq⟩
+      · exact Or.inr ⟨(a, b), h1, heq⟩
+    · rcases (normEdge_or_iff (c2wrS6_act g b, c2wrS6_act g a) u v).mpr (Or.inr (by rw [hau, hbv])) with heq | heq
+      · exact Or.inl ⟨(b, a), h2, heq⟩
+      · exact Or.inr ⟨(b, a), h2, heq⟩
+
+/-- **Task T2 Main Bridge:** Every 84-vertex residual X can be relabelled by an automorphism
+    π ∈ Aut(7K₂) so that its induced matching on fiber0 equals one of the 11 canonical
+    `branchMatching i` representatives. -/
+theorem residual84_exists_canonical_branch (X : Matrix 84 84) (hX : IsResidual84 X) :
+    ∃ (π : Fin 14 → Fin 14) (i : Fin 11),
+      isNbrAut π = true ∧
+      IsResidual84 (relabel84 (liftPerm84 π) X) ∧
+      HasFiber0Matching (relabel84 (liftPerm84 π) X) (branchMatching i) := by
+  let p := fiber0Partner X
+  let m := extractMatching 6 (List.range 12) p
+  have hp_inv : ∀ x ∈ List.range 12, p x ∈ List.range 12 ∧ p x ≠ x ∧ p (p x) = x := by
+    intro x hx
+    have hlt : x < 12 := List.mem_range.mp hx
+    have hi := fiber0Partner_involution X hX hlt
+    exact ⟨List.mem_range.mpr hi.1, hi.2.1, hi.2.2⟩
+  have hm_enum : m ∈ enumMatchings 6 (List.range 12) :=
+    extractMatching_mem_enumMatchings 6 (List.range 12) p range12_nodup (by decide) hp_inv
+  have hm_fib : m ∈ FiberMatchings := enumMatchings6_subset_FiberMatchings hm_enum
+  obtain ⟨g, hg, i, hact⟩ := fiber_matchings_orbit_coverage m hm_fib
+  let σ := nbrAutOfC2wrS6 g
+  have hσ : isNbrAut σ = true := isNbrAut_nbrAutOfC2wrS6 hg
+  let π := inv14 σ
+  have hπ : isNbrAut π = true := isNbrAut_inv14 hσ
+  refine ⟨π, i, hπ, residual84_relabel_of_nbrAut hπ X hX, ?_⟩
+  intro u v
+  rw [← hact, mem_actMatching_symm g m u.val v.val]
+  have hsurj : ∀ w : Fin 12, ∃ a : Fin 12, c2wrS6_act g a.val = w.val := by
+    intro w
+    have hσ_surj := isNbrAut_right_inv hσ ⟨w.val + 2, by omega⟩
+    let pre := π ⟨w.val + 2, by omega⟩
+    have hpre_ge : ¬ pre.val < 2 := by
+      intro hlt
+      have hfix : σ pre = pre := by unfold σ nbrAutOfC2wrS6; rw [dif_pos hlt]
+      have h1 : pre = ⟨w.val + 2, by omega⟩ := hfix.symm.trans hσ_surj
+      have hval := congrArg Fin.val h1
+      dsimp only at hval
+      omega
+    have hpre_lt : pre.val - 2 < 12 := by have := pre.isLt; omega
+    refine ⟨⟨pre.val - 2, hpre_lt⟩, ?_⟩
+    have hval : σ pre = ⟨c2wrS6_act g (pre.val - 2) + 2, by
+        have := c2wrS6_act_lt hg hpre_lt; omega⟩ := by
+      unfold σ nbrAutOfC2wrS6
+      rw [dif_neg hpre_ge, dif_pos (c2wrS6_act_lt hg hpre_lt)]
+    have h2 := congrArg Fin.val (hval.symm.trans hσ_surj)
+    dsimp only at h2 ⊢
+    omega
+  obtain ⟨au, hau⟩ := hsurj u
+  obtain ⟨av, hav⟩ := hsurj v
+  have hlift_u : liftPerm84 π ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ =
+      ⟨au.val, Nat.lt_trans au.isLt (by decide)⟩ := by
+    have h1 := liftPerm84_nbrAutOfC2wrS6_first12 hg au
+    have h2 : (⟨c2wrS6_act g au.val, Nat.lt_trans (c2wrS6_act_lt hg au.isLt) (by decide)⟩ : Fin 84) =
+        ⟨u.val, Nat.lt_trans u.isLt (by decide)⟩ := Fin.ext hau
+    rw [h2] at h1
+    have h3 := congrArg (liftPerm84 π) h1
+    rw [liftPerm84_left_inv hσ] at h3
+    exact h3.symm
+  have hlift_v : liftPerm84 π ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ =
+      ⟨av.val, Nat.lt_trans av.isLt (by decide)⟩ := by
+    have h1 := liftPerm84_nbrAutOfC2wrS6_first12 hg av
+    have h2 : (⟨c2wrS6_act g av.val, Nat.lt_trans (c2wrS6_act_lt hg av.isLt) (by decide)⟩ : Fin 84) =
+        ⟨v.val, Nat.lt_trans v.isLt (by decide)⟩ := Fin.ext hav
+    rw [h2] at h1
+    have h3 := congrArg (liftPerm84 π) h1
+    rw [liftPerm84_left_inv hσ] at h3
+    exact h3.symm
+  dsimp only [relabel84]
+  rw [hlift_u, hlift_v]
+  have hedge := extractMatching_edge_iff 6 (List.range 12) p range12_nodup (by decide) hp_inv
+  constructor
+  · intro hX1
+    have hp_eq : p au.val = av.val := ((fiber0Partner_spec X hX au).2 av).mp hX1 |>.symm
+    have hmem_m := (hedge au.val av.val).mpr
+      ⟨List.mem_range.mpr au.isLt, List.mem_range.mpr av.isLt, hp_eq⟩
+    exact ⟨au.val, av.val, hmem_m, hau, hav⟩
+  · rintro ⟨a, b, hab_m, ha_u, hb_v⟩
+    obtain ⟨ha_r, hb_r, hp_ab⟩ := (hedge a b).mp hab_m
+    have ha_lt : a < 12 := List.mem_range.mp ha_r
+    have hb_lt : b < 12 := List.mem_range.mp hb_r
+    have ha_eq : a = au.val := c2wrS6_act_inj hg ha_lt au.isLt (ha_u.trans hau.symm)
+    have hb_eq : b = av.val := c2wrS6_act_inj hg hb_lt av.isLt (hb_v.trans hav.symm)
+    rw [ha_eq, hb_eq] at hp_ab
+    exact ((fiber0Partner_spec X hX au).2 av).mpr hp_ab.symm
+
+/-- **11-Branch Canonical Reduction:** Conway's 99-graph exists iff some 84-vertex residual
+    exists in one of the 11 canonical fiber0 matching branches. -/
+theorem conway_exists_iff_branch11 :
+    (∃ A : Matrix99 Nat, ConwayAdj A) ↔
+    ∃ (i : Fin 11) (X : Matrix 84 84), IsResidual84 X ∧ HasFiber0Matching X (branchMatching i) := by
+  rw [conway_exists_iff_residual84]
+  constructor
+  · rintro ⟨X, hX⟩
+    obtain ⟨π, i, _, hX', hmatch⟩ := residual84_exists_canonical_branch X hX
+    exact ⟨i, relabel84 (liftPerm84 π) X, hX', hmatch⟩
+  · rintro ⟨_, X, hX, _⟩
+    exact ⟨X, hX⟩
+
 end Matrix99
+
+#print axioms Matrix99.residual84_fiber0_deg_one
+#print axioms Matrix99.fiber0Partner_spec
+#print axioms Matrix99.fiber0Partner_involution
+#print axioms Matrix99.enumMatchings6_subset_FiberMatchings
+#print axioms Matrix99.c2wrS6_act_lt
+#print axioms Matrix99.c2wrS6_act_inj
+#print axioms Matrix99.isNbrAut_nbrAutOfC2wrS6
+#print axioms Matrix99.isNbrAut_inv14
+#print axioms Matrix99.liftPerm84_nbrAutOfC2wrS6_first12
+#print axioms Matrix99.residual84_exists_canonical_branch
+#print axioms Matrix99.conway_exists_iff_branch11

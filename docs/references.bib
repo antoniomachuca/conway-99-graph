@@ -258,3 +258,58 @@
   annote       = {Source of the Palomar/comparator+nanoda verification harness and the Lean.RArray
                   Farkas certificate pattern adapted in our dual-kernel check and NoKEdge kernel pilot.}
 }
+
+% WHY: symmetry-free global structural constraints on any putative Conway 99-graph
+% (checked against GitHub primary source on 2026-12-13, commit 51fde77):
+% (1) opposite-edge transport connectivity across all 1,386 directed edges (`PROOF.md`, `DIRECTED.md`);
+% (2) integral and odd-characteristic alternating-square ranks (`RANK.md`: 4 ker_Z B \subseteq L \subseteq ker_Z B,
+%     rank 594 over odd fields);
+% (3) binary point-by-triangle incidence code bounds (`binary-incidence/FOUR-WORDS.md`: weights divisible by 4
+%     in [36, 60], rank_{F_2}(B) >= 89, and rank_{F_2} >= 80 after deleting a closed neighbourhood N[p]).
+% Proposed AI-assisted proof (OpenAI Codex) with Python finite checks; no Lean formalization or peer review.
+@misc{Davis2026Conway99Transport,
+  author       = {Davis, Cinna},
+  title        = {Edge transport in {C}onway's 99-graph problem},
+  year         = {2026},
+  month        = dec,
+  howpublished = {GitHub repository \texttt{1337isnot1337/solved-conjectures},
+                  \texttt{results/conway-99-transport}, commit \texttt{51fde77}},
+  url          = {https://github.com/1337isnot1337/solved-conjectures/tree/main/results/conway-99-transport},
+  note         = {Checked 2026-12-13. Written AI-assisted proof (OpenAI Codex) with Python finite checks;
+                  no Lean formalization or independent refereeing. Also catalogues 2026 prior art
+                  (\texttt{YesterdaysLemon/conway-99-research}, Kova\v{l} Zenodo 23281435,
+                  Wu--Peng Zenodo 24834119 and 25038247, Zenodo 25061029).},
+  annote       = {Symmetry-free global constraints (edge transport, odd-characteristic square rank 594,
+                  binary triangle-incidence rank >= 89 and >= 80 on the 84-vertex residual); unreferred.}
+}
+
+% WHY: restricted Zenodo preprint (concept DOI 10.5281/zenodo.25061029, record 25061030) claiming a
+% rank_{F_7} >= 13 lower bound for the involution quotient via Fischer's inequality on exterior blade orbits
+% and 7-adic minor divisibility. PDF is restricted and has NOT been audited on disk (status: PENDING).
+% If it coincides with M_sS = 12I - G - 4S, combining it with our Lean-PROVED R13Bridge (rank <= 13, odd)
+% would force exact F_7-rank 13 unconditionally.
+@misc{Yu2026Zenodo25061030,
+  author       = {Yu, {\relax [first name unverified -- restricted Zenodo record]}},
+  title        = {Symmetry restrictions for {C}onway's 99-graph problem (restricted {Z}enodo record 25061030)},
+  year         = {2026},
+  month        = dec,
+  doi          = {10.5281/zenodo.25061029},
+  url          = {https://zenodo.org/records/25061030},
+  note         = {Restricted access on Zenodo as of 2026-12-13; PDF not read or independently verified.
+                  Recorded as PENDING lead only (author's own status claim not audited).},
+  annote       = {Unverified restricted preprint claiming an F_7-rank >= 13 lower bound via Fischer's
+                  inequality and 7-adic minors; not cited as PROVED.}
+}
+
+% WHY: cited in Davis (2026) REVIEW.md as studying root cells and signs for involutions of Conway's 99-graph.
+% Full PDF not yet audited in this repository (recorded 2026-12-13 as a literature lead for hZ2/r00).
+@misc{WuPeng2026Zenodo25038247,
+  author       = {Wu and Peng},
+  title        = {Root cells and signs for involutions in {C}onway's 99-graph problem ({Z}enodo 25038247)},
+  year         = {2026},
+  month        = dec,
+  doi          = {10.5281/zenodo.25038247},
+  url          = {https://doi.org/10.5281/zenodo.25038247},
+  note         = {Cited via Davis (2026) \texttt{REVIEW.md} (Theorem 3); full text not yet audited in this repository.},
+  annote       = {Unverified 2026 Zenodo preprint on involution root cells and signs; potential lead for r00.}
+}
