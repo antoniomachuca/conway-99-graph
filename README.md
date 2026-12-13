@@ -343,7 +343,14 @@ BibTeX: [`docs/references.bib`](docs/references.bib). Each entry carries a comme
 
 ## 10. How to Cite
 
-Citation metadata is in [`CITATION.cff`](CITATION.cff). No Zenodo DOI has been assigned to this version yet; when one is, cite the DOI of the release you used. Please keep the verification states (PROVED, COMPUTATIONALLY VERIFIED) as given here, and note that the existence of the graph is open.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25162876.svg)](https://doi.org/10.5281/zenodo.25162876)
+
+Citation metadata is in [`CITATION.cff`](CITATION.cff).
+
+- **All versions (concept DOI):** `10.5281/zenodo.25162876` (<https://doi.org/10.5281/zenodo.25162876>)
+- **Release `v1.1.0`:** `10.5281/zenodo.25162877` (<https://doi.org/10.5281/zenodo.25162877>)
+
+Please cite the specific release DOI you used, preserve the verification states (`PROVED`, `COMPUTATIONALLY VERIFIED`) as given here, and note that the existence of `srg(99, 14, 1, 2)` remains open.
 
 ---
 
